@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
-  modules: ['@pinia/nuxt', "vuetify-nuxt-module"],
+  modules: ['@pinia/nuxt', "vuetify-nuxt-module", '@nuxtjs/color-mode', "@nuxtjs/i18n"],
   pinia: {
     storesDirs: ['./stores/**'],
   },
@@ -11,6 +11,32 @@ export default defineNuxtConfig({
       /* module specific options */
     },
     vuetifyOptions: './vuetify.config.ts'
+  },
+  i18n: {
+    locales: [
+      {
+        code: "en",
+        iso: "en",
+        file: "en.json",
+        name: "English",
+        dir: "ltr",
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_the_U.S..svg/64px-Flag_of_the_U.S..svg.png',
+      },
+      {
+        code: "ar",
+        iso: "ar",
+        file: "ar.json",
+        name: "العربية",
+        dir: "rtl",
+        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/64px-Flag_of_Saudi_Arabia.svg.png',
+      },
+    ],
+    langDir: "locale",
+    strategy: "prefix_except_default",
+    defaultLocale: "en",
+    lazy: true,
+    // vueI18n: "./core/config/i18n.config.ts",
+    baseUrl: process.env.BASE_URL,
   },
   /* For Nuxt 3.9.0+ */
   features: {
@@ -29,8 +55,8 @@ export default defineNuxtConfig({
       preprocessorOptions: {
         scss: {
           additionalData: `
-                  @use "@/assets/sass/abstracts" as *;
-            `,
+                @use "@/assets/sass/abstracts" as *;
+          `,
         },
       },
     },

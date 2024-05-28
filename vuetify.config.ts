@@ -23,7 +23,6 @@ const light = {
         "brand-color-border-default": "#30363d",
         "brand-color-link-accent": "#0550ae",
         "brand-color-link-accent-muted": "#304d66",
-
     }
 }
 const dark = {

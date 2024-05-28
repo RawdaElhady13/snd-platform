@@ -1,12 +1,14 @@
 <script setup>
 
+
 </script>
 
 
 <template>
     <v-container>
         home page
-        <v-btn color="background"></v-btn>
+        <BaseColorModeToggle />
+        <BaseLocaleDropdown />
     </v-container>
 </template>
 

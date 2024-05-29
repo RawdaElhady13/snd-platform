@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
-  modules: ['@pinia/nuxt', "vuetify-nuxt-module", '@nuxtjs/color-mode', "@nuxtjs/i18n"],
+  modules: ['@pinia/nuxt', "vuetify-nuxt-module", '@nuxtjs/color-mode', "@nuxtjs/i18n", 'nuxt-swiper'],
   pinia: {
     storesDirs: ['./stores/**'],
   },

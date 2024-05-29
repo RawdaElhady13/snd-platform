@@ -1,9 +1,9 @@
 <template>
-    <client-only>
+    <!-- <client-only> -->
         <div class="color-mode-toggle">
             <v-btn :icon="modes[selectedModeIndex].icon" @click="themeToggleHandlar"></v-btn>
         </div>
-    </client-only>
+    <!-- </client-only> -->
 </template>
 
 <script setup>

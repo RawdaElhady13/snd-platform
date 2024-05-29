@@ -27,7 +27,7 @@ const navDrawer = computed({
         </v-sheet>
         <v-sheet width="300px" height="calc(100% - 100px)"
             class="d-flex flex-column align-center justify-center ga-7 pb-10">
-            <BaseNavMenu class="d-flex flex-column align-center justify-center ga-7"></BaseNavMenu>
+            
         </v-sheet>
     </v-navigation-drawer>
 </template>

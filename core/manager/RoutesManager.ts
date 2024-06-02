@@ -2,6 +2,8 @@
 
 
 const home = '/';
+const about = '/about';
+const contact = '/contact';
 
 
 
@@ -9,4 +11,6 @@ const home = '/';
 
 export default {
     home,
+    about,
+    contact
 }

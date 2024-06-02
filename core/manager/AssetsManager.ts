@@ -16,19 +16,33 @@ export const icons = {
 
 /*##########[ HEROS ]##########*/
 import hero_1 from "@/assets/img/heros/hero-1.png";
+import hero_2 from "@/assets/img/heros/hero-2.png";
+import hero_3 from "@/assets/img/heros/hero-3.png";
+import hero_4 from "@/assets/img/heros/hero-4.png";
+import hero_5 from "@/assets/img/heros/hero-5.png";
+import hero_6 from "@/assets/img/heros/hero-6.png";
 export const heros = {
   hero_1,
+  hero_2,
+  hero_3,
+  hero_4,
+  hero_5,
+  hero_6,
 };
 
 /*##########[ BG ]##########*/
 import bg_1 from "@/assets/img/bg/bg-1.png";
 import bg_2 from "@/assets/img/bg/bg-2.png";
 import bg_3 from "@/assets/img/bg/bg-3.png";
+import bg_4 from "@/assets/img/bg/bg-4.png";
+import bg_5 from "@/assets/img/bg/bg-5.png";
 
 export const bg = {
   bg_1,
   bg_2,
   bg_3,
+  bg_4,
+  bg_5
 };
 
 /*##########[ BRAND ]##########*/

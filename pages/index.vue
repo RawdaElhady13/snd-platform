@@ -13,6 +13,7 @@
         <BaseColorModeToggle />
         <BaseLocaleDropdown />
     </v-container>
+    
 </template>
 
 

@@ -24,7 +24,7 @@ const navDrawer = computed({
 
 
 <template>
-    <v-app-bar scroll-behavior="elevate fade-image inverted" class=" ps-3" elevation="0" color="primary">
+    <v-app-bar scroll-behavior="elevate fade-image inverted" class=" ps-3" elevation="0" >
 
         <!--====== start brand logo ======-->
         <NuxtLink :to="localePath(RoutesManager.home)">

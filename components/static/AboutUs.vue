@@ -5,7 +5,7 @@ import {  heros } from "~/core/manager/AssetsManager";
 <template>
     <v-sheet class="about-us-container py-16">
     <v-container>
-      <v-row>
+      <v-row >
         <v-col cols="12" sm="6" class="d-flex align-center justify-center">
           <v-img :src="heros.hero_1" width="75%" height="300px"></v-img>
         </v-col>

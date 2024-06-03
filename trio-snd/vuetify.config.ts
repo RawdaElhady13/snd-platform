@@ -1,0 +1,71 @@
+// vuetify.config.ts
+import type { ExternalVuetifyOptions } from 'vuetify-nuxt-module'
+
+console.log('here')
+const light = {
+    dark: false,
+    colors: {
+        "background": "#FFFFFF",
+        "surface": "#FFFFFF",
+        "on-surface": "#000000",
+        "primary": "#FFC600",
+        "secondary-lighten": "#161b22",
+        "secondary": "#2D2F32",
+        "secondary-darken": "#161417",
+        "error": "#B00020",
+        "info": "#2196F3",
+        "success": "#4CAF50",
+        "warning": "#FB8C00",
+        "brand-color-text-default": "#10151B",
+        "brand-color-text-muted": "#546E7A",
+        "brand-color-link-accent": "#0550ae",
+        "brand-color-link-accent-muted": "#304d66",
+    }
+}
+const dark = {
+    dark: true,
+    colors: {
+        "background": "#000000",
+        "surface": "#000000",
+        "on-surface": "#ffffff",
+        "primary": "#FFC600",
+        "secondary-lighten": "#161b22",
+        "secondary": "#2D2F32",
+        "secondary-darken": "#161417",
+        "error": "#B00020",
+        "info": "#2196F3",
+        "success": "#4CAF50",
+        "warning": "#FB8C00",
+        "brand-color-text-default": "#ffffff",
+        "brand-color-text-muted": "#8b949e",
+        "brand-color-link-accent": "#79c0ff",
+        "brand-color-link-accent-muted": "#304d66",
+    },
+};
+
+
+export default {
+    /* vuetify options */
+    theme: {
+        defaultTheme: "light",
+        themes: {
+            dark,
+            light,
+        }
+    },
+    defaults: {
+    //     global: {
+    // 
+    //     },
+    //     VCard: {
+    //         // elevation: 0,
+    //     },
+        VBtn: {
+            elevation: '0',
+            class: "text-body-1 font-weight-medium",
+        },
+        // VContainer: {
+        //     class: 'px-3'
+        // }
+    }
+} satisfies ExternalVuetifyOptions

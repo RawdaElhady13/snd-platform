@@ -28,14 +28,13 @@ const modules = ref([Navigation, Pagination]);
           <v-card
             width="100%"
             height="80vh"
-            class="pt-16 text-surface d-flex flex-column justify-center"
             :image="bg.bg_1"
           >
-            <v-container>
-              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
+            <v-container  class=" text-surface px-5 ps-md-10 pt-16 " >
+              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black ">
                 هل تريد ان تنضم لنا ؟
               </h1>
-              <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
+              <p class="text-md-h4 text-sm-h5 text-h6 py-10">
                 نوفر لك حلول التخزين والتوصيل السريع وتضمن
                 <br />
                 سلاسه عملياتك ورضاء عملائك
@@ -45,7 +44,7 @@ const modules = ref([Navigation, Pagination]);
                 text="اكتشف الان"
                 width="200px"
                 height="51px"
-                class="mt-16 text-surface font-weight-bold "
+                class=" text-surface font-weight-bold my-10"
                 rounded="lg"
               >
               </v-btn>
@@ -56,14 +55,13 @@ const modules = ref([Navigation, Pagination]);
           <v-card
             width="100%"
             height="80vh"
-            class="pt-16 text-surface d-flex flex-column justify-center"
             :image="bg.bg_2"
           >
-            <v-container>
-              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
+            <v-container  class=" text-surface px-5 ps-md-10 pt-16 " >
+              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black ">
                 هل تريد ان تنضم لنا ؟
               </h1>
-              <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
+              <p class="text-md-h4 text-sm-h5 text-h6 py-10">
                 نوفر لك حلول التخزين والتوصيل السريع وتضمن
                 <br />
                 سلاسه عملياتك ورضاء عملائك
@@ -71,9 +69,9 @@ const modules = ref([Navigation, Pagination]);
               <v-btn
                 color="primary"
                 text="اكتشف الان"
-                width="260px"
+                width="200px"
                 height="51px"
-                class="mt-16 text-surface font-weight-bold"
+                class=" text-surface font-weight-bold my-10"
                 rounded="lg"
               >
               </v-btn>
@@ -84,14 +82,13 @@ const modules = ref([Navigation, Pagination]);
           <v-card
             width="100%"
             height="80vh"
-            class="pt-16 text-surface d-flex flex-column justify-center"
             :image="bg.bg_3"
           >
-            <v-container>
-              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
+            <v-container  class=" text-surface px-5 ps-md-10 pt-16 " >
+              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black ">
                 هل تريد ان تنضم لنا ؟
               </h1>
-              <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
+              <p class="text-md-h4 text-sm-h5 text-h6 py-10">
                 نوفر لك حلول التخزين والتوصيل السريع وتضمن
                 <br />
                 سلاسه عملياتك ورضاء عملائك
@@ -99,9 +96,9 @@ const modules = ref([Navigation, Pagination]);
               <v-btn
                 color="primary"
                 text="اكتشف الان"
-                width="260px"
+                width="200px"
                 height="51px"
-                class="mt-16 text-surface font-weight-bold"
+                class=" text-surface font-weight-bold my-10"
                 rounded="lg"
               >
               </v-btn>
@@ -136,7 +133,7 @@ const modules = ref([Navigation, Pagination]);
     height: 15px;
   }
   .swiper-pagination-horizontal {
-    bottom: 46px;
+    bottom: 8%;
   }
 }
 
@@ -148,8 +145,8 @@ const modules = ref([Navigation, Pagination]);
       no-repeat center;
     background-size: contain;
     position: absolute;
-    top: 90%;
-    right: 12%;
+    top: 88%;
+    right: 8%;
   }
   .swiper-button-prev {
     width: 40px;
@@ -158,7 +155,7 @@ const modules = ref([Navigation, Pagination]);
       no-repeat center;
     background-size: contain;
     position: absolute;
-    top: 90%;
+    top: 88%;
     left: 12%;
     transform: rotate(180deg);
   }
@@ -172,7 +169,7 @@ const modules = ref([Navigation, Pagination]);
       no-repeat center;
     background-size: contain;
     position: absolute;
-    top: 90%;
+    top: 88%;
     left: 12%;
     transform: rotate(180deg);
   }
@@ -183,8 +180,8 @@ const modules = ref([Navigation, Pagination]);
       no-repeat center;
     background-size: contain;
     position: absolute;
-    top: 90%;
-    right: 12%;
+    top: 88%;
+    right: 8%;
   }
  
 }

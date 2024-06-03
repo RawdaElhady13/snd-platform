@@ -1,7 +1,7 @@
 <template>
     <!-- <client-only> -->
         <div class="color-mode-toggle">
-            <v-btn :icon="modes[selectedModeIndex].icon" @click="themeToggleHandlar"></v-btn>
+            <v-btn :icon="modes[selectedModeIndex].icon" color="primary" variant="outlined" size="small" @click="themeToggleHandlar"></v-btn>
         </div>
     <!-- </client-only> -->
 </template>

@@ -1,7 +1,7 @@
 
 export const appInfo = {
-    name: 'nuxt-vuetify-modules-name',
-    description: 'nuxt-vuetify-modules-description',
+    title: 'Trio SND',
+    description: 'Trio SND',
     version: '1.0.0',
 }
 

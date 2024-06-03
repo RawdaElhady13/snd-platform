@@ -29,7 +29,7 @@ const navDrawer = computed({
     </v-sheet>
     <v-sheet
       width="300px"
-      height="500px"
+      height="calc(100% - 100px)"
       class="d-flex flex-column align-center justify-center ga-7 pb-16"
     >
       <div class="nav-wrap">
@@ -44,11 +44,11 @@ const navDrawer = computed({
         >
       </div>
 
-      <v-btn class="bg-primary" width="140px" height="35px"> سجل واشحن الان </v-btn>
+      <v-btn color="primary" width="140px" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
 
-      <v-btn color="primary" variant="outlined" rounded="lg" width="140px" height="35px">
-        تسجيل الدخول
-      </v-btn>
+        <v-btn color="primary" variant="outlined" rounded="lg" width="140px" height="35px">
+          تسجيل الدخول
+        </v-btn>
     </v-sheet>
   </v-navigation-drawer>
 </template>
@@ -61,12 +61,30 @@ const navDrawer = computed({
   gap: 30px;
   align-items: center;
   justify-content: center;
-padding-bottom: 100px;
+  margin-bottom: 100px;
   .link-item {
-    text-decoration: none;
-    color: rgb(var(--v-theme-brand-text-color-default));
-    font-size: 20px;
-    font-weight: 550;
+      text-decoration: none;
+      color: rgb(var(--v-theme-brand-text-color-default));
+      font-size: 13px;
+      font-weight: 550;
+      position: relative;
+      cursor: pointer;
+
+      &.router-link-exact-active,
+      &:hover {
+        color: rgb(var(--v-theme-primary));
+
+        &::before {
+          content: "";
+          width: 100%;
+          height: 2px;
+          position: absolute;
+          bottom: 0%;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: rgb(var(--v-theme-primary));
+        }
+      }
+    }
   }
-}
 </style>

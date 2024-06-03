@@ -27,8 +27,8 @@ const navlinks = {
 };
 
 const serviceLinks = {
-  1: { link: RoutesManager.home, name: "الخدمات الرئيسيه" },
-  2: { link: RoutesManager.about, name: "الخدمات الفرعيه" },
+  1: { link: RoutesManager.mainCategories, name: "الخدمات الرئيسيه" },
+  2: { link: RoutesManager.subCategories, name: "الخدمات الفرعيه" },
 };
 </script>
 <template>
@@ -37,11 +37,12 @@ const serviceLinks = {
     class="ps-3"
     elevation="0"
   >
-    <v-sheet width="150px" height="100%" class="d-flex align-center ps-10">
+    <v-sheet width="150px" height="100%" class="d-flex align-center ps-10 me-16">
        <NuxtLink :to="localePath(RoutesManager.home)">  
       <img src="@/assets/img/logo.png" height="30" alt="" />
       </NuxtLink>
     </v-sheet>
+    
 
     <div class="nav-wrap d-none d-md-flex ">
       <NuxtLink
@@ -83,7 +84,7 @@ const serviceLinks = {
 
     <template v-slot:append>
       <div class="btn-wrapper  d-none d-md-flex">
-        <v-btn class="bg-primary" width="140px" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
+        <v-btn color="primary" variant="elevated" width="140px" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
 
         <v-btn color="primary" variant="outlined" rounded="lg" width="140px" height="35px">
           تسجيل الدخول
@@ -106,8 +107,10 @@ const serviceLinks = {
 
 <style lang="scss" scoped>
 .nav-wrap {
+  display: flex;
   gap: 3rem;
   align-items: center;
+
   .service-btn {
     font-size: 13px !important;
     font-weight: 550 !important;

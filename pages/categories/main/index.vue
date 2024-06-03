@@ -1,6 +1,6 @@
 <script setup>
 import {bg, heros} from '~/core/manager/AssetsManager';
-const heroHeight = ref('450px')
+const heroHeight = ref('250px')
 
 
 </script>
@@ -9,7 +9,7 @@ const heroHeight = ref('450px')
     <v-container>
         <v-card width="100%" height="50vh" :image="bg.bg_4"  class="d-flex align-end justify-end pa-8 text-surface">
 
-            <h1 class="text-h1 shadow "> الخدمات الرئيسية </h1>
+            <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow "> الخدمات الرئيسية </h1>
         </v-card>
 
     </v-container>
@@ -17,7 +17,7 @@ const heroHeight = ref('450px')
     <v-sheet color="transparent" class="py-16">
         <v-container>
             <v-row>
-                <v-col md="6">
+                <v-col cols="12" md="6">
                    <div class="pa-12 text-end">
                         <h1 class="text-primary mb-10">نقل اثاث</h1>
                         <p class="mb-5">
@@ -29,12 +29,12 @@ const heroHeight = ref('450px')
                         <p class="mb-5">
                             Lorem ipsum dolor sit amet consectetur adipisicing elit. 
                         </p>
-                        <v-btn width="300" height="50" rounded="lg" color="primary" class="text-surface"  >اعرف اكتر</v-btn> 
+                        <v-btn width="300" height="50" rounded="lg" color="primary" class="text-surface mt-10"  >اعرف اكتر</v-btn> 
                     </div>
                    
                 </v-col>
                
-                <v-col md="6" >
+                <v-col cols="12" md="6" >
                     <v-card width="100%" :height="heroHeight" :image="heros.hero_2" rounded="lg" >
                   </v-card>
                 </v-col >
@@ -47,11 +47,11 @@ const heroHeight = ref('450px')
         <v-container>
             <v-row>
                
-                <v-col md="6">
+                <v-col cols="12" md="6">
 
                     <v-card width="100%" :height="heroHeight" :image="heros.hero_3" rounded="lg"></v-card>
                 </v-col>
-                <v-col md="6">
+                <v-col cols="12" md="6">
                     <div class="text-end pa-12">
                         <h1 class="text-primary mb-10">تخزين</h1>
                         <p class="mb-5">

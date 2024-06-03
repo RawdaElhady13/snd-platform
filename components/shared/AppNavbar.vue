@@ -83,7 +83,7 @@ const serviceLinks = {
 
     <template v-slot:append>
       <div class="btn-wrapper  d-none d-md-flex">
-        <v-btn class="bg-primary" height="28px" rounded="lg"> سجل واشحن الان </v-btn>
+        <v-btn class="bg-primary" width="140px" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
 
         <v-btn color="primary" variant="outlined" rounded="lg" width="140px" height="35px">
           تسجيل الدخول
@@ -106,11 +106,8 @@ const serviceLinks = {
 
 <style lang="scss" scoped>
 .nav-wrap {
-  display: flex;
   gap: 3rem;
   align-items: center;
-  margin-right: 100px;
-
   .service-btn {
     font-size: 13px !important;
     font-weight: 550 !important;

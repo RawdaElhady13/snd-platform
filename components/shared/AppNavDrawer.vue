@@ -29,7 +29,7 @@ const navDrawer = computed({
     </v-sheet>
     <v-sheet
       width="300px"
-      height="calc(100% - 100px)"
+      height="500px"
       class="d-flex flex-column align-center justify-center ga-7 pb-16"
     >
       <div class="nav-wrap">
@@ -44,9 +44,9 @@ const navDrawer = computed({
         >
       </div>
 
-      <v-btn class="bg-primary" height="25px"> سجل واشحن الان </v-btn>
+      <v-btn class="bg-primary" width="140px" height="35px"> سجل واشحن الان </v-btn>
 
-      <v-btn color="primary" variant="outlined" rounded="lg">
+      <v-btn color="primary" variant="outlined" rounded="lg" width="140px" height="35px">
         تسجيل الدخول
       </v-btn>
     </v-sheet>
@@ -61,11 +61,11 @@ const navDrawer = computed({
   gap: 30px;
   align-items: center;
   justify-content: center;
-
+padding-bottom: 100px;
   .link-item {
     text-decoration: none;
     color: rgb(var(--v-theme-brand-text-color-default));
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 550;
   }
 }

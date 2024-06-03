@@ -13,6 +13,7 @@ export default defineNuxtConfig({
       ]
     }
   },
+  css: [ '~/assets/sass/main.scss'],
   modules: ['@pinia/nuxt', "vuetify-nuxt-module", '@nuxtjs/color-mode', "@nuxtjs/i18n", 'nuxt-swiper'],
   pinia: {
     storesDirs: ['./stores/**'],

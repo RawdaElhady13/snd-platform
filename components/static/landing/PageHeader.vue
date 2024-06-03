@@ -57,7 +57,7 @@ const modules = ref([Navigation, Pagination]);
             height="80vh"
             :image="bg.bg_2"
           >
-            <v-container  class=" text-surface ps-16 pt-16 " >
+            <v-container  class=" text-surface px-5 ps-md-10 pt-16 " >
               <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black ">
                 هل تريد ان تنضم لنا ؟
               </h1>
@@ -84,7 +84,7 @@ const modules = ref([Navigation, Pagination]);
             height="80vh"
             :image="bg.bg_3"
           >
-            <v-container  class=" text-surface ps-16 pt-16 " >
+            <v-container  class=" text-surface px-5 ps-md-10 pt-16 " >
               <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black ">
                 هل تريد ان تنضم لنا ؟
               </h1>

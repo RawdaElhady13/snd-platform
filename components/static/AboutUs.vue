@@ -3,7 +3,7 @@ import {  heros } from "~/core/manager/AssetsManager";
 </script>
 
 <template>
-    <v-sheet class="about-us-container py-16">
+    <v-sheet color="transparent" class="about-us-container py-16">
     <v-container>
       <v-row >
         <v-col cols="12" sm="6" class="d-flex align-center justify-center">

@@ -10,7 +10,9 @@
     <StaticWhyTrio/>
     <StaticAboutUs/>
     <BaseLocaleDropdown/>
-    <StaticClientStatistics/>
+    <StaticExplore/>
+    <StaticContactUsCardWithImage />
+    <v-card class="pa-16">sdfdsfd</v-card>
   </v-sheet>
 </template>
 

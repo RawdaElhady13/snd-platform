@@ -24,15 +24,15 @@ const info = ref({
 <template>
 
     <v-sheet class="client-statistics-section py-16">
-        <v-container class="position-relative d-flex flex-column align-center pt-12 ">
-            <h1 class="text-h1 font-weight-bold mb-12">
+        <v-container class="position-relative text-center ">
+            <h1 class="text-h3 text-md-h1 text-surface font-weight-bold spacer mt-5 pt-10">
                 مئات العملاء يثقون بنا
             </h1>
-            <v-btn class="text-surface mb-12" rounded="lg" color="primary" width="250" height="40">اكتشف الان</v-btn>
+            <v-btn class="text-surface spacer " rounded="lg" color="primary" width="250" height="40">اكتشف الان</v-btn>
 
-            <div class="stats-wrap">
+            <div class="stats-wrap spacer">
                 <template v-for="(item, index) in info" :key="index">
-                    <div class="px-12 d-flex flex-column align-center justify-center stats-item">
+                    <div class="px-16 pt-3 pb-7 d-flex flex-column align-center justify-center stats-item ">
                         <div class="mb-10">
                             <v-img :src="item.icon" width="70"></v-img>
                         </div>
@@ -57,7 +57,7 @@ const info = ref({
     &::before {
         content: '';
         width: 100%;
-        height: 500px;
+        height: 600px;
         background: url('@/assets/img/bg/bg-7.png') no-repeat center center;
         background-size:cover;
         position: absolute;
@@ -69,11 +69,17 @@ const info = ref({
         width: 100%;
         display: flex;
         align-items: center;
-        justify-content: space-evenly;
+        justify-content:center;
     }
     .stats-item {
+        width: 100%;
         background: url('@/assets/img/bg/bg-6.png') center no-repeat;
         background-size: contain;
+     
     }
+    .spacer{
+        margin-bottom: 100px;
+    }
+   
 }
 </style>

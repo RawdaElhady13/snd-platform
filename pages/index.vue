@@ -10,7 +10,7 @@
     <StaticWhyTrio/>
     <StaticAboutUs/>
     <BaseLocaleDropdown/>
-    <StaticExplore/>
+    <StaticClientStatistics/>
   </v-sheet>
 </template>
 

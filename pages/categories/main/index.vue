@@ -1,6 +1,6 @@
 <script setup>
 import {bg, heros} from '~/core/manager/AssetsManager';
-const heroHeight = ref('250px')
+const heroHeight = ref('450px')
 
 
 </script>
@@ -9,7 +9,7 @@ const heroHeight = ref('250px')
     <v-container>
         <v-card width="100%" height="50vh" :image="bg.bg_4"  class="d-flex align-end justify-end pa-8 text-surface">
 
-            <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow "> الخدمات الرئيسية </h1>
+            <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow"> الخدمات الرئيسية </h1>
         </v-card>
 
     </v-container>
@@ -17,8 +17,8 @@ const heroHeight = ref('250px')
     <v-sheet color="transparent" class="py-16">
         <v-container>
             <v-row>
-                <v-col cols="12" md="6">
-                   <div class="pa-12 text-end">
+                <v-col cols="12" sm="6">
+                   <div class="pa-12 text-end ">
                         <h1 class="text-primary mb-10">نقل اثاث</h1>
                         <p class="mb-5">
                             Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque nisi iusto mollitia repudiandae dignissimos nulla illum officiis cupiditate modi praesentium officia quasi minima provident debitis numquam corrupti, voluptates quae error.
@@ -34,7 +34,7 @@ const heroHeight = ref('250px')
                    
                 </v-col>
                
-                <v-col cols="12" md="6" >
+                <v-col cols="12" sm="6" >
                     <v-card width="100%" :height="heroHeight" :image="heros.hero_2" rounded="lg" >
                   </v-card>
                 </v-col >

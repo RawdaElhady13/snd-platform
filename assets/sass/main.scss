@@ -10,5 +10,9 @@
 
 
 .v-container {
-    max-width: 1400px !important;
+    
+    @media (min-width: 1920px) {
+        
+        max-width: 1400px !important;
+    }
 }

@@ -1,5 +1,5 @@
 <template>
-    <v-footer app name="footer" class="app-footer align-start pt-16 pb-16">
+    <v-footer theme="dark" app name="footer" class="app-footer align-start pt-16 pb-16">
         <v-container class="position-relative">
             <v-row >
                 <v-col cols="12" md="5">

@@ -36,13 +36,15 @@ import bg_2 from "@/assets/img/bg/bg-2.png";
 import bg_3 from "@/assets/img/bg/bg-3.png";
 import bg_4 from "@/assets/img/bg/bg-4.png";
 import bg_5 from "@/assets/img/bg/bg-5.png";
+import bg_6 from "@/assets/img/bg/bg-6.png";
 
 export const bg = {
   bg_1,
   bg_2,
   bg_3,
   bg_4,
-  bg_5
+  bg_5,
+  bg_6
 };
 
 /*##########[ BRAND ]##########*/

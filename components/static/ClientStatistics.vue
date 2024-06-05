@@ -33,7 +33,7 @@ watch(display.name, (newValue) => {
 
     heightHandler(newValue)
 
-}, {deep: true})
+})
 
 
 </script>

@@ -84,9 +84,9 @@ const serviceLinks = {
 
     <template v-slot:append>
       <div class="btn-wrapper  d-none d-md-flex">
-        <v-btn color="primary" variant="elevated" width="140px" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
+        <v-btn color="primary" variant="elevated" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
 
-        <v-btn color="primary" variant="outlined" rounded="lg" width="140px" height="35px">
+        <v-btn color="primary" variant="outlined" rounded="lg" height="35px">
           تسجيل الدخول
         </v-btn>
       </div>

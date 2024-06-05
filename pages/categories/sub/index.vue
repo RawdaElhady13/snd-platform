@@ -39,7 +39,7 @@ const heroHeight = ref("400px");
                 Safe and peaceful environment. Extensive support services for
                 international students.
               </p>
-              <v-btn
+              <!-- <v-btn
                 text="اعرف اكتر"
                 color="primary"
                 width="220px"
@@ -47,7 +47,10 @@ const heroHeight = ref("400px");
                 class="text-surface mt-7 mt-lg-12"
                 rounded="lg"
               >
-              </v-btn>
+              </v-btn> -->
+              <base-gradient-btn class="mt-7 mt-lg-12">
+              اعرف اكتر
+            </base-gradient-btn>
             </div>
           </v-col>
           <v-col cols="12" sm="6">
@@ -77,15 +80,14 @@ const heroHeight = ref("400px");
             ></v-card>
           </v-col>
           <v-col cols="12" sm="6" >
-            <div class="pa-6 text-start">
-            <h1 class="text-primary mb-5 mb-md-7 mb-lg-10">نقل خفيف</h1>
+            <div class="pa-6 text-end">
+            <h1 class="text-primary mb-5 mb-md-7 mb-lg-10 ">نقل خفيف</h1>
             <p class="text-brand-color-text-muted mb-2 mb-lg-4">
-              Students can work on and off-campus while </p>
-             <p class="text-brand-color-text-muted mb-2 mb-lg-4"> studying, with on-campus jobs conveniently</p>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">available within
-              the university or college. Off-
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. A deleniti, doloremque facere unde aut quos provident eaque quam quae dicta,</p>
+             <p class="text-brand-color-text-muted mb-2 mb-lg-4"> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur</p>
+              <p class="text-brand-color-text-muted mb-2 mb-lg-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur
             </p>
-            <v-btn
+            <!-- <v-btn
               text="اعرف اكتر"
               color="primary"
               width="220px"
@@ -93,7 +95,10 @@ const heroHeight = ref("400px");
               class="text-surface"
               rounded="lg"
             >
-            </v-btn>
+            </v-btn> -->
+            <base-gradient-btn class="mt-7 mt-lg-12">
+              اعرف اكتر
+            </base-gradient-btn>
           </div>
           </v-col>
         </v-row>
@@ -113,7 +118,7 @@ const heroHeight = ref("400px");
              <p class="text-brand-color-text-muted mb-2 mb-lg-4"> Safe and peaceful environment. </p>
               <p class="text-brand-color-text-muted mb-2 mb-lg-4">Extensive support services for international students.
             </p>
-            <v-btn
+            <!-- <v-btn
               text="اعرف اكتر"
               color="primary"
               width="220px"
@@ -121,7 +126,10 @@ const heroHeight = ref("400px");
               class="text-surface"
               rounded="lg"
             >
-            </v-btn>
+            </v-btn> -->
+            <base-gradient-btn class="mt-7 mt-lg-12">
+              اعرف اكتر
+            </base-gradient-btn>
           </div>
           </v-col>
           <v-col cols="12" sm="6">

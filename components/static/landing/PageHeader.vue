@@ -40,7 +40,7 @@ const modules = ref([Navigation, Pagination]);
                 <br />
                 سلاسه عملياتك ورضاء عملائك
               </p>
-              <v-btn
+              <!-- <v-btn
                 color="primary"
                 text="اكتشف الان"
                 width="200px"
@@ -48,7 +48,10 @@ const modules = ref([Navigation, Pagination]);
                 class="mt-16 text-surface font-weight-bold "
                 rounded="lg"
               >
-              </v-btn>
+              </v-btn> -->
+              <BaseGradientBtn>
+                اكتشف الان
+              </BaseGradientBtn>
             </v-container>
           </v-card>
         </SwiperSlide>
@@ -68,7 +71,7 @@ const modules = ref([Navigation, Pagination]);
                 <br />
                 سلاسه عملياتك ورضاء عملائك
               </p>
-              <v-btn
+              <!-- <v-btn
                 color="primary"
                 text="اكتشف الان"
                 width="260px"
@@ -76,7 +79,10 @@ const modules = ref([Navigation, Pagination]);
                 class="mt-16 text-surface font-weight-bold"
                 rounded="lg"
               >
-              </v-btn>
+              </v-btn> -->
+              <BaseGradientBtn>
+                اكتشف الان
+              </BaseGradientBtn>
             </v-container>
           </v-card>
         </SwiperSlide>
@@ -96,15 +102,18 @@ const modules = ref([Navigation, Pagination]);
                 <br />
                 سلاسه عملياتك ورضاء عملائك
               </p>
-              <v-btn
+              <!-- <v-btn
                 color="primary"
-                text="اكتشف الان"
+                text=""
                 width="260px"
                 height="51px"
                 class="mt-16 text-surface font-weight-bold"
                 rounded="lg"
               >
-              </v-btn>
+              </v-btn> -->
+              <BaseGradientBtn>
+                اكتشف الان
+              </BaseGradientBtn>
             </v-container>
           </v-card>
         </SwiperSlide>

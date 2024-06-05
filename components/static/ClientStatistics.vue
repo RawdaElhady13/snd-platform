@@ -3,6 +3,13 @@ import { icons } from '~/core/manager/AssetsManager'
 import { bg } from '~/core/manager/AssetsManager'
 
 
+const display = useDisplay();
+
+const heightHandler = (screen) => {
+
+    console.log(screen)
+}
+
 
 const info = ref({
     1: {
@@ -22,29 +29,42 @@ const info = ref({
     }
 })
 
+watch(display.name, (newValue) => {
+
+    heightHandler(newValue)
+
+}, {deep: true})
+
+
 </script>
 
 <template>
 
+
     <v-sheet class="client-statistics-section pt-16">
         <div class="box-bg"></div>
         <v-container class="position-relative text-center ">
-            <h1 class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 text-surface font-weight-bold">
+            <h1 :class="$vuetify.display.name" class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 text-surface font-weight-bold">
                 مئات العملاء يثقون بنا
             </h1>
 
             <div class="spacer-between d-flex align-center justify-center">
-                <BaseGradientBtn color="primary" width="220px" height="48px" class="text-surface font-weight-bold"
+                <BaseGradientBtn v-if="$vuetify.locale.isRtl" color="primary" width="220px" height="48px" class="text-surface font-weight-bold"
                     rounded="lg">
                     اكتشف الان
                 </BaseGradientBtn>
+                <BaseGradientBtn v-else color="primary" width="220px" height="48px" class="text-surface font-weight-bold"
+                rounded="lg">
+                Explore now
+                </BaseGradientBtn>
             </div>
 
+            
             <!-- <v-card color="secondary" class="pa-16"></v-card> -->
 
             <div class="stats-wrap">
-                <template v-for="(item, index) in info" :key="index">
-                    <div class="stats-item " :class="$vuetify.display.name">
+                <template v-for="item in info">
+                    <div class="stats-item " >
                         <div class="position-relative">
                             <v-img :src="item.icon" class="icon-img"></v-img>
                         </div>

@@ -21,6 +21,9 @@ import hero_3 from "@/assets/img/heros/hero-3.png";
 import hero_4 from "@/assets/img/heros/hero-4.png";
 import hero_5 from "@/assets/img/heros/hero-5.png";
 import hero_6 from "@/assets/img/heros/hero-6.png";
+import hero_7 from "@/assets/img/heros/hero-7.png";
+import hero_8 from "@/assets/img/heros/hero-8.png";
+import hero_9 from "@/assets/img/heros/hero-9.png";
 export const heros = {
   hero_1,
   hero_2,
@@ -28,6 +31,9 @@ export const heros = {
   hero_4,
   hero_5,
   hero_6,
+  hero_7,
+  hero_8,
+  hero_9
 };
 
 /*##########[ BG ]##########*/

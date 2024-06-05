@@ -12,6 +12,7 @@
     <BaseLocaleDropdown/>
     <StaticClientStatistics/>
     <StaticContactUsCardWithImage />
+    <StaticServices/>
   </v-sheet>
 </template>
 

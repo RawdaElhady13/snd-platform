@@ -20,7 +20,7 @@ import {  heros } from "~/core/manager/AssetsManager";
               يساهم فى رفع مستوى المبيعات وخفض التكاليف وتحقيق اعلى نسبة رضاء
               لعملائك
             </p>
-            <v-btn
+            <!-- <v-btn
               color="primary"
               text="اعرف اكتر"
               width="220px"
@@ -28,7 +28,10 @@ import {  heros } from "~/core/manager/AssetsManager";
               class="mt-16 text-surface font-weight-bold"
               rounded="lg"
             >
-            </v-btn>
+            </v-btn> -->
+            <BaseGradientBtn >
+              اعرف اكتر             
+             </BaseGradientBtn>
           </div>
         </v-col>
       </v-row>

@@ -40,7 +40,7 @@ const serviceCard = ref({
                     <v-row>
                         <v-col cols="12" md="4" class="feature-card-item" v-for="(item, index) in serviceCard "
                             :key="index">
-                            <v-card class="mx-auto" max-width="370" rounded="lg" height="510px" width="100%">
+                            <v-card class="mx-auto" max-width="370" rounded="lg" width="100%">
                                 <v-img width="100%" height="260px" :src="item.photo" cover position="top" ></v-img>
 
                                 <v-card-title class=" text-center text-primary text-h5 mt-2 font-weight-bold ">
@@ -52,7 +52,6 @@ const serviceCard = ref({
                                         <v-list-item  v-for="(item, index ) in item.listItem" :key="index">
                                             {{ item }}
                                         </v-list-item>
-
                                     </v-list>
                                 </v-card-text>
                             </v-card>

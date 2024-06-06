@@ -1,6 +1,5 @@
 <script setup>
-import { bg } from "~/core/manager/AssetsManager";
-import {icons} from "~/core/manager/AssetsManager";
+import { bg, icons } from "~/core/manager/AssetsManager";
 
 const shippngFeature=ref({
     1:{text:'Tracking' ,icon:icons.icon_7 },
@@ -11,22 +10,24 @@ const shippngFeature=ref({
 
 
 <template>
-    <v-sheet color="transparent" class="shipping-feature py-16">
+    <v-sheet theme="light" color="transparent" class="shipping-feature py-16">
         <v-container>
-            <v-card :image="bg.bg_9" width="100%" height="70vw" class="d-flex flex-column align-center justify-center">
+            <v-card :image="bg.bg_9" width="100%" :height="$vuetify.display.smAndUp ? '80vh' : '70vh'" class="d-flex flex-column align-center justify-center">
 
                 <div class="text-surface mb-16">
-                    <h1 class="text-h2 font-weight-bold">مميزات التوصيل لدينا</h1>
+                    <h1 class="text-h3 text-md-h2 text-center font-weight-bold">مميزات التوصيل لدينا</h1>
                 </div>
-                <v-card class="py-10 d-flex flex-column align-end justify-center" width="30%" height="20vw" >
-                    <div class="d-flex align-center  mb-5 "  v-for="item in shippngFeature">
-                        <p  >{{item.text}}</p>
-                         <img  :src="item.icon" width="5%" height="30%" alt="">
+                
+                <v-card rounded="lg" elevation="0" class="px-7 py-10 mt-5" >
+                    <div class="d-flex align-center ga-2 mb-5"  v-for="item in shippngFeature">
+                        <div size="icon-wrap">
+                            <v-img width="25px" height="25px" :class="{'icon-rotate': $vuetify.locale.isRtl}" contain :src="icons.icon_7"></v-img>
+                        </div>
+                        <p class="text-body-1 font-weight-bold" >{{item.text}}</p>
                     </div>
-                     
-                    
-                    <v-btn width="70%" color="black" prepend-icon="mdi-arrow-right">شاهد جميع الخدمات</v-btn>
+                    <v-btn class="mt-7" block color="black" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'">شاهد جميع الخدمات</v-btn>
                 </v-card>
+          
             
                   
             </v-card>
@@ -39,4 +40,9 @@ const shippngFeature=ref({
 </template>
 
 
-<style lang=scss scoped></style>
+<style lang=scss scoped>
+
+.icon-rotate {
+    transform: rotate(180deg);
+}
+</style>

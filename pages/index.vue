@@ -13,6 +13,7 @@
     <StaticClientStatistics/>
     <StaticContactUsCardWithImage />
     <StaticServices/>
+    <StaticShippingFeature/>
   </v-sheet>
 </template>
 

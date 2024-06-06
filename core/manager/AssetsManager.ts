@@ -5,6 +5,7 @@ import icon_3 from "@/assets/img/icons/icon-trio-info-3.png";
 import icon_4 from "@/assets/img/icons/icon-trio-info-4.png";
 import icon_5 from "@/assets/img/icons/icon-trio-info-5.png";
 import icon_6 from "@/assets/img/icons/icon-trio-info-6.png";
+import icon_7 from "@/assets/img/icons/icon-right-double-arrow-gradient.png";
 export const icons = {
   icon_1,
   icon_2,
@@ -12,6 +13,7 @@ export const icons = {
   icon_4,
   icon_5,
   icon_6,
+  icons_7
 };
 
 /*##########[ HEROS ]##########*/
@@ -45,6 +47,7 @@ import bg_5 from "@/assets/img/bg/bg-5.png";
 import bg_6 from "@/assets/img/bg/bg-6.png";
 import bg_7 from "@/assets/img/bg/bg-7.png";
 import bg_8 from "@/assets/img/bg/bg-8.png";
+import bg_9 from "@/assets/img/bg/bg-9.png";
 
 export const bg = {
   bg_1,
@@ -54,7 +57,8 @@ export const bg = {
   bg_5,
   bg_6,
   bg_7,
-  bg_8
+  bg_8,
+  bg_9
 };
 
 /*##########[ BRAND ]##########*/

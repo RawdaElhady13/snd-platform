@@ -74,8 +74,11 @@ import { bg } from '~/core/manager/AssetsManager';
                                     </p>mdi-arrow-right
                                 </v-card>
                                 <div class="d-flex flex-column align-center pb-3 pb-sm-5 pe-3 pe-sm-5">
-                                    <v-btn class="gradient-bg" rounded="lg" size="small"   :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left' "></v-btn>
-                                    <NuxtLink class="mt-3 text-center font-weight-bold text-decoration-none text-brand-color-text-default" :to="'/'" >Explore Now</NuxtLink>
+                                    <v-btn class="gradient-bg" rounded="lg" size="small"
+                                        :icon="$vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'"></v-btn>
+                                    <NuxtLink
+                                        class="mt-3 text-center font-weight-bold text-decoration-none text-brand-color-text-default"
+                                        :to="'/'">Explore Now</NuxtLink>
                                 </div>
                             </v-sheet>
                         </div>

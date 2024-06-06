@@ -37,50 +37,52 @@ const serviceCard = ref({
 <template>
     <v-sheet class="services py-16">
         <v-container>
-            <v-row>
-                <v-col cols="12" md="4" class="feature-card-item" v-for="(item, index) in serviceCard "
-                    :key="index">
-                    <v-card class="mx-auto" max-width="344" rounded="lg">
-                        <v-img width="100%" height="300px" :src="item.photo" cover ></v-img>
+                    <v-row>
+                        <v-col cols="12" md="4" class="feature-card-item" v-for="(item, index) in serviceCard "
+                            :key="index">
+                            <v-card class="mx-auto" max-width="370" rounded="lg" height="510px" width="100%">
+                                <v-img width="100%" height="260px" :src="item.photo" cover position="top" ></v-img>
 
-                        <v-card-title class=" text-center text-primary text-h5 mt-2 font-weight-bold ">
-                            {{ item.title }}
-                        </v-card-title>
+                                <v-card-title class=" text-center text-primary text-h5 mt-2 font-weight-bold ">
+                                    {{ item.title }}
+                                </v-card-title>
 
-                        <v-card-text>
-                            <v-list>
-                                <v-list-item v-for="(item,index ) in item.listItem" :key="index" >
-                                    {{ item }}
-                                </v-list-item>
-                            
-                            </v-list>
-                        </v-card-text>
-                    </v-card>
-                </v-col>
-            </v-row>
+                                <v-card-text>
+                                    <v-list  >
+                                        <v-list-item  v-for="(item, index ) in item.listItem" :key="index">
+                                            {{ item }}
+                                        </v-list-item>
+
+                                    </v-list>
+                                </v-card-text>
+                            </v-card>
+                        </v-col>
+
+                    </v-row>
+            
         </v-container>
     </v-sheet>
 </template>
 
 
 <style scoped lang=scss>
-.feature-card-item {
-    margin-top: 0;
-    margin-bottom: 10px;
+// .feature-card-item {
+//     margin-top: 0;
+//     margin-bottom: 10px;
 
-    &:nth-of-type(2) {
+//     &:nth-of-type(2) {
 
-        @include media-breakpoint-up(md) {
-            margin-top: 100px;
-        }
-    }
+//         @include media-breakpoint-up(md) {
+//             margin-top: 100px;
+//         }
+//     }
 
-    &:nth-of-type(3) {
+//     &:nth-of-type(3) {
 
-        @include media-breakpoint-up(md) {
-            margin-top: 200px;
-        }
+//         @include media-breakpoint-up(md) {
+//             margin-top: 200px;
+//         }
 
-    }
-}
-</style>
+//     }
+
+ </style>

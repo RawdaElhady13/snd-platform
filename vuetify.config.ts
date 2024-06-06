@@ -76,8 +76,8 @@ export default {
             elevation: '0',
             class: "text-body-1 font-weight-medium",
         },
-        // VContainer: {
-        //     class: 'px-3'
-        // }
+        VContainer: {
+            class: 'px-5 px-md-10 px-xl-16'
+        }
     }
 } satisfies ExternalVuetifyOptions

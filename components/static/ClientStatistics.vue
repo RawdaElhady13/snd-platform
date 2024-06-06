@@ -8,6 +8,9 @@ const heightHandler = (screen) => {
   console.log(screen);
 };
 
+
+
+
 const info = ref({
   1: {
     icon: icons.icon_1,
@@ -41,6 +44,7 @@ watch(
     <v-container class="position-relative text-center">
       <h1
         class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 text-surface font-weight-bold"
+        :class="$vuetify.display.name"
       >
         مئات العملاء يثقون بنا
       </h1>
@@ -111,21 +115,32 @@ watch(
   }
 
   .section-title {
-    @include media-breakpoint-up(sm) {
-      padding-top: 50px;
-    }
 
-    @include media-breakpoint-up(md) {
-      padding-top: 50px;
-    }
+    // margin-top: 125px;
 
-    @include media-breakpoint-up(lg) {
-      padding-top: 50px;
-    }
+    &.xs { padding-top: 0; }
+    &.sm { padding-top: 50px; }
+    &.md { padding-top: 50px; }
+    &.lg { padding-top: 50px; }
+    &.xl { padding-top: 125px; }
+    &.xxl { padding-top: 125px; }
 
-    @include media-breakpoint-up(xl) {
-      padding-top: 125px;
-    }
+
+    // @include media-breakpoint-up(sm) {
+    //   padding-top: 50px;
+    // }
+
+    // @include media-breakpoint-up(md) {
+    //   padding-top: 50px;
+    // }
+
+    // @include media-breakpoint-up(lg) {
+    //   padding-top: 50px;
+    // }
+
+    // @include media-breakpoint-up(xl) {
+    //   padding-top: 125px;
+    // }
   }
 
   .spacer-between {

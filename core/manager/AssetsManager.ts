@@ -13,7 +13,7 @@ export const icons = {
   icon_4,
   icon_5,
   icon_6,
-  icons_7
+  icon_7
 };
 
 /*##########[ HEROS ]##########*/

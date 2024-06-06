@@ -14,6 +14,7 @@
     <StaticContactUsCardWithImage />
     <StaticServices/>
     <StaticShippingFeature/>
+    <StaticOurServicesGallary />
   </v-sheet>
 </template>
 

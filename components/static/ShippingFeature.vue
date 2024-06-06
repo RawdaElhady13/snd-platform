@@ -3,9 +3,9 @@ import { bg } from "~/core/manager/AssetsManager";
 import {icons} from "~/core/manager/AssetsManager";
 
 const shippngFeature=ref({
-    1:{text:'Tracking' },
-    2:{text:'Approve of deliver'},
-    3:{text:'Target price request'}
+    1:{text:'Tracking' ,icon:icons.icon_7 },
+    2:{text:'Approve of deliver',icon:icons.icon_7},
+    3:{text:'Target price request',icon:icons.icon_7}
 })
 </script>
 
@@ -18,19 +18,17 @@ const shippngFeature=ref({
                 <div class="text-surface mb-16">
                     <h1 class="text-h2 font-weight-bold">مميزات التوصيل لدينا</h1>
                 </div>
-                <v-card class="d-flex flex-column align-center py-10 " width="25%" height="15vw" >
-                    <div class="text-end">
-                        <p  class="mb-5 ">Tracking</p>
-                        <p class="mb-5 ">Approve of deliver</p>
-                        <p class="mb-5 ">Contract</p>
-                        <p class="mb-5">Target price request</p>
+                <v-card class="py-10 d-flex flex-column align-end justify-center" width="30%" height="20vw" >
+                    <div class="d-flex align-center  mb-5 "  v-for="item in shippngFeature">
+                        <p  >{{item.text}}</p>
+                         <img  :src="item.icon" width="5%" height="30%" alt="">
                     </div>
-                        <v-btn width="70%" color="black" prepend-icon="mdi-arrow-right">شاهد جميع الخدمات</v-btn>
-                  
+                     
                     
-
+                    <v-btn width="70%" color="black" prepend-icon="mdi-arrow-right">شاهد جميع الخدمات</v-btn>
                 </v-card>
-
+            
+                  
             </v-card>
 
 

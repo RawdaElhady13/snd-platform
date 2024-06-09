@@ -9,33 +9,34 @@ const heroHeight = ref("400px");
     width="100%"
     min-height="100vh"
     class="categories-sub pt-15"
+    theme="dark"
   >
     <v-container>
       <v-card
         :image="bg.bg_5"
         width="100%"
         height="50vh"
-        class="d-flex align-end justify-end pa-10 text-surface"
+        class="d-flex align-end justify-end pa-10 "
       >
         <h1 class="text-md-h1 text-sm-h2 h1-shadow font-weight-bold">
           الخدمات الفرعيه
         </h1>
       </v-card>
     </v-container>
-    <v-sheet class="py-16">
+    <v-sheet class="py-16" color="transparent">
       <v-container>
         <v-row>
           <v-col cols="12" sm="6" >
             <div class="pa-6 text-end">
               <h1 class="text-primary mb-5 mb-md-7 mb-lg-10 ">نقل ثقيل</h1>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">
+              <p class=" mb-2 mb-lg-4">
                 World-class education system with internationally recognised
                 qualifications.
               </p>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">
+              <p class=" mb-2 mb-lg-4">
                 Multicultural society promotes cross-cultural understanding.
               </p>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">
+              <p class=" mb-2 mb-lg-4">
                 Safe and peaceful environment. Extensive support services for
                 international students.
               </p>
@@ -67,7 +68,7 @@ const heroHeight = ref("400px");
         </v-row>
       </v-container>
     </v-sheet>
-    <v-sheet class="py-16">
+    <v-sheet class="py-16"  color="transparent">
       <v-container>
         <v-row>
           <v-col cols="12" sm="6">
@@ -82,10 +83,10 @@ const heroHeight = ref("400px");
           <v-col cols="12" sm="6" >
             <div class="pa-6 text-end">
             <h1 class="text-primary mb-5 mb-md-7 mb-lg-10 ">نقل خفيف</h1>
-            <p class="text-brand-color-text-muted mb-2 mb-lg-4">
+            <p class=" mb-2 mb-lg-4">
               Lorem ipsum dolor sit, amet consectetur adipisicing elit. A deleniti, doloremque facere unde aut quos provident eaque quam quae dicta,</p>
-             <p class="text-brand-color-text-muted mb-2 mb-lg-4"> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur</p>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur
+             <p class="mb-2 mb-lg-4"> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur</p>
+              <p class=" mb-2 mb-lg-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur
             </p>
             <!-- <v-btn
               text="اعرف اكتر"
@@ -104,19 +105,19 @@ const heroHeight = ref("400px");
         </v-row>
       </v-container>
     </v-sheet>
-    <v-sheet class="py-16">
+    <v-sheet class="py-16"  color="transparent">
       <v-container>
         <v-row>
           <v-col cols="12" sm="6" >
             <div class="pa-6 text-end">
             <h1 class="text-primary mb-5 mb-md-7 mb-lg-10">نقل سيارات</h1>
-            <p class="text-brand-color-text-muted mb-2 mb-lg-4">
+            <p class=" mb-2 mb-lg-4">
               World-class education system with internationally
               recognised qualifications.</p>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">Multicultural society promotes cross-cultural</p>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">understanding.</p>
-             <p class="text-brand-color-text-muted mb-2 mb-lg-4"> Safe and peaceful environment. </p>
-              <p class="text-brand-color-text-muted mb-2 mb-lg-4">Extensive support services for international students.
+              <p class=" mb-2 mb-lg-4">Multicultural society promotes cross-cultural</p>
+              <p class=" mb-2 mb-lg-4">understanding.</p>
+             <p class=" mb-2 mb-lg-4"> Safe and peaceful environment. </p>
+              <p class="mb-2 mb-lg-4">Extensive support services for international students.
             </p>
             <!-- <v-btn
               text="اعرف اكتر"

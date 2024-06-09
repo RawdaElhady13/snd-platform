@@ -6,10 +6,11 @@ const heroHeight = ref("450px");
 <template>
   <v-container>
     <v-card
+    theme="dark"
       width="100%"
       height="50vh"
       :image="bg.bg_4"
-      class="d-flex align-end justify-end pa-8 text-surface"
+      class="d-flex align-end justify-end pa-8 "
     >
       <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">
         الخدمات الرئيسية

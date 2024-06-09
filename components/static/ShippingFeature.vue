@@ -12,10 +12,10 @@ const shippngFeature=ref({
 <template>
     <v-sheet theme="light" color="transparent" class="shipping-feature py-16">
         <v-container>
-            <v-card :image="bg.bg_9" width="100%" :height="$vuetify.display.smAndUp ? '80vh' : '70vh'" class="d-flex flex-column align-center justify-center">
+            <v-card :image="bg.bg_9" width="100%" :height="$vuetify.display.smAndUp ? '80vh' : '70vh'" class="d-flex flex-column align-center justify-center px-5 ">
 
-                <div class="text-surface mb-16">
-                    <h1 class="text-h3 text-md-h2 text-center font-weight-bold">مميزات التوصيل لدينا</h1>
+                <div class="mb-16 bg-surface pa-6 rounded-lg"  >
+                    <h1 class="text-h4 text-md-h2 text-center font-weight-bold ">مميزات التوصيل لدينا</h1>
                 </div>
                 
                 <v-card rounded="lg" elevation="0" class="px-7 py-10 mt-5" >

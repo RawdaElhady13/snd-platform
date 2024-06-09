@@ -19,7 +19,7 @@ const shippngFeature=ref({
                 </div>
                 
                 <v-card rounded="lg" elevation="0" class="px-7 py-10 mt-5" >
-                    <div class="d-flex align-center ga-2 mb-5"  v-for="item in shippngFeature">
+                    <div class="d-flex align-center ga-2 mb-5"  v-for="(item,index) in shippngFeature" :key="index">
                         <div size="icon-wrap">
                             <v-img width="25px" height="25px" :class="{'icon-rotate': $vuetify.locale.isRtl}" contain :src="icons.icon_7"></v-img>
                         </div>
@@ -28,10 +28,7 @@ const shippngFeature=ref({
                     <v-btn class="mt-7" block color="black" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'">شاهد جميع الخدمات</v-btn>
                 </v-card>
           
-            
-                  
             </v-card>
-
 
         </v-container>
     </v-sheet>

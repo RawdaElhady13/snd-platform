@@ -37,7 +37,7 @@ const serviceCard = ref({
 <template>
     <v-sheet class="services py-16">
         <v-container>
-          <div class="mb-16 font-weight-bolder text-h4 text-center">
+          <div class="mb-16 font-weight-bolder text-h4 text-center mx-5">
                 <h1 class="mb-5">من اجل تواصلك معنا </h1>
                 <p>من اجل تواصلك معنا</p>
             </div>

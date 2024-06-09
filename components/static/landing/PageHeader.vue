@@ -15,7 +15,7 @@ const modules = ref([Navigation, Pagination]);
 </script>
 
 <template>
-  <v-sheet class="main-header">
+  <v-sheet class="main-header" theme="dark">
     <div class="swiper-wrap-container">
       <Swiper
         :slides-per-view="1"
@@ -28,7 +28,7 @@ const modules = ref([Navigation, Pagination]);
           <v-card
             width="100%"
             height="80vh"
-            class="pt-16 text-surface d-flex flex-column justify-center"
+            class="pt-16  d-flex flex-column justify-center"
             :image="bg.bg_1"
           >
             <v-container>

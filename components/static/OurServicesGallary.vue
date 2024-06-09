@@ -71,7 +71,7 @@ import { bg } from '~/core/manager/AssetsManager';
                                     </h6>
                                     <p class="text-subtitle">
                                         service description
-                                    </p>mdi-arrow-right
+                                    </p>
                                 </v-card>
                                 <div class="d-flex flex-column align-center pb-3 pb-sm-5 pe-3 pe-sm-5">
                                     <v-btn class="gradient-bg" rounded="lg" size="small"

@@ -92,6 +92,7 @@ const serviceLinks = {
       </div>
 
       <BaseColorModeToggle class="mx-3" />
+      <BaseLocaleDropdown/>
 
       <v-btn
         @click="navDrawer = !navDrawer"

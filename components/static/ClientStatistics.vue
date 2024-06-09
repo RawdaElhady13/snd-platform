@@ -39,11 +39,11 @@ watch(
 </script>
 
 <template>
-  <v-sheet class="client-statistics-section pt-16">
-    <div class="box-bg"></div>
-    <v-container class="position-relative text-center">
+  <v-sheet class="client-statistics-section pt-16" >
+    <div class="box-bg" ></div>
+    <v-container class="position-relative text-center" theme="dark">
       <h1
-        class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 text-surface font-weight-bold"
+        class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 font-weight-bold"
         :class="$vuetify.display.name"
       >
         مئات العملاء يثقون بنا

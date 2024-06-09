@@ -5,17 +5,17 @@ import { heros } from "~/core/manager/AssetsManager";
   <v-sheet class="track-your-order-section py-16">
     <v-container class="tracking-container">
       <h2
-        class="text-md-h3 text-sm-h4 text-h5 pt-16 mt-16 pl-16 font-weight-bold"
+        class="text-md-h3 text-sm-h4 text-h5 pt-md-16 pt-10 mt-md-16 mt-10 pl-md-16 pl-10 font-weight-bold"
       >
         تتبع شحنتك الان
       </h2>
-      <v-text-field
-        label="Enter tracking number"
-        type="input"
-        bg-color="#fff"
-        class="text-field ma-16"
-        max-width="550"
-      ></v-text-field>
+      <div class="text-field">
+        <input
+          type="text"
+          placeholder="Enter tracking number"
+          class="text-md-h5 text-sm-h5 text-h6 font-weight-bold"
+        />
+      </div>
     </v-container>
   </v-sheet>
 </template>
@@ -23,37 +23,131 @@ import { heros } from "~/core/manager/AssetsManager";
 <style lang="scss">
 .track-your-order-section {
   .tracking-container {
-    width: 100%;
+    width: 75%;
     height: 60vh;
     position: relative;
-    clip-path: polygon(0% 0, 100% 0%, 0% 250%, 0% 0%);
+    clip-path: polygon(0% 0, 100% 0%, 70% 100%, 0% 100%);
     background: linear-gradient(
       to bottom right,
       rgb(var(--v-theme-primary)) 50%,
       rgb(var(--v-theme-primary-darken))
     );
-    .text-field{
-        clip-path: polygon(0% 0, 100% 0%, 0% 250%, 0% 0%);
-        height: 200px;
+    .text-field {
+      width: 45%;
+      height: 130px;
+      background: #fff;
+      clip-path: polygon(0% 0, 100% 0%, 80% 100%, 0% 100%);
+      margin-top: 50px;
+      display: flex;
+      align-items: center;
+      font-size: 29px;
+      padding: 35px;
+      input {
+        border: none;
+        outline: none;
+      }
+      @include media-breakpoint-up(xs) {
+        width: 80%;
+        height: 92px;
+      }
+      @include media-breakpoint-up(sm) {
+        width: 59%;
+        height: 92px;
+      }
+      @include media-breakpoint-up(md) {
+        width: 55%;
+        height: 106px;
+      }
+      @include media-breakpoint-up(lg) {
+        width: 50%;
+        height: 106px;
+      }
+      @include media-breakpoint-up(xl) {
+        width: 50%;
+        height: 115px;
+      }
+   
     }
-
-
+    @include media-breakpoint-up(xs) {
+        width: 98%;
+        height: 45vh;
+      }
+    @include media-breakpoint-up(sm) {
+        width: 98%;
+        height: 45vh;
+      }
+      @include media-breakpoint-up(md) {
+        width: 95%;
+        height: 50vh;
+      }
+      @include media-breakpoint-up(lg) {
+        width: 85%;
+        height: 55vh;
+      }
+      @include media-breakpoint-up(lg) {
+        width: 85%;
+        height: 55vh;
+      }
+    @include media-breakpoint-up(xl) {
+      width: 100%;
+      height: 60vh;
+    }
+    @include media-breakpoint-up(xxl) {
+      width: 100%;
+      height: 60vh;
+    }
+  
+    
+   
+    
   }
   &::before {
     content: "";
     display: flex;
     position: absolute;
-    width: 200px;
-    height: 283px;
-    background: #001C2B;
+    width: 180px;
+    height: 220px;
+    background: #001c2b;
     clip-path: polygon(100% 0, 100% 0%, 100% 100%, 0 0%);
-    left: 58%;
-    top: 74%;
+    left: 63%;
+    top: 56%;
     transform: rotateX(180deg);
     z-index: 99;
-    // @include media-breakpoint-up(sm){
-
-    // }
+  
+    @include media-breakpoint-up(xs){
+      width: 125px;
+        height: 207px;
+        left: 52%;
+        top: 48%;
     }
+    @include media-breakpoint-up(sm){
+      width: 134px;
+      height: 240px;
+      left: 61%;
+      top: 47%;
+    }
+    @include media-breakpoint-up(md){
+      width: 148px;
+        height: 189px;
+        left: 59%;
+        top: 46%;
+    }
+    @include media-breakpoint-up(lg){
+      width: 185px;
+      height: 250px;
+      left: 59%;
+      top: 55%;
+    }
+    @include media-breakpoint-up(xl) {
+      width: 177px;
+        height: 235px;
+        left: 63%;
+        top: 57%;
+    }
+
+  
+
+
+  }
 }
 </style>

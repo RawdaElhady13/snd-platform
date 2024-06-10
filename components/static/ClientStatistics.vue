@@ -39,11 +39,11 @@ watch(
 </script>
 
 <template>
-  <v-sheet color="transparent" class="client-statistics-section pt-16" theme="dark" >
-    <div class="box-bg" ></div>
+  <v-sheet     color="transparent" class="client-statistics-section pt-16" theme="dark">
+    <div  class="box-bg" ></div>
     <v-container class="position-relative text-center" >
       <h1
-        class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 font-weight-bold  "
+        class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 font-weight-black  "
         :class="$vuetify.display.name"
       >
         مئات العملاء يثقون بنا
@@ -80,6 +80,7 @@ watch(
 .client-statistics-section {
   width: 100%;
   position: relative;
+  //why?
   padding-bottom: 25px;
 
   @include media-breakpoint-up(sm) {
@@ -176,6 +177,8 @@ watch(
       display: flex;
       flex-direction: column;
       align-items: center;
+      background: url("@/assets/img/bg/bg-6.png") center no-repeat;
+      background-size: contain;
 
       // height: 200px;
       // background: url('@/assets/img/bg/bg-6.png') center no-repeat;
@@ -285,15 +288,15 @@ watch(
       }
 
       &::before {
-        content: "";
-        width: 100%;
-        height: 100%;
-        background: url("@/assets/img/bg/bg-6.png") center no-repeat;
-        background-size: contain;
-        position: absolute;
-        left: 50%;
-        top: -2%;
-        transform: translateX(-50%);
+        // content: "";
+        // width: 100%;
+        // height: 100%;
+        // background: url("@/assets/img/bg/bg-6.png") center no-repeat;
+        // background-size: contain;
+        // position: absolute;
+        //  left: 50%;
+        // top: -2%;
+        //  transform: translateX(-50%);
       }
     }
   }

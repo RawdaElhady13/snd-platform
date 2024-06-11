@@ -223,7 +223,6 @@ watch(
       }
 
       @include media-breakpoint-up(md) {
-        width: 30%;
         height: 195px;
         padding: 1% 2% 5%;
 
@@ -245,7 +244,6 @@ watch(
       }
 
       @include media-breakpoint-up(xl) {
-        width: 30%;
         height: 225px;
         padding: 1% 2% 5%;
 
@@ -266,7 +264,6 @@ watch(
         }
       }
       @include media-breakpoint-up(xxl) {
-        width: 30%;
         height: 260px;
         padding: 1% 2% 5%;
 
@@ -287,17 +284,7 @@ watch(
         }
       }
 
-      &::before {
-        // content: "";
-        // width: 100%;
-        // height: 100%;
-        // background: url("@/assets/img/bg/bg-6.png") center no-repeat;
-        // background-size: contain;
-        // position: absolute;
-        //  left: 50%;
-        // top: -2%;
-        //  transform: translateX(-50%);
-      }
+    
     }
   }
 }

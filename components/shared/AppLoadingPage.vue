@@ -1,15 +1,15 @@
 <template>
     <Transition name="fadeOut">
-        <v-sheet v-if="loading" color="background" width="100vw" height="100vh"
+        <v-sheet v-if="loading" color="transparent" width="100vw" height="100vh"
             class="loading-page d-flex align-center justify-center">
 
             <!--##########[ START HEADER ]##########-->
 
             <!--##########[ END HEADER ]##########-->
 
-            <v-sheet color="background" width="275px" height="275px" class="loading-logo">
+            <!-- <v-sheet color="background" width="275px" height="275px" class="loading-logo">
 loading ...
-            </v-sheet>
+            </v-sheet> -->
 
             <!--====== start container tage and title ======-->
 
@@ -47,17 +47,19 @@ nuxtApp.hook('page:loading:start', () => {
 nuxtApp.hook('page:finish', () => {
     // console.log('Page loading finish')
     
-    const ltrEl = document.querySelectorAll('.v-locale--is-ltr');
+    // const ltrEl = document.querySelectorAll('.v-locale--is-ltr');
 
-    if (localeProperties.value.dir === 'rtl' && ltrEl.length) {
-        const drawer = document.querySelector('.v-navigation-drawer--right')
-        drawer.classList.remove('v-navigation-drawer--right');
-        drawer.classList.add('v-navigation-drawer--left');
-        ltrEl.forEach(el => {
-            el.classList.remove('v-locale--is-ltr');
-            el.classList.add('v-locale--is-rtl');
-        })
-    }
+    // if (localeProperties.value.dir === 'rtl' && ltrEl.length) {
+    //     // const drawer = document.querySelector('.v-navigation-drawer--right')
+    //     // drawer.classList.remove('v-navigation-drawer--right');
+    //     // drawer.classList.add('v-navigation-drawer--left');
+
+        
+    //     ltrEl.forEach(el => {
+    //         el.classList.remove('v-locale--is-ltr');
+    //         el.classList.add('v-locale--is-rtl');
+    //     })
+    // }
     
     const timeout = setTimeout(() => {
         clearTimeout(timeout);

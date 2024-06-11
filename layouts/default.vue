@@ -14,7 +14,7 @@ v
     <v-app>
 
         <!--##########[ APP PAGE LOADING ]##########-->
-        <!-- <BaseLoadingPage></BaseLoadingPage> -->
+        <SharedAppLoadingPage></SharedAppLoadingPage>
 
         <!-- <Notifications position="bottom right"></Notifications> -->
         <!--##########[ APP NAV DRAWER ]##########-->

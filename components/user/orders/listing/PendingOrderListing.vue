@@ -1,13 +1,13 @@
 <template>
-    <div>
-
-    </div>
+  <v-container>
+    <v-row>
+      <v-col cols="12" md="3" v-for="index in 10" :key="index">
+        <UserOrdersCardsPendingOrderCard />
+      </v-col>
+    </v-row>
+  </v-container>
 </template>
 
-<script setup>
+<script setup></script>
 
-</script>
-
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

@@ -10,15 +10,15 @@
 
         <v-container class="mt-5">
             <v-row>
-                <!-- <v-col cols="12" lg="10" class="mx-auto">
-                    <v-card elevation="0" rounded="pill" class="custom-elevation overflow-auto d-flex align-center justify-space-evenly ga-2 pa-2">
+                <v-col cols="12" lg="10" class="mx-auto">
+                    <v-card elevation="0" rounded="pill" class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-evenly ga-2 pa-2">
                         <v-btn :width="$vuetify.display.mobile ? '': '100px' " :size="$vuetify.display.mobile ? 'small' : 'default'" rounded="pill" color="primary" class="text-white"> Tab Btn </v-btn>
                         <v-btn :width="$vuetify.display.mobile ? '': '100px' " :size="$vuetify.display.mobile ? 'small' : 'default'" rounded="pill" color="primary" class="text-white"> Tab Btn </v-btn>
                         <v-btn :width="$vuetify.display.mobile ? '': '100px' " :size="$vuetify.display.mobile ? 'small' : 'default'" rounded="pill" color="primary" class="text-white"> Tab Btn </v-btn>
                         <v-btn :width="$vuetify.display.mobile ? '': '100px' " :size="$vuetify.display.mobile ? 'small' : 'default'" rounded="pill" color="primary" class="text-white"> Tab Btn </v-btn>
                         <v-btn :width="$vuetify.display.mobile ? '': '100px' " :size="$vuetify.display.mobile ? 'small' : 'default'" rounded="pill" color="primary" class="text-white"> Tab Btn </v-btn>
                     </v-card>
-                </v-col> -->
+                </v-col>
             </v-row>
         </v-container>
 

@@ -1,13 +1,13 @@
 
 export const useAppFetch = <T>() => {
-    let token: string = "";
+    let token: string = "7663|oe5MEGVEUwB50m7CDfoxi4u23RBPec47Oalso9Ccabb51227";
 
-    if (!process.server) {
-        const paramToken = new URLSearchParams(window.location.search).get("token") || null;
-        const storedToken = window.localStorage.getItem("token") || null;
+    // if (!process.server) {
+    //     const paramToken = new URLSearchParams(window.location.search).get("token") || null;
+    //     const storedToken = window.localStorage.getItem("token") || null;
 
-        token = paramToken || storedToken || "";
-    }
+    //     token = paramToken || storedToken || "";
+    // }
 
     const config = useRuntimeConfig();
     const BASE_URL = config.public.apiBaseURL;
@@ -15,7 +15,7 @@ export const useAppFetch = <T>() => {
 
     const headers: HeadersInit = {
         Accept: "application/json",
-        // 'Content-Type': 'application/json',
+        'Client-Type': 'web',
         // 'Content-Type': "multipart/form-data",
         Authorization: `Bearer ${token || ""}`,
     };
@@ -50,6 +50,10 @@ export const useAppFetch = <T>() => {
         resetPasswordEvent: (formData: FormData) => apiCall.post(`/enter/reset`, formData),
         updateEvent: (formData: FormData) => apiCall.post(`/enter/profile/update`, formData),
         loginEvent: (formData: FormData) => apiCall.post(`/enter`, formData),
+
+
+        // user 
+        eventGetUserOrder: (status: string, page: number) => apiCall.get(`/dservice-orders?status=${status}&type=all&page=${page}`),
 
     };
 };

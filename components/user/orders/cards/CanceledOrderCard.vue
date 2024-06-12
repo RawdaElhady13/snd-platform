@@ -27,13 +27,19 @@
       <template v-slot:prepend>
         <v-icon icon="mdi-clock-outline" color="primary"></v-icon>
       </template>
-      <span class="text-h6 ">06-06-2024</span>
+      <span class="text-h6 "> {{ userOrder.created_at }} </span>
     </v-card-item>
   </v-card>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { heros } from "~/core/manager/AssetsManager";
+import type { UserOrder } from '~/interfaces/user/orders/order.interface';
+
+defineProps<{
+  userOrder: UserOrder 
+}>()
+
 </script>
 
 <style lang="scss" scoped></style>

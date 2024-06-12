@@ -5,7 +5,6 @@ export default defineNuxtRouteMiddleware((to, from) => {
 
     const { localeProperties } = nuxtApp.$i18n;
 
-
     if (import.meta.client) {
 
         const ltrEl = document.querySelectorAll('.v-locale--is-ltr');

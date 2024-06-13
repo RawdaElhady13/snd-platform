@@ -1,21 +1,5 @@
 <script setup lang="ts">
-import type { ResponseData } from '~/interfaces/response/response.interface';
-import type { UserOrder } from '~/interfaces/user/orders/order.interface';
 
-
-
-const getOrders = async (status: string) => {
-
-  useAppFetch<ResponseData<UserOrder>>().eventGetUserOrder(status, 1)
-    .then(response => {
-      console.log(response.data)
-    })
-}
-
-
-onMounted(() => {
-  getOrders('completed');
-})
 
 </script>
 
@@ -31,6 +15,7 @@ onMounted(() => {
     <StaticServices />
     <StaticShippingFeature />
     <StaticOurServicesGallary />
+<UserOrdersCardsCanceledOrderCard/>   
   </v-sheet>
 </template>
 

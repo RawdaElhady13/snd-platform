@@ -1,14 +1,36 @@
-<script setup>
+<script setup lang="ts">
+import type { ResponseData } from '~/interfaces/response/response.interface';
+import type { UserOrder } from '~/interfaces/user/orders/order.interface';
 
+
+
+const status = ref('completed')
+const page = ref(1)
+const orders = ref<ResponseData<UserOrder> | null>(null);
+
+
+
+const fetchOrdersListing = () => {
+
+  useAppFetch<ResponseData<UserOrder>>().eventGetUserOrder(status.value, page.value)
+  .then(response => {
+    orders.value = response;
+  })
+}
+
+onMounted(() => {
+  fetchOrdersListing();
+})
 </script>
 
 
 
 <template>
     <v-container>
-    <v-row>
-      <v-col cols="12" md="3" v-for="index in 10" :key="index">
-        <UserOrdersCardsCanceledOrderCard/>
+
+    <v-row v-if="orders">
+      <v-col cols="12" md="3" v-for="(order, index) in orders.data" :key="index">
+        <UserOrdersCardsCanceledOrderCard :userOrder="order" />
       </v-col>
     </v-row>
   </v-container>

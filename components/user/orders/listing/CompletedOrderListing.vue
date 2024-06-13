@@ -1,13 +1,15 @@
+ <script setup>
+
+</script>
 <template>
     <div>
-
+        <v-row>
+            <v-col sm="4" cols="12" v-for="item in 7">
+                <UserOrdersCardsCompletedOrderCard/>
+            </v-col>
+        </v-row>
     </div>
 </template>
 
-<script setup>
 
-</script>
-
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

@@ -18,9 +18,6 @@ const fetchOrdersListing = () => {
   })
 }
 
-
-
-
 onMounted(() => {
   fetchOrdersListing();
 })

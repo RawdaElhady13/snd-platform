@@ -57,8 +57,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      baseURL: process.env.BASE_URL || "https://triodj.com/",
-      apiBaseURL: process.env.BASE_URL || "https://triodj.com/",
+      apiBaseURL: "https://triodj.com/",
     },
   },
   vite: {

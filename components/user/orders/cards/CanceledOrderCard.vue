@@ -27,7 +27,7 @@
       <template v-slot:prepend>
         <v-icon icon="mdi-clock-outline" color="primary"></v-icon>
       </template>
-      <span class="text-h6 "> {{ userOrder.created_at }} </span>
+      <span class="text-h6 "> 06-06-2024 </span>
     </v-card-item>
   </v-card>
 </template>

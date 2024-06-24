@@ -1,11 +1,12 @@
-<script setup>
+<script setup lang="ts">
+
 
 </script>
 
 <template>
-    <div>
-
-    </div>
+    <v-form>
+        <BaseFormsPhoneTextField v-model="formData" placeholder="Your phone number" />
+    </v-form>
 </template>
 
 

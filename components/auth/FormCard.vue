@@ -1,11 +1,23 @@
 <script setup>
+import RoutesManager from "~/core/manager/RoutesManager";
+const localePath = useLocalePath();
+
+defineProps(['title'])
 
 </script>
 
 
 
 <template>
-    <v-card rounded="lg" class="pa-5">
+    <v-card class="py-12 px-10" rounded="xl">
+        <div class="d-flex flex-column  ga-5">
+            <NuxtLink :to="localePath(RoutesManager.home)" class="text-primary px-0 text-decoration-none"
+                :ripple="false">
+                <v-icon color="primary" :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" class="mr-2"></v-icon>
+                    Back to home
+            </NuxtLink>
+            <h2 class="text-primary text-h4 font-weight-black"> {{ title }} </h2>
+        </div>
 
         <slot />
     </v-card>
@@ -13,6 +25,4 @@
 
 
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

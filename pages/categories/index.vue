@@ -13,8 +13,6 @@ const fetchUserServices = () => {
         .then((response) => {
 
             response.data.forEach(item => {
-
-
                 const ar = serviceList.value.filter(storedItem => storedItem.id == item.parent.id);
 
 

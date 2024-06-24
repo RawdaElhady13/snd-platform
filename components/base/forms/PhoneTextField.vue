@@ -31,7 +31,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <v-text-field variant="solo-filled" placeholder="text" class="input-no-elevation">
+    <v-text-field variant="solo-filled" type="phone" placeholder="text" class="input-no-elevation">
         <template v-slot:prepend-inner>
             <v-menu>
                 <template v-slot:activator="{ props, isActive }">

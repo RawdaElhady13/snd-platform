@@ -36,6 +36,14 @@ onMounted(() => {
         :pagination="true"
         :loop="true"
       >
+      <SwiperSlide v-if="!userBanners">
+          <v-card
+            width="100%"
+            height="80vh"
+            class="pt-16 d-flex flex-column justify-center"
+          >
+          </v-card>
+        </SwiperSlide>
         <SwiperSlide
           v-for="(userBanner, index) in userBanners?.data"
           :key="index"

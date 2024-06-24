@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from "vue";
 // import Swiper core and required modules
 import { Navigation, Pagination } from "swiper/modules";
@@ -9,9 +9,21 @@ import { Swiper, SwiperSlide } from "swiper/vue";
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/navigation";
+import type { UserBannerResponse } from "~/interfaces/user/banners/banners.interface";
 
 const modules = ref([Navigation, Pagination]);
+const userBanners = ref<UserBannerResponse | null>(null);
 
+const fetchUserBanner = () => {
+  useAppFetch<UserBannerResponse>()
+    .eventGetUserBanners()
+    .then((response) => {
+      userBanners.value = response;
+    });
+};
+onMounted(() => {
+  fetchUserBanner();
+});
 </script>
 
 <template>
@@ -24,103 +36,30 @@ const modules = ref([Navigation, Pagination]);
         :pagination="true"
         :loop="true"
       >
-        <SwiperSlide>
-          <v-card
-            width="100%"
-            height="80vh"
-            class="pt-16  d-flex flex-column justify-center"
-            :image="bg.bg_1"
-          >
-            <v-container>
-              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
-                هل تريد ان تنضم لنا ؟
-              </h1>
-              <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
-                نوفر لك حلول التخزين والتوصيل السريع وتضمن
-                <br />
-                سلاسه عملياتك ورضاء عملائك
-              </p>
-              <!-- <v-btn
-                color="primary"
-                text="اكتشف الان"
-                width="200px"
-                height="51px"
-                class="mt-16 text-surface font-weight-bold "
-                rounded="lg"
-              >
-              </v-btn> -->
-              <BaseGradientBtn>
-                اكتشف الان
-              </BaseGradientBtn>
-            </v-container>
-          </v-card>
-        </SwiperSlide>
-        <SwiperSlide>
+        <SwiperSlide
+          v-for="(userBanner, index) in userBanners?.data"
+          :key="index"
+        >
           <v-card
             width="100%"
             height="80vh"
             class="pt-16 d-flex flex-column justify-center"
-            :image="bg.bg_2"
+            :image="userBanner.image_path"
           >
             <v-container>
               <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
-                هل تريد ان تنضم لنا ؟
+                {{ userBanner.name }}
               </h1>
               <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
-                نوفر لك حلول التخزين والتوصيل السريع وتضمن
-                <br />
-                سلاسه عملياتك ورضاء عملائك
+               {{ userBanner.description }}
               </p>
-              <!-- <v-btn
-                color="primary"
-                text="اكتشف الان"
-                width="260px"
-                height="51px"
-                class="mt-16 text-surface font-weight-bold"
-                rounded="lg"
-              >
-              </v-btn> -->
-              <BaseGradientBtn>
-                اكتشف الان
-              </BaseGradientBtn>
-            </v-container>
-          </v-card>
-        </SwiperSlide>
-        <SwiperSlide>
-          <v-card
-            width="100%"
-            height="80vh"
-            class="pt-16  d-flex flex-column justify-center"
-            :image="bg.bg_3"
-          >
-            <v-container>
-              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
-                هل تريد ان تنضم لنا ؟
-              </h1>
-              <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
-                نوفر لك حلول التخزين والتوصيل السريع وتضمن
-                <br />
-                سلاسه عملياتك ورضاء عملائك
-              </p>
-              <!-- <v-btn
-                color="primary"
-                text=""
-                width="260px"
-                height="51px"
-                class="mt-16 text-surface font-weight-bold"
-                rounded="lg"
-              >
-              </v-btn> -->
-              <BaseGradientBtn>
-                اكتشف الان
-              </BaseGradientBtn>
+              <BaseGradientBtn> اكتشف الان </BaseGradientBtn>
             </v-container>
           </v-card>
         </SwiperSlide>
       </Swiper>
     </div>
   </v-sheet>
-  
 </template>
 
 <style lang="scss">
@@ -171,7 +110,6 @@ const modules = ref([Navigation, Pagination]);
     left: 12%;
     transform: rotate(180deg);
   }
-
 }
 .v-locale--is-rtl {
   .swiper-button-next {
@@ -195,7 +133,5 @@ const modules = ref([Navigation, Pagination]);
     top: 90%;
     right: 12%;
   }
- 
 }
-
 </style>

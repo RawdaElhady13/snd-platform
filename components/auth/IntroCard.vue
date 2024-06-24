@@ -10,15 +10,15 @@ const changeUserTypeHandling = (type: string) => {
 </script>
 
 <template>
-  <v-card class="py-12 px-10" rounded="xl">
-    <div class="d-flex flex-column align-end ga-5">
+  <v-card theme="light" class="py-12 px-10" rounded="xl">
+    <div class="d-flex flex-column ga-5">
       <NuxtLink
         :to="localePath(RoutesManager.home)"
         class="text-primary px-0 text-decoration-none"
         :ripple="false"
       >
+      <v-icon color="primary" :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" class="mr-2"></v-icon>
         Back to home
-        <v-icon color="primary" icon=" mdi-arrow-left" class="mr-2"></v-icon>
       </NuxtLink>
       <h2 class="text-primary text-h4 font-weight-black">Login to Trio</h2>
     </div>

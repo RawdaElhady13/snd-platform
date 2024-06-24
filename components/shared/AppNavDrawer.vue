@@ -42,6 +42,9 @@ const navDrawer = computed({
         <NuxtLink class="link-item" :to="localePath(RoutesManager.contact)"
           >تتبع طلبك</NuxtLink
         >
+         <NuxtLink class="link-item" :to="localePath(RoutesManager.categories)"
+          >خدماتنا</NuxtLink
+        >
       </div>
 
       <v-btn color="primary" width="160px" height="35px" rounded="lg"> سجل واشحن الان </v-btn>

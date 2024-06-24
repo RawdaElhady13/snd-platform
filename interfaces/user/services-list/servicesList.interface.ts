@@ -1,10 +1,10 @@
 export interface UserServicesListResponse {
-    data: ServicesList[]
+    data: UserServicesList[]
     success: boolean
     meta: Meta
   }
   
-  export interface ServicesList {
+  export interface UserServicesList {
     id: number
     name: string
     description?: string

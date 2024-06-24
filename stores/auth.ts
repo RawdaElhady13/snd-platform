@@ -7,6 +7,7 @@ import { defineStore } from "pinia";
 
 export const useAuthStore = defineStore("auth", () => {
     // /*##########[ DEFINES ]##########*/
+    const userType = ref('user')
     // // const { notificationsChannel } = usePusher();
     // const { notify } = useNotification();
     // const config = useRuntimeConfig();
@@ -226,6 +227,7 @@ export const useAuthStore = defineStore("auth", () => {
 
 
     return {
+        userType,
         // user,
         // isLoggedIn,
         // token,

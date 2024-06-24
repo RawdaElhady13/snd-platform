@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 // font-family: "Rubik", sans-serif;
 @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
@@ -12,9 +11,9 @@
 
 
 .v-container {
-    
+
     @media (min-width: 1920px) {
-        
+
         max-width: 1400px !important;
     }
 }
@@ -24,4 +23,14 @@
 .gradient-bg {
     background: linear-gradient(to bottom right, rgb(var(--v-theme-primary)) 50%, rgb(var(--v-theme-primary-darken))) !important;
     color: #fff !important;
+}
+
+
+.v-field--variant-solo,
+.v-field--variant-solo-filled {
+
+    box-shadow: none !important;
+}
+.v-field {
+    border-radius: 8px !important;
 }

@@ -51,10 +51,13 @@ export const useAppFetch = <T>() => {
         updateEvent: (formData: FormData) => apiCall.post(`/enter/profile/update`, formData),
         loginEvent: (formData: FormData) => apiCall.post(`/enter`, formData),
 
+        //shared
+        eventGetCountries: () => apiCall.get(`/countries`),
 
         // user 
         eventGetUserOrder: (status: string, page: number) => apiCall.get(`/service-orders?status=${status}&type=all&page=${page}`),
         eventGetUserBanners: () => apiCall.get(`/banners`),
+        eventGetUserServices:()=>apiCall.get(`/services`)
 
     };
 };

@@ -24,55 +24,45 @@ const navlinks = {
   1: { link: RoutesManager.home, name: "الرئيسيه" },
   2: { link: RoutesManager.about, name: "من نحن" },
   3: { link: RoutesManager.contact, name: "تتبع طلبك" },
+  4: { link: RoutesManager.categories, name: 'خدماتنا' }
 };
 
-const serviceLinks = {
-  1: { link: RoutesManager.mainCategories, name: "الخدمات الرئيسيه" },
-  2: { link: RoutesManager.subCategories, name: "الخدمات الفرعيه" },
-};
+// const serviceLinks = {
+//   1: { link: RoutesManager.mainCategories, name: "الخدمات الرئيسيه" },
+//   2: { link: RoutesManager.subCategories, name: "الخدمات الفرعيه" },
+// };
 </script>
 <template>
-  <v-app-bar
-    scroll-behavior="elevate fade-image inverted"
-    class="ps-3"
-    elevation="0"
-  >
+  <v-app-bar scroll-behavior="elevate fade-image inverted" class="ps-3" elevation="0">
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-10 me-16">
-       <NuxtLink :to="localePath(RoutesManager.home)">  
-      <img src="@/assets/img/logo.png" height="30" alt="" />
+      <NuxtLink :to="localePath(RoutesManager.home)">
+        <img src="@/assets/img/logo.png" height="30" alt="" />
       </NuxtLink>
     </v-sheet>
-    
+
 
     <div class="nav-wrap d-none d-md-flex ">
-      <NuxtLink
-        v-for="(item, index) in navlinks" :key="index"
-        class="link-item px-2"
-        :to="localePath(item.link)"
-      >
+      <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2" :to="localePath(item.link)">
         {{ item.name }}
       </NuxtLink>
 
-      <v-menu open-on-hover >
+      <!-- <v-menu open-on-hover >
         <template v-slot:activator="{ props }">
           <span :ripple="false" class="link-item " v-bind="props"> خدماتنا </span>
         </template>
 
-        <v-list rounded="lg" elevation="0" class="pb-7 pa-3">
-          <v-list-item
-           
-            class="service-wrap rounded"
-            v-for="(item, index) in serviceLinks"
-            :key="index"
-            :to="localePath(item.link)"
-          >
-              {{item.name}}
-          </v-list-item>
-        </v-list>
-      </v-menu>
+<v-list rounded="lg" elevation="0" class="pb-7 pa-3">
+  <v-list-item class="service-wrap rounded" v-for="(item, index) in serviceLinks" :key="index"
+    :to="localePath(item.link)">
+    {{item.name}}
+  </v-list-item>
+</v-list>
+</v-menu> -->
+     
+
     </div>
 
-  
+
 
     <!--====== start brand logo ======-->
     <!-- <NuxtLink :to="localePath(RoutesManager.home)"> </NuxtLink> -->
@@ -92,14 +82,9 @@ const serviceLinks = {
       </div>
 
       <BaseColorModeToggle class="mx-3" />
-      <BaseLocaleDropdown/>
+      <BaseLocaleDropdown />
 
-      <v-btn
-        @click="navDrawer = !navDrawer"
-        rounded="circlur"
-        class="d-md-none"
-        icon="mdi-menu"
-      ></v-btn>
+      <v-btn @click="navDrawer = !navDrawer" rounded="circlur" class="d-md-none" icon="mdi-menu"></v-btn>
     </template>
   </v-app-bar>
 </template>
@@ -116,6 +101,7 @@ const serviceLinks = {
     font-size: 13px !important;
     font-weight: 550 !important;
   }
+
   .link-item {
     text-decoration: none;
     color: rgb(var(--v-theme-brand-text-color-default));
@@ -140,18 +126,19 @@ const serviceLinks = {
       }
     }
   }
- 
+
 }
 
 .service-wrap {
   width: 200px;
- text-align: end;
- 
+  text-align: end;
+
   .link-item {
     text-decoration: none;
     color: rgb(var(--v-theme-brand-text-color-default));
   }
 }
+
 .btn-wrapper {
   display: flex;
   gap: 25px;

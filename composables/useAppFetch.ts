@@ -55,6 +55,7 @@ export const useAppFetch = <T>() => {
         // user 
         eventGetUserOrder: (status: string, page: number) => apiCall.get(`/service-orders?status=${status}&type=all&page=${page}`),
         eventGetUserBanners: () => apiCall.get(`/banners`),
+        eventGetUserServices:()=>apiCall.get(`/services`)
 
     };
 };

@@ -15,7 +15,7 @@
     <StaticServices />
     <StaticShippingFeature />
     <StaticOurServicesGallary />
-<UserOrdersCardsCanceledOrderCard/>   
+<!-- <UserOrdersCardsCanceledOrderCard/>    -->
   </v-sheet>
 </template>
 

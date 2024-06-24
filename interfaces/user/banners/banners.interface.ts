@@ -15,6 +15,7 @@ export interface UserBanner {
     start_from: string
     end_at: string
     show_in_form: boolean
+    description: string | null
 }
 
 export interface Meta {

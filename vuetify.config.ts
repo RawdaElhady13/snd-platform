@@ -78,6 +78,6 @@ export default {
         },
         VContainer: {
             class: 'px-5 px-md-10 px-xl-16'
-        }
+        },
     }
 } satisfies ExternalVuetifyOptions

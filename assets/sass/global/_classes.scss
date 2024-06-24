@@ -7,39 +7,70 @@
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
 }
+
 .bg-gradient {
     background: linear-gradient($brand-color-fancy, $brand-color-fancy-2) !important;
 }
 
-.opacity { 
+.opacity {
     opacity: 0.5;
-    
+
     &.o-25 {
-        opacity: 0.25 !important; 
+        opacity: 0.25 !important;
     }
+
     &.o-50 {
-        opacity: 0.50 !important; 
+        opacity: 0.50 !important;
     }
+
     &.o-75 {
-        opacity: 0.75 !important; 
+        opacity: 0.75 !important;
     }
 }
 
 .z-index {
     z-index: 1;
-    
-    &.index-2 { z-index: 2; }
-    &.index-3 { z-index: 3; }
-    &.index-4 { z-index: 4; }
-    &.index-5 { z-index: 5; }
-    &.index-6 { z-index: 6; }
-    &.index-7 { z-index: 7; }
-    &.index-8 { z-index: 8; }
-    &.index-9 { z-index: 9; }
-    &.index-10 { z-index: 10; }
+
+    &.index-2 {
+        z-index: 2;
+    }
+
+    &.index-3 {
+        z-index: 3;
+    }
+
+    &.index-4 {
+        z-index: 4;
+    }
+
+    &.index-5 {
+        z-index: 5;
+    }
+
+    &.index-6 {
+        z-index: 6;
+    }
+
+    &.index-7 {
+        z-index: 7;
+    }
+
+    &.index-8 {
+        z-index: 8;
+    }
+
+    &.index-9 {
+        z-index: 9;
+    }
+
+    &.index-10 {
+        z-index: 10;
+    }
+
     &.index-99 {
         z-index: 99;
     }
+
     &.index-99999 {
         z-index: 99999 !important;
     }
@@ -58,6 +89,7 @@
     height: 100%;
     object-fit: contain;
 }
+
 .img-cover {
     width: 100%;
     height: 100%;
@@ -91,13 +123,33 @@
     }
 }
 
-.font-size-xx-small { font-size: xx-small !important; }
-.font-size-x-small { font-size: x-small !important; }
-.font-size-small { font-size: small !important; }
-.font-size-medium { font-size: medium !important; }
-.font-size-large { font-size: large !important; }
-.font-size-x-large { font-size: x-large !important; }
-.font-size-xx-large { font-size: xx-large !important; }
+.font-size-xx-small {
+    font-size: xx-small !important;
+}
+
+.font-size-x-small {
+    font-size: x-small !important;
+}
+
+.font-size-small {
+    font-size: small !important;
+}
+
+.font-size-medium {
+    font-size: medium !important;
+}
+
+.font-size-large {
+    font-size: large !important;
+}
+
+.font-size-x-large {
+    font-size: x-large !important;
+}
+
+.font-size-xx-large {
+    font-size: xx-large !important;
+}
 
 
 .transition {
@@ -125,9 +177,9 @@
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
-    
+
     @for $i from 1 through 5 {
-        
+
         &.line-#{$i} {
             -webkit-line-clamp: $i !important;
         }
@@ -143,11 +195,11 @@
 a {
     text-decoration: none;
     // color: $brand-color-text-default;
-    
+
     &:hover {
         text-decoration: underline;
     }
-    
+
     &.no-decoration {
         &:hover {
             text-decoration: none;
@@ -159,9 +211,10 @@ a {
 a.router-link-active {
     font-weight: bold;
 }
+
 /* exact link will show the primary color for only the exact matching link */
 a.router-link-exact-active {
-    
+
     color: inherit;
 }
 
@@ -174,9 +227,9 @@ a.router-link-exact-active {
         }
     }
 
-    .v-field--variant-solo, 
+    .v-field--variant-solo,
     .v-field--variant-solo-filled {
         // background-color: $primary;
     }
-    
+
 }

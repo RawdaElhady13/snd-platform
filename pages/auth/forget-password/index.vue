@@ -14,7 +14,7 @@ definePageMeta({
     <v-container >
       <v-row>
         <v-col cols="12" md="6">
-          <AuthFormCard title="Reset Password">
+          <AuthFormCard title="Reset Password" width="480px">
             <AuthResetPasswordForm />
           </AuthFormCard>
         </v-col>

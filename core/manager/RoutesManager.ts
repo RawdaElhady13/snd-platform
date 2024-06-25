@@ -7,6 +7,7 @@ const contact = '/contact';
 
 
 const categories = '/categories'
+const category = '/categories/'
 // const mainCategories = '/categories/main'
 // const subCategories = '/categories/sub'
 
@@ -18,6 +19,7 @@ export default {
     about,
     contact,
     categories,
+    category
     // mainCategories,
     // subCategories,
 }

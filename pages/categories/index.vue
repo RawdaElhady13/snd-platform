@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { bg, heros } from "~/core/manager/AssetsManager";
+import RoutesManager from "~/core/manager/RoutesManager";
 import type { Parent, UserServicesListResponse } from "~/interfaces/user/services-list/servicesList.interface.ts"
 
+const localePath = useLocalePath();
 const heroHeight = ref("450px");
 
 
 const serviceList = ref<Parent[]>([]);
+
+const isOdd = (num: number) => num % 2;
 
 const fetchUserServices = () => {
     useAppFetch<UserServicesListResponse>()
@@ -39,8 +43,9 @@ onMounted(() => {
             </h1>
         </v-card>
     </v-container>
-    <v-sheet class="service-list" v-for="item in serviceList">
-        <v-sheet color="transparent" class="py-16">
+    <v-sheet class="service-list" v-for="(item, index) in serviceList">
+
+        <v-sheet v-if="isOdd(index)" color="transparent" class="py-16">
             <v-container>
                 <v-row>
                     <v-col cols="12" sm="6">
@@ -49,7 +54,7 @@ onMounted(() => {
                             <p class="mb-5">
                                 {{ item.description }}
                             </p>
-                            <base-gradient-btn class="mt-7 mt-lg-12">
+                            <base-gradient-btn :to="localePath(RoutesManager.category + item.id)" class="mt-7 mt-lg-12">
                                 تتبع طلبك
                             </base-gradient-btn>
                         </div>
@@ -62,7 +67,7 @@ onMounted(() => {
             </v-container>
         </v-sheet>
 
-        <v-sheet color="transparent" class="py-16">
+        <v-sheet v-else color="transparent" class="py-16">
             <v-container>
                 <v-row>
                     <v-col cols="12" md="6">
@@ -74,7 +79,7 @@ onMounted(() => {
                             <p class="mb-5">
                                {{item.description}}
                             </p>
-                            <base-gradient-btn class="mt-7 mt-lg-12">
+                            <base-gradient-btn :to="localePath(RoutesManager.category + item.id)" class="mt-7 mt-lg-12">
                                 تتبع طلبك
                             </base-gradient-btn>
                         </div>
@@ -82,6 +87,7 @@ onMounted(() => {
                 </v-row>
             </v-container>
         </v-sheet>
+
     </v-sheet>
 </template>
 

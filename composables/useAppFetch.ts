@@ -49,7 +49,7 @@ export const useAppFetch = <T>() => {
         registerEvent: (formData: FormData) => apiCall.post(`/enter`, formData),
         resetPasswordEvent: (formData: FormData) => apiCall.post(`/enter/reset`, formData),
         updateEvent: (formData: FormData) => apiCall.post(`/enter/profile/update`, formData),
-        loginEvent: (formData: FormData) => apiCall.post(`/enter`, formData),
+        loginEvent: (formData: FormData) => apiCall.post(`/auth/login`, formData),
 
         //shared
         eventGetCountries: () => apiCall.get(`/countries`),

@@ -2,13 +2,14 @@
 import { bg, heros } from "~/core/manager/AssetsManager";
 import type {
   UserServicesList,
-  UserServicesListResponse
+  UserServicesListResponse,
 } from "~/interfaces/user/services-list/servicesList.interface.ts";
 
 const heroHeight = ref("450px");
-const serviceList = ref <UserServicesList[] >([]);
+const serviceList = ref<UserServicesList[]>([]);
 const route = useRoute();
 
+const parentName = ref("");
 const isOdd = (num: number) => num % 2;
 
 const fetchUserService = () => {
@@ -16,6 +17,9 @@ const fetchUserService = () => {
     .eventGetUserService(route.params.id.toString())
     .then((response) => {
       serviceList.value = response.data;
+      if (!!serviceList.value.length) {
+        parentName.value = serviceList.value[0].parent.name;
+      }
     });
 };
 onMounted(() => {
@@ -32,14 +36,16 @@ onMounted(() => {
       :image="bg.bg_4"
       class="d-flex align-end justify-end pa-8"
     >
-      <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">خدماتنا</h1>
+      <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">
+        {{ parentName }}
+      </h1>
     </v-card>
   </v-container>
   <v-sheet class="service-list" v-for="(item, index) in serviceList">
     <v-sheet v-if="isOdd(index)" color="transparent" class="py-16">
       <v-container>
         <v-row>
-          <v-col cols="12" sm="6">
+          <v-col cols="12" md="6">
             <div class="pa-12 text-end">
               <h1 class="text-primary mb-10">{{ item.name }}</h1>
               <p class="mb-5">
@@ -50,10 +56,10 @@ onMounted(() => {
               </base-gradient-btn>
             </div>
           </v-col>
-          <v-col cols="12" sm="6">
+          <v-col cols="12" md="6">
             <v-card
               width="100%"
-              :height="heroHeight"
+              :height="$vuetify.display.mobile ? '250px' : heroHeight"
               :image="item.icon_path"
               rounded="lg"
             >
@@ -69,7 +75,7 @@ onMounted(() => {
           <v-col cols="12" md="6">
             <v-card
               width="100%"
-              :height="heroHeight"
+              :height="$vuetify.display.mobile ? '250px' : heroHeight"
               :image="item.icon_path"
               rounded="lg"
             ></v-card>

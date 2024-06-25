@@ -5,7 +5,7 @@
     variant="elevated"
     rounded="lg"
   >
-    <v-img :src="heros.hero_5" width="120px" height="120px"></v-img>
+    <v-img :src="heros.hero_5" width="100%" height="115px"></v-img>
     <v-chip
       color="red"
       variant="tonal"
@@ -38,7 +38,7 @@ import type { UserOrder } from '~/interfaces/user/orders/order.interface';
 
 defineProps<{
   userOrder: UserOrder 
-}>()
+}>
 
 </script>
 

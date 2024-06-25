@@ -36,3 +36,13 @@
 .v-field {
     border-radius: 8px !important;
 }
+
+
+.v-field {
+    border-radius: 8px !important;
+
+    ::placeholder {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+    }
+}

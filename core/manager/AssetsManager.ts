@@ -6,6 +6,8 @@ import icon_4 from "@/assets/img/icons/icon-trio-info-4.png";
 import icon_5 from "@/assets/img/icons/icon-trio-info-5.png";
 import icon_6 from "@/assets/img/icons/icon-trio-info-6.png";
 import icon_7 from "@/assets/img/icons/icon-right-double-arrow-gradient.png";
+import icon_8 from "@/assets/img/icons/google-logo.png";
+import icon_9 from "@/assets/img/icons/apple-logo.png";
 export const icons = {
   icon_1,
   icon_2,
@@ -13,7 +15,9 @@ export const icons = {
   icon_4,
   icon_5,
   icon_6,
-  icon_7
+  icon_7,
+  icon_8,
+  icon_9
 };
 
 /*##########[ HEROS ]##########*/

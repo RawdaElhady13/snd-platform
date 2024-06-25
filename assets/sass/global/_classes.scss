@@ -3,13 +3,13 @@
 
 
 .text-gradient {
-    background: -webkit-linear-gradient($brand-color-fancy, $brand-color-fancy-2) !important;
+    background: -webkit-linear-gradient(#fff, #000) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
 }
 
 .bg-gradient {
-    background: linear-gradient($brand-color-fancy, $brand-color-fancy-2) !important;
+    background: linear-gradient(#fff, #000) !important;
 }
 
 .opacity {

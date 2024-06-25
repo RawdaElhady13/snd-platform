@@ -3,11 +3,13 @@ import type { ResponseData } from '~/interfaces/response/response.interface';
 import type { Country } from '~/interfaces/shared/shared.interface';
 
 
+const { country } = defineProps(['country'])
+
 
 
 
 const countries = ref<Country[]>([]);
-const selectedCountry = ref<Country | null>(null)
+const selectedCountry = ref<Country | null>(null);
 
 
 
@@ -16,7 +18,7 @@ const fetchContries = () => {
     useAppFetch<ResponseData<Country>>().eventGetCountries()
         .then(response => {
             countries.value = response.data;
-            if (countries.value.length) {
+            if (countries.value.length && !country) {
                 selectedCountry.value = response.data[0]
             }
         })
@@ -27,6 +29,9 @@ const setCountry = (country: Country) => {
 
 onMounted(() => {
     fetchContries();
+    if (country) {
+        selectedCountry.value = country;
+    }
 })
 </script>
 

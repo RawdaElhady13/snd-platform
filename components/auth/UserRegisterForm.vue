@@ -88,7 +88,7 @@ onMounted(() => {
             <v-col cols="12" md="6">
                 <label for="city" class="font-weight-medium">City*</label>
                 <v-select v-model="formData.city_id"
-                    :items="['California', 'Colorado', 'Florida', 'Georgia', 'Texas', 'Wyoming']" id="city"
+                    :items="selectedCountry?.cities" id="city"
                     variant="solo-filled" :rules="[validationReq]" placeholder="Select your City"
                     class="mt-1"></v-select>
             </v-col>

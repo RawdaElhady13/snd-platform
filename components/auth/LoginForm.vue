@@ -11,6 +11,8 @@ const formData = ref({
     phone_number: '',
     password: '',
     country_code: '',
+    device_token: Math.random() * 10000 + 1,
+    device_version: 12,
 });
 const validationReq = {
     required: (v: any) => !!v || 'phone number is required',
@@ -43,8 +45,6 @@ const onSubmit = async () => {
     .then(resposne => {
         console.log(resposne);
     })
-
-
 
 }
 
@@ -79,7 +79,6 @@ const onSubmit = async () => {
             <v-avatar size="30" :image="icons.icon_8"></v-avatar>
             <v-avatar size="25" :image="icons.icon_9"></v-avatar>
         </div>
-
         <NuxtLink class=" d-flex justify-center text-decoration-underline">Create your account?</NuxtLink>
     </v-form>
 </template>

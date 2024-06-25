@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
-// import { useSharedStore } from "./sharedStore";
-// import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
+import { useSharedStore } from "~/stores/shared";
+import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
 // import type { ResponseError } from "~/interfaces/response/response.interface";
 // import { useNotification } from "@kyvg/vue3-notification";
 // import ENC from "~/core/helpers/ENC";
@@ -11,34 +11,34 @@ export const useAuthStore = defineStore("auth", () => {
     // // const { notificationsChannel } = usePusher();
     // const { notify } = useNotification();
     // const config = useRuntimeConfig();
-    // const sharedStore = useSharedStore();
+    const sharedStore = useSharedStore();
 
     // /*##########[ STATE ]##########*/
-    // const user = ref<User | null>(null);
-    // const isLoggedIn = ref<boolean>(false);
-    // const token = ref<string>("");
-    // const authError = ref<ResponseError>()
+    const user = ref<User | null>(null);
+    const isLoggedIn = ref<boolean>(false);
+    const token = ref<string>("");
+    const authError = ref<ResponseError>()
 
     // /*##########[ COMPUTED ]##########*/
 
 
     // /*##########[ MUTATIONS ]##########*/
-    // const SET_TOKEN = (t: string) => {
-    //     window.localStorage.removeItem("token");
-    //     window.localStorage.setItem("token", t);
-    //     token.value = t;
-    // };
-    // const DISTROY_TOKEN = () => {
-    //     window.localStorage.removeItem("token");
-    //     token.value = "";
-    // };
-    // const SET_AUTH = (response: AuthResponse) => {
-    //     user.value = response.data;
-    //     isLoggedIn.value = response.ok;
+    const SET_TOKEN = (t: string) => {
+        window.localStorage.removeItem("token");
+        window.localStorage.setItem("token", t);
+        token.value = t;
+    };
+    const DISTROY_TOKEN = () => {
+        window.localStorage.removeItem("token");
+        token.value = "";
+    };
+    const SET_AUTH = (response: AuthResponse) => {
+        user.value = response.data;
+        isLoggedIn.value = response.ok;
 
-    //     window.localStorage.setItem("user", JSON.stringify(response.data));
-    //     window.localStorage.setItem("isLoggedIn", response.ok.toString());
-    // };
+        window.localStorage.setItem("user", JSON.stringify(response.data));
+        window.localStorage.setItem("isLoggedIn", response.ok.toString());
+    };
     // const DISTROY_AUTH = () => {
     //     user.value = null;
     //     isLoggedIn.value = false;

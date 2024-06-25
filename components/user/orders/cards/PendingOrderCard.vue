@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { heros } from "~/core/manager/AssetsManager";
+defineProps<{
+  userOrder: UserOrder 
+}>
+</script>
+
+
+
 <template>
   <v-card
     class="mx-auto d-flex flex-column align-center  mb-16"
@@ -5,7 +14,7 @@
     variant="elevated"
     rounded="lg"
   >
-    <v-img :src="heros.hero_5" width="120px" height="120px"></v-img>
+    <v-img :src="heros.hero_5" width="100%" height="115px"></v-img>
     <v-card-text class="text-center text-md-h5 text-h6 " >
       <span>رقم الطلب</span>
       <v-card-subtitle class="text-primary text-h6 font-weight-bold mt-2">
@@ -22,8 +31,6 @@
   </v-card>
 </template>
 
-<script setup>
-import { heros } from "~/core/manager/AssetsManager";
-</script>
+
 
 <style lang="scss" scoped></style>

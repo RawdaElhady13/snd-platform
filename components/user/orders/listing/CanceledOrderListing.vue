@@ -4,7 +4,7 @@ import type { UserOrder } from '~/interfaces/user/orders/order.interface';
 
 
 
-const status = ref('completed')
+const status = ref('canceled')
 const page = ref(1)
 const orders = ref<ResponseData<UserOrder> | null>(null);
 

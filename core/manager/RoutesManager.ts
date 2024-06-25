@@ -3,7 +3,7 @@
 
 const home = '/';
 const about = '/about';
-const contact = '/contact';
+const contact = '/user/orders';
 
 
 const categories = '/categories'

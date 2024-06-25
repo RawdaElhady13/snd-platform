@@ -13,7 +13,7 @@ const isOdd = (num: number) => num % 2;
 
 const fetchUserService = () => {
   useAppFetch<UserServicesListResponse>()
-    .eventGetUserService(route.params.id)
+    .eventGetUserService(route.params.id.toString())
     .then((response) => {
       serviceList.value = response.data;
     });

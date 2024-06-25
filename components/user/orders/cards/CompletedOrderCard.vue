@@ -1,27 +1,42 @@
 <script setup lang="ts">
 import cardimg from "~/assets/img/cardimg.png";
+import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 defineProps<{
-  userOrder: UserOrder 
-}>
+  userOrder: UserOrder;
+}>();
 </script>
 
 <template>
-  <v-card class="mx-auto text-center" max-width="250">
-    <v-img :src="cardimg" width="100%" height="115px"></v-img>
-    <div class="bg-green-accent-1 text-green-darken-4 font-weight-bold text-center mx-auto  rounded-xl my-5" style="width: 100px; ">
-            Approved
-        </div>
-    <!-- <v-chip color="D2FFD7"> Approved </v-chip> -->
-    <v-card-title class="font-weight-bold"> رقم الطلب </v-card-title>
+<v-card
+    class="mx-auto d-flex flex-column align-center mb-16"
+    max-width="280"
+    variant="elevated"
+    rounded="lg"
+  >
+    <v-img :src="userOrder.service.icon_path" width="100%" height="115px"></v-img>
+    <v-chip
+      color="success"
+      variant="tonal"
+      size="x-large"
+      class="font-weight-bold"
+      density="compact"
+    >
+      Approved
+    </v-chip>
 
-    <v-card-subtitle class="text-primary text-h6 font-weight-meduim">
-      SND1568997
-    </v-card-subtitle>
+    <v-card-text class="text-center text-md-h5 text-h6">
+      <span>رقم الطلب</span>
+      <v-card-subtitle class="text-primary text-h6 font-weight-bold mt-2">
+        {{userOrder.uid}}
+      </v-card-subtitle>
+    </v-card-text>
 
-    <div class="d-flex align-center justify-center ga-2 py-4">
-      <v-icon icon="mdi-clock-outline" color="primary"></v-icon>
-      <span class="text-h6"> 06-06-2024</span>
-    </div>
+    <v-card-item class="pb-8">
+      <template v-slot:prepend>
+        <v-icon icon="mdi-clock-outline" color="primary"></v-icon>
+      </template>
+      <span class="text-h6"> {{ userOrder.created_at }} </span>
+    </v-card-item>
   </v-card>
 </template>
 

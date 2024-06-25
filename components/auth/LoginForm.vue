@@ -23,7 +23,7 @@ import RoutesManager from '~/core/manager/RoutesManager';
         <v-btn color="primary" class="text-surface mb-5  font-weight-bold" width="100%" height="50"
             rounded="lg">Login</v-btn>
         <p class="text-center text-primary mb-5">OR login with</p>
-        <div class="d-flex align-center justify-center ga-5 mb-8">
+        <div class="d-flex align-start justify-center ga-5 mb-8">
             <NuxtLink to="https://www.google.com">
                 <v-avatar size="30" :image="icons.icon_8"></v-avatar>
             </NuxtLink>

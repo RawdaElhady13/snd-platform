@@ -16,7 +16,3 @@ export interface City {
     lng?: string
     is_active_user: boolean
 }
-
-export interface Meta {
-    message: any
-}

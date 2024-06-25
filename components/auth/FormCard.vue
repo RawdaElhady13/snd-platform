@@ -16,7 +16,7 @@ defineProps(['title'])
                 <v-icon color="primary" :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" class="mr-2"></v-icon>
                     Back to home
             </NuxtLink>
-            <h2 class="text-primary text-h4 font-weight-black"> {{ title }} </h2>
+            <h2 class="text-primary text-h4 mb-5 font-weight-black"> {{ title }} </h2>
         </div>
 
         <slot />

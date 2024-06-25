@@ -5,6 +5,7 @@
 definePageMeta({
     layout: "auth-blank"
 })
+const cardName=ref('Login to Trio')
 
 </script>
 
@@ -15,7 +16,7 @@ definePageMeta({
         <v-container>
             <v-row>
                 <v-col cols="12" md="6">
-                    <AuthFormCard>
+                    <AuthFormCard :title="cardName">
                         <AuthLoginForm />
                     </AuthFormCard>
                 </v-col>

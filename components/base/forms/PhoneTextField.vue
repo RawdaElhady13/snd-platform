@@ -4,6 +4,7 @@ import type { Country } from '~/interfaces/shared/shared.interface';
 
 
 const { country } = defineProps(['country'])
+const emit = defineEmits(['country-changed'])
 
 
 
@@ -20,17 +21,20 @@ const fetchContries = () => {
             countries.value = response.data;
             if (countries.value.length && !country) {
                 selectedCountry.value = response.data[0]
+                emit('country-changed', selectedCountry.value)
             }
         })
 }
 const setCountry = (country: Country) => {
     selectedCountry.value = country;
+    emit('country-changed', selectedCountry.value)
 }
 
 onMounted(() => {
     fetchContries();
     if (country) {
         selectedCountry.value = country;
+        emit('country-changed', selectedCountry.value)
     }
 })
 </script>

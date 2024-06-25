@@ -3,6 +3,7 @@
 
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
+const termsCheck = ref(false);
 
 
 const validationReq = (v: any) => {
@@ -64,9 +65,9 @@ const validationReq = (v: any) => {
                     placeholder="Confirm your password" class="mt-1"></v-text-field>
             </v-col>
             <div class="d-flex flex-column no-details">
-                <v-checkbox v-model="checkbox" color="primary" :rules="[v => !!v || '']" label="I agree to terms & conditions"
+                <v-checkbox v-model="termsCheck" color="primary" :rules="[v => !!v || '']" label="I agree to terms & conditions"
                     required></v-checkbox>
-                <v-checkbox v-model="checkbox" color="primary" :rules="[v => !!v || '']" label="I'd like to stay informed about the latest news and tips"
+                <v-checkbox v-model="termsCheck" color="primary" :rules="[v => !!v || '']" label="I'd like to stay informed about the latest news and tips"
                     required></v-checkbox>
             </div>
         </v-row>

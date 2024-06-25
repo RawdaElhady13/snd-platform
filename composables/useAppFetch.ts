@@ -1,6 +1,6 @@
 
 export const useAppFetch = <T>() => {
-    let token: string = "7663|oe5MEGVEUwB50m7CDfoxi4u23RBPec47Oalso9Ccabb51227";
+    let token: string = "8241|Kca0vnFBhVXJe6e6eJ70wxUmHs9nNg84OAEicWgabe1fef56";
 
     // if (!process.server) {
     //     const paramToken = new URLSearchParams(window.location.search).get("token") || null;

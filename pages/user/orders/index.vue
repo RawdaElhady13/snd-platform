@@ -1,5 +1,5 @@
 <script setup>
-const type = ref("جاريه");
+const type = ref("pending");
 const changeOrderType = (ordertype) => {
   type.value = ordertype;
 };
@@ -20,10 +20,10 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'جاريه' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+                type === 'pending' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
               "
-              :color="type === 'جاريه' ? 'primary' : 'transparent'"
-              @click="changeOrderType('جاريه')"
+              :color="type === 'pending' ? 'primary' : 'transparent'"
+              @click="changeOrderType('pending')"
             >
               جاريه
             </v-btn>
@@ -32,10 +32,12 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'مكتمله' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+                type === 'completed'
+                  ? 'text-md-h5 text-white pb-2'
+                  : 'text-sm-h6'
               "
-              :color="type === 'مكتمله' ? 'primary' : 'transparent'"
-              @click="changeOrderType('مكتمله')"
+              :color="type === 'completed' ? 'primary' : 'transparent'"
+              @click="changeOrderType('completed')"
             >
               مكتمله
             </v-btn>
@@ -44,10 +46,12 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'مجدوله' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+                type === 'in_progress'
+                  ? 'text-md-h5 text-white pb-2'
+                  : 'text-sm-h6'
               "
-              :color="type === 'مجدوله' ? 'primary' : 'transparent'"
-              @click="changeOrderType('مجدوله')"
+              :color="type === 'in_progress' ? 'primary' : 'transparent'"
+              @click="changeOrderType('in_progress')"
             >
               مجدوله
             </v-btn>
@@ -56,10 +60,12 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'ملغاه' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+                type === 'canceled'
+                  ? 'text-md-h5 text-white pb-2'
+                  : 'text-sm-h6'
               "
-              :color="type === 'ملغاه' ? 'primary' : 'transparent'"
-              @click="changeOrderType('ملغاه')"
+              :color="type === 'canceled' ? 'primary' : 'transparent'"
+              @click="changeOrderType('canceled')"
             >
               ملغاه
             </v-btn>
@@ -68,10 +74,10 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'محفوظه' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+                type === 'saved' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
               "
-              :color="type === 'محفوظه' ? 'primary' : 'transparent'"
-              @click="changeOrderType('محفوظه')"
+              :color="type === 'saved' ? 'primary' : 'transparent'"
+              @click="changeOrderType('saved')"
             >
               محفوظه
             </v-btn>
@@ -80,15 +86,19 @@ const changeOrderType = (ordertype) => {
       </v-row>
       <user-orders-listing-Pending-order-listing
         class="mt-16"
-        v-if="type === 'جاريه'"
+        v-if="type === 'pending'"
       />
       <user-orders-listing-completed-order-listing
         class="mt-16"
-        v-if="type === 'مكتمله'"
+        v-if="type === 'completed'"
       />
       <user-orders-listing-canceled-order-listing
         class="mt-16"
-        v-if="type === 'ملغاه'"
+        v-if="type === 'canceled'"
+      />
+      <UserOrdersListingSavedOrderListing
+        class="mt-16"
+        v-if="type === 'saved'"
       />
     </v-container>
   </v-sheet>
@@ -96,6 +106,6 @@ const changeOrderType = (ordertype) => {
 
 <style lang="scss" scoped>
 .custom-elevation {
-    box-shadow: 0 2px 5px #00000021 !important;
+  box-shadow: 0 2px 5px #00000021 !important;
 }
 </style>

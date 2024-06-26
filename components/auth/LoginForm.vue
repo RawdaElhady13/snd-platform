@@ -52,11 +52,29 @@ const onGoogleLoginSuccess = (value) => {
 
     console.log(value)
 }
+const onSignIn = () => {
+    var profile = googleUser.getBasicProfile();
+    console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
+    console.log('Name: ' + profile.getName());
+    console.log('Image URL: ' + profile.getImageUrl());
+    console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
+}
 
 const go = () => {
-    
+
+    gapi.load('auth2', function () {
+        var auth2 = gapi.auth2.init({
+            client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
+        });
+
+        auth2.signIn().then(function (googleUser) {
+            onSignIn(googleUser);
+        });
+    });
+
     // google.accounts.id.prompt(); // also display the One Tap dialog
 }
+
 
 onMounted(() => {
     setTimeout(() => {
@@ -86,8 +104,8 @@ onMounted(() => {
         <label for="password" class="font-weight-medium">Password*</label>
         <v-text-field :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'" v-model="formData.password"
             @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
-            :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]" placeholder="Your password"
-            class="mt-1"></v-text-field>
+            :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]"
+            placeholder="Your password" class="mt-1"></v-text-field>
 
 
         <NuxtLink class="text-primary">

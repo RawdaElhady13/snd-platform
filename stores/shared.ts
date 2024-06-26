@@ -6,6 +6,8 @@ import type { ResponseError } from "~/interfaces/response/response.interface";
 
 
 
+
+
 export const useSharedStore = defineStore("shared", () => {
 
     const {  notify } = useNotification()

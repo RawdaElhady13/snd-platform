@@ -15,7 +15,7 @@ const navDrawer = ref(false);
         <!--##########[ APP PAGE LOADING ]##########-->
         <!-- <SharedAppLoadingPage></SharedAppLoadingPage> -->
 
-        <!-- <Notifications position="bottom right"></Notifications> -->
+        <Notifications position="bottom right"></Notifications>
         <!--##########[ APP NAV DRAWER ]##########-->
         <SharedAppNavDrawer v-model="navDrawer"></SharedAppNavDrawer>
 

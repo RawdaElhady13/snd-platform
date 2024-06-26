@@ -193,12 +193,12 @@
 
 
 a {
-    text-decoration: none;
+    text-decoration: none !important;
     // color: $brand-color-text-default;
 
-    &:hover {
-        text-decoration: underline;
-    }
+    // &:hover {
+    //     text-decoration: underline;
+    // }
 
     &.no-decoration {
         &:hover {

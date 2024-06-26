@@ -11,29 +11,12 @@ export const useSharedStore = defineStore("shared", () => {
     const SET_ERROR = (error: any) => {
         try {
 
-            let dataError: ResponseError;
-
             if (error.data) {
-
-                const data = error.data;
-
-                if (data.message) {
-
-                    dataError = {
-                        error: {
-                            message: data.message,
-                            ok: error.response.ok,
-                            status_code: error.response.status,
-                        },
-                    };
-
-                    responseError.value = dataError;
-                } else {
-                    dataError = data;
-                    responseError.value = dataError;
-                }
+                
+                responseError.value = error.data
 
             }
+
         } catch (error) {
 
         }

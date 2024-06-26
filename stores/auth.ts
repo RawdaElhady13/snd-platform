@@ -106,6 +106,7 @@ export const useAuthStore = defineStore("auth", () => {
             })
             .catch((error) => {
                 SET_ERROR(error);
+                DISTROY_AUTH();
             })
             .finally(() => {
 
@@ -145,19 +146,19 @@ export const useAuthStore = defineStore("auth", () => {
         //     });
     };
     const logout = async () => {
-        // authError.value = undefined;
-        // await useAppFetch<string>()
-        //     .logoutEvent()
-        //     .then((response) => {
-        //         // DISTROY_TOKEN();
-        //     })
-        //     .catch((error) => {
-        //         SET_ERROR(error);
-        //     })
-        //     .finally(() => {
-        //         DISTROY_AUTH();
-        //         window.location.reload();
-        //     });
+        authError.value = undefined;
+        await useAppFetch<string>()
+            .logoutEvent()
+            .then((response) => {
+                // DISTROY_TOKEN();
+            })
+            .catch((error) => {
+                SET_ERROR(error);
+            })
+            .finally(() => {
+                DISTROY_AUTH();
+                window.location.reload();
+            });
     };
     const update = async (formData: FormData) => {
         // authError.value = undefined;

@@ -2,7 +2,7 @@
 import { icons } from '~/core/manager/AssetsManager';
 import RoutesManager from '~/core/manager/RoutesManager';
 import type { Country } from '~/interfaces/shared/shared.interface';
-import type { AuthLoginResponse } from '~/interfaces/user/auth/auth.interface';
+import type { AuthResponse } from '~/interfaces/auth/auth.interface';
 
 
 const { login } = useAuthStore();

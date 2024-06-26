@@ -5,11 +5,14 @@ export default defineNuxtConfig({
     head: {
       title: "Trio SND",
       meta: [
-        { name: "description", content: "Trio SND" }
+        { name: "description", content: "Trio SND" },
       ],
       link: [
         { rel: "icon", type: "image/png", href: "./logo.png" },
         { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css' }
+      ],
+      script: [
+        {src: 'https://accounts.google.com/gsi/client', async: true}
       ]
     }
   },

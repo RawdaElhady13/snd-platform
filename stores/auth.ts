@@ -60,6 +60,9 @@ export const useAuthStore = defineStore("auth", () => {
         window.localStorage.removeItem("user");
         window.localStorage.removeItem("isLoggedIn");
     }
+
+
+
     const enter = () => {
 
         try {
@@ -180,6 +183,7 @@ export const useAuthStore = defineStore("auth", () => {
     };
 
 
+
     return {
         userType,
         user,
@@ -191,7 +195,7 @@ export const useAuthStore = defineStore("auth", () => {
         // profile,
         login,
         // register,
-        // logout,
+        logout,
         // update,
         // resetPassword,
         // // updateProfile,

@@ -16,9 +16,11 @@ const formData = ref({
     device_token: Math.random() * 10000 + 1,
     device_version: 12,
 });
-const validationReq = {
+const validationRules = {
     required: (v: any) => !!v || 'phone number is required',
+    min: (v: any) => v.length >= 8 || 'At leaset 8 character',
 }
+
 const handleCountry = (country: Country) => {
     formData.value.country_code = country.country_code;
 }
@@ -30,7 +32,7 @@ const onSubmit = async () => {
     const { valid } = await formRef.value.validate();
 
     if (!valid) return;
-    
+
 
     const fd = new FormData();
 
@@ -43,8 +45,33 @@ const onSubmit = async () => {
 
 
     login(fd)
-    
+
 }
+
+const onGoogleLoginSuccess = (value) => {
+
+    console.log(value)
+}
+
+const go = () => {
+    
+    // google.accounts.id.prompt(); // also display the One Tap dialog
+}
+
+onMounted(() => {
+    setTimeout(() => {
+        console.log('done')
+        // google.accounts.id.initialize({
+        //   client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
+        //   callback: onGoogleLoginSuccess
+        // });
+        // google.accounts.id.renderButton(
+        //   document.getElementById("google-login-btn"),
+        //   { theme: "outline", shape: 'circle', size: "large", type: 'icon' }  // customization attributes
+        // );
+        // google.accounts.id.prompt(); // also display the One Tap dialog
+    }, 5000);
+})
 
 </script>
 
@@ -53,13 +80,13 @@ const onSubmit = async () => {
 
         <label for="phone-number" class="font-weight-medium">Phone number</label>
         <BaseFormsPhoneTextField @country-changed="handleCountry" id="phone-number" placeholder="Your phone number"
-            v-model="formData.phone_number" :rules="[validationReq.required]" />
+            v-model="formData.phone_number" :rules="[validationRules.required]" />
 
 
         <label for="password" class="font-weight-medium">Password*</label>
         <v-text-field :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'" v-model="formData.password"
             @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
-            :type="showPassword ? 'text' : 'password'" :rules="[validationReq.required]" placeholder="Your password"
+            :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]" placeholder="Your password"
             class="mt-1"></v-text-field>
 
 
@@ -67,14 +94,14 @@ const onSubmit = async () => {
             Forgot password ?
         </NuxtLink>
 
-        <v-btn color="primary" type="submit" class="text-surface mb-5  font-weight-bold" width="100%" height="50"
+        <v-btn color="primary" type="submit" class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50"
             rounded="lg">Login</v-btn>
 
 
         <p class="text-center text-primary mb-5">OR login with</p>
 
         <div class="d-flex align-start justify-center ga-5 mb-8">
-            <v-avatar size="30" :image="icons.icon_8"></v-avatar>
+            <v-avatar @click="go" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
             <v-avatar size="25" :image="icons.icon_9"></v-avatar>
         </div>
         <NuxtLink class=" d-flex justify-center text-decoration-underline">Create your account?</NuxtLink>

@@ -4,6 +4,8 @@ import RoutesManager from '~/core/manager/RoutesManager';
 import type { Country } from '~/interfaces/shared/shared.interface';
 import type { AuthLoginResponse } from '~/interfaces/user/auth/auth.interface';
 
+
+const { login } = useAuthStore();
 //  const formData = ref('');
 const showPassword = ref(false);
 const formRef = ref(null);
@@ -40,12 +42,8 @@ const onSubmit = async () => {
     }
 
 
-    useAppFetch<AuthLoginResponse>()
-    .loginEvent(fd)
-    .then(resposne => {
-        console.log(resposne);
-    })
-
+    login(fd)
+    
 }
 
 </script>

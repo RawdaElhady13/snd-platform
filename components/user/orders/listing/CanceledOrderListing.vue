@@ -7,6 +7,7 @@ import type { UserOrder } from '~/interfaces/user/orders/order.interface';
 const status = ref('canceled')
 const page = ref(1)
 const orders = ref<ResponseData<UserOrder> | null>(null);
+const sharedStore = useSharedStore();
 
 
 
@@ -15,6 +16,9 @@ const fetchOrdersListing = () => {
   useAppFetch<ResponseData<UserOrder>>().eventGetUserOrder(status.value, page.value)
   .then(response => {
     orders.value = response;
+  })
+  .catch(error => {
+    sharedStore.SET_ERROR(error);
   })
 }
 

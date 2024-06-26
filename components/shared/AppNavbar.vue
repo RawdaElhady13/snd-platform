@@ -9,6 +9,7 @@ const { user, isLoggedIn, logout } = useAuthStore();
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
 const localePath = useLocalePath();
+const router = useRouter();
 
 const serviceMenu = ref(["الخدمات الفرعيه", "الخدمات الرئيسيه"]);
 
@@ -26,6 +27,12 @@ const navDrawer = computed({
 const handleSignOut = () => {
 
   logout();
+  router.push(`${RoutesManager.home}`)
+
+}
+const navigateTo = (path) => {
+  
+    router.push(localePath(path))
 
 }
 
@@ -81,7 +88,7 @@ const navlinks = {
           </template>
 
           <v-list class="">
-            <v-list-item  @click="$router.push(localePath(RoutesManager.home))">
+            <v-list-item @click="$router.push(localePath(RoutesManager.home))">
               <template v-slot:prepend>
                 <v-avatar>
                   <v-img v-bind="props" width="40" height="40" rounded="xl" :lazy-src="heros.hero_10"
@@ -92,11 +99,11 @@ const navlinks = {
               <v-list-item-subtitle>nehalhomoda00@gmail.com</v-list-item-subtitle>
             </v-list-item>
             <v-divider class="my-2"></v-divider>
-            <v-list-item>
-              <v-btn color="primary" block height="35" prepend-icon="mdi-logout" @click="handleSignOut()">
-                
-                Sign out
-              </v-btn>
+            <v-list-item width="150" class="pointer" @click="handleSignOut()">
+              <!-- <v-btn color="primary" block height="35" prepend-icon="mdi-logout" @click="handleSignOut()"> -->
+              <v-icon>mdi mdi-logout</v-icon>
+              Sign out
+              <!-- </v-btn> -->
 
             </v-list-item>
           </v-list>
@@ -105,9 +112,11 @@ const navlinks = {
         </v-menu>
 
         <template v-else>
-          <v-btn color="primary" variant="elevated" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
+          <v-btn color="primary" variant="elevated" height="35px" rounded="lg"
+            @click="goToAgain(RoutesManager.introLogin)"> سجل واشحن الان </v-btn>
 
-          <v-btn color="primary" variant="outlined" rounded="lg" height="35px">
+          <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
+            @click="$router.push(`${RoutesManager.introLogin}`)">
             تسجيل الدخول
           </v-btn>
 

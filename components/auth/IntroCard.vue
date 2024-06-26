@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import RoutesManager from "~/core/manager/RoutesManager";
 
+
+
 const authStore = useAuthStore();
 const { userType } = storeToRefs(authStore);
 const localePath = useLocalePath();
 const changeUserTypeHandling = (type: string) => {
   userType.value = type;
+  
 };
 </script>
 

@@ -3,9 +3,14 @@ import { icons } from '~/core/manager/AssetsManager';
 import RoutesManager from '~/core/manager/RoutesManager';
 import type { Country } from '~/interfaces/shared/shared.interface';
 import type { AuthResponse } from '~/interfaces/auth/auth.interface';
+import * as jose from 'jose'
 
 
+const router = useRouter();
+const localePath = useLocalePath();
 const { login } = useAuthStore();
+const authStore = useAuthStore();
+
 //  const formData = ref('');
 const showPassword = ref(false);
 const formRef = ref(null);
@@ -44,16 +49,44 @@ const onSubmit = async () => {
     }
 
 
+
     login(fd)
+        .then(() => {
+
+            if (authStore.isLoggedIn) {
+                router.push(localePath(RoutesManager.home))
+            }
+        })
 
 }
 
-const onGoogleLoginSuccess = (value) => {
+function decodeJWT(token) {
+    const base64Url = token.split('.')[1]; // Get the payload part of the JWT
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/'); // Replace URL safe characters
+    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join('')); // Decode base64 and URI decode
 
-    console.log(value)
+    return JSON.parse(jsonPayload); // Parse JSON payload
+}
+
+const onGoogleLoginSuccess = async (response) => {
+    
+
+    const payload = jose.decodeJwt(response.credential)
+    
+    console.log(payload)
+
+
+    console.log("ID: " + payload.sub);
+    console.log('Full Name: ' + payload.name);
+    console.log('Given Name: ' + payload.given_name);
+    console.log('Family Name: ' + payload.family_name);
+    console.log("Image URL: " + payload.picture);
+    console.log("Email: " + payload.email);
 }
 const onSignIn = () => {
-    var profile = googleUser.getBasicProfile();
+    const profile = googleUser.getBasicProfile();
     console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
     console.log('Name: ' + profile.getName());
     console.log('Image URL: ' + profile.getImageUrl());
@@ -62,33 +95,34 @@ const onSignIn = () => {
 
 const go = () => {
 
-    gapi.load('auth2', function () {
-        var auth2 = gapi.auth2.init({
-            client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
-        });
+    // gapi.load('auth2', function () {
+    //     const auth2 = gapi.auth2.init({
+    //         client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
+    //     });
 
-        auth2.signIn().then(function (googleUser) {
-            onSignIn(googleUser);
-        });
-    });
+    //     auth2.signIn()
+    //     .then( googleUser => {
+    //         onSignIn(googleUser);
+    //     });
+    // });
 
-    // google.accounts.id.prompt(); // also display the One Tap dialog
+    google.accounts.id.prompt(); // also display the One Tap dialog
 }
 
 
 onMounted(() => {
-    setTimeout(() => {
-        console.log('done')
-        // google.accounts.id.initialize({
-        //   client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
-        //   callback: onGoogleLoginSuccess
-        // });
-        // google.accounts.id.renderButton(
-        //   document.getElementById("google-login-btn"),
-        //   { theme: "outline", shape: 'circle', size: "large", type: 'icon' }  // customization attributes
-        // );
-        // google.accounts.id.prompt(); // also display the One Tap dialog
-    }, 5000);
+    // setTimeout(() => {
+    console.log('done')
+    google.accounts.id.initialize({
+        client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
+        callback: onGoogleLoginSuccess
+    });
+    // google.accounts.id.renderButton(
+    //   document.getElementById("google-login-btn"),
+    //   { theme: "outline", shape: 'circle', size: "large", type: 'icon' }  // customization attributes
+    // );
+    google.accounts.id.prompt(); // also display the One Tap dialog
+    // }, 1000);
 })
 
 </script>

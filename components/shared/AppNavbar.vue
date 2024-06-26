@@ -2,12 +2,14 @@
 /*##########[ IMPORTS ]##########*/
 import RoutesManager from "~/core/manager/RoutesManager";
 import { ref } from "vue";
+import { heros } from "~/core/manager/AssetsManager";
+import { useAuthStore } from "~/stores/auth";
 /*##########[ DEFINES ]##########*/
-
+const { user, isLoggedIn, logout } = useAuthStore();
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
 const localePath = useLocalePath();
-const authStore = useAuthStore();
+
 const serviceMenu = ref(["الخدمات الفرعيه", "الخدمات الرئيسيه"]);
 
 /*##########[ COMPUTED ]##########*/
@@ -19,6 +21,13 @@ const navDrawer = computed({
     emit("update:modelValue", value);
   },
 });
+
+/*#########[METHODS]#########*/
+const handleSignOut = () => {
+
+  logout();
+
+}
 
 const navlinks = {
   1: { link: RoutesManager.home, name: "الرئيسيه" },
@@ -46,20 +55,6 @@ const navlinks = {
         {{ item.name }}
       </NuxtLink>
 
-      <!-- <v-menu open-on-hover >
-        <template v-slot:activator="{ props }">
-          <span :ripple="false" class="link-item " v-bind="props"> خدماتنا </span>
-        </template>
-
-<v-list rounded="lg" elevation="0" class="pb-7 pa-3">
-  <v-list-item class="service-wrap rounded" v-for="(item, index) in serviceLinks" :key="index"
-    :to="localePath(item.link)">
-    {{item.name}}
-  </v-list-item>
-</v-list>
-</v-menu> -->
-     
-
     </div>
 
 
@@ -74,11 +69,49 @@ const navlinks = {
 
     <template v-slot:append>
       <div class="btn-wrapper  d-none d-md-flex">
-        <v-btn color="primary" variant="elevated" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
 
-        <v-btn color="primary" variant="outlined" rounded="lg" height="35px">
-          تسجيل الدخول
-        </v-btn>
+
+
+        <!-- <v-spacer></v-spacer> -->
+
+        <v-menu v-if="isLoggedIn">
+          <template v-slot:activator="{ props }">
+            <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
+            <v-img v-bind="props" width="40" height="40" rounded="xl" :src="heros.hero_10" class="pointer"></v-img>
+          </template>
+
+          <v-list class="">
+            <v-list-item  @click="$router.push(localePath(RoutesManager.home))">
+              <template v-slot:prepend>
+                <v-avatar>
+                  <v-img v-bind="props" width="40" height="40" rounded="xl" :lazy-src="heros.hero_10"
+                    :image="user.avatar_path" class="pointer"></v-img>
+                </v-avatar>
+              </template>
+              <v-list-item-title class="font-weight-bold">Nehal Homoda</v-list-item-title>
+              <v-list-item-subtitle>nehalhomoda00@gmail.com</v-list-item-subtitle>
+            </v-list-item>
+            <v-divider class="my-2"></v-divider>
+            <v-list-item>
+              <v-btn color="primary" block height="35" prepend-icon="mdi-logout" @click="handleSignOut()">
+                
+                Sign out
+              </v-btn>
+
+            </v-list-item>
+          </v-list>
+
+
+        </v-menu>
+
+        <template v-else>
+          <v-btn color="primary" variant="elevated" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
+
+          <v-btn color="primary" variant="outlined" rounded="lg" height="35px">
+            تسجيل الدخول
+          </v-btn>
+
+        </template>
       </div>
 
       <BaseColorModeToggle class="mx-3" />

@@ -3,7 +3,7 @@ import type { ResponseData } from '~/interfaces/response/response.interface';
 import type { Country } from '~/interfaces/shared/shared.interface';
 
 
-const { country } = defineProps(['country'])
+const props = defineProps(['country', 'countryNoChange'])
 const emit = defineEmits(['country-changed'])
 
 
@@ -19,7 +19,7 @@ const fetchContries = () => {
     useAppFetch<ResponseData<Country>>().eventGetCountries()
         .then(response => {
             countries.value = response.data;
-            if (countries.value.length && !country) {
+            if (countries.value.length && !props.country) {
                 selectedCountry.value = response.data[0]
                 emit('country-changed', selectedCountry.value)
             }
@@ -30,10 +30,18 @@ const setCountry = (country: Country) => {
     emit('country-changed', selectedCountry.value)
 }
 
+watch(props, (newValue) => {
+
+    if (newValue) {
+        selectedCountry.value = props.country;
+    }
+    
+}, {deep: true})
+
 onMounted(() => {
     fetchContries();
-    if (country) {
-        selectedCountry.value = country;
+    if (props.country) {
+        selectedCountry.value = props.country;
         emit('country-changed', selectedCountry.value)
     }
 })
@@ -44,7 +52,7 @@ onMounted(() => {
         <template v-slot:prepend-inner>
             <v-menu>
                 <template v-slot:activator="{ props, isActive }">
-                    <v-btn size="small" color="transpernt" variant="plain" :ripple="false" v-bind="props">
+                    <v-btn :disabled="countryNoChange"size="small" color="transpernt" variant="plain" :ripple="false" v-bind="props">
                         {{ selectedCountry?.country_code }}
                         <template v-slot:append>
                             <v-icon v-if="isActive">mdi-chevron-up</v-icon>

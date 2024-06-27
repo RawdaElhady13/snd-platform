@@ -46,7 +46,7 @@ export const useAppFetch = <T>() => {
         meEvent: () => apiCall.get(`/enter/profile`),
         logoutEvent: () => apiCall.post(`/auth/logout`),
         loginWithSocialEvent: (formData: FormData) => apiCall.post(`/auth/login_with_social`, formData),
-        registerEvent: (formData: FormData) => apiCall.post(`/enter`, formData),
+        registerEvent: (formData: FormData) => apiCall.post(`/auth/register`, formData),
         resetPasswordEvent: (formData: FormData) => apiCall.post(`/auth/forget-password`, formData),
         updateEvent: (formData: FormData) => apiCall.post(`/enter/profile/update`, formData),
         loginEvent: (formData: FormData) => apiCall.post(`/auth/login`, formData),

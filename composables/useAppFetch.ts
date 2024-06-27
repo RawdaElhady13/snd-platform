@@ -1,13 +1,13 @@
 
 export const useAppFetch = <T>() => {
-    let token: string = "8241|Kca0vnFBhVXJe6e6eJ70wxUmHs9nNg84OAEicWgabe1fef56";
+    let token: string = "";
 
-    // if (!process.server) {
-    //     const paramToken = new URLSearchParams(window.location.search).get("token") || null;
-    //     const storedToken = window.localStorage.getItem("token") || null;
+    if (!process.server) {
+        const paramToken = new URLSearchParams(window.location.search).get("token") || null;
+        const storedToken = window.localStorage.getItem("token") || null;
 
-    //     token = paramToken || storedToken || "";
-    // }
+        token = paramToken || storedToken || "";
+    }
 
     const config = useRuntimeConfig();
     const BASE_URL = config.public.apiBaseURL;

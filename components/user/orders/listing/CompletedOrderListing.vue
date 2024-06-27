@@ -8,16 +8,30 @@ import type { UserOrder } from '~/interfaces/user/orders/order.interface';
 const status = ref('completed')
 const page = ref(1)
 const orders = ref<ResponseData<UserOrder> | null>(null);
+  const sharedStore=useSharedStore();
+
 
 
 
 const fetchOrdersListing = () => {
 
   useAppFetch<ResponseData<UserOrder>>().eventGetUserOrder(status.value, page.value)
-  .then(response => {
-    orders.value = response;
-  })
+    .then(response => {
+      orders.value = response;
+    })
+    .catch(error=>{
+      sharedStore.SET_ERROR(error);
+    })
 }
+
+
+
+
+  
+
+onMounted(() => {
+fetchOrdersListing();
+})
 
 onMounted(() => {
   fetchOrdersListing();
@@ -26,7 +40,7 @@ onMounted(() => {
 <template>
   <div>
     <v-row v-if="orders">
-      <v-col cols="12" md="3"  v-for="(order, index) in orders.data" :key="index">
+      <v-col cols="12" md="4" sm="6" v-for="(order, index) in orders.data" :key="index">
         <UserOrdersCardsCompletedOrderCard :userOrder="order" />
       </v-col>
     </v-row>

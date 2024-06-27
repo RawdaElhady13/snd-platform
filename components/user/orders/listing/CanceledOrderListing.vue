@@ -14,12 +14,12 @@ const sharedStore = useSharedStore();
 const fetchOrdersListing = () => {
 
   useAppFetch<ResponseData<UserOrder>>().eventGetUserOrder(status.value, page.value)
-  .then(response => {
-    orders.value = response;
-  })
-  .catch(error => {
-    sharedStore.SET_ERROR(error);
-  })
+    .then(response => {
+      orders.value = response;
+    })
+    .catch(error => {
+      sharedStore.SET_ERROR(error);
+    })
 }
 
 onMounted(() => {
@@ -30,10 +30,10 @@ onMounted(() => {
 
 
 <template>
-    <v-container>
+  <v-container>
 
     <v-row v-if="orders">
-      <v-col cols="12" md="3" v-for="(order, index) in orders.data" :key="index">
+      <v-col cols="12" md="4" sm="6" v-for="(order, index) in orders.data" :key="index">
         <UserOrdersCardsCanceledOrderCard :userOrder="order" />
       </v-col>
     </v-row>
@@ -42,6 +42,4 @@ onMounted(() => {
 
 
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

@@ -8,7 +8,7 @@ const { userType } = storeToRefs(authStore);
 const localePath = useLocalePath();
 const changeUserTypeHandling = (type: string) => {
   userType.value = type;
-  
+  goTo(RoutesManager.login)
 };
 </script>
 
@@ -32,7 +32,8 @@ const changeUserTypeHandling = (type: string) => {
         color="primary"
         rounded="lg"
         class="text-surface"
-        @click="changeUserTypeHandling('provider')"
+        @click="changeUserTypeHandling('provider') "
+      
         >Provider</v-btn
       >
       <v-btn

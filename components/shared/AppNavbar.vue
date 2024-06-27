@@ -27,14 +27,9 @@ const navDrawer = computed({
 const handleSignOut = () => {
 
   logout();
-  router.push(`${RoutesManager.home}`)
 
 }
-const navigateTo = (path) => {
-  
-    router.push(localePath(path))
 
-}
 
 const navlinks = {
   1: { link: RoutesManager.home, name: "الرئيسيه" },
@@ -113,7 +108,7 @@ const navlinks = {
 
         <template v-else>
           <v-btn color="primary" variant="elevated" height="35px" rounded="lg"
-            @click="goToAgain(RoutesManager.introLogin)"> سجل واشحن الان </v-btn>
+            @click="goTo(RoutesManager.introLogin)"> سجل واشحن الان </v-btn>
 
           <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
             @click="$router.push(`${RoutesManager.introLogin}`)">

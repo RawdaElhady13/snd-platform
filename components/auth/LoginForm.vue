@@ -60,65 +60,88 @@ const onSubmit = async () => {
 
 }
 
-function decodeJWT(token) {
-    const base64Url = token.split('.')[1]; // Get the payload part of the JWT
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/'); // Replace URL safe characters
-    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
-        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-    }).join('')); // Decode base64 and URI decode
 
-    return JSON.parse(jsonPayload); // Parse JSON payload
-}
 
+//@ts-ignore
 const onGoogleLoginSuccess = async (response) => {
 
 
-    const payload = jose.decodeJwt(response.credential)
+    interface GoogleResponse {
+        iss: string
+        azp: string
+        aud: string
+        sub: string
+        email: string
+        email_verified: boolean
+        nbf: number
+        name: string
+        picture: string
+        given_name: string
+        family_name: string
+        iat: number
+        exp: number
+        jti: string
+    }
 
-    console.log(payload)
 
 
-    console.log("ID: " + payload.sub);
-    console.log('Full Name: ' + payload.name);
-    console.log('Given Name: ' + payload.given_name);
-    console.log('Family Name: ' + payload.family_name);
-    console.log("Image URL: " + payload.picture);
-    console.log("Email: " + payload.email);
+    const payload: GoogleResponse = jose.decodeJwt(response.credential)
+
+    // console.log(JSON.stringify(payload))
+
+
+    // console.log("ID: " + payload.sub);
+    // console.log('Full Name: ' + payload.name);
+    // console.log('Given Name: ' + payload.given_name);
+    // console.log('Family Name: ' + payload.family_name);
+    // console.log("Image URL: " + payload.picture);
+    // console.log("Email: " + payload.email);
+
+    const fd = new FormData();
+
+    fd.append('name', payload.name.toString())
+    fd.append('email', payload.email.toString())
+    fd.append('avatar_path', payload.picture.toString())
+    fd.append('social_id', payload.nbf.toString())
+    fd.append('social_type', 'google')
+
+
 }
-const onSignIn = (googleUser) => {
+// const onSignIn = (googleUser) => {
 
-    const profile = googleUser.getBasicProfile();
-    console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
-    console.log('Name: ' + profile.getName());
-    console.log('Image URL: ' + profile.getImageUrl());
-    console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
-}
+//     const profile = googleUser.getBasicProfile();
+//     console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
+//     console.log('Name: ' + profile.getName());
+//     console.log('Image URL: ' + profile.getImageUrl());
+//     console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
+// }
 
 const go = () => {
 
-    gapi.load('auth2', function () {
+    // gapi.load('auth2', function () {
+    //     const auth2 = gapi.auth2.init({
+    //         client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
+    //     });
 
-        const auth2 = gapi.auth2.init({
-            client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
-        });
+    //     auth2.signIn()
+    //     .then( googleUser => {
+    //         onSignIn(googleUser);
+    //     });
+    // });
 
-        auth2.signIn()
-        .then( googleUser => {
-            console.log(googleUser);
-            onSignIn(googleUser);
-        });
-    });
-
-    // google.accounts.id.prompt(); // also display the One Tap dialog
+    //@ts-ignore
+    google.accounts.id.prompt(); // also display the One Tap dialog
 }
 
 
 onMounted(() => {
-    // console.log('done')
-    // google.accounts.id.initialize({
-    //     client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
-    //     callback: onGoogleLoginSuccess
-    // });
+
+
+    //@ts-ignore
+    google.accounts.id.initialize({
+        client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
+        callback: onGoogleLoginSuccess
+    });
     // google.accounts.id.renderButton(
     //   document.getElementById("google-login-btn"),
     //   { theme: "outline", shape: 'circle', size: "large", type: 'icon' }  // customization attributes

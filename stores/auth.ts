@@ -14,6 +14,7 @@ export const useAuthStore = defineStore("auth", () => {
     const isLoggedIn = ref<boolean>(false);
     const token = ref<string>("");
     const authError = ref<ResponseError>()
+    
 
     // /*##########[ COMPUTED ]##########*/
 

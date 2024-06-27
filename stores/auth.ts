@@ -147,6 +147,7 @@ export const useAuthStore = defineStore("auth", () => {
                 SET_ERROR(error);
             })
             .finally(() => {
+                
 
             });
     };
@@ -209,6 +210,7 @@ export const useAuthStore = defineStore("auth", () => {
         isLoggedIn,
         token,
         authError,
+        resetPasswordSuccessMessage,
         // DISTROY_AUTH,
         enter,
         profile,

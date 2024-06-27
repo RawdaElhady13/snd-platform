@@ -46,12 +46,12 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'in_progress'
+                type === 'in_progress_live'
                   ? 'text-md-h5 text-white pb-2'
                   : 'text-sm-h6'
               "
-              :color="type === 'in_progress' ? 'primary' : 'transparent'"
-              @click="changeOrderType('in_progress')"
+              :color="type === 'in_progress_live' ? 'primary' : 'transparent'"
+              @click="changeOrderType('in_progress_live')"
             >
               مجدوله
             </v-btn>
@@ -84,7 +84,7 @@ const changeOrderType = (ordertype) => {
           </v-card>
         </v-col>
       </v-row>
-      <user-orders-listing-Pending-order-listing
+      <user-orders-listing-pending-order-listing
         class="mt-16"
         v-if="type === 'pending'"
       />
@@ -99,6 +99,10 @@ const changeOrderType = (ordertype) => {
       <UserOrdersListingSavedOrderListing
         class="mt-16"
         v-if="type === 'saved'"
+      />
+      <UserOrdersListingInProgressOrderListing
+        class="mt-16"
+        v-if="type === 'in_progress_live'"
       />
     </v-container>
   </v-sheet>

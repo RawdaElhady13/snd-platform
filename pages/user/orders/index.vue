@@ -3,6 +3,10 @@ const type = ref("pending");
 const changeOrderType = (ordertype) => {
   type.value = ordertype;
 };
+
+definePageMeta({
+  middleware: 'auth'
+})
 </script>
 
 <template>

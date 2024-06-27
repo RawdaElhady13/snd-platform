@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RoutesManager from '~/core/manager/RoutesManager';
 import type { ResponseData } from '~/interfaces/response/response.interface';
 import type { Country } from '~/interfaces/shared/shared.interface';
 
@@ -74,9 +75,9 @@ const onSubmit = async () => {
     register(fd)
     .then(() => {
 
-        // if (authStore.isLoggedIn) {
-        //     router.push(localePath(RoutesManager.home))
-        // }
+        if (authStore.isLoggedIn) {
+            goTo(RoutesManager.home)
+        }
         loading.value = false;
     })
 
@@ -182,7 +183,7 @@ onMounted(() => {
             </v-col>
             <!-- SUBMIT BTN -->
             <v-col cols="12" md="7" class="mx-auto mt-5">
-                <v-btn color="primary" type="submit" height="50" rounded="lg" class="text-white" block>
+                <v-btn :disabled="loading" :loading="loading" color="primary" type="submit" height="50" rounded="lg" class="text-white" block>
                     Agree and continue
                 </v-btn>
             </v-col>

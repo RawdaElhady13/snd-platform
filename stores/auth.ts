@@ -14,7 +14,7 @@ export const useAuthStore = defineStore("auth", () => {
     const isLoggedIn = ref<boolean>(false);
     const token = ref<string>("");
     const authError = ref<ResponseError>()
-    
+
 
     // /*##########[ COMPUTED ]##########*/
 
@@ -83,26 +83,43 @@ export const useAuthStore = defineStore("auth", () => {
         }
     };
     const profile = async () => {
-        // authError.value = undefined;
-        // await useAppFetch<string>()
-        //     .enterEvent()
-        //     .then((response) => {
+        authError.value = undefined;
+        await useAppFetch<AuthResponse>()
+            .meEvent()
+            .then((response) => {
+                
+                SET_AUTH(response);
+                SET_TOKEN(response.meta.token);
+            })
+            .catch((error) => {
+                SET_ERROR(error);
+                DISTROY_AUTH();
+            })
+            .finally(() => {
 
-        //         const data: AuthResponse = response;
-
-        //         SET_AUTH(data);
-        //     })
-        //     .catch((error) => {
-        //         SET_ERROR(error);
-        //     })
-        //     .finally(() => {
-
-        //     });
+            });
     };
     const login = async (formData: FormData) => {
         authError.value = undefined;
         await useAppFetch<AuthResponse>()
             .loginEvent(formData)
+            .then((response) => {
+
+                SET_AUTH(response);
+                SET_TOKEN(response.meta.token);
+            })
+            .catch((error) => {
+                SET_ERROR(error);
+                DISTROY_AUTH();
+            })
+            .finally(() => {
+
+            });
+    };
+    const loginWithSocial = async (formData: FormData) => {
+        authError.value = undefined;
+        await useAppFetch<AuthResponse>()
+            .loginWithSocialEvent(formData)
             .then((response) => {
 
                 SET_AUTH(response);
@@ -193,8 +210,9 @@ export const useAuthStore = defineStore("auth", () => {
         authError,
         // DISTROY_AUTH,
         enter,
-        // profile,
+        profile,
         login,
+        loginWithSocial,
         // register,
         logout,
         // update,

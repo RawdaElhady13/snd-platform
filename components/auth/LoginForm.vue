@@ -8,7 +8,7 @@ import * as jose from 'jose'
 
 const router = useRouter();
 const localePath = useLocalePath();
-const { login } = useAuthStore();
+const { login, loginWithSocial } = useAuthStore();
 const authStore = useAuthStore();
 
 //  const formData = ref('');
@@ -21,6 +21,7 @@ const formData = ref({
     device_token: Math.random() * 10000 + 1,
     device_version: 12,
 });
+const loading = ref(false);
 const validationRules = {
     required: (v: any) => !!v || 'phone number is required',
     min: (v: any) => v.length >= 8 || 'At leaset 8 character',
@@ -50,12 +51,17 @@ const onSubmit = async () => {
 
 
 
+    loading.value = true;
     login(fd)
         .then(() => {
 
             if (authStore.isLoggedIn) {
                 router.push(localePath(RoutesManager.home))
             }
+        })
+        .finally(() => {
+
+            loading.value = false;
         })
 
 }
@@ -87,15 +93,6 @@ const onGoogleLoginSuccess = async (response) => {
 
     const payload: GoogleResponse = jose.decodeJwt(response.credential)
 
-    // console.log(JSON.stringify(payload))
-
-
-    // console.log("ID: " + payload.sub);
-    // console.log('Full Name: ' + payload.name);
-    // console.log('Given Name: ' + payload.given_name);
-    // console.log('Family Name: ' + payload.family_name);
-    // console.log("Image URL: " + payload.picture);
-    // console.log("Email: " + payload.email);
 
     const fd = new FormData();
 
@@ -103,8 +100,22 @@ const onGoogleLoginSuccess = async (response) => {
     fd.append('email', payload.email.toString())
     fd.append('avatar_path', payload.picture.toString())
     fd.append('social_id', payload.nbf.toString())
+    fd.append('device_token', formData.value.device_token.toString())
     fd.append('social_type', 'google')
 
+
+    loading.value = true;
+    loginWithSocial(fd)
+    .then(() => {
+
+        if (authStore.isLoggedIn) {
+            router.push(localePath(RoutesManager.home))
+        }
+    })
+    .finally(() => {
+
+        loading.value = false;
+    })
 
 }
 // const onSignIn = (googleUser) => {
@@ -170,14 +181,14 @@ onMounted(() => {
             Forgot password ?
         </NuxtLink>
 
-        <v-btn color="primary" type="submit" class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50"
+        <v-btn :disabled="loading" :loading="loading" color="primary" type="submit" class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50"
             rounded="lg">Login</v-btn>
 
 
         <p class="text-center text-primary mb-5">OR login with</p>
 
         <div class="d-flex align-start justify-center ga-5 mb-8">
-            <v-avatar @click="go" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
+            <v-avatar class="pointer" @click="go" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
             <v-avatar size="25" :image="icons.icon_9"></v-avatar>
         </div>
         <NuxtLink class=" d-flex justify-center text-decoration-underline">Create your account?</NuxtLink>

@@ -6,15 +6,15 @@ export default defineNuxtConfig({
       title: "Trio SND",
       meta: [
         { name: "description", content: "Trio SND" },
-        // { name: "google-signin-client_id", content: `74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com` },
+        { name: "google-signin-client_id", content: `74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com` },
       ],
       link: [
         { rel: "icon", type: "image/png", href: "./logo.png" },
         { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css' }
       ],
       script: [
-        // {src: 'https://apis.google.com/js/platform.js', defer: true, async: true},
-        {src: 'https://accounts.google.com/gsi/client', async: true}
+        {src: 'https://apis.google.com/js/platform.js', defer: true, async: true},
+        // {src: 'https://accounts.google.com/gsi/client', async: true}
       ]
     }
   },

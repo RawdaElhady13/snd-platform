@@ -63,7 +63,7 @@ const onSubmit = async () => {
 function decodeJWT(token) {
     const base64Url = token.split('.')[1]; // Get the payload part of the JWT
     const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/'); // Replace URL safe characters
-    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+    const jsonPayload = decodeURIComponent(atob(base64).split('').map(function (c) {
         return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
     }).join('')); // Decode base64 and URI decode
 
@@ -71,10 +71,10 @@ function decodeJWT(token) {
 }
 
 const onGoogleLoginSuccess = async (response) => {
-    
+
 
     const payload = jose.decodeJwt(response.credential)
-    
+
     console.log(payload)
 
 
@@ -85,7 +85,8 @@ const onGoogleLoginSuccess = async (response) => {
     console.log("Image URL: " + payload.picture);
     console.log("Email: " + payload.email);
 }
-const onSignIn = () => {
+const onSignIn = (googleUser) => {
+
     const profile = googleUser.getBasicProfile();
     console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
     console.log('Name: ' + profile.getName());
@@ -95,34 +96,34 @@ const onSignIn = () => {
 
 const go = () => {
 
-    // gapi.load('auth2', function () {
-    //     const auth2 = gapi.auth2.init({
-    //         client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
-    //     });
+    gapi.load('auth2', function () {
 
-    //     auth2.signIn()
-    //     .then( googleUser => {
-    //         onSignIn(googleUser);
-    //     });
-    // });
+        const auth2 = gapi.auth2.init({
+            client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
+        });
 
-    google.accounts.id.prompt(); // also display the One Tap dialog
+        auth2.signIn()
+        .then( googleUser => {
+            console.log(googleUser);
+            onSignIn(googleUser);
+        });
+    });
+
+    // google.accounts.id.prompt(); // also display the One Tap dialog
 }
 
 
 onMounted(() => {
-    // setTimeout(() => {
-    console.log('done')
-    google.accounts.id.initialize({
-        client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
-        callback: onGoogleLoginSuccess
-    });
+    // console.log('done')
+    // google.accounts.id.initialize({
+    //     client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
+    //     callback: onGoogleLoginSuccess
+    // });
     // google.accounts.id.renderButton(
     //   document.getElementById("google-login-btn"),
     //   { theme: "outline", shape: 'circle', size: "large", type: 'icon' }  // customization attributes
     // );
-    google.accounts.id.prompt(); // also display the One Tap dialog
-    // }, 1000);
+    // google.accounts.id.prompt(); // also display the One Tap dialog
 })
 
 </script>

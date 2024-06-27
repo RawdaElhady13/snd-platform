@@ -13,7 +13,7 @@ const changeUserTypeHandling = (type: string) => {
 </script>
 
 <template>
-  <v-card theme="light" class="py-12 px-10" rounded="xl">
+  <v-card theme="light" class="py-12 px-10" rounded="xl" >
     <div class="d-flex flex-column ga-5">
       <NuxtLink
         @click="$router.back()"
@@ -23,7 +23,7 @@ const changeUserTypeHandling = (type: string) => {
       <v-icon color="primary" :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" class="mr-2"></v-icon>
         Back to home
       </NuxtLink>
-      <h2 class="text-primary text-h4 font-weight-black">Login to Trio</h2>
+      <h2 class="text-primary text-h4 font-weight-black" ></h2>
     </div>
     <div class="d-flex justify-space-between mt-16 mb-5">
       <v-btn

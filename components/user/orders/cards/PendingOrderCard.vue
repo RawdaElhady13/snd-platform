@@ -21,11 +21,11 @@ defineProps<{
       </v-card-subtitle>
     </v-card-text>
 
-    <v-card-item class="pb-8">
+    <v-card-item class="pb-8 ">
       <template v-slot:prepend>
-        <v-icon icon="mdi-clock-outline" color="primary"></v-icon>
+        <v-icon  size="20" icon="mdi-clock-outline" color="primary"></v-icon>
       </template>
-      <span class="text-h6">{{userOrder.created_at}}</span>
+      <span class="text-body font-weight-medium"> {{ userOrder.created_at }} </span>
     </v-card-item>
   </v-card>
 </template>

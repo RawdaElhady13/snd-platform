@@ -94,7 +94,7 @@ const navlinks = {
               <v-list-item-subtitle>nehalhomoda00@gmail.com</v-list-item-subtitle>
             </v-list-item>
             <v-divider class="my-2"></v-divider>
-            <v-list-item width="150" class="pointer" @click="handleSignOut()">
+            <v-list-item class="pointer" @click="handleSignOut()">
               <!-- <v-btn color="primary" block height="35" prepend-icon="mdi-logout" @click="handleSignOut()"> -->
               <v-icon>mdi mdi-logout</v-icon>
               Sign out

@@ -13,7 +13,8 @@ export const useAuthStore = defineStore("auth", () => {
     const user = ref<User | null>(null);
     const isLoggedIn = ref<boolean>(false);
     const token = ref<string>("");
-    const authError = ref<ResponseError>()
+    const authError = ref<ResponseError>();
+    const resetPasswordSuccessMessage = ref('')
 
 
     // /*##########[ COMPUTED ]##########*/
@@ -22,11 +23,12 @@ export const useAuthStore = defineStore("auth", () => {
     // /*##########[ MUTATIONS ]##########*/
     const SET_ERROR = (error: any) => {
 
+
         try {
 
             if (error.data) {
 
-                const data = error.data;
+                const data = error.data as ResponseError;
 
                 authError.value = data
 
@@ -87,7 +89,7 @@ export const useAuthStore = defineStore("auth", () => {
         await useAppFetch<AuthResponse>()
             .meEvent()
             .then((response) => {
-                
+
                 SET_AUTH(response);
                 SET_TOKEN(response.meta.token);
             })
@@ -109,8 +111,8 @@ export const useAuthStore = defineStore("auth", () => {
                 SET_TOKEN(response.meta.token);
             })
             .catch((error) => {
-                SET_ERROR(error);
                 DISTROY_AUTH();
+                SET_ERROR(error);
             })
             .finally(() => {
 
@@ -134,37 +136,36 @@ export const useAuthStore = defineStore("auth", () => {
             });
     };
     const resetPassword = async (formData: FormData) => {
-        // authError.value = undefined;
-        // await useAppFetch<string>()
-        //     .resetPasswordEvent(formData)
-        //     .then((response) => {
-        //         DISTROY_AUTH();
-        //     })
-        //     .catch((error) => {
-        //         SET_ERROR(error);
-        //     })
-        //     .finally(() => {
+        authError.value = undefined;
+        await useAppFetch<AuthResponse>()
+            .resetPasswordEvent(formData)
+            .then((response) => {
 
-        //     });
+                resetPasswordSuccessMessage.value = response.meta.message;
+            })
+            .catch((error) => {
+                SET_ERROR(error);
+            })
+            .finally(() => {
+
+            });
     };
     const register = async (formData: FormData) => {
-        // authError.value = undefined;
-        // await useAppFetch<string>()
-        //     .registerEvent(formData)
-        //     .then((response) => {
+        authError.value = undefined;
+        await useAppFetch<AuthResponse>()
+            .registerEvent(formData)
+            .then((response) => {
 
-        //         const data: AuthResponse = ENC._encDec(response);
+                SET_AUTH(response);
+                SET_TOKEN(response.meta.token);
+            })
+            .catch((error) => {
+                DISTROY_AUTH();
+                SET_ERROR(error);
+            })
+            .finally(() => {
 
-        //         // SET_AUTH(response);
-        //         isLoggedIn.value = data.ok;
-
-        //     })
-        //     .catch((error) => {
-        //         SET_ERROR(error);
-        //     })
-        //     .finally(() => {
-
-        //     });
+            });
     };
     const logout = async () => {
         authError.value = undefined;
@@ -213,10 +214,10 @@ export const useAuthStore = defineStore("auth", () => {
         profile,
         login,
         loginWithSocial,
-        // register,
+        register,
         logout,
         // update,
-        // resetPassword,
+        resetPassword,
         // // updateProfile,
     };
 });

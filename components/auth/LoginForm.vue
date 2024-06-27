@@ -165,6 +165,8 @@ onMounted(() => {
 <template>
     <v-form ref="formRef" @submit.prevent="onSubmit">
 
+        <p v-if="authStore.authError && !authStore.authError.success" class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>
+
         <label for="phone-number" class="font-weight-medium">Phone number</label>
         <BaseFormsPhoneTextField @country-changed="handleCountry" id="phone-number" placeholder="Your phone number"
             v-model="formData.phone_number" :rules="[validationRules.required]" />
@@ -177,7 +179,7 @@ onMounted(() => {
             placeholder="Your password" class="mt-1"></v-text-field>
 
 
-        <NuxtLink class="text-primary">
+        <NuxtLink :to="localePath(RoutesManager.resetPassword)" class="text-primary">
             Forgot password ?
         </NuxtLink>
 
@@ -191,7 +193,7 @@ onMounted(() => {
             <v-avatar class="pointer" @click="go" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
             <v-avatar size="25" :image="icons.icon_9"></v-avatar>
         </div>
-        <NuxtLink class=" d-flex justify-center text-decoration-underline">Create your account?</NuxtLink>
+        <NuxtLink :to="localePath(RoutesManager.register)" class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">Create your account?</NuxtLink>
     </v-form>
 </template>
 

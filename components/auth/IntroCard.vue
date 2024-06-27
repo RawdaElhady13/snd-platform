@@ -16,8 +16,8 @@ const changeUserTypeHandling = (type: string) => {
   <v-card theme="light" class="py-12 px-10" rounded="xl">
     <div class="d-flex flex-column ga-5">
       <NuxtLink
-        :to="localePath(RoutesManager.home)"
-        class="text-primary px-0 text-decoration-none"
+        @click="$router.back()"
+        class="text-primary pointer px-0 text-decoration-none"
         :ripple="false"
       >
       <v-icon color="primary" :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" class="mr-2"></v-icon>

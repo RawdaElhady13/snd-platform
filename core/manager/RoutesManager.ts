@@ -8,10 +8,11 @@ const contact = '/user/orders';
 
 const categories = '/categories'
 const category = '/categories/'
-const introLogin='/auth/intro'
-const login='/auth/login'
-const logout='/auth/logout'
-const resetPassword='/auth/resetpassword'
+const introLogin = '/auth/intro'
+const login = '/auth/login'
+const logout = '/auth/logout'
+const resetPassword = '/auth/forget-password'
+const register = '/auth/register'
 
 // const mainCategories = '/categories/main'
 // const subCategories = '/categories/sub'
@@ -28,7 +29,8 @@ export default {
     introLogin,
     login,
     logout,
-    resetPassword
+    resetPassword,
+    register
     // mainCategories,
     // subCategories,
 }

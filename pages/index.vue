@@ -11,6 +11,8 @@
 
       <BaseFormsPhoneTextField  />
     </v-container>
+   <StaticRequestCard/>
+   <StaticApprovedProvider/>
     <StaticWhyTrio />
     <StaticClientStatistics />
     <StaticAboutUs />
@@ -19,6 +21,8 @@
     <StaticServices />
     <StaticShippingFeature />
     <StaticOurServicesGallary />
+    
+    
 <!-- <UserOrdersCardsCanceledOrderCard/>    -->
   </v-sheet>
 </template>

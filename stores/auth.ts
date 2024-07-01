@@ -32,6 +32,8 @@ export const useAuthStore = defineStore("auth", () => {
 
                 authError.value = data
 
+                console.log(authError.value)
+
             }
 
         } catch (error) {
@@ -74,7 +76,6 @@ export const useAuthStore = defineStore("auth", () => {
             const storedToken = window.localStorage.getItem("token");
             const storedUser = window.localStorage.getItem("user");
             const storedIsLoggedIn = window.localStorage.getItem("isLoggedIn");
-
             if (!!storedToken && !!storedUser && !!storedIsLoggedIn) {
                 token.value = storedToken;
                 user.value = JSON.parse(storedUser);
@@ -89,13 +90,11 @@ export const useAuthStore = defineStore("auth", () => {
         await useAppFetch<AuthResponse>()
             .meEvent()
             .then((response) => {
-
                 SET_AUTH(response);
-                SET_TOKEN(response.meta.token);
             })
             .catch((error) => {
-                SET_ERROR(error);
                 DISTROY_AUTH();
+                SET_ERROR(error);
             })
             .finally(() => {
 
@@ -211,7 +210,8 @@ export const useAuthStore = defineStore("auth", () => {
         token,
         authError,
         resetPasswordSuccessMessage,
-        // DISTROY_AUTH,
+        DISTROY_AUTH,
+        SET_AUTH,
         enter,
         profile,
         login,

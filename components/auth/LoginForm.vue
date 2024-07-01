@@ -118,30 +118,30 @@ const onGoogleLoginSuccess = async (response) => {
     })
 
 }
-// const onSignIn = (googleUser) => {
+const onSignIn = (googleUser) => {
 
-//     const profile = googleUser.getBasicProfile();
-//     console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
-//     console.log('Name: ' + profile.getName());
-//     console.log('Image URL: ' + profile.getImageUrl());
-//     console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
-// }
+    const profile = googleUser.getBasicProfile();
+    console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
+    console.log('Name: ' + profile.getName());
+    console.log('Image URL: ' + profile.getImageUrl());
+    console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
+}
 
 const go = () => {
 
-    // gapi.load('auth2', function () {
-    //     const auth2 = gapi.auth2.init({
-    //         client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
-    //     });
+    gapi.load('auth2', function () {
+        const auth2 = gapi.auth2.init({
+            client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
+        });
 
-    //     auth2.signIn()
-    //     .then( googleUser => {
-    //         onSignIn(googleUser);
-    //     });
-    // });
+        auth2.signIn()
+        .then( googleUser => {
+            onSignIn(googleUser);
+        });
+    });
 
     //@ts-ignore
-    google.accounts.id.prompt(); // also display the One Tap dialog
+    // google.accounts.id.prompt(); // also display the One Tap dialog
 }
 
 
@@ -153,11 +153,7 @@ onMounted(() => {
         client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
         callback: onGoogleLoginSuccess
     });
-    // google.accounts.id.renderButton(
-    //   document.getElementById("google-login-btn"),
-    //   { theme: "outline", shape: 'circle', size: "large", type: 'icon' }  // customization attributes
-    // );
-    // google.accounts.id.prompt(); // also display the One Tap dialog
+    google.accounts.id.prompt(); // also display the One Tap dialog
 })
 
 </script>

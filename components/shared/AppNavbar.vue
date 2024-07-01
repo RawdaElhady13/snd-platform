@@ -1,15 +1,21 @@
 <script setup>
+ 
 /*##########[ IMPORTS ]##########*/
 import RoutesManager from "~/core/manager/RoutesManager";
 import { ref } from "vue";
 import { heros } from "~/core/manager/AssetsManager";
 import { useAuthStore } from "~/stores/auth";
+
 /*##########[ DEFINES ]##########*/
 const { user, isLoggedIn, logout } = useAuthStore();
+const authStore=useAuthStore();
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
 const localePath = useLocalePath();
 const router = useRouter();
+
+
+
 
 const serviceMenu = ref(["الخدمات الفرعيه", "الخدمات الرئيسيه"]);
 
@@ -29,6 +35,13 @@ const handleSignOut = () => {
   logout();
 
 }
+
+
+
+
+  
+
+
 
 
 const navlinks = {
@@ -79,19 +92,19 @@ const navlinks = {
         <v-menu v-if="isLoggedIn">
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
-            <v-img v-bind="props" width="40" height="40" rounded="xl" :src="heros.hero_10" class="pointer"></v-img>
+            <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img>
           </template>
 
           <v-list class="">
             <v-list-item @click="$router.push(localePath(RoutesManager.home))">
               <template v-slot:prepend>
                 <v-avatar>
-                  <v-img v-bind="props" width="40" height="40" rounded="xl" :lazy-src="heros.hero_10"
-                    :image="user.avatar_path" class="pointer"></v-img>
+                  <v-img v-bind="props" width="40" height="40" rounded="xl" :lazy-src="authStore.user.avatar_path"
+                    :image="authStore.user.avatar_path" class="pointer"></v-img>
                 </v-avatar>
               </template>
-              <v-list-item-title class="font-weight-bold">Nehal Homoda</v-list-item-title>
-              <v-list-item-subtitle>nehalhomoda00@gmail.com</v-list-item-subtitle>
+              <v-list-item-title class="font-weight-bold">{{ authStore.user.name }}</v-list-item-title>
+              <v-list-item-subtitle>{{ authStore.user.email }}</v-list-item-subtitle>
             </v-list-item>
             <v-divider class="my-2"></v-divider>
             <v-list-item class="pointer" @click="handleSignOut()">

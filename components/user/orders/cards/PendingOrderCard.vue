@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { heros } from "~/core/manager/AssetsManager";
+import cardimg from "~/assets/img/cardimg.png";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 defineProps<{
   userOrder: UserOrder;
@@ -7,17 +7,27 @@ defineProps<{
 </script>
 
 <template>
-  <v-card
+<v-card
     class="mx-auto d-flex flex-column align-center mb-16"
     max-width="280"
     variant="elevated"
     rounded="lg"
   >
     <v-img :src="userOrder.service.icon_path" width="100%" height="115px"></v-img>
+    <v-chip
+      color="success"
+      variant="tonal"
+      size="x-large"
+      class="font-weight-bold mt-7"
+      density="compact"
+    >
+      Pending
+    </v-chip>
+
     <v-card-text class="text-center text-md-h5 text-h6">
       <span>رقم الطلب</span>
       <v-card-subtitle class="text-primary text-h6 font-weight-bold mt-2">
-        {{ userOrder.uid }}
+        {{userOrder.uid}}
       </v-card-subtitle>
     </v-card-text>
 

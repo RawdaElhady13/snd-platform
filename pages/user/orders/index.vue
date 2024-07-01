@@ -1,8 +1,12 @@
 <script setup>
-const type = ref("pending");
+const type = ref("in_progress_live");
 const changeOrderType = (ordertype) => {
   type.value = ordertype;
 };
+
+definePageMeta({
+  middleware: 'auth'
+})
 </script>
 
 <template>
@@ -20,10 +24,10 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'pending' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+                type === 'in_progress_live' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
               "
-              :color="type === 'pending' ? 'primary' : 'transparent'"
-              @click="changeOrderType('pending')"
+              :color="type === 'in_progress_live' ? 'primary' : 'transparent'"
+              @click="changeOrderType('in_progress_live')"
             >
               جاريه
             </v-btn>
@@ -32,12 +36,12 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'completed'
+                type === 'complete'
                   ? 'text-md-h5 text-white pb-2'
                   : 'text-sm-h6'
               "
-              :color="type === 'completed' ? 'primary' : 'transparent'"
-              @click="changeOrderType('completed')"
+              :color="type === 'complete' ? 'primary' : 'transparent'"
+              @click="changeOrderType('complete')"
             >
               مكتمله
             </v-btn>
@@ -46,12 +50,12 @@ const changeOrderType = (ordertype) => {
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'in_progress_live'
+                type === 'in_progress'
                   ? 'text-md-h5 text-white pb-2'
                   : 'text-sm-h6'
               "
-              :color="type === 'in_progress_live' ? 'primary' : 'transparent'"
-              @click="changeOrderType('in_progress_live')"
+              :color="type === 'in_progress' ? 'primary' : 'transparent'"
+              @click="changeOrderType('in_progress')"
             >
               مجدوله
             </v-btn>
@@ -81,16 +85,28 @@ const changeOrderType = (ordertype) => {
             >
               محفوظه
             </v-btn>
+            <v-btn
+              :width="$vuetify.display.mobile ? '' : '100px'"
+              :size="$vuetify.display.mobile ? 'small' : 'x-large'"
+              rounded="pill"
+              :class="
+                type === 'pending' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+              "
+              :color="type === 'pending' ? 'primary' : 'transparent'"
+              @click="changeOrderType('pending')"
+            >
+             عطاءات 
+            </v-btn>
           </v-card>
         </v-col>
       </v-row>
-      <user-orders-listing-pending-order-listing
+      <user-orders-listing-in-progress-live-order-listing
         class="mt-16"
-        v-if="type === 'pending'"
+        v-if="type === 'in_progress_live'"
       />
-      <user-orders-listing-completed-order-listing
+      <user-orders-listing-complete-order-listing
         class="mt-16"
-        v-if="type === 'completed'"
+        v-if="type === 'complete'"
       />
       <user-orders-listing-canceled-order-listing
         class="mt-16"
@@ -102,7 +118,11 @@ const changeOrderType = (ordertype) => {
       />
       <UserOrdersListingInProgressOrderListing
         class="mt-16"
-        v-if="type === 'in_progress_live'"
+        v-if="type === 'in_progress'"
+      />
+      <UserOrdersListingPendingOrderListing
+        class="mt-16"
+        v-if="type === 'pending'"
       />
     </v-container>
   </v-sheet>

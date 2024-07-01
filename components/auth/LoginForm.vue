@@ -106,42 +106,42 @@ const onGoogleLoginSuccess = async (response) => {
 
     loading.value = true;
     loginWithSocial(fd)
-        .then(() => {
+    .then(() => {
 
-            if (authStore.isLoggedIn) {
-                router.push(localePath(RoutesManager.home))
-            }
-        })
-        .finally(() => {
+        if (authStore.isLoggedIn) {
+            router.push(localePath(RoutesManager.home))
+        }
+    })
+    .finally(() => {
 
-            loading.value = false;
-        })
+        loading.value = false;
+    })
 
 }
-// const onSignIn = (googleUser) => {
+const onSignIn = (googleUser) => {
 
-//     const profile = googleUser.getBasicProfile();
-//     console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
-//     console.log('Name: ' + profile.getName());
-//     console.log('Image URL: ' + profile.getImageUrl());
-//     console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
-// }
+    const profile = googleUser.getBasicProfile();
+    console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
+    console.log('Name: ' + profile.getName());
+    console.log('Image URL: ' + profile.getImageUrl());
+    console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
+}
 
 const go = () => {
 
-    // gapi.load('auth2', function () {
-    //     const auth2 = gapi.auth2.init({
-    //         client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
-    //     });
+    gapi.load('auth2', function () {
+        const auth2 = gapi.auth2.init({
+            client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
+        });
 
-    //     auth2.signIn()
-    //     .then( googleUser => {
-    //         onSignIn(googleUser);
-    //     });
-    // });
+        auth2.signIn()
+        .then( googleUser => {
+            onSignIn(googleUser);
+        });
+    });
 
     //@ts-ignore
-    google.accounts.id.prompt(); // also display the One Tap dialog
+    // google.accounts.id.prompt(); // also display the One Tap dialog
 }
 
 
@@ -153,21 +153,7 @@ onMounted(() => {
         client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
         callback: onGoogleLoginSuccess
     });
-    
-    //@ts-ignore
-    AppleID.auth.init({
-        clientId: '[CLIENT_ID]',
-        scope: '[SCOPES]',
-        redirectURI: '[REDIRECT_URI]',
-        state: '[STATE]',
-        nonce: '[NONCE]',
-        usePopup: true
-    });
-    // google.accounts.id.renderButton(
-    //   document.getElementById("google-login-btn"),
-    //   { theme: "outline", shape: 'circle', size: "large", type: 'icon' }  // customization attributes
-    // );
-    // google.accounts.id.prompt(); // also display the One Tap dialog
+    google.accounts.id.prompt(); // also display the One Tap dialog
 })
 
 </script>
@@ -175,8 +161,7 @@ onMounted(() => {
 <template>
     <v-form ref="formRef" @submit.prevent="onSubmit">
 
-        <p v-if="authStore.authError && !authStore.authError.success"
-            class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>
+        <p v-if="authStore.authError && !authStore.authError.success" class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>
 
         <label for="phone-number" class="font-weight-medium">Phone number</label>
         <BaseFormsPhoneTextField @country-changed="handleCountry" id="phone-number" placeholder="Your phone number"
@@ -194,20 +179,17 @@ onMounted(() => {
             Forgot password ?
         </NuxtLink>
 
-        <v-btn :disabled="loading" :loading="loading" color="primary" type="submit"
-            class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50" rounded="lg">Login</v-btn>
+        <v-btn :disabled="loading" :loading="loading" color="primary" type="submit" class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50"
+            rounded="lg">Login</v-btn>
 
 
         <p class="text-center text-primary mb-5">OR login with</p>
 
         <div class="d-flex align-start justify-center ga-5 mb-8">
             <v-avatar class="pointer" @click="go" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
-            <v-avatar id="appleid-signin" size="25" :image="icons.icon_9"></v-avatar>
-
+            <v-avatar size="25" :image="icons.icon_9"></v-avatar>
         </div>
-        <NuxtLink :to="localePath(RoutesManager.register)"
-            class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">
-            Create your account?</NuxtLink>
+        <NuxtLink :to="localePath(RoutesManager.register)" class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">Create your account?</NuxtLink>
     </v-form>
 </template>
 

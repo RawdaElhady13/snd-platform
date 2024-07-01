@@ -11,12 +11,7 @@ export default defineNuxtRouteMiddleware( async (from, to) => {
     const authStore = useAuthStore();
     const localePath = useLocalePath();
 
-
-    console.log('before')
     await authStore.profile();
-
-    console.log('in')
-    console.log('in', authStore.authError)
 
     if (authStore.authError && !authStore.authError.success) {
         return navigateTo(localePath(RoutesManager.login));

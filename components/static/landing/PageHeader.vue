@@ -36,7 +36,7 @@ onMounted(() => {
         :pagination="true"
         :loop="true"
       >
-      <SwiperSlide v-if="!userBanners">
+      <SwiperSlide v-if="!userBanners || (userBanners && !userBanners.data.length)">
           <v-card
             width="100%"
             height="80vh"

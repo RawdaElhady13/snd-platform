@@ -1,6 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { icons } from '~/core/manager/AssetsManager'
 import { Loader } from "@googlemaps/js-api-loader"
+import type { MapAddress } from '~/interfaces/shared/shared.interface'
 
 
 const config = useRuntimeConfig();
@@ -14,7 +15,7 @@ const markersData = [
 ];
 const markers = ref([]);
 const geocoder = ref(null);
-const fullAddress = ref<MapAddress || null>(null)
+const fullAddress = ref<MapAddress | null>(null)
 
 
 const showListingsOnMap = async () => {
@@ -66,7 +67,9 @@ const showListingsOnMap = async () => {
         marker.addListener("dragend", () => {
             map.value.setCenter(marker.getPosition());
             // console.log(map.value.get)
-
+            fullAddress.value?.lat = marker.getPosition().lat;
+            fullAddress.value?.lat = marker.getPosition().lng;
+            console.log(fullAddress.value)
             geocodeLatLng(marker.getPosition())
         });
         // map.value.addListener("idle", () => {

@@ -1,0 +1,143 @@
+<script setup>
+import { icons } from '~/core/manager/AssetsManager'
+import { Loader } from "@googlemaps/js-api-loader"
+
+
+const config = useRuntimeConfig();
+
+const center = ref({ lat: 0, lng: 0 })
+const map = ref(null);
+const markersData = [
+    { position: { lat: 40.7128, lng: -74.0060 }, icon: icons.iconMarkerPrimary }, // New York
+    { position: { lat: 34.0522, lng: -118.2437 }, icon: icons.iconMarkerPrimary }, // Los Angeles
+    { position: { lat: 41.8781, lng: -87.6298 }, icon: icons.iconMarkerPrimary }   // Chicago
+];
+const markers = ref([]);
+const geocoder = ref(null);
+const fullAddress = ref<MapAddress || null>(null)
+
+
+const showListingsOnMap = async () => {
+    const loader = new Loader({
+        apiKey: config.public.googleMapsApiKey,
+        version: "weekly",
+        libraries: ['drawing', 'geometry', 'places', 'visualization'],
+        language: 'ar',
+        region: 'EG'
+    });
+    // Initialize the geocoder
+    
+    loader.load()
+    .then(() => {
+        console.log('Map Loaded')
+        /*==| INITIAL MAP ELEMENT |==*/
+        const mapEl = document.querySelector('#get-location-map');
+        
+        /*==| SET MAP OPTIONS |==*/
+        const mapOptions = {
+            zoom: 8,
+            center: new google.maps.LatLng(center.value),
+            mapTypeId: google.maps.MapTypeId.satellite,
+            mapTypeControl: !1,
+            mapTypeControlOptions: {
+                style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,
+                position: google.maps.ControlPosition.LEFT_CENTER,
+            },
+        };
+        
+        /*==| INITIAL MAP |==*/
+        map.value = new google.maps.Map(mapEl, mapOptions);
+        geocoder.value = new google.maps.Geocoder();
+
+        const marker = new google.maps.Marker({
+            position: new google.maps.LatLng(center.value),
+            map: map.value,
+            icon: icons.iconMarkerPrimary,
+            // optimized: false // Ensure marker is re-rendered on each position change
+            draggable: true
+        })
+        // markersData.forEach(data => {
+        //     new google.maps.Marker({
+        //         position: new google.maps.LatLng(data.position),
+        //         map: map.value,
+        //         icon: data.icon
+        //     });
+        // });
+        marker.addListener("dragend", () => {
+            map.value.setCenter(marker.getPosition());
+            // console.log(map.value.get)
+
+            geocodeLatLng(marker.getPosition())
+        });
+        // map.value.addListener("idle", () => {
+
+        //     marker.setPosition(map.value.getCenter());
+        // });
+        // marker.addListener("click", () => {
+        //     this.map.setZoom(18);
+        //     this.map.setCenter(marker.getPosition());
+        // });
+    })
+}
+const  geocodeLatLng = (position) => {
+    geocoder.value.geocode({ 'location': position }, (results, status) => {
+        if (status === 'OK') {
+            if (results[0]) {
+                console.log('Address: ' + results[0].formatted_address);
+                console.log('lat: ' + results[0].geometry)
+            } else {
+                console.log('No results found');
+            }
+        } else {
+            console.log('Geocoder failed due to: ' + status);
+        }
+    });
+}
+const getLocation = () => {
+
+
+    if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(position => {
+            console.log('lat', position.coords.latitude)
+            console.log('lng', position.coords.longitude)
+
+            center.value.lat = position.coords.latitude;
+            center.value.lng = position.coords.longitude;
+        });
+
+    } else {
+        // Geolocation is not supported by this browser.
+    }
+}
+
+onMounted(() => {
+    getLocation();
+})
+
+</script>
+
+<template>
+    <v-dialog max-width="800">
+        <template v-slot:activator="{ props: activatorProps }">
+            <v-card v-bind="activatorProps" height="55" color="primary">
+            </v-card>
+        </template>
+
+        <template v-slot:default="{ isActive }">
+            <v-card title="Dialog">
+                <v-btn @click="showListingsOnMap">show</v-btn>
+                <div id="get-location-map"></div>
+            </v-card>
+        </template>
+    </v-dialog>
+</template>
+
+
+
+<style scoped>
+#get-location-map {
+    width: 100%;
+    height: 500px;
+}
+</style>

@@ -14,7 +14,8 @@ export default defineNuxtConfig({
       ],
       script: [
         // {src: 'https://apis.google.com/js/platform.js', defer: true, async: true},
-        {src: 'https://accounts.google.com/gsi/client', async: true}
+        {src: 'https://accounts.google.com/gsi/client', async: true},
+        {src: 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js', async: true},
       ]
     }
   },
@@ -63,6 +64,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBaseURL: "https://triodj.com/",
+      googleMapsApiKey: "",
     },
   },
   vite: {

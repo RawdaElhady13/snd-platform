@@ -16,3 +16,10 @@ export interface City {
     lng?: string
     is_active_user: boolean
 }
+
+
+export interface MapAddress  {
+    title: string;
+    lat: number;
+    lng: number;
+}

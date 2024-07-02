@@ -198,7 +198,6 @@ export const useAuthStore = defineStore("auth", () => {
     token,
     authError,
     resetPasswordSuccessMessage,
-
     DISTROY_AUTH,
     SET_AUTH,
     enter,

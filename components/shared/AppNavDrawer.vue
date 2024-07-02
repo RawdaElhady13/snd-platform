@@ -33,7 +33,7 @@ const navDrawer = computed({
       class="d-flex flex-column align-center justify-center ga-7 pb-16"
     >
       <div class="nav-wrap">
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.home)"
+        <NuxtLink class="link-item" :to="goTo(RoutesManager.home)"
           >الرئيسيه</NuxtLink
         >
         <NuxtLink class="link-item" :to="localePath(RoutesManager.about)"

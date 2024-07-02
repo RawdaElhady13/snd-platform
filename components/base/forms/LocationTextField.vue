@@ -36,7 +36,7 @@ const showListingsOnMap = async () => {
         
         /*==| SET MAP OPTIONS |==*/
         const mapOptions = {
-            zoom: 8,
+            zoom: 10,
             center: new google.maps.LatLng(center.value),
             mapTypeId: google.maps.MapTypeId.satellite,
             mapTypeControl: !1,

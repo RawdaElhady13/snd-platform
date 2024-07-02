@@ -1,12 +1,16 @@
-<script setup>
+<script setup lang="ts">
 import { icons } from "~/core/manager/AssetsManager";
 import { bg } from "~/core/manager/AssetsManager";
+import type { ResponseData } from "~/interfaces/response/response.interface";
+import type { StatisticsResponse } from "~/interfaces/shared/shared.interface";
 
 const display = useDisplay();
 
 const heightHandler = (screen) => {
   console.log(screen);
 };
+const statistics = ref<StatisticsResponse | null>(null)
+
 
 
 
@@ -16,19 +20,21 @@ const info = ref({
     icon: icons.icon_1,
     recycleNum: 14,
     text: "نحن نعمل لخدمتك هنا",
+    slug: 'orders_count'
   },
   2: {
     icon: icons.icon_3,
     recycleNum: "14k",
     text: "نحن نعمل لخدمتك هنا",
+    slug: 'providers_count'
   },
   3: {
     icon: icons.icon_5,
     recycleNum: "768k",
     text: "نحن نعمل لخدمتك هنا",
+    slug: 'users_count'
   },
 });
-
 watch(
   display.name,
   (newValue) => {
@@ -36,16 +42,25 @@ watch(
   },
   { deep: true }
 );
+
+const fetchStatistics = () => {
+  useAppFetch<StatisticsResponse>().eventGetStatistics().then((response) => {
+    statistics.value = response;
+  })
+}
+onMounted(() => {
+  fetchStatistics();
+})
+
+
 </script>
 
 <template>
-  <v-sheet     color="transparent" class="client-statistics-section pt-16" theme="dark">
-    <div  class="box-bg" ></div>
-    <v-container class="position-relative text-center" >
-      <h1
-        class="section-title spacer-between text-h3 text-md-h2 text-lg-h1 font-weight-black  "
-        :class="$vuetify.display.name"
-      >
+  <v-sheet color="transparent" class="client-statistics-section pt-16" theme="dark">
+    <div class="box-bg"></div>
+    <v-container class="position-relative text-center">
+      <h1 class="section-title spacer-between text-h3 text-white text-md-h2 text-lg-h1 font-weight-black  "
+        :class="$vuetify.display.name">
         مئات العملاء يثقون بنا
       </h1>
 
@@ -54,19 +69,16 @@ watch(
       </div>
       <!-- <v-card color="secondary" class="pa-16"></v-card> -->
       <div class="stats-wrap">
-        <template v-for="(item, index) in info" :key="index">
+        <template v-for="item in info">
           <div class="stats-item">
             <div class="position-relative">
               <v-img :src="item.icon" class="icon-img"></v-img>
             </div>
-            <p
-              class="stats-counter position-relative font-weight-bold text-primary"
-            >
-              {{ item.recycleNum }}
+            <p class="stats-counter position-relative font-weight-bold text-primary">
+              <!-- @vue-ignore -->
+              {{ statistics ? statistics.data[item.slug] || 0 : 0 }}
             </p>
-            <p
-              class="stats-description position-relative font-weight-medium text-brand-color-text-muted"
-            >
+            <p class="stats-description position-relative font-weight-medium text-brand-color-text-muted">
               {{ item.text }}
             </p>
           </div>
@@ -86,6 +98,7 @@ watch(
   @include media-breakpoint-up(sm) {
     margin-bottom: 30px;
   }
+
   @include media-breakpoint-up(md) {
     margin-bottom: 50px;
   }
@@ -102,6 +115,7 @@ watch(
     @include media-breakpoint-up(sm) {
       height: 475px;
     }
+
     @include media-breakpoint-up(md) {
       height: 500px;
     }
@@ -119,12 +133,29 @@ watch(
 
     // margin-top: 125px;
 
-    &.xs { padding-top: 0; }
-    &.sm { padding-top: 50px; }
-    &.md { padding-top: 50px; }
-    &.lg { padding-top: 50px; }
-    &.xl { padding-top: 125px; }
-    &.xxl { padding-top: 125px; }
+    &.xs {
+      padding-top: 0;
+    }
+
+    &.sm {
+      padding-top: 50px;
+    }
+
+    &.md {
+      padding-top: 50px;
+    }
+
+    &.lg {
+      padding-top: 50px;
+    }
+
+    &.xl {
+      padding-top: 125px;
+    }
+
+    &.xxl {
+      padding-top: 125px;
+    }
 
 
     // @include media-breakpoint-up(sm) {
@@ -263,6 +294,7 @@ watch(
           font-size: 18px;
         }
       }
+
       @include media-breakpoint-up(xxl) {
         height: 260px;
         padding: 1% 2% 5%;
@@ -284,7 +316,7 @@ watch(
         }
       }
 
-    
+
     }
   }
 }

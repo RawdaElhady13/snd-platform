@@ -4,17 +4,36 @@ const changeOrderType = (ordertype) => {
   type.value = ordertype;
 };
 
-
 const tabs = {
   1: {
-    name: 'جاريه',
-    slug: 'in_progress_live',
+    name: "جاريه",
+    slug: "in_progress_live",
   },
-}
+  2: {
+    name: "مكتمله",
+    slug: "complete",
+  },
+  3: {
+    name: "ملغاه",
+    slug: "in_progress",
+  },
+  4: {
+    name: "مجدوله",
+    slug: "canceled",
+  },
+  5: {
+    name: "محفوظه",
+    slug: "saved",
+  },
+  6: {
+    name: "عطاءات",
+    slug: "pending",
+  },
+};
 
 definePageMeta({
-  middleware: 'auth'
-})
+  middleware: "auth",
+});
 </script>
 
 <template>
@@ -28,92 +47,26 @@ definePageMeta({
             class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-between ga-2 pa-2"
           >
 
-
+          <template v-for="tab in tabs">
             <v-btn
               :width="$vuetify.display.mobile ? '' : '125px'"
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'in_progress_live' ? 'text-md-h5 text-white pb-1' : 'text-sm-h6'
-              "
-              :color="type === 'in_progress_live' ? 'primary' : 'transparent'"
-              @click="changeOrderType('in_progress_live')"
-            >
-              جاريه
-            </v-btn>
-
-
-
-            
-            <v-btn
-              :width="$vuetify.display.mobile ? '' : '100px'"
-              :size="$vuetify.display.mobile ? 'small' : 'x-large'"
-              rounded="pill"
-              :class="
-                type === 'complete'
-                  ? 'text-md-h5 text-white pb-2'
+                type === `${tab.slug}`
+                  ? 'text-md-h5 text-white pb-1'
                   : 'text-sm-h6'
               "
-              :color="type === 'complete' ? 'primary' : 'transparent'"
-              @click="changeOrderType('complete')"
+              :color="type === `${tab.slug}` ? 'primary' : 'transparent'"
+              @click="changeOrderType(`${tab.slug}`)"
             >
-              مكتمله
+              {{ tab.name }}
             </v-btn>
-            <v-btn
-              :width="$vuetify.display.mobile ? '' : '100px'"
-              :size="$vuetify.display.mobile ? 'small' : 'x-large'"
-              rounded="pill"
-              :class="
-                type === 'in_progress'
-                  ? 'text-md-h5 text-white pb-2'
-                  : 'text-sm-h6'
-              "
-              :color="type === 'in_progress' ? 'primary' : 'transparent'"
-              @click="changeOrderType('in_progress')"
-            >
-              مجدوله
-            </v-btn>
-            <v-btn
-              :width="$vuetify.display.mobile ? '' : '100px'"
-              :size="$vuetify.display.mobile ? 'small' : 'x-large'"
-              rounded="pill"
-              :class="
-                type === 'canceled'
-                  ? 'text-md-h5 text-white pb-2'
-                  : 'text-sm-h6'
-              "
-              :color="type === 'canceled' ? 'primary' : 'transparent'"
-              @click="changeOrderType('canceled')"
-            >
-              ملغاه
-            </v-btn>
-            <v-btn
-              :width="$vuetify.display.mobile ? '' : '100px'"
-              :size="$vuetify.display.mobile ? 'small' : 'x-large'"
-              rounded="pill"
-              :class="
-                type === 'saved' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
-              "
-              :color="type === 'saved' ? 'primary' : 'transparent'"
-              @click="changeOrderType('saved')"
-            >
-              محفوظه
-            </v-btn>
-            <v-btn
-              :width="$vuetify.display.mobile ? '' : '100px'"
-              :size="$vuetify.display.mobile ? 'small' : 'x-large'"
-              rounded="pill"
-              :class="
-                type === 'pending' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
-              "
-              :color="type === 'pending' ? 'primary' : 'transparent'"
-              @click="changeOrderType('pending')"
-            >
-             عطاءات 
-            </v-btn>
+          </template>
           </v-card>
         </v-col>
       </v-row>
+
       <user-orders-listing-in-progress-live-order-listing
         class="mt-16"
         v-if="type === 'in_progress_live'"

@@ -59,7 +59,7 @@ onMounted(() => {
 
 
 <template>
-  <v-sheet color="transparent" class="py-16">
+  <v-sheet color="transparent" class="py-16" v-if="orders?.data">
     <v-row v-if="orders">
       <v-col cols="12" md="4" lg="3" sm="6" v-for="(order, index) in orders.data" :key="index">
         <UserOrdersCardsCanceledOrderCard :userOrder="order" />

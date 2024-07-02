@@ -35,14 +35,8 @@ onMounted(() => {
 
 <template>
   <v-container>
-    <v-card
-      theme="dark"
-      width="100%"
-      height="50vh"
-      :image="bg.bg_4"
-      class="d-flex align-end justify-end pa-8"
-    >
-      <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">خدماتنا</h1>
+    <v-card theme="dark" width="100%" height="50vh" :image="bg.bg_4" class="d-flex align-end justify-end pa-8">
+      <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">الخدمات الرئيسيه</h1>
     </v-card>
   </v-container>
   <v-sheet class="service-list" v-for="(item, index) in serviceList">
@@ -55,21 +49,14 @@ onMounted(() => {
               <p class="mb-5">
                 {{ item.description }}
               </p>
-              <base-gradient-btn
-                :to="localePath(RoutesManager.category + item.id)"
-                class="mt-7 mt-lg-12"
-              >
-                تتبع طلبك
+              <base-gradient-btn :to="localePath(RoutesManager.category + item.id)" class="mt-7 mt-lg-12">
+                اعرف المزيد
               </base-gradient-btn>
             </div>
           </v-col>
           <v-col cols="12" md="6">
-            <v-card
-              width="100%"
-              :height="$vuetify.display.mobile ? '250px' : heroHeight"
-              :image="item.icon_path"
-              rounded="lg"
-            >
+            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
+              rounded="lg">
             </v-card>
           </v-col>
         </v-row>
@@ -80,12 +67,8 @@ onMounted(() => {
       <v-container>
         <v-row>
           <v-col cols="12" md="6">
-            <v-card
-              width="100%"
-              :height="$vuetify.display.mobile ? '250px' : heroHeight"
-              :image="item.icon_path"
-              rounded="lg"
-            ></v-card>
+            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
+              rounded="lg"></v-card>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-end pa-12">
@@ -93,11 +76,8 @@ onMounted(() => {
               <p class="mb-5">
                 {{ item.description }}
               </p>
-              <base-gradient-btn
-                :to="localePath(RoutesManager.category + item.id)"
-                class="mt-7 mt-lg-12"
-              >
-                تتبع طلبك
+              <base-gradient-btn :to="localePath(RoutesManager.category + item.id)" class="mt-7 mt-lg-12">
+                اعرف المزيد
               </base-gradient-btn>
             </div>
           </v-col>

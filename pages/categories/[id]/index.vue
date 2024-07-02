@@ -10,6 +10,7 @@ const serviceList = ref<UserServicesList[]>([]);
 const route = useRoute();
 
 const parentName = ref("");
+const parentImage = ref("");
 const isOdd = (num: number) => num % 2;
 
 const fetchUserService = () => {
@@ -17,11 +18,24 @@ const fetchUserService = () => {
     .eventGetUserService(route.params.id.toString())
     .then((response) => {
       serviceList.value = response.data;
+
+
+
+
       if (!!serviceList.value.length) {
         parentName.value = serviceList.value[0].parent.name;
+        parentImage.value = serviceList.value[0].parent.icon_path;
+
+
       }
+
     });
+  console.log(parentName)
 };
+//     const image= serviceList.value.forEach((item)=>{
+//   item.icon_path
+//   console.log(image)
+// })
 onMounted(() => {
   fetchUserService();
 });
@@ -29,13 +43,7 @@ onMounted(() => {
 
 <template>
   <v-container>
-    <v-card
-      theme="dark"
-      width="100%"
-      height="50vh"
-      :image="bg.bg_4"
-      class="d-flex align-end justify-end pa-8"
-    >
+    <v-card theme="dark" width="100%" height="50vh" :image="parentImage" class="d-flex align-end justify-end pa-8">
       <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">
         {{ parentName }}
       </h1>
@@ -57,12 +65,8 @@ onMounted(() => {
             </div>
           </v-col>
           <v-col cols="12" md="6">
-            <v-card
-              width="100%"
-              :height="$vuetify.display.mobile ? '250px' : heroHeight"
-              :image="item.icon_path"
-              rounded="lg"
-            >
+            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
+              rounded="lg">
             </v-card>
           </v-col>
         </v-row>
@@ -73,12 +77,8 @@ onMounted(() => {
       <v-container>
         <v-row>
           <v-col cols="12" md="6">
-            <v-card
-              width="100%"
-              :height="$vuetify.display.mobile ? '250px' : heroHeight"
-              :image="item.icon_path"
-              rounded="lg"
-            ></v-card>
+            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
+              rounded="lg"></v-card>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-end pa-12">
@@ -87,7 +87,7 @@ onMounted(() => {
                 {{ item.description }}
               </p>
               <base-gradient-btn class="mt-7 mt-lg-12">
-                تتبع طلبك
+                اطلب الخدمه
               </base-gradient-btn>
             </div>
           </v-col>

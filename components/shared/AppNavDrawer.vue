@@ -47,9 +47,9 @@ const navDrawer = computed({
         >
       </div>
 
-      <v-btn color="primary" width="160px" height="35px" rounded="lg"> سجل واشحن الان </v-btn>
+      <v-btn color="primary" width="160px" height="35px" rounded="lg" @click="$router.push(`${RoutesManager.introLogin}`)"> سجل واشحن الان </v-btn>
 
-        <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px">
+        <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" @click="$router.push(`${RoutesManager.introLogin}`)">
           تسجيل الدخول
         </v-btn>
     </v-sheet>

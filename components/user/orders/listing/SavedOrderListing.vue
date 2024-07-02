@@ -59,17 +59,18 @@ onMounted(() => {
 
 
 <template>
-  <v-container>
-
+   <v-sheet color="transparent" class="py-16">
     <v-row v-if="orders">
-      <v-col cols="12" md="4" sm="6" v-for="(order, index) in orders.data" :key="index">
+      <v-col cols="12" md="4" lg="3" sm="6" v-for="(order, index) in orders.data" :key="index">
         <UserOrdersCardsSavedOrderCard :userOrder="order" />
       </v-col>
     </v-row>
-    <div v-if="loading" class="d-flex justify-center align-center ">
+
+    <div v-if="loading" class="d-flex justify-center align-center mb-10">
       <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
     </div>
-    <div class="d-flex justify-center">
+        <!-- if currenty_page != last_page -->
+        <div class="d-flex justify-center">
       <v-btn
         v-if="orders && orders.meta.current_page < orders.meta.last_page"
         class="load-more text-surface"
@@ -80,7 +81,7 @@ onMounted(() => {
         >Load More</v-btn
       >
     </div>
-  </v-container>
+  </v-sheet>
 </template>
 
 

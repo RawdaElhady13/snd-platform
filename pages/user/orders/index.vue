@@ -4,6 +4,14 @@ const changeOrderType = (ordertype) => {
   type.value = ordertype;
 };
 
+
+const tabs = {
+  1: {
+    name: 'جاريه',
+    slug: 'in_progress_live',
+  },
+}
+
 definePageMeta({
   middleware: 'auth'
 })
@@ -19,18 +27,24 @@ definePageMeta({
             rounded="pill"
             class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-between ga-2 pa-2"
           >
+
+
             <v-btn
-              :width="$vuetify.display.mobile ? '' : '100px'"
+              :width="$vuetify.display.mobile ? '' : '125px'"
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"
               rounded="pill"
               :class="
-                type === 'in_progress_live' ? 'text-md-h5 text-white pb-2' : 'text-sm-h6'
+                type === 'in_progress_live' ? 'text-md-h5 text-white pb-1' : 'text-sm-h6'
               "
               :color="type === 'in_progress_live' ? 'primary' : 'transparent'"
               @click="changeOrderType('in_progress_live')"
             >
               جاريه
             </v-btn>
+
+
+
+            
             <v-btn
               :width="$vuetify.display.mobile ? '' : '100px'"
               :size="$vuetify.display.mobile ? 'small' : 'x-large'"

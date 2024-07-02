@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import type { ResponseData } from '~/interfaces/response/response.interface';
-import type { UserOrder } from '~/interfaces/user/orders/order.interface';
+import type { ResponseData } from "~/interfaces/response/response.interface";
+import type { UserOrder } from "~/interfaces/user/orders/order.interface";
+import { heros } from "~/core/manager/AssetsManager";
 
-
-
-const status = ref('canceled')
-const page = ref(1)
+const status = ref("canceled");
+const page = ref(1);
 const orders = ref<ResponseData<UserOrder> | null>(null);
 const sharedStore = useSharedStore();
 const loading = ref(false);
-
-
 
 const fetchOrdersListing = () => {
   loading.value = true;
@@ -43,7 +40,6 @@ const loadMoreHandler = () => {
 
   // check if max page number is >= last_page set last_page value to current page
   if (orders.value.meta.current_page >= orders.value.meta.last_page) {
-    console.log("in");
     page.value = orders.value.meta.last_page;
     return;
   }
@@ -53,37 +49,63 @@ const loadMoreHandler = () => {
 };
 onMounted(() => {
   fetchOrdersListing();
-})
+});
 </script>
-
-
 
 <template>
   <v-sheet color="transparent" class="py-16">
     <v-row v-if="orders">
-      <v-col cols="12" md="4" lg="3" sm="6" v-for="(order, index) in orders.data" :key="index">
-        <UserOrdersCardsCanceledOrderCard :userOrder="order" />
+      <v-col
+        cols="12"
+        md="4"
+        lg="3"
+        sm="6"
+        v-for="(order, index) in orders?.data"
+        :key="index"
+      >
+        <UserOrdersCardsOrderCardVertical :userOrder="order" />
       </v-col>
     </v-row>
 
-    <div v-if="loading" class="d-flex justify-center align-center mb-10">
-      <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
+    <div v-if="loading" class="d-flex justify-center align-center my-16">
+      <v-progress-circular
+        :size="50"
+        color="primary"
+        indeterminate
+      ></v-progress-circular>
     </div>
-        <!-- if currenty_page != last_page -->
-        <div class="d-flex justify-center">
+    <div
+      v-if="orders && orders.meta.current_page < orders.meta.last_page"
+      class="mt-16 d-flex justify-center"
+    >
       <v-btn
-        v-if="orders && orders.meta.current_page < orders.meta.last_page"
         class="load-more text-surface"
         @click="loadMoreHandler"
         color="primary"
         rounded="lg"
-        size="large"
+        width="175px"
+        height="50"
         >Load More</v-btn
       >
     </div>
   </v-sheet>
+  <v-sheet
+    v-if="orders && !!!orders.data.length"
+    color="transparent"
+    class="py-16"
+  >
+    <div class="d-flex align-center justify-center flex-column">
+      <v-sheet
+        color="transparent"
+        width="100%"
+        max-width="600"
+        :height="$vuetify.display.smAndDown ? '400' : '600'"
+      >
+        <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
+      </v-sheet>
+      <BaseGradientBtn :ripple="false"> لا توجد طلبات </BaseGradientBtn>
+    </div>
+  </v-sheet>
 </template>
-
-
 
 <style lang="scss" scoped></style>

@@ -1,0 +1,39 @@
+<template>
+  <v-card
+    class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3"
+    max-width="280"
+    variant="elevated"
+    rounded="lg"
+  >
+    <p class="text-center text-h6 font-weight-medium mb-2">رقم الطلب</p>
+    <p class="text-primary text-h6 font-weight-medium mb-7">
+      {{ userOrder.uid }}
+    </p>
+
+    <p class="text-body-1 d-flex align-center ga-2 font-weight-medium mb-5">
+      <v-icon size="17" icon="mdi-clock-outline" color="primary"></v-icon>
+      {{ userOrder.created_at }}
+    </p>
+
+    <v-img
+      :src="userOrder.service.icon_path"
+      width="75%"
+      height="125px"
+      contain
+    ></v-img>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import type { UserOrder } from "~/interfaces/user/orders/order.interface";
+
+defineProps<{
+  userOrder: UserOrder;
+}>();
+</script>
+
+<style lang="scss" scoped>
+.order-card {
+  box-shadow: 0 0 0 1px rgb(var(--v-theme-primary)) !important;
+}
+</style>

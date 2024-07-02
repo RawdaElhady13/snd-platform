@@ -53,6 +53,7 @@ export const useAppFetch = <T>() => {
 
         //shared
         eventGetCountries: () => apiCall.get(`/countries`),
+        eventGetStatistics: () => apiCall.get(`/statistics`),
 
         // user 
         eventGetUserOrder: (status: string, page: number) => apiCall.get(`/service-orders?status=${status}&type=all&page=${page}`),

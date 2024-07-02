@@ -8,13 +8,17 @@
         <v-layout>
 
             <v-main>
-                <v-sheet class="d-flex justify-center align-center" height="100vh" v-if="error && error.statusCode >= 500">
+                <v-sheet class="d-flex  justify-center align-center" height="100vh" v-if="error && error.statusCode >= 500">
                     <v-img width="100%" max-width="600" height="600" :src="heros.hero_13">
                     </v-img>
+                    <v-btn color="primary" class="text-surface ">Back To Home</v-btn>
+                    
                 </v-sheet>
-                <v-sheet v-if="error?.statusCode == 404" class="d-flex justify-center align-center " height="100vh">
+                <v-sheet v-if="error?.statusCode == 404" class="d-flex flex-column justify-center align-center " height="100vh">
                     <v-img width="100%" max-width="600" height="600" :src="heros.hero_12">
                     </v-img>
+                    
+              <v-btn :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mb-16" width="150" height="50" @click="$router.push(`${RoutesManager.home}`)">Back To Home</v-btn>
                 </v-sheet>
 
             </v-main>
@@ -25,6 +29,7 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 import { heros } from './core/manager/AssetsManager';
+import RoutesManager from './core/manager/RoutesManager';
 
 const props = defineProps({
     error: Object as () => NuxtError

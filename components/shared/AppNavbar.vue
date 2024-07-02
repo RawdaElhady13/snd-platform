@@ -92,15 +92,15 @@ const navlinks = {
         <v-menu v-if="isLoggedIn">
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
-            <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img>
+            <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
+            <v-avatar v-bind="props" :image="authStore.user.avatar_path">
+            </v-avatar>
           </template>
 
           <v-list class="">
             <v-list-item @click="$router.push(localePath(RoutesManager.home))">
               <template v-slot:prepend>
-                <v-avatar>
-                  <v-img v-bind="props" width="40" height="40" rounded="xl" :lazy-src="authStore.user.avatar_path"
-                    :image="authStore.user.avatar_path" class="pointer"></v-img>
+                <v-avatar :image="authStore.user.avatar_path">
                 </v-avatar>
               </template>
               <v-list-item-title class="font-weight-bold">{{ authStore.user.name }}</v-list-item-title>

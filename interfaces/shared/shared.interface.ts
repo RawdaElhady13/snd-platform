@@ -18,8 +18,19 @@ export interface City {
 }
 
 
-export interface MapAddress  {
+export interface MapAddress {
     title: string;
     lat: number;
     lng: number;
+}
+
+export interface StatisticsResponse {
+    data: Statistics
+    success: boolean
+}
+
+export interface Statistics {
+    users_count: number
+    providers_count: number
+    orders_count: number
 }

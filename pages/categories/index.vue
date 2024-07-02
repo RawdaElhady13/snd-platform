@@ -77,7 +77,7 @@ onMounted(() => {
                 {{ item.description }}
               </p>
               <base-gradient-btn :to="localePath(RoutesManager.category + item.id)" class="mt-7 mt-lg-12">
-             اعرف المزيد
+                اعرف المزيد
               </base-gradient-btn>
             </div>
           </v-col>

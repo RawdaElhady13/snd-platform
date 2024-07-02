@@ -33,7 +33,7 @@ const navDrawer = computed({
       class="d-flex flex-column align-center justify-center ga-7 pb-16"
     >
       <div class="nav-wrap">
-        <NuxtLink class="link-item" :to="goTo(RoutesManager.home)"
+        <NuxtLink class="link-item" :to="localePath(RoutesManager.home)"
           >الرئيسيه</NuxtLink
         >
         <NuxtLink class="link-item" :to="localePath(RoutesManager.about)"
@@ -47,9 +47,9 @@ const navDrawer = computed({
         >
       </div>
 
-      <v-btn color="primary" width="160px" height="35px" rounded="lg" @click="$router.push(`${RoutesManager.introLogin}`)"> سجل واشحن الان </v-btn>
+      <v-btn color="primary" width="160px" height="35px" rounded="lg" @click="goTo(RoutesManager.introLogin)"> سجل واشحن الان </v-btn>
 
-        <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" @click="$router.push(`${RoutesManager.introLogin}`)">
+        <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" @click="goTo(RoutesManager.introLogin)">
           تسجيل الدخول
         </v-btn>
     </v-sheet>

@@ -72,6 +72,8 @@ const showListingsOnMap = async () => {
             await geocodeLatLng(marker.getPosition())
             fullAddress.value.lat = marker.getPosition().lat();
             fullAddress.value.lng = marker.getPosition().lng();
+
+            setLocation()
             console.log(fullAddress.value)
         });
         // map.value.addListener("idle", () => {
@@ -131,8 +133,15 @@ onMounted(() => {
 <template>
     <v-dialog max-width="800">
         <template v-slot:activator="{ props: activatorProps }">
-            <v-card v-bind="activatorProps" height="55" color="primary">
-            </v-card>
+            <label for="location-text-field" class="text-h6 font-weight-medium">
+                From 
+                (Location)
+            </label>
+            <v-text-field id="location-text-field" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55" color="primary" :placeholder="'Choose your location'">
+                <template v-slot:prepend-inner>
+                    <v-icon color="primary">mdi-map-marker-outline</v-icon>
+                </template>
+            </v-text-field>
         </template>
         <template v-slot:default="{ isActive }">
             <v-card title="Dialog">

@@ -56,10 +56,12 @@ export const useAppFetch = <T>() => {
         eventGetStatistics: () => apiCall.get(`/statistics`),
 
         // user 
-        eventGetUserOrder: (status: string, page: number) => apiCall.get(`/service-orders?status=${status}&type=all&page=${page}`),
+        eventGetUserOrder: (id: string) => apiCall.get(`/service-orders/${id}`),
+        eventGetUserOrders: (status: string, page: number) => apiCall.get(`/service-orders?status=${status}&type=all&page=${page}`),
         eventGetUserBanners: () => apiCall.get(`/banners`),
         eventGetUserServices:()=>apiCall.get(`/services`),
-        eventGetUserService:(id: string)=>apiCall.get(`/services?parent_id=${id}`)
+        eventGetUserService:(id: string)=>apiCall.get(`/services?parent_id=${id}`),
+        eventGetUserServiceFormOptions: (id: string)=>apiCall.get(`/service-options?service_id=${id}`)
 
     };
 };

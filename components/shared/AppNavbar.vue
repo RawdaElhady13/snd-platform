@@ -9,8 +9,15 @@ import { useAuthStore } from "~/stores/auth";
 /*##########[ DEFINES ]##########*/
 const { user, isLoggedIn, logout } = useAuthStore();
 const authStore=useAuthStore();
+
+
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
+
+
+
+
+
 const localePath = useLocalePath();
 const router = useRouter();
 

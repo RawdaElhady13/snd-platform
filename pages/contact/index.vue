@@ -5,6 +5,7 @@ import type { MapAddress } from '~/interfaces/shared/shared.interface';
 const location = ref<MapAddress | null>(null)
 
 
+
 const setLocation  = (locationAddress: MapAddress) => {
 
     location.value = locationAddress;

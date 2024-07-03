@@ -4,6 +4,7 @@
 /*##########[ DEFINES ]##########*/
 const navDrawer = ref(false);
 
+
 </script>
 
 
@@ -14,6 +15,8 @@ const navDrawer = ref(false);
 
         <!--##########[ APP PAGE LOADING ]##########-->
         <!-- <SharedAppLoadingPage></SharedAppLoadingPage> -->
+
+        <SharedTestModel />
 
         <Notifications position="bottom right"></Notifications>
         <!--##########[ APP NAV DRAWER ]##########-->

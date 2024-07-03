@@ -44,9 +44,11 @@ watch(
 );
 
 const fetchStatistics = () => {
-  useAppFetch<StatisticsResponse>().eventGetStatistics().then((response) => {
+  useAppFetch<StatisticsResponse>().eventGetStatistics()
+  .then((response) => {
     statistics.value = response;
   })
+
 }
 onMounted(() => {
   fetchStatistics();
@@ -75,7 +77,6 @@ onMounted(() => {
               <v-img :src="item.icon" class="icon-img"></v-img>
             </div>
             <p class="stats-counter position-relative font-weight-bold text-primary">
-              <!-- @vue-ignore -->
               {{ statistics ? statistics.data[item.slug] || 0 : 0 }}
             </p>
             <p class="stats-description position-relative font-weight-medium text-brand-color-text-muted">

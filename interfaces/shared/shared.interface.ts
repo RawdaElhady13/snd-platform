@@ -33,4 +33,5 @@ export interface Statistics {
     users_count: number
     providers_count: number
     orders_count: number
+    [key: string]: number;
 }

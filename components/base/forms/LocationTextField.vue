@@ -1,10 +1,10 @@
-<script setup lang="ts">
+<script setup>
 import { icons } from '~/core/manager/AssetsManager'
 import { Loader } from "@googlemaps/js-api-loader"
-// import { MapAddress } from '~/interfaces/shared/shared.interface'
 
 
 const config = useRuntimeConfig();
+const emit = defineEmits(['set-location'])
 
 const center = ref({ lat: 0, lng: 0 })
 const map = ref(null);
@@ -15,7 +15,9 @@ const markersData = [
 ];
 const markers = ref([]);
 const geocoder = ref(null);
-// const fullAddress = ref<MapAddress | null>(null)
+const fullAddress = ref({})
+
+
 
 
 const showListingsOnMap = async () => {
@@ -36,7 +38,7 @@ const showListingsOnMap = async () => {
         
         /*==| SET MAP OPTIONS |==*/
         const mapOptions = {
-            zoom: 10,
+            zoom: 15,
             center: new google.maps.LatLng(center.value),
             mapTypeId: google.maps.MapTypeId.satellite,
             mapTypeControl: !1,
@@ -64,13 +66,13 @@ const showListingsOnMap = async () => {
         //         icon: data.icon
         //     });
         // });
-        marker.addListener("dragend", () => {
+        marker.addListener("dragend", async () => {
             map.value.setCenter(marker.getPosition());
             // console.log(map.value.get)
-            // fullAddress.value?.lat = marker.getPosition().lat;
-            // fullAddress.value?.lat = marker.getPosition().lng;
-            // console.log(fullAddress.value)
-            geocodeLatLng(marker.getPosition())
+            await geocodeLatLng(marker.getPosition())
+            fullAddress.value.lat = marker.getPosition().lat();
+            fullAddress.value.lng = marker.getPosition().lng();
+            console.log(fullAddress.value)
         });
         // map.value.addListener("idle", () => {
 
@@ -82,12 +84,13 @@ const showListingsOnMap = async () => {
         // });
     })
 }
-const  geocodeLatLng = (position) => {
-    geocoder.value.geocode({ 'location': position }, (results, status) => {
+const  geocodeLatLng = async (position) => {
+    await geocoder.value.geocode({ 'location': position }, (results, status) => {
         if (status === 'OK') {
             if (results[0]) {
                 console.log('Address: ' + results[0].formatted_address);
                 console.log('lat: ' + results[0].geometry)
+                fullAddress.value.title = results[0].formatted_address;
             } else {
                 console.log('No results found');
             }
@@ -113,6 +116,11 @@ const getLocation = () => {
         // Geolocation is not supported by this browser.
     }
 }
+const setLocation = () => {
+
+    emit('set-location', fullAddress.value);
+
+}
 
 onMounted(() => {
     getLocation();
@@ -126,7 +134,6 @@ onMounted(() => {
             <v-card v-bind="activatorProps" height="55" color="primary">
             </v-card>
         </template>
-
         <template v-slot:default="{ isActive }">
             <v-card title="Dialog">
                 <v-btn @click="showListingsOnMap">show</v-btn>

@@ -4,6 +4,7 @@ import { Loader } from "@googlemaps/js-api-loader"
 
 
 const config = useRuntimeConfig();
+const props = defineProps(['placeholder', 'label', 'default-location'])
 const emit = defineEmits(['set-location'])
 
 const center = ref({ lat: 0, lng: 0 })
@@ -20,8 +21,6 @@ const fullAddress = ref({})
 
 
 const openDialog = () => {
-
-
     setTimeout(() => {
         showListingsOnMap()
     }, 300);
@@ -143,7 +142,7 @@ onMounted(() => {
                 From 
                 (Location)
             </label>
-            <v-text-field @click="openDialog" id="location-text-field" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55" color="primary" :placeholder="'Choose your location'">
+            <v-text-field @click="openDialog" id="location-text-field" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55" color="primary" :placeholder="!!fullAddress.title ? fullAddress.title : 'Choose your location'">
                 <template v-slot:prepend-inner>
                     <v-icon color="primary">mdi-map-marker-outline</v-icon>
                 </template>

@@ -3,7 +3,7 @@ import type { ResponseData } from "~/interfaces/response/response.interface";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import { heros } from "~/core/manager/AssetsManager";
 
-const status = ref("completed");
+const status = ref("pending");
 const page = ref(1);
 const orders = ref<ResponseData<UserOrder> | null>(null);
 const sharedStore = useSharedStore();

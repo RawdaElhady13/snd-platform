@@ -19,7 +19,13 @@ const fullAddress = ref({})
 
 
 
+const openDialog = () => {
 
+
+    setTimeout(() => {
+        showListingsOnMap()
+    }, 300);
+}
 const showListingsOnMap = async () => {
     const loader = new Loader({
         apiKey: config.public.googleMapsApiKey,
@@ -137,15 +143,14 @@ onMounted(() => {
                 From 
                 (Location)
             </label>
-            <v-text-field id="location-text-field" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55" color="primary" :placeholder="'Choose your location'">
+            <v-text-field @click="openDialog" id="location-text-field" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55" color="primary" :placeholder="'Choose your location'">
                 <template v-slot:prepend-inner>
                     <v-icon color="primary">mdi-map-marker-outline</v-icon>
                 </template>
             </v-text-field>
         </template>
         <template v-slot:default="{ isActive }">
-            <v-card title="Dialog">
-                <v-btn @click="showListingsOnMap">show</v-btn>
+            <v-card rounded="xl">
                 <div id="get-location-map"></div>
             </v-card>
         </template>

@@ -60,7 +60,7 @@ onMounted(() => {
                 {{ item.description }}
               </p>
               <base-gradient-btn class="mt-7 mt-lg-12">
-                تتبع طلبك
+               اطلب الخدمه
               </base-gradient-btn>
             </div>
           </v-col>

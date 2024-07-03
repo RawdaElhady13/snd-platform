@@ -15,11 +15,11 @@ const tabs = {
   },
   3: {
     name: "ملغاه",
-    slug: "in_progress",
+    slug: "canceled",
   },
   4: {
     name: "مجدوله",
-    slug: "canceled",
+    slug: "in_progress",
   },
   5: {
     name: "محفوظه",

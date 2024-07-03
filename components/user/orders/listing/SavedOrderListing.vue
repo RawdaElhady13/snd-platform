@@ -64,7 +64,7 @@ onMounted(() => {
         v-for="(order, index) in orders?.data"
         :key="index"
       >
-        <UserOrdersCardsOrderCardVertical :userOrder="order" />
+      <UserOrdersCardsOrderCardVertical :status="status" :userOrder="order" />
       </v-col>
     </v-row>
 

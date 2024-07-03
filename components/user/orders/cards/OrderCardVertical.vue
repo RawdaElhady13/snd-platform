@@ -1,5 +1,6 @@
 <template>
   <v-card
+   @click="handleOpenCardDetails"
     class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3"
     max-width="280"
     variant="elevated"
@@ -25,11 +26,22 @@
 </template>
 
 <script setup lang="ts">
+import RoutesManager from "~/core/manager/RoutesManager";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 
-defineProps<{
+const props = defineProps<{
   userOrder: UserOrder;
+  status: string
 }>();
+
+
+const handleOpenCardDetails = () => {
+
+  if (props.status === 'pending') {
+
+    goTo(RoutesManager.userOrderOffers + props.userOrder.id);
+  }
+}
 </script>
 
 <style lang="scss" scoped>

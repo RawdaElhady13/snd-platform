@@ -78,7 +78,9 @@ export const bg = {
 
 /*##########[ BRAND ]##########*/
 import BrandLogo from "@/assets/img/logo.png";
+import BrandAvatar from "@/assets/img/avatar.png";
 
 export const brand = {
   logo: BrandLogo,
+  avatar: BrandAvatar
 };

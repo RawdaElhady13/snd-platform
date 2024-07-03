@@ -4,6 +4,7 @@
 const home = '/';
 const about = '/about';
 const contact = '/user/orders';
+const userOrderOffers = '/user/orders/';
 
 
 const categories = '/categories'
@@ -30,7 +31,8 @@ export default {
     login,
     logout,
     resetPassword,
-    register
+    register,
+    userOrderOffers
     // mainCategories,
     // subCategories,
 }

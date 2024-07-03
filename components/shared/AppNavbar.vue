@@ -3,7 +3,7 @@
 /*##########[ IMPORTS ]##########*/
 import RoutesManager from "~/core/manager/RoutesManager";
 import { ref } from "vue";
-import { heros } from "~/core/manager/AssetsManager";
+import { heros, brand } from "~/core/manager/AssetsManager";
 import { useAuthStore } from "~/stores/auth";
 
 /*##########[ DEFINES ]##########*/
@@ -93,14 +93,16 @@ const navlinks = {
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
             <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
-            <v-avatar v-bind="props" :image="authStore.user.avatar_path">
+            <v-avatar variant="outlined" color="primary"  v-bind="props">
+              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar" :src="authStore.user.avatar_path"></v-img>
             </v-avatar>
           </template>
 
           <v-list class="">
             <v-list-item @click="$router.push(localePath(RoutesManager.home))">
               <template v-slot:prepend>
-                <v-avatar :image="authStore.user.avatar_path">
+                <v-avatar>
+                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar" :src="authStore.user.avatar_path"></v-img>
                 </v-avatar>
               </template>
               <v-list-item-title class="font-weight-bold">{{ authStore.user.name }}</v-list-item-title>
@@ -169,7 +171,7 @@ const navlinks = {
         width: 100%;
         height: 2px;
         position: absolute;
-        bottom: 0%;
+        bottom: -30%;
         left: 50%;
         transform: translateX(-50%);
         background-color: rgb(var(--v-theme-primary));

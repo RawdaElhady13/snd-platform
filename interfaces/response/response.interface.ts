@@ -28,6 +28,10 @@ export interface ResponseData<T> {
     meta: Meta
     success: boolean
 }
+export interface ResponseWithValue<T> {
+    data: T
+    success: boolean
+}
 
 
 export interface Links {

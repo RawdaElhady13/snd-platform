@@ -8,17 +8,33 @@
         <v-layout>
 
             <v-main>
-                <v-sheet class="d-flex  flex-column   justify-center align-center" height="100vh" v-if="error && error.statusCode >= 500">
-                    <v-img width="100%" max-width="600" height="600" :src="heros.hero_13">
-                    </v-img>
-                    <v-btn :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mb-16" width="150" height="50" @click="$router.push(`${RoutesManager.home}`)">Back To Home</v-btn>
-                    
-                </v-sheet>
-                <v-sheet  class="d-flex flex-column justify-center align-center " height="100vh" v-if="error?.statusCode == 404">
-                    <v-img width="100%" max-width="600" height="600" :src="heros.hero_12">
-                    </v-img>
-              <v-btn :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mb-16" width="150" height="50" @click="$router.push(`${RoutesManager.home}`)">Back To Home</v-btn>
-                </v-sheet>
+
+                <v-container>
+
+                    <v-row>
+                        <v-col v-if="error && error.statusCode >= 500" cols="12" >
+                            <v-sheet  class="d-flex flex-column justify-center align-center " height="100vh">
+                                <v-sheet width="100%" max-width="400" height="400">
+                                    <v-img width="100%" height="100%" contain :src="heros.hero_13">
+                                    </v-img>
+                                </v-sheet>
+                                <p class="text-h5 font-weight-bold text-center"> {{ error?.statusMessage }} </p>
+                                <v-btn :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mb-16" width="150" height="50">Back To Home</v-btn>
+                            </v-sheet>
+                        </v-col>
+                        <v-col v-else cols="12" >
+                            <v-sheet  class="d-flex flex-column justify-center align-center " height="100vh" >
+                                <v-sheet width="100%" max-width="400" height="400">
+                                    <v-img width="100%" height="100%" contain :src="heros.hero_12">
+                                    </v-img>
+                                </v-sheet>
+                                <p class="text-h5 font-weight-bold text-center"> {{ error?.statusMessage }} </p>
+                          <v-btn :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mt-10" width="150" height="50">Back To Home</v-btn>
+                            </v-sheet>
+                        </v-col>
+                    </v-row>
+                </v-container>>
+
             </v-main>
         </v-layout>
     </v-app>
@@ -34,6 +50,7 @@ const props = defineProps({
 })
 /*##########[ DEFINES ]##########*/
 const navDrawer = ref(false);
+// const router=useRouter();
 
 // const handleError = () => clearError({ redirect: '/' })
 </script>

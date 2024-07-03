@@ -20,6 +20,28 @@ export interface UserOrder {
     item_images: any[]
     provider: Provider
 }
+export interface UserOffer {
+    id: number
+    uid: string
+    status: string
+    rate: boolean
+    rate_user: boolean
+    target_price: any
+    service: UserService
+    options: Option[]
+    invoice_path: any
+    created_at: string
+    bids_count: number
+    current_provider_lng: any
+    current_provider_lat: any
+    distance_order: any
+    distance_from_to: any
+    invoice_images: any[]
+    item_images: any[]
+    accepted_price: any
+    type: string
+    provider: any
+  }
 
 export interface UserService {
     id: number

@@ -28,7 +28,7 @@ const showDatePickersHandling = () => {
     v-model="date"
   >
     <template v-slot:prepend-inner>
-      <v-icon icon="mdi-calendar-range" color="primary" class="px-10 pointer">
+      <v-icon icon="mdi-calendar-range" color="primary" class="pointer">
       </v-icon>
     </template>
   </v-text-field>

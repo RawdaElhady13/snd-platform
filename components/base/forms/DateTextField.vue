@@ -1,5 +1,5 @@
-<script setup>
-const showDate = ref(false);
+<script setup lang="ts">
+import VueDatePicker from "@vuepic/vue-datepicker";
 
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
@@ -13,33 +13,56 @@ const date = computed({
   },
 });
 
-const showDatePickersHandling = () => {
-  showDate.value = !showDate.value;
+const format = (date: Date) => {
+  const day = date.getDate();
+  const month = date.getMonth() + 1;
+  const year = date.getFullYear();
+
+  return ` ${day}/${month}/${year}`;
 };
 </script>
 <template>
-  <label for="date" class="text-h6 font-weight-medium">التاريخ</label>
-  <v-text-field
-    id="date"
-    variant="solo-filled"
-    class="mt-1"
+  <label for="time" class="text-h6 font-weight-medium">التاريخ</label>
+  <vue-date-picker
+    text-input
+    :format="format"
+    v-model="date"
     placeholder="من فضلك ادخل التاريخ"
-    @click="showDatePickersHandling"
-    v-model="date"
   >
-    <template v-slot:prepend-inner>
-      <v-icon icon="mdi-calendar-range" color="primary" class="pointer">
-      </v-icon>
+    <template #input-icon>
+      <v-icon size="25" color="primary">mdi-calendar-range</v-icon>
     </template>
-  </v-text-field>
-  <v-date-picker
-    v-if="showDate"
-    elevation="24"
-    color="primary"
-    show-adjacent-months
-    v-model="date"
-    title="SELECT DATE"
-  ></v-date-picker>
+  </vue-date-picker>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+.dp__main {
+  width: 100%;
+  background-color: #f6f6f6;
+}
+.dp__input_icon {
+  left: 12px;
+}
+
+.dp__clear_icon {
+  display: none;
+}
+.dp__input {
+  height: 56px;
+  border: none;
+  outline: none;
+  box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
+  background: transparent;
+  border-radius: 8px;
+  color: #6a6a6a;
+}
+.dp__input_icon_pad {
+  padding-inline-start: 50px;
+}
+.v-locale--is-rtl {
+  .dp__input_icon {
+    left: unset;
+    right: 12px;
+  }
+}
+</style>

@@ -4,31 +4,44 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: "Trio SND",
-      meta: [
-        { name: "description", content: "Trio SND" },
-      ],
+      meta: [{ name: "description", content: "Trio SND" }],
       link: [
         { rel: "icon", type: "image/png", href: "./logo.png" },
-        { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css' }
+        {
+          rel: "stylesheet",
+          href: "https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css",
+        },
       ],
       script: [
-        {src: 'https://apis.google.com/js/platform.js', defer: true, async: true},
-        {src: 'https://accounts.google.com/gsi/client', async: true},
-        {src: 'https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js', async: true},
-      ]
-    }
+        {
+          src: "https://apis.google.com/js/platform.js",
+          defer: true,
+          async: true,
+        },
+        { src: "https://accounts.google.com/gsi/client", async: true },
+        {
+          src: "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js",
+          async: true,
+        },
+      ],
+    },
   },
-  css: [ '~/assets/sass/main.scss'],
-  modules: ['@pinia/nuxt', "vuetify-nuxt-module", '@nuxtjs/color-mode', "@nuxtjs/i18n", 'nuxt-swiper'],
+  css: ["~/assets/sass/main.scss"],
+  modules: [
+    "@pinia/nuxt",
+    "vuetify-nuxt-module",
+    "@nuxtjs/color-mode",
+    "@nuxtjs/i18n",
+    "nuxt-swiper",
+  ],
   pinia: {
-    storesDirs: ['./stores/**'],
+    storesDirs: ["./stores/**"],
   },
   vuetify: {
     moduleOptions: {
-
       /* module specific options */
     },
-    vuetifyOptions: './vuetify.config.ts'
+    vuetifyOptions: "./vuetify.config.ts",
   },
   i18n: {
     locales: [
@@ -38,7 +51,7 @@ export default defineNuxtConfig({
         file: "en.json",
         name: "English",
         dir: "ltr",
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_the_U.S..svg/64px-Flag_of_the_U.S..svg.png',
+        icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_the_U.S..svg/64px-Flag_of_the_U.S..svg.png",
       },
       {
         code: "ar",
@@ -46,7 +59,7 @@ export default defineNuxtConfig({
         file: "ar.json",
         name: "العربية",
         dir: "rtl",
-        icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/64px-Flag_of_Saudi_Arabia.svg.png',
+        icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/64px-Flag_of_Saudi_Arabia.svg.png",
       },
     ],
     langDir: "locale",
@@ -58,7 +71,7 @@ export default defineNuxtConfig({
   },
   /* For Nuxt 3.9.0+ */
   features: {
-    inlineStyles: false
+    inlineStyles: false,
   },
   runtimeConfig: {
     public: {
@@ -75,6 +88,9 @@ export default defineNuxtConfig({
     define: {
       "process.env.DEBUG": false,
     },
+    build: {
+      transpile: ["@vuepic/vue-datepicker"],
+    },
     css: {
       preprocessorOptions: {
         scss: {
@@ -87,6 +103,6 @@ export default defineNuxtConfig({
   },
   devServer: {
     // host: "host",
-    port: 3000
-  }
-})
+    port: 3000,
+  },
+});

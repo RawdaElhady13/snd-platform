@@ -4,8 +4,8 @@ import { Loader } from "@googlemaps/js-api-loader"
 
 
 const config = useRuntimeConfig();
-const props = defineProps(['placeholder', 'label', 'default-location'])
-const emit = defineEmits(['set-location'])
+const props = defineProps(['modelValue', 'placeholder', 'label', 'default-location'])
+const emit = defineEmits(['update:modelValue', 'set-location'])
 
 const center = ref({ lat: 0, lng: 0 })
 const map = ref(null);
@@ -62,7 +62,8 @@ const showListingsOnMap = async () => {
             map: map.value,
             icon: icons.iconMarkerPrimary,
             // optimized: false // Ensure marker is re-rendered on each position change
-            draggable: true
+            draggable: true,
+            clickable: true
         })
         // markersData.forEach(data => {
         //     new google.maps.Marker({
@@ -72,6 +73,16 @@ const showListingsOnMap = async () => {
         //     });
         // });
         marker.addListener("dragend", async () => {
+            map.value.setCenter(marker.getPosition());
+            // console.log(map.value.get)
+            await geocodeLatLng(marker.getPosition())
+            fullAddress.value.lat = marker.getPosition().lat();
+            fullAddress.value.lng = marker.getPosition().lng();
+
+            setLocation()
+            console.log(fullAddress.value)
+        });
+        marker.addListener("click", async () => {
             map.value.setCenter(marker.getPosition());
             // console.log(map.value.get)
             await geocodeLatLng(marker.getPosition())
@@ -125,8 +136,7 @@ const getLocation = () => {
 }
 const setLocation = () => {
 
-    emit('set-location', fullAddress.value);
-
+    emit('update:modelValue', fullAddress.value);
 }
 
 onMounted(() => {
@@ -139,10 +149,9 @@ onMounted(() => {
     <v-dialog max-width="800">
         <template v-slot:activator="{ props: activatorProps }">
             <label for="location-text-field" class="text-h6 font-weight-medium">
-                From 
-                (Location)
+                {{ label }}
             </label>
-            <v-text-field @click="openDialog" id="location-text-field" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55" color="primary" :placeholder="!!fullAddress.title ? fullAddress.title : 'Choose your location'">
+            <v-text-field @click="openDialog" id="location-text-field" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55" color="primary" :placeholder="!!fullAddress.title ? fullAddress.title : placeholder">
                 <template v-slot:prepend-inner>
                     <v-icon color="primary">mdi-map-marker-outline</v-icon>
                 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
 
-const props = defineProps(["modelValue"]);
+const props = defineProps(["modelValue",'required',"label", "placeholder"]);
 const emit = defineEmits(["update:modelValue"]);
 
 const date = computed({
@@ -20,14 +20,24 @@ const format = (date: Date) => {
 
   return ` ${day}/${month}/${year}`;
 };
+
+const requiredRule = () => {
+
+if (!props.required) return [];
+
+
+return [(v: any) => !!v || 'required']
+
+}
 </script>
 <template>
-  <label for="time" class="text-h6 font-weight-medium">التاريخ</label>
+  <label for="time" class="text-h6 font-weight-medium">{{props.label}}</label>
   <vue-date-picker
     text-input
     :format="format"
     v-model="date"
-    placeholder="من فضلك ادخل التاريخ"
+    :placeholder="props.placeholder"
+    :rules="requiredRule()"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>

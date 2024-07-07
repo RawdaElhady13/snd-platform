@@ -16,6 +16,7 @@ export const useAppFetch = <T>() => {
     const headers: HeadersInit = {
         Accept: "application/json",
         'Client-Type': 'web',
+        'lang': 'ar',
         // 'Content-Type': "multipart/form-data",
         Authorization: `Bearer ${token || ""}`,
     };

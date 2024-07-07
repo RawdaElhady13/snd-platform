@@ -47,13 +47,13 @@ const loadMoreHandler = () => {
   // fetch data of new page
   fetchOrdersListing();
 };
+
 onMounted(() => {
   fetchOrdersListing();
 });
 </script>
-
 <template>
-  <v-sheet color="transparent" class="py-16" v-if="orders?.data">
+  <v-sheet color="transparent" class="py-16">
     <v-row v-if="orders">
       <v-col
         cols="12"
@@ -63,7 +63,7 @@ onMounted(() => {
         v-for="(order, index) in orders?.data"
         :key="index"
       >
-        <UserOrdersCardsOrderCardVertical :status="status" :userOrder="order" />
+      <UserOrdersCardsOrderCardVertical :status="status" :userOrder="order" />
       </v-col>
     </v-row>
 

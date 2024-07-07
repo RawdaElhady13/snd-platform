@@ -17,6 +17,11 @@ const fetchOrderOptions = () => {
       orderOptions.value = response;
 
       orderOptions.value.data.forEach((item, index) => {
+        // if(item.type === 'multicheckbox'){
+
+        //     formData.value[item.id] = [];
+        //     return;
+        // }
         formData.value[item.id] = null;
       });
 
@@ -63,11 +68,10 @@ onMounted(() => {
               :is="dynamicTextFieldComponent(orderOption)"
               :label="orderOption.name"
               :placeholder="orderOption.placeholder"
-              :items="
-                orderOption.type === 'select'? orderOption.values : undefined
-              "
+              :items="orderOption.values || []"
               :required="orderOption.is_required"
               v-model="formData[orderOption.id]"
+              :isMultiple="orderOption.type === 'multi_image' ? true : false"
             ></component>
           </v-col>
         </template>

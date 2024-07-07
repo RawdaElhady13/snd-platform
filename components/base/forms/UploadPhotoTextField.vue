@@ -1,5 +1,5 @@
 <script setup>
-const props = defineProps(["label", "placeholder", "modelValue", "required"]);
+const props = defineProps(["label", "placeholder", "modelValue", "required", "isMultiple"]);
 const emit = defineEmits(["update:modelValue"]);
 
 const uploadPhoto = computed({
@@ -30,6 +30,7 @@ const requiredRule = () => {
     label="Please Add Photo"
     v-model="uploadPhoto"
     :rules="requiredRule()"
+     :multiple="isMultiple"
   >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>

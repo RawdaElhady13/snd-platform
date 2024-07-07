@@ -1,13 +1,19 @@
 <script setup lang="ts">
-const props = defineProps(["label", "modelValue", "required"]);
-const emit = defineEmits(["update:modelvalue"]);
+const props = defineProps([
+  "label",
+  "items",
+  "modelValue",
+  "required",
+  "placeholder",
+]);
+const emit = defineEmits(["update:modelValue"]);
 
 const checkValue = computed({
   get() {
     return props.modelValue;
   },
   set(value) {
-    emit("update:modelvalue", value);
+    emit("update:modelValue", value);
   },
 });
 const requiredRule = () => {
@@ -17,30 +23,20 @@ const requiredRule = () => {
 };
 </script>
 <template>
-  <v-row>
-    <v-col cols="12" sm="6">
-      <v-checkbox
-        value="primary"
-        :label="props.label"
-        :required="props.required"
-        :rules="requiredRule()"
-        color="primary"
-        hide-details
-        density="compact"
-      ></v-checkbox>
-    </v-col>
-    <v-col cols="12" sm="6">
-      <v-checkbox
-        value="primary"
-        :label="props.label"
-        :required="props.required"
-        :rules="requiredRule()"
-        color="primary"
-        hide-details
-        density="compact"
-      ></v-checkbox>
-    </v-col>
-  </v-row>
+  <label for="combobox" class="text-h6 font-weight-medium">{{
+    props.label
+  }}</label>
+  <v-combobox
+    id="combobox"
+    v-model="checkValue"
+    :items="items"
+    variant="solo-filled"
+    item-title="name"
+    item-value="id"
+    :placeholder="props.placeholder"
+     menu-icon="mdi-chevron-down"
+     color=primary
+  ></v-combobox>
 </template>
 
 <style scoped></style>

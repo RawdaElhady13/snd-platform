@@ -15,6 +15,8 @@ const logout = '/auth/logout'
 const resetPassword = '/auth/forget-password'
 const register = '/auth/register'
 
+const notifications = '/notifications'
+
 // const mainCategories = '/categories/main'
 // const subCategories = '/categories/sub'
 
@@ -32,7 +34,8 @@ export default {
     logout,
     resetPassword,
     register,
-    userOrderOffers
+    userOrderOffers,
+    notifications
     // mainCategories,
     // subCategories,
 }

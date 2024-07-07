@@ -60,8 +60,8 @@ const navlinks = {
 };
 
 const notifications = {
-  1: { link: RoutesManager.about, name: 'الاشعارات العامه' },
-  2: { link: RoutesManager.about, name: 'اشعارات الطلبات' }
+  1: { link: RoutesManager.notifications, type: 'SERVICE_ORDER_BID_CREATED', name: 'الاشعارات العامه' },
+  2: { link: RoutesManager.notifications, type: 'SERVICE_ORDER_BID_CREATED', name: 'اشعارات الطلبات' }
 }
 
 // const serviceLinks = {
@@ -153,16 +153,16 @@ const notifications = {
         <!-- mdi-bell-outline -->
       </div>
 
-      <BaseColorModeToggle class="mx-3" />
-      <BaseLocaleDropdown class="mx-3" />
+      <BaseColorModeToggle class="mx-1" />
+      <BaseLocaleDropdown class="mx-1" />
 
-      <v-btn @click="navDrawer = !navDrawer" rounded="circlur" class="d-md-none" icon="mdi-menu"></v-btn>
+      <v-btn @click="navDrawer = !navDrawer" rounded="circlur"  class="d-md-none" icon="mdi-menu"></v-btn>
 
          
 
       <v-menu>
       <template v-slot:activator="{ props }">
-        <v-btn color="primary" 
+        <v-btn color="primary" size="small" variant="outlined"
           v-bind="props"
              icon=" mdi mdi-bell" 
         >
@@ -177,7 +177,7 @@ const notifications = {
           :key="index"
           :value="index"
         >
-          <v-list-item-title @click="goTo(item.link)">{{ item.name }}</v-list-item-title>
+          <v-list-item-title @click="goTo(item.link + '?notification-type=' + item.type)">{{ item.name }}</v-list-item-title>
           
         </v-list-item>
       </v-list>

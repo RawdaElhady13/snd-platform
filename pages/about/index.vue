@@ -1,24 +1,56 @@
 <script setup lang="ts">
 
+import { Notifications } from '@kyvg/vue3-notification';
 import type { ResponseData } from '~/interfaces/response/response.interface';
 import type { Notification } from '~/interfaces/user/notifications/notification.interface';
 
-const notification = ref<Notification[]>([])
+const notifications = ref<Notification[]>([])
 const sharedStore = useSharedStore();
 const loading = ref(false);
 
 
 const fetchNotification = () => {
     useAppFetch<ResponseData<Notification>>().eventGetUserNotifications().then((response) => {
-        notification.value = response.data
+        notifications.value = response.data
     })
-    .catch((error) => {
-        sharedStore.SET_ERROR(error)
-    })
-    .finally(() => {
-        loading.value = false;
+        .catch((error) => {
+            sharedStore.SET_ERROR(error)
+        })
+        .finally(() => {
+            loading.value = false;
+        })
+}
+
+// create method to mark one as read 
+/**
+ * accept 2 params (id, index)
+ * if request success
+ * access the current object in the notification list  by index
+ * and change is_read status to true
+ */
+
+const markRead = (id: number, index: number) => {
+
+
+    useAppFetch()
+        .eventMarkOneNotificationAsRead(id.toString()).then(() => {
+            notifications.value[index].is_read = true;
+        })
+        .catch((error) => {
+            sharedStore.SET_ERROR(error)
+        })
+}
+
+const markAllRead=()=>{
+    useAppFetch().eventMarkAllNotificationAsRead().then(()=>{
+        notifications.value.forEach((item)=>{
+            item.is_read=true;
+        })
     })
 }
+
+
+
 onMounted(() => {
     fetchNotification();
 })
@@ -27,14 +59,18 @@ onMounted(() => {
 <template>
     <v-sheet color="transparent" width="100%" min-height="100vh" class="pt-15">
         <v-container>
-            <v-card class="pa-5 mb-5 " v-for="(item, index) in notification"
+
+        <template v-for="(item, index) in notifications">
+            <v-card v-if="item.type=='SERVICE_ORDER_BID_CREATED'" class="pa-5 mb-5 "
                 :class="[$vuetify.display.smAndDown ? 'flex-column ga-3' : '', item.is_read ? 'card-border-not-read' : 'card-border-read']"
                 rounded="lg">
+
 
                 <div class="d-flex justify-space-between">
 
                     <span>
-                        <v-icon v-if="!item.is_read" size="25" color="blue-grey-lighten-1">mdi-close-box</v-icon>
+                        <v-icon @click="markRead(item.id, index)" v-if="!item.is_read" size="25"
+                            color="blue-grey-lighten-1">mdi-close-box</v-icon>
                     </span>
 
                     <div class=" d-flex align-center ga-2" :class="item.is_read ? '' : 'text-primary'">
@@ -54,7 +90,11 @@ onMounted(() => {
 
                 </div>
             </v-card>
-
+        </template>
+        
+        <div class="w-100 d-flex justify-end">
+            <v-btn class="text-surface" color="primary" @click="markAllRead">Mark all as read</v-btn>
+        </div>
 
         </v-container>
     </v-sheet>

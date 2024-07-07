@@ -1,52 +1,81 @@
 <script setup lang="ts">
-import type { OrderOptionsResponse } from '~/interfaces/user/orders/orderOptions.interface';
-
-
-// location
-// number
-// select
-// text
-// multicheckbox
-// datetime
-// multiselect
+import type { OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
 
 const sharedStore = useSharedStore();
 
-const orderOption = ref<OrderOptionsResponse | null>(null);
+const createOrderForm = ref(null)
+const orderOptions = ref<OrderOptionsResponse | null>(null);
 const loading = ref(false);
 
+const formData = ref<{ [key: string]: any }>({});
+
 const fetchOrderOptions = () => {
-    loading.value = true;
-    useAppFetch<OrderOptionsResponse>()
-        .eventGetOrderOptions('60')
-        .then((response) => {
-            
-            orderOption.value = response;
-        })
-        .catch((error) => {
-            sharedStore.SET_ERROR(error);
-        })
-        .finally(() => {
-            loading.value = false;
-        });
+  loading.value = true;
+  useAppFetch<OrderOptionsResponse>()
+    .eventGetOrderOptions("60")
+    .then((response) => {
+      orderOptions.value = response;
+
+      orderOptions.value.data.forEach((item, index) => {
+        formData.value[item.id] = null;
+      });
+
+      console.log(formData.value);
+    })
+    .catch((error) => {
+      sharedStore.SET_ERROR(error);
+    })
+    .finally(() => {
+      loading.value = false;
+    });
+};
+const submit = async () => {
+//   if (!resetForm.value) return;
+  //@ts-ignore
+  const { valid } = await createOrderForm.value.validate();
+  console.log(valid);
+  if (!valid) return;
+  loading.value = true;
+
+  return;
+
+  const fd = new FormData();
+  fd.append("email", email.value);
+  console.log(fd);
+
+  resetPassword(fd).then(() => {
+    loading.value = false;
+  });
 };
 
-
 onMounted(() => {
-    fetchOrderOptions();
-})
-
-
+  fetchOrderOptions();
+});
 </script>
 
-
-
 <template>
-    <div>
+  <div>
+    <v-form ref="createOrderForm" @submit.prevent="submit">
+      <v-row>
+        <template v-for="(orderOption, index) in orderOptions?.data">
+          <v-col cols="12" sm="6">
+            <component
+              :is="dynamicTextFieldComponent(orderOption)"
+              :label="orderOption.name"
+              :placeholder="orderOption.placeholder"
+              :items="
+                orderOption.type === 'select'? orderOption.values : undefined
+              "
+              :required="orderOption.is_required"
+              v-model="formData[orderOption.id]"
+            ></component>
+          </v-col>
+        </template>
+      </v-row>
 
-    </div>
+      <v-btn type="submit">Submit</v-btn>
+    </v-form>
+  </div>
 </template>
-
-
 
 <style scoped></style>

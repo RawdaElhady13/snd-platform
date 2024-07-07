@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
 
-const props = defineProps(["modelValue"]);
+const props = defineProps(["modelValue",'required',"label", "placeholder"]);
 const emit = defineEmits(["update:modelValue"]);
 
 const time = computed({
@@ -12,10 +12,20 @@ const time = computed({
     emit("update:modelValue", value);
   },
 });
+
+
+const requiredRule = () => {
+
+if (!props.required) return [];
+
+
+return [(v: any) => !!v || 'required']
+
+}
 </script>
 <template>
-  <label for="time" class="text-h6 font-weight-medium">الوقت</label>
-  <vue-date-picker time-picker v-model="time" placeholder="من فضلك ادخل الوقت">
+  <label for="time" class="text-h6 font-weight-medium">{{ props.label }}</label>
+  <vue-date-picker time-picker v-model="time" :placeholder="props.placeholder" :rules="requiredRule()">
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
     </template>
@@ -41,7 +51,7 @@ const time = computed({
   box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
   background: transparent;
   border-radius: 8px;
-  color:#6a6a6a;
+  color: #6a6a6a;
 }
 .dp__input_icon_pad {
   padding-inline-start: 50px;

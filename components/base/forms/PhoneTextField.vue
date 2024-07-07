@@ -1,77 +1,94 @@
 <script setup lang="ts">
-import type { ResponseData } from '~/interfaces/response/response.interface';
-import type { Country } from '~/interfaces/shared/shared.interface';
+import type { ResponseData } from "~/interfaces/response/response.interface";
+import type { Country } from "~/interfaces/shared/shared.interface";
 
-
-const props = defineProps(['country', 'countryNoChange'])
-const emit = defineEmits(['country-changed'])
-
-
-
+const props = defineProps(["country", "countryNoChange", "required"]);
+const emit = defineEmits(["country-changed"]);
 
 const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>(null);
 
-
-
 const fetchContries = () => {
-
-    useAppFetch<ResponseData<Country>>().eventGetCountries()
-        .then(response => {
-            countries.value = response.data;
-            if (countries.value.length && !props.country) {
-                selectedCountry.value = response.data[0]
-                emit('country-changed', selectedCountry.value)
-            }
-        })
-}
+  useAppFetch<ResponseData<Country>>()
+    .eventGetCountries()
+    .then((response) => {
+      countries.value = response.data;
+      if (countries.value.length && !props.country) {
+        selectedCountry.value = response.data[0];
+        emit("country-changed", selectedCountry.value);
+      }
+    });
+};
 const setCountry = (country: Country) => {
-    selectedCountry.value = country;
-    emit('country-changed', selectedCountry.value)
-}
+  selectedCountry.value = country;
+  emit("country-changed", selectedCountry.value);
+};
 
-watch(props, (newValue) => {
-
+watch(
+  props,
+  (newValue) => {
     if (newValue) {
-        selectedCountry.value = props.country;
+      selectedCountry.value = props.country;
     }
-    
-}, {deep: true})
+  },
+  { deep: true }
+);
 
 onMounted(() => {
-    fetchContries();
-    if (props.country) {
-        selectedCountry.value = props.country;
-        emit('country-changed', selectedCountry.value)
-    }
-})
+  fetchContries();
+  if (props.country) {
+    selectedCountry.value = props.country;
+    emit("country-changed", selectedCountry.value);
+  }
+});
+
+const requiredRule = () => {
+  if (!props.required) return [];
+
+  return [(v: any) => !!v || "required"];
+};
 </script>
 
 <template>
-    <v-text-field variant="solo-filled" type="phone" placeholder="text" class="input-no-elevation">
-        <template v-slot:prepend-inner>
-            <v-menu>
-                <template v-slot:activator="{ props, isActive }">
-                    <v-btn :disabled="countryNoChange"size="small" color="transpernt" variant="plain" :ripple="false" v-bind="props">
-                        {{ selectedCountry?.country_code }}
-                        <template v-slot:append>
-                            <v-icon v-if="isActive">mdi-chevron-up</v-icon>
-                            <v-icon v-else>mdi-chevron-down</v-icon>
-                        </template>
-                    </v-btn>
-                </template>
-                <v-list>
-                    <v-list-item v-for="(item, i) in countries" :key="i" @click="setCountry(item)">
-                        <v-list-item-title>
-                            {{ item.country_code }}
-                        </v-list-item-title>
-                    </v-list-item>
-                </v-list>
-            </v-menu>
+  <v-text-field
+    variant="solo-filled"
+    type="phone"
+    placeholder="text"
+    class="input-no-elevation"
+     :rules="requiredRule()"
+  >
+    <template v-slot:prepend-inner>
+      <v-menu>
+        <template v-slot:activator="{ props, isActive }">
+          <v-btn
+            :disabled="countryNoChange"
+            size="small"
+            color="transpernt"
+            variant="plain"
+            :ripple="false"
+            v-bind="props"
+          >
+            {{ selectedCountry?.country_code }}
+            <template v-slot:append>
+              <v-icon v-if="isActive">mdi-chevron-up</v-icon>
+              <v-icon v-else>mdi-chevron-down</v-icon>
+            </template>
+          </v-btn>
         </template>
-
-    </v-text-field>
+        <v-list>
+          <v-list-item
+            v-for="(item, i) in countries"
+            :key="i"
+            @click="setCountry(item)"
+          >
+            <v-list-item-title>
+              {{ item.country_code }}
+            </v-list-item-title>
+          </v-list-item>
+        </v-list>
+      </v-menu>
+    </template>
+  </v-text-field>
 </template>
-
 
 <style lang="scss"></style>

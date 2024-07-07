@@ -1,5 +1,5 @@
 <script setup>
- 
+
 /*##########[ IMPORTS ]##########*/
 import RoutesManager from "~/core/manager/RoutesManager";
 import { ref } from "vue";
@@ -8,7 +8,7 @@ import { useAuthStore } from "~/stores/auth";
 
 /*##########[ DEFINES ]##########*/
 const { user, isLoggedIn, logout } = useAuthStore();
-const authStore=useAuthStore();
+const authStore = useAuthStore();
 
 
 const props = defineProps(["modelValue"]);
@@ -46,7 +46,8 @@ const handleSignOut = () => {
 
 
 
-  
+
+
 
 
 
@@ -57,6 +58,11 @@ const navlinks = {
   3: { link: RoutesManager.contact, name: "تتبع طلبك" },
   4: { link: RoutesManager.categories, name: 'خدماتنا' }
 };
+
+const notifications = {
+  1: { link: RoutesManager.about, name: 'الاشعارات العامه' },
+  2: { link: RoutesManager.about, name: 'اشعارات الطلبات' }
+}
 
 // const serviceLinks = {
 //   1: { link: RoutesManager.mainCategories, name: "الخدمات الرئيسيه" },
@@ -100,8 +106,9 @@ const navlinks = {
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
             <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
-            <v-avatar variant="outlined" color="primary"  v-bind="props">
-              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar" :src="authStore.user.avatar_path"></v-img>
+            <v-avatar variant="outlined" color="primary" v-bind="props">
+              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                :src="authStore.user.avatar_path"></v-img>
             </v-avatar>
           </template>
 
@@ -109,7 +116,8 @@ const navlinks = {
             <v-list-item @click="$router.push(localePath(RoutesManager.home))">
               <template v-slot:prepend>
                 <v-avatar>
-                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar" :src="authStore.user.avatar_path"></v-img>
+                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                    :src="authStore.user.avatar_path"></v-img>
                 </v-avatar>
               </template>
               <v-list-item-title class="font-weight-bold">{{ authStore.user.name }}</v-list-item-title>
@@ -129,8 +137,8 @@ const navlinks = {
         </v-menu>
 
         <template v-else>
-          <v-btn color="primary" variant="elevated" height="35px" rounded="lg"
-            @click="goTo(RoutesManager.introLogin)"> سجل واشحن الان </v-btn>
+          <v-btn color="primary" variant="elevated" height="35px" rounded="lg" @click="goTo(RoutesManager.introLogin)">
+            سجل واشحن الان </v-btn>
 
           <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
             @click="$router.push(`${RoutesManager.introLogin}`)">
@@ -138,14 +146,46 @@ const navlinks = {
           </v-btn>
 
         </template>
+
+
+
+
+        <!-- mdi-bell-outline -->
       </div>
 
       <BaseColorModeToggle class="mx-3" />
-      <BaseLocaleDropdown />
+      <BaseLocaleDropdown class="mx-3" />
 
       <v-btn @click="navDrawer = !navDrawer" rounded="circlur" class="d-md-none" icon="mdi-menu"></v-btn>
-    </template>
+
+         
+
+      <v-menu>
+      <template v-slot:activator="{ props }">
+        <v-btn color="primary" 
+          v-bind="props"
+             icon=" mdi mdi-bell" 
+        >
+       
+        </v-btn>
+      </template>
+      <v-list>
+        <v-list-item 
+        width="250"
+        rounded="lg"
+          v-for="(item, index) in notifications"
+          :key="index"
+          :value="index"
+        >
+          <v-list-item-title @click="goTo(item.link)">{{ item.name }}</v-list-item-title>
+          
+        </v-list-item>
+      </v-list>
+    </v-menu>
+      </template>
   </v-app-bar>
+
+ 
 </template>
 
 

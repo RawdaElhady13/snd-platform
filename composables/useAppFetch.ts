@@ -63,7 +63,9 @@ export const useAppFetch = <T>() => {
         eventGetUserBanners: () => apiCall.get(`/banners`),
         eventGetUserServices:()=>apiCall.get(`/services`),
         eventGetUserService:(id: string)=>apiCall.get(`/services?parent_id=${id}`),
-        eventGetUserServiceFormOptions: (id: string)=>apiCall.get(`/service-options?service_id=${id}`)
-
+        eventGetUserServiceFormOptions: (id: string)=>apiCall.get(`/service-options?service_id=${id}`),
+        eventGetUserNotifications:()=>apiCall.get(`/notifications`),
+        eventMarkOneNotificationAsRead:(id: string)=>apiCall.post(`/notifications/${id}`),
+        eventMarkAllNotificationAsRead:()=>apiCall.post(`/notifications`)
     };
 };

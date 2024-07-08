@@ -1,6 +1,7 @@
 <script setup>
 import { icons } from "~/core/manager/AssetsManager";
-import { Loader } from "@googlemaps/js-api-loader";
+import * as gmaps from '@googlemaps/js-api-loader';
+const { Loader } = gmaps;
 
 const config = useRuntimeConfig();
 const props = defineProps([

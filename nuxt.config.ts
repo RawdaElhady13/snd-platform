@@ -89,7 +89,7 @@ export default defineNuxtConfig({
       "process.env.DEBUG": false,
     },
     build: {
-      transpile: ["@vuepic/vue-datepicker"],
+      transpile: ["@vuepic/vue-datepicker", '@googlemaps/js-api-loader'],
     },
     css: {
       preprocessorOptions: {

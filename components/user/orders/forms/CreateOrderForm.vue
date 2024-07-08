@@ -11,12 +11,13 @@ const orderOptions = ref<OrderOptionsResponse | null>(null);
 const loading = ref(false);
 
 const formData = ref<{ [key: string]: any }>({});
+const route = useRoute();
 
 
 const fetchOrderOptions = () => {
   loading.value = true;
   useAppFetch<OrderOptionsResponse>()
-    .eventGetOrderOptions("60")
+    .eventGetOrderOptions(route.params.id.toString())
     .then((response) => {
       orderOptions.value = response;
 

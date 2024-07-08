@@ -47,6 +47,12 @@ export const goTo = (path: string) => {
 
   router.push(localePath(path));
 };
+export const replaceTo = (path: string) => {
+  const localePath = useLocalePath();
+  const router = useRouter();
+
+  router.replace(localePath(path));
+};
 export const getParam = (paramName: string) => {
 
   const urlParam = new URLSearchParams(window.location.search).get(paramName);

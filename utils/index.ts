@@ -1,6 +1,6 @@
 import type { OrderOption } from "~/interfaces/user/orders/orderOptions.interface";
 import NumberInputTextField from "~/components/base/forms/NumberInputTextField.vue";
-import LocationTextField from "~/components/base/forms/LocationTextField.vue";
+import Location from "~/components/base/forms/Location.vue";
 import DateTextField from "~/components/base/forms/DateTextField.vue";
 import PhoneTextField from "~/components/base/forms/PhoneTextField.vue";
 import SelectOptions from "~/components/base/forms/SelectOptions.vue";
@@ -8,6 +8,8 @@ import TextInputWithTextField from "~/components/base/forms/TextInputWithTextFie
 import TimeTextField from "~/components/base/forms/TimeTextField.vue";
 import UploadPhotoTextField from "~/components/base/forms/UploadPhotoTextField.vue";
 import CheckBoxTextField from "~/components/base/forms/CheckBoxTextField.vue";
+import UploadFileTextField from "~/components/base/forms/UploadFileTextField.vue";
+import DateTimeTextField from "~/components/base/forms/DateTimeTextField.vue";
 
 export const dynamicTextFieldComponent = (orderOption: OrderOption) => {
   // location
@@ -23,16 +25,19 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption) => {
   // datetime
   // multiselect
 
-  if (orderOption.type === "location") return LocationTextField;
+  if (orderOption.type === "location") return Location;
   if (orderOption.type === "number") return NumberInputTextField;
   if (orderOption.type === "select") return SelectOptions;
   if (orderOption.type === "text") return TextInputWithTextField;
     if (orderOption.type === "multicheckbox") return CheckBoxTextField;
+    if (orderOption.type === "multiselect") return CheckBoxTextField;
   if (orderOption.type === "date") return DateTextField;
+  if (orderOption.type === "datetime") return DateTimeTextField;
     if (orderOption.type === "time") return TimeTextField;
   if (orderOption.type === "number") return PhoneTextField;
   if (orderOption.type === "image") return UploadPhotoTextField;
   if (orderOption.type === "multi_image") return UploadPhotoTextField;
+  if (orderOption.type === "file") return UploadFileTextField;
 
   return NumberInputTextField;
 };

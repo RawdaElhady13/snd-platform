@@ -16,8 +16,8 @@ const props = defineProps<{
   
     <v-card class=" pa-5 d-flex justify-space-between align-center card-border " :class="$vuetify.display.smAndDown ? 'flex-column ga-3'  : ''"     rounded="lg">
        
-        <v-avatar  rounded="0" size="100">
-             <v-img  height="50"  :src="userOffer.service.icon_path">  </v-img>     
+        <v-avatar  rounded="0" size="100" >
+             <v-img  height="50"  :src="userOffer.service.icon_path" :cover="false">  </v-img>     
         </v-avatar>
 
         <div class="d-flex flex-column text-md-h5 text-h6">

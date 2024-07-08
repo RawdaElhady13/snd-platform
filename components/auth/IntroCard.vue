@@ -21,7 +21,7 @@ const changeUserTypeHandling = (type: string) => {
         :ripple="false"
       >
       <v-icon color="primary" :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" class="mr-2"></v-icon>
-        Back to home
+        Back
       </NuxtLink>
       <h2 class="text-primary text-h4 font-weight-black" ></h2>
     </div>

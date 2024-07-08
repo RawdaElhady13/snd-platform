@@ -25,7 +25,6 @@ const fetchOrderOptions = () => {
         formData.value[item.id] = null;
       });
 
-      console.log(formData.value);
     })
     .catch((error) => {
       sharedStore.SET_ERROR(error);
@@ -44,13 +43,13 @@ const submit = async () => {
 
   return;
 
-  const fd = new FormData();
-  fd.append("email", email.value);
-  console.log(fd);
+  // const fd = new FormData();
+  // fd.append("email", email.value);
+  // console.log(fd);
 
-  resetPassword(fd).then(() => {
-    loading.value = false;
-  });
+  // resetPassword(fd).then(() => {
+  //   loading.value = false;
+  // });
 };
 
 onMounted(() => {

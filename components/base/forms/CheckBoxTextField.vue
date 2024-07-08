@@ -16,11 +16,7 @@ const checkValue = computed({
     emit("update:modelValue", value);
   },
 });
-const requiredRule = () => {
-  if (!props.required) return [];
 
-  return [(v: any) => !!v || "required"];
-};
 </script>
 <template>
   <label for="combobox" class="text-h6 font-weight-medium">{{

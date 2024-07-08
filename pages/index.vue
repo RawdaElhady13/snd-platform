@@ -40,19 +40,6 @@ const values = [
 <template>
   <v-sheet color="transparent" width="100%" min-height="100vh" class="pt-15">
     <StaticLandingPageHeader />
-    <v-container>
-
-      <BaseFormsPhoneTextField  />
-      <BaseFormsDateTextField v-model="date" />
-      <BaseFormsTextInputWithTextField :label="'Furniture Type'" :placeholder="'furniture type'"  v-model="furnitureTypeTextInput"/>
-      <p>{{furnitureTypeTextInput}}</p>
-      <BaseFormsNumberInputTextField :label="'Elements Number'" :placeholder="'Elements Number'"  v-model="elementsNum" />
-      {{elementsNum}}
-      <BaseFormsUploadPhotoTextField label="Upload Photo"  placeholder="please add photo" v-model="photo" />
-      <BaseFormsSelectOptions label="Select" placeholder="test" :items="values"  v-model="itemName" />
-    </v-container>
-   <StaticRequestCard/>
-   <StaticApprovedProvider/>
     <StaticWhyTrio />
     <StaticClientStatistics />
     <StaticAboutUs />

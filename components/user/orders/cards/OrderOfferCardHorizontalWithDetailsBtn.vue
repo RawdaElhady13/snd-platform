@@ -16,9 +16,9 @@ const props = defineProps<{
   
     <v-card class=" pa-5 d-flex justify-space-between align-center card-border " :class="$vuetify.display.smAndDown ? 'flex-column ga-3'  : ''"     rounded="lg">
        
-        <v-avatar  rounded="0" size="100" >
-             <v-img  height="50"  :src="userOffer.service.icon_path" :cover="false">  </v-img>     
-        </v-avatar>
+        <v-sheet width="100px" height="100px">
+            <v-img width="100%" height="100%" :src="userOffer.service.icon_path" >  </v-img>     
+        </v-sheet>
 
         <div class="d-flex flex-column text-md-h5 text-h6">
             <span class="font-weight-bold text-center">رقم الطلب</span>

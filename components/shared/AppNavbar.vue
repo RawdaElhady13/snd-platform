@@ -106,7 +106,7 @@ const notifications = {
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
             <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
-            <v-avatar variant="outlined" color="primary" v-bind="props">
+            <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
               <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
                 :src="authStore.user.avatar_path"></v-img>
             </v-avatar>

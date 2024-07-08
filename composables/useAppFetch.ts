@@ -58,6 +58,9 @@ export const useAppFetch = <T>() => {
 
         // user 
         eventGetUserOrder: (id: string) => apiCall.get(`/service-orders/${id}`),
+        eventGetUserOrderBids: (id: string) => apiCall.get(`/service-order-bids?service_order_id=${id}`),
+        eventOrderBidsAccept: (id: string) => apiCall.post(`/service-order-bids/${id}/accept`),
+        eventOrderBidsReject: (id: string) => apiCall.post(`/service-order-bids/${id}/reject`),
         eventGetUserOrders: (status: string, page: number) => apiCall.get(`/service-orders?status=${status}&type=all&page=${page}`),
         eventGetOrderOptions: (service_id: string) => apiCall.get(`/service-options?service_id=${service_id}`),
         eventGetUserBanners: () => apiCall.get(`/banners`),

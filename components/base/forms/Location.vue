@@ -13,6 +13,7 @@ const props = defineProps([
 ]);
 const emit = defineEmits(["update:modelValue", "set-location"]);
 
+const inputValue = ref(null);
 const center = ref({ lat: 0, lng: 0 });
 const map = ref(null);
 const markersData = [
@@ -135,6 +136,7 @@ const getLocation = () => {
 };
 const setLocation = () => {
   emit("update:modelValue", fullAddress.value);
+  inputValue.value = fullAddress.value.title;
 };
 
 onMounted(() => {
@@ -143,10 +145,8 @@ onMounted(() => {
 
 const requiredRule = () => {
 
-if (!props.required) return [];
-
-
-return [(v) => !!v || 'required']
+  if (!props.required) return [];
+  return [(v) => !!v || 'required']
 
 }
 </script>
@@ -154,19 +154,12 @@ return [(v) => !!v || 'required']
 <template>
   <v-dialog max-width="800">
     <template v-slot:activator="{ props: activatorProps }">
-      <label  class="text-h6 font-weight-medium">
+      <label class="text-h6 font-weight-medium">
         {{ label }}
       </label>
-      <v-text-field
-        @click="openDialog"
-        :readonly="true"
-        variant="solo-filled"
-        v-bind="activatorProps"
-        height="55"
-        color="primary"
-        :placeholder="!!fullAddress.title ? fullAddress.title : placeholder"
-        :rules="requiredRule()"
-      >
+      <v-text-field @click="openDialog" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55"
+        color="primary" :placeholder="!!fullAddress.title ? fullAddress.title : placeholder" :rules="requiredRule()"
+        v-model="inputValue">
         <template v-slot:prepend-inner>
           <v-icon color="primary">mdi-map-marker-outline</v-icon>
         </template>

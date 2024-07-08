@@ -2,7 +2,7 @@
   <v-sheet class="py-16">
     <v-container>
       <UserOrdersCardsOrderOfferCardHorizontalWithDetailsBtn v-if="userOffer" :user-offer="userOffer" />
-      <AcceptAndRejectOrderCardHorizontal v-for="item in 5" />
+      <ProviderOrdersCardsAcceptAndRejectOrderCardHorizontal v-for="item in 5" />
     </v-container>
   </v-sheet>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import RoutesManager from "~/core/manager/RoutesManager";
+import { bg } from "~/core/manager/AssetsManager";
 import type {
   Parent,
   UserServicesListResponse,
@@ -44,12 +45,12 @@ onMounted(() => {
                 rounded="lg"
                 width="47.5%"
                 :height="$vuetify.display.smAndUp ? '150px' : '125px'"
-                :image="serviceList[0].icon_path"
+                :image="bg.bg_1"
               >
-                <h6 class="text-h6 font-weight-medium">
+                <h6 class="text-h6 font-weight-medium truncate">
                   {{ serviceList[0].name }}
                 </h6>
-                <p class="text-subtitle">{{ serviceList[0].description }}</p>
+                <p class="text-subtitle truncate">{{ serviceList[0].description }}</p>
               </v-card>
               <v-card
                 class="pa-5 d-flex flex-column justify-end"
@@ -57,12 +58,12 @@ onMounted(() => {
                 rounded="lg"
                 width="47.5%"
                 :height="$vuetify.display.smAndUp ? '150px' : '125px'"
-                :image="serviceList[1].icon_path"
+                :image="bg.bg_2"
               >
-                <h6 class="text-h6 font-weight-medium">
+                <h6 class="text-h6 font-weight-medium truncate">
                   {{ serviceList[1].name }}
                 </h6>
-                <p class="text-subtitle">{{ serviceList[1].description }}</p>
+                <p class="text-subtitle truncate">{{ serviceList[1].description }}</p>
               </v-card>
             </div>
             <v-card
@@ -71,12 +72,12 @@ onMounted(() => {
               rounded="lg"
               :width="$vuetify.display.smAndUp ? '65%' : '100%'"
               :height="$vuetify.display.smAndUp ? '400px' : '200px'"
-              :image="serviceList[2].icon_path"
+              :image="bg.bg_3"
             >
-              <h6 class="text-h6 font-weight-medium">
+              <h6 class="text-h6 font-weight-medium truncate">
                 {{ serviceList[2].name }}
               </h6>
-              <p class="text-subtitle">{{ serviceList[2].description }}</p>
+              <p class="text-subtitle truncate">{{ serviceList[2].description }}</p>
             </v-card>
           </div>
         </v-col>
@@ -90,12 +91,12 @@ onMounted(() => {
                 rounded="lg"
                 width="100%"
                 :height="$vuetify.display.smAndUp ? '55%' : '200px'"
-                :image="serviceList[3].icon_path"
+                :image="bg.bg_5"
               >
-                <h6 class="text-h6 font-weight-medium">
+                <h6 class="text-h6 font-weight-medium truncate">
                   {{ serviceList[3].name }}
                 </h6>
-                <p class="text-subtitle">{{ serviceList[3].description }}</p>
+                <p class="text-subtitle truncate">{{ serviceList[3].description }}</p>
               </v-card>
               <v-sheet
                 color="transparent"
@@ -108,12 +109,12 @@ onMounted(() => {
                   rounded="lg"
                   width="65%"
                   :height="$vuetify.display.smAndUp ? '100%' : '200px'"
-                  :image="serviceList[4].icon_path"
+                  :image="bg.bg_7"
                 >
-                  <h6 class="text-h6 font-weight-medium">
+                  <h6 class="text-h6 font-weight-medium truncate">
                     {{ serviceList[4].name }}
                   </h6>
-                  <p class="text-subtitle">{{ serviceList[4].description }}</p>
+                  <p class="text-subtitle truncate">{{ serviceList[4].description }}</p>
                 </v-card>
                 <div
                   class="d-flex flex-column align-center pb-3 pb-sm-5 pe-3 pe-sm-5"

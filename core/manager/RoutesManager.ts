@@ -7,8 +7,8 @@ const contact = '/user/orders';
 const userOrderOffers = '/user/orders/';
 
 
-const categories = '/categories'
-const category = '/categories/'
+const categories = '/services'
+const category = '/services/'
 const introLogin = '/auth/intro'
 const login = '/auth/login'
 const logout = '/auth/logout'

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import type { OrderOption, OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
+import type {
+  OrderOption,
+  OrderOptionsResponse,
+} from "~/interfaces/user/orders/orderOptions.interface";
 
 const sharedStore = useSharedStore();
 
@@ -8,6 +11,7 @@ const orderOptions = ref<OrderOptionsResponse | null>(null);
 const loading = ref(false);
 
 const formData = ref<{ [key: string]: any }>({});
+
 
 const fetchOrderOptions = () => {
   loading.value = true;
@@ -50,7 +54,7 @@ onMounted(() => {
   fetchOrderOptions();
 });
 
-const getItemValues = (orderOption : OrderOption) => {
+const getItemValues = (orderOption: OrderOption) => {
   if (
     orderOption.type === "select" ||
     orderOption.type === "multiselect" ||
@@ -67,8 +71,8 @@ const getItemValues = (orderOption : OrderOption) => {
   <div>
     <v-form ref="createOrderForm" @submit.prevent="submit">
       <v-row>
-        <template v-for="(orderOption) in orderOptions?.data" >
-          <v-col  cols="12" sm="6">
+        <template v-for="orderOption in orderOptions?.data">
+          <v-col cols="12" sm="6">
             <component
               :is="dynamicTextFieldComponent(orderOption)"
               :label="orderOption.name"
@@ -76,13 +80,44 @@ const getItemValues = (orderOption : OrderOption) => {
               :items="getItemValues(orderOption)"
               :required="orderOption.is_required"
               v-model="formData[orderOption.id]"
-              :isMultiple="orderOption.type === 'multi_image' ? true : undefined"
+              :isMultiple="
+                orderOption.type === 'multi_image' ? true : undefined
+              "
             ></component>
           </v-col>
         </template>
       </v-row>
 
       <v-btn type="submit">Submit</v-btn>
+
+      <div class="d-flex align-center justify-center flex-column">
+        <base-gradient-btn
+          class="mb-5"
+          width="400"
+        >
+        طلب مباشر 
+        </base-gradient-btn>
+        <base-gradient-btn
+          class="mb-5"
+          width="400"
+        >
+        طلب عطاء 
+        </base-gradient-btn>
+        <v-btn
+          width="400"
+          color="primary"
+          variant="outlined"
+          height="48"
+          class="font-weight-bold"
+          rounded="lg"
+        >
+          تحديد سعر
+          <template v-slot:prepend>
+            <v-icon color="primary">mdi-plus-circle</v-icon>
+          </template>
+        </v-btn>
+        
+      </div>
     </v-form>
   </div>
 </template>

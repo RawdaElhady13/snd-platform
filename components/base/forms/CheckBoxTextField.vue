@@ -41,7 +41,7 @@ return [(v: any) => !!v || 'required']
      menu-icon="mdi-chevron-down"
      color=primary
      :rules="requiredRule()"
-     isMultiple
+     multiple
   ></v-combobox>
 </template>
 

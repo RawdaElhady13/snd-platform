@@ -88,9 +88,8 @@ const getItemValues = (orderOption: OrderOption) => {
         </template>
       </v-row>
 
-      <v-btn type="submit">Submit</v-btn>
 
-      <div class="d-flex align-center justify-center flex-column">
+      <div class="d-flex align-center justify-center flex-column mt-10">
         <base-gradient-btn
           class="mb-5"
           width="400"

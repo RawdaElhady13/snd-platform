@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps(["label", "placeholder", "modelValue", "required"]);
+const props = defineProps(["label", "placeholder", "modelValue", "required",'isMultiple',"items"]);
 const emit = defineEmits(["update:modelValue"]);
 const textInput = computed({
   get() {
@@ -18,7 +18,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label for="input-text" class="text-h6 font-weight-medium">{{
+  <label  class="text-h6 font-weight-medium">{{
     props.label
   }}</label>
   <v-text-field
@@ -26,9 +26,10 @@ const requiredRule = () => {
     class="mt-1"
     variant="solo-filled"
     type="text"
-    id="input-text"
     :placeholder="props.placeholder"
     :rules="requiredRule()"
+    isMultiple
+    :items="items"
   >
   </v-text-field>
 </template>

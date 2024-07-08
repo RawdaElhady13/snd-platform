@@ -154,12 +154,11 @@ return [(v) => !!v || 'required']
 <template>
   <v-dialog max-width="800">
     <template v-slot:activator="{ props: activatorProps }">
-      <label for="location-text-field" class="text-h6 font-weight-medium">
+      <label  class="text-h6 font-weight-medium">
         {{ label }}
       </label>
       <v-text-field
         @click="openDialog"
-        id="location-text-field"
         :readonly="true"
         variant="solo-filled"
         v-bind="activatorProps"

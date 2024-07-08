@@ -48,6 +48,9 @@ const dark = {
 
 export default {
     /* vuetify options */
+    locale: {
+        locale: 'en'
+    },
     theme: {
         defaultTheme: "light",
         themes: {

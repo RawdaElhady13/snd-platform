@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
+import type { OrderOption, OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
 
 const sharedStore = useSharedStore();
 
-const createOrderForm = ref(null)
+const createOrderForm = ref(null);
 const orderOptions = ref<OrderOptionsResponse | null>(null);
 const loading = ref(false);
 
@@ -16,15 +16,9 @@ const fetchOrderOptions = () => {
     .then((response) => {
       orderOptions.value = response;
 
-      orderOptions.value.data.forEach((item, index) => {
-        // if(item.type === 'multicheckbox'){
-
-        //     formData.value[item.id] = [];
-        //     return;
-        // }
+      orderOptions.value.data.forEach((item) => {
         formData.value[item.id] = null;
       });
-
     })
     .catch((error) => {
       sharedStore.SET_ERROR(error);
@@ -34,7 +28,7 @@ const fetchOrderOptions = () => {
     });
 };
 const submit = async () => {
-//   if (!resetForm.value) return;
+  //   if (!resetForm.value) return;
   //@ts-ignore
   const { valid } = await createOrderForm.value.validate();
   console.log(valid);
@@ -55,22 +49,34 @@ const submit = async () => {
 onMounted(() => {
   fetchOrderOptions();
 });
+
+const getItemValues = (orderOption : OrderOption) => {
+  if (
+    orderOption.type === "select" ||
+    orderOption.type === "multiselect" ||
+    orderOption.type === "multicheckbox"
+  ) {
+    return orderOption.values;
+  }
+
+  return undefined;
+};
 </script>
 
 <template>
   <div>
     <v-form ref="createOrderForm" @submit.prevent="submit">
       <v-row>
-        <template v-for="(orderOption, index) in orderOptions?.data">
-          <v-col cols="12" sm="6">
+        <template v-for="(orderOption) in orderOptions?.data" >
+          <v-col  cols="12" sm="6">
             <component
               :is="dynamicTextFieldComponent(orderOption)"
               :label="orderOption.name"
               :placeholder="orderOption.placeholder"
-              :items="orderOption.values || []"
+              :items="getItemValues(orderOption)"
               :required="orderOption.is_required"
               v-model="formData[orderOption.id]"
-              :isMultiple="orderOption.type === 'multi_image' ? true : false"
+              :isMultiple="orderOption.type === 'multi_image' ? true : undefined"
             ></component>
           </v-col>
         </template>

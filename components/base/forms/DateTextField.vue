@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
 
-const props = defineProps(["modelValue",'required',"label", "placeholder"]);
+const props = defineProps(["modelValue",'required',"label", "placeholder",'isMultiple','items']);
 const emit = defineEmits(["update:modelValue"]);
 
 const date = computed({
@@ -31,13 +31,15 @@ return [(v: any) => !!v || 'required']
 }
 </script>
 <template>
-  <label for="time" class="text-h6 font-weight-medium">{{props.label}}</label>
+  <label  class="text-h6 font-weight-medium">{{props.label}}</label>
   <vue-date-picker
     text-input
     :format="format"
     v-model="date"
     :placeholder="props.placeholder"
     :rules="requiredRule()"
+    isMultiple
+    :items="items"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>

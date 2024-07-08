@@ -5,6 +5,8 @@ const props = defineProps([
   "modelValue",
   "required",
   "placeholder",
+  'required',
+  'isMultiple'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -16,14 +18,20 @@ const checkValue = computed({
     emit("update:modelValue", value);
   },
 });
+const requiredRule = () => {
 
+if (!props.required) return [];
+
+
+return [(v: any) => !!v || 'required']
+
+}
 </script>
 <template>
-  <label for="combobox" class="text-h6 font-weight-medium">{{
+  <label  class="text-h6 font-weight-medium">{{
     props.label
   }}</label>
   <v-combobox
-    id="combobox"
     v-model="checkValue"
     :items="items"
     variant="solo-filled"
@@ -32,6 +40,8 @@ const checkValue = computed({
     :placeholder="props.placeholder"
      menu-icon="mdi-chevron-down"
      color=primary
+     :rules="requiredRule()"
+     isMultiple
   ></v-combobox>
 </template>
 

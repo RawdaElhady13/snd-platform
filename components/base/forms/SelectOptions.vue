@@ -5,6 +5,7 @@ const props = defineProps([
   "label",
   "placeholder",
   "required",
+  'isMultiple'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -24,7 +25,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label for="upload-photo" class="text-h6 font-weight-medium">{{
+  <label  class="text-h6 font-weight-medium">{{
     label
   }}</label>
   <v-select

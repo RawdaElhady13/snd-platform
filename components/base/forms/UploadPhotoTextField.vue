@@ -1,5 +1,5 @@
 <script setup>
-const props = defineProps(["label", "placeholder", "modelValue", "required", "isMultiple"]);
+const props = defineProps(["label", "placeholder", "modelValue", "required", "isMultiple",'items']);
 const emit = defineEmits(["update:modelValue"]);
 
 const uploadPhoto = computed({
@@ -18,7 +18,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label for="upload-photo" class="text-h6 font-weight-medium">{{
+  <label  class="text-h6 font-weight-medium">{{
     label
   }}</label>
   <v-file-input
@@ -26,11 +26,11 @@ const requiredRule = () => {
     class="mt-1"
     variant="solo-filled"
     prepend-icon=""
-    id="upload-photo"
     label="Please Add Photo"
     v-model="uploadPhoto"
     :rules="requiredRule()"
      :multiple="isMultiple"
+     :items="items"
   >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>

@@ -57,10 +57,11 @@ onMounted(() => {
 </script>
 
 <template>
-    <v-sheet color="transparent" width="100%" min-height="100vh" class="pt-15">
+    <v-sheet color="transparent" width="100%" min-height="100vh" class="py-16">
         <v-container>
-
+            <p class="font-weight-black mt-16 mb-6 font-size-large " >Notifications for orders</p>
             <template v-for="(item, index) in notifications">
+               
                 <v-card v-if="item.type == getParam('notification-type')" class="pa-5 mb-5 "
                     :class="[$vuetify.display.smAndDown ? 'flex-column ga-3' : '', item.is_read ? 'card-border-not-read' : 'card-border-read']"
                     rounded="lg">
@@ -92,9 +93,9 @@ onMounted(() => {
                 </v-card>
             </template>
 
-            <div class="w-100 d-flex justify-end">
+            <!-- <div class="w-100 d-flex justify-end">
                 <v-btn class="text-surface" color="primary" @click="markAllRead">Mark all as read</v-btn>
-            </div>
+            </div> -->
 
         </v-container>
     </v-sheet>

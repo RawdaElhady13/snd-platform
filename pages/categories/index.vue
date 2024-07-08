@@ -35,7 +35,7 @@ onMounted(() => {
 
 <template>
   <v-container>
-    <v-card theme="dark" width="100%" height="50vh" :image="bg.bg_4" class="d-flex align-end justify-end pa-8">
+    <v-card theme="dark" width="100%" height="50vh" :image="bg.bg_4" class="d-flex align-end justify-end pa-8" >
       <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">الخدمات الرئيسيه</h1>
     </v-card>
   </v-container>
@@ -55,8 +55,11 @@ onMounted(() => {
             </div>
           </v-col>
           <v-col cols="12" md="6">
-            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
-              rounded="lg">
+            <v-card :elevation="0" width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" rounded="lg" >
+
+              <template v-slot:image>
+                <v-img  :src="item.icon_path" ></v-img>
+              </template>
             </v-card>
           </v-col>
         </v-row>
@@ -67,8 +70,14 @@ onMounted(() => {
       <v-container>
         <v-row>
           <v-col cols="12" md="6">
-            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
-              rounded="lg"></v-card>
+            <v-card :elevation="0" width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" 
+              rounded="lg">
+              <template v-slot:image>
+                <v-img :src="item.icon_path" :cover="false"  :elevation="0"></v-img>
+              </template>
+            
+            
+            </v-card>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-end pa-12">

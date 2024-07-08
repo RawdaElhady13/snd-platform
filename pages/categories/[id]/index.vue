@@ -60,13 +60,15 @@ onMounted(() => {
                 {{ item.description }}
               </p>
               <base-gradient-btn class="mt-7 mt-lg-12">
-               اطلب الخدمه
+                اطلب الخدمه
               </base-gradient-btn>
             </div>
           </v-col>
           <v-col cols="12" md="6">
-            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
-              rounded="lg">
+            <v-card :elevation="0" width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" rounded="lg"  >
+              <template v-slot:image>
+                <v-img :src="item.icon_path" :cover="false" :elevation="0"></v-img>
+              </template>
             </v-card>
           </v-col>
         </v-row>
@@ -77,8 +79,12 @@ onMounted(() => {
       <v-container>
         <v-row>
           <v-col cols="12" md="6">
-            <v-card width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" :image="item.icon_path"
-              rounded="lg"></v-card>
+            <v-card :elevation="0" width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" rounded="lg" >
+              <template v-slot:image>
+                <v-img :src="item.icon_path" :cover="false" :elevation="0"></v-img>
+              </template>
+
+            </v-card>
           </v-col>
           <v-col cols="12" md="6">
             <div class="text-end pa-12">

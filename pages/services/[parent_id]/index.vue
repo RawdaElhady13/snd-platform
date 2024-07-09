@@ -59,8 +59,8 @@ onMounted(() => {
               <h1 class="text-primary mb-10">{{ item.name }}</h1>
               <p class="mb-5">
                 {{ item.description }}
-              </p>'/services/__parent_id__/__child_id__/create'
-              <base-gradient-btn  @click="goTo(RoutesManager.createOrder.replace('__parent_id__', $route.params.parent_id.toString()).replace('__child_id__', $route.params.parent_id.toString()))" class="mt-7 mt-lg-12">
+              </p>
+              <base-gradient-btn  @click="goTo(RoutesManager.createOrder.replace('__parent_id__', $route.params.parent_id.toString()).replace('__child_id__', item.id.toString()))" class="mt-7 mt-lg-12">
                 اطلب الخدمه
               </base-gradient-btn>
             </div>
@@ -93,7 +93,7 @@ onMounted(() => {
               <p class="mb-5">
                 {{ item.description }}
               </p>
-              <base-gradient-btn class="mt-7 mt-lg-12">
+              <base-gradient-btn @click="goTo(RoutesManager.createOrder.replace('__parent_id__', $route.params.parent_id.toString()).replace('__child_id__', item.id.toString()))" class="mt-7 mt-lg-12">
                 اطلب الخدمه
               </base-gradient-btn>
             </div>

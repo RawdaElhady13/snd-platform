@@ -109,7 +109,7 @@ const notifications = {
               <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
               <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
                 <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                  :src="authStore.user.avatar_path"></v-img>
+                  :src="authStore.user?.avatar_path"></v-img>
               </v-avatar>
             </template>
   
@@ -118,7 +118,7 @@ const notifications = {
                 <template v-slot:prepend>
                   <v-avatar>
                     <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                      :src="authStore.user.avatar_path"></v-img>
+                      :src="authStore.user?.avatar_path"></v-img>
                   </v-avatar>
                 </template>
                 <v-list-item-title class="font-weight-bold">{{ authStore.user.name }}</v-list-item-title>

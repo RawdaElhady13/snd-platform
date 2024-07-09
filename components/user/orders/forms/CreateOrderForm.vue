@@ -4,9 +4,9 @@ import type {
   OrderOptionsResponse,
 } from "~/interfaces/user/orders/orderOptions.interface";
 import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
-
+import { heros } from "~/core/manager/AssetsManager";
 const props = defineProps<{
-  service: UserServicesList
+  service: UserServicesList;
 }>();
 
 const sharedStore = useSharedStore();
@@ -17,7 +17,6 @@ const loading = ref(false);
 
 const formData = ref<{ [key: string]: any }>({});
 const route = useRoute();
-
 
 const fetchOrderOptions = () => {
   loading.value = true;
@@ -93,28 +92,24 @@ const getItemValues = (orderOption: OrderOption) => {
           </v-col>
         </template>
       </v-row>
-      <!-- <div v-if="loading" class="d-flex justify-center align-center my-16">
-      <v-progress-circular
-        :size="50"
-        color="primary"
-        indeterminate
-      ></v-progress-circular>
-    </div> -->
 
-      <div v-if="orderOptions && orderOptions.data.length" class="d-flex align-center justify-center flex-column mt-10">
+      <div
+        v-if="orderOptions && orderOptions.data.length"
+        class="d-flex align-center justify-center flex-column mt-10"
+      >
         <base-gradient-btn
           class="mb-5"
           width="400"
           v-if="service.type === 'all' || service.type === 'direct'"
         >
-        طلب مباشر 
+          طلب مباشر
         </base-gradient-btn>
         <base-gradient-btn
           class="mb-5"
           width="400"
           v-if="service.type === 'all' || service.type === 'bid'"
         >
-        طلب عطاء 
+          طلب عطاء
         </base-gradient-btn>
         <v-btn
           width="400"
@@ -129,9 +124,35 @@ const getItemValues = (orderOption: OrderOption) => {
             <v-icon color="primary">mdi-plus-circle</v-icon>
           </template>
         </v-btn>
-        
+      </div>
+      <div
+        v-if="loading"
+        class="d-flex justify-center align-center my-16 "
+      >
+        <v-progress-circular
+          :size="50"
+          color="primary"
+          indeterminate
+        ></v-progress-circular>
       </div>
     </v-form>
+    <v-sheet
+    v-if="orderOptions && !!!orderOptions.data.length"
+    color="transparent"
+    class="py-16"
+  >
+    <div class="d-flex align-center justify-center flex-column">
+      <v-sheet
+        color="transparent"
+        width="100%"
+        max-width="600"
+        :height="$vuetify.display.smAndDown ? '400' : '600'"
+      >
+        <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
+      </v-sheet>
+      <BaseGradientBtn :ripple="false"> الخدمه غير متاحه </BaseGradientBtn>
+    </div>
+  </v-sheet>
   </div>
 </template>
 

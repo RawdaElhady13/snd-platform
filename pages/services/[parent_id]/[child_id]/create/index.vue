@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ResponseData, ResponseWithValue } from "~/interfaces/response/response.interface";
 import type {
   Parent,
   UserServicesList,
@@ -9,12 +10,10 @@ const service = ref<UserServicesList | null>(null);
 const route = useRoute();
 
 const fetchUserService = () => {
-  useAppFetch<UserServicesListResponse>()
-    .eventGetUserService(route.params.parent_id.toString())
+  useAppFetch<ResponseWithValue<UserServicesList>>()
+    .eventGetUserServiceShow(route.params.child_id.toString())
     .then((response) => {
-      if (!!response.data.length) {
-        service.value = response.data[0];
-      }
+      service.value = response.data;
     });
 };
 onMounted(() => {

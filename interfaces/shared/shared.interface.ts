@@ -18,6 +18,16 @@ export interface City {
 }
 
 
+export interface Truck {
+    id: number
+    type: string
+    brand: string
+    model: string
+    size: string
+    accessories: string
+    provider: string
+}
+
 export interface MapAddress {
     title: string;
     lat: number;
@@ -35,3 +45,5 @@ export interface Statistics {
     orders_count: number
     [key: string]: number;
 }
+
+

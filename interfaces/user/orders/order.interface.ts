@@ -1,3 +1,4 @@
+import type { City, Truck } from "~/interfaces/shared/shared.interface"
 
 
 export interface UserOrder {
@@ -41,7 +42,7 @@ export interface UserOffer {
     accepted_price: any
     type: string
     provider: any
-  }
+}
 
 export interface UserService {
     id: number
@@ -94,23 +95,4 @@ export interface ProviderService {
     featured: boolean
     type: string
     banners: any[]
-}
-
-export interface City {
-    id: number
-    order: number
-    name: any
-    lat: string
-    lng: string
-    is_active_user: boolean
-}
-
-export interface Truck {
-    id: number
-    type: string
-    brand: string
-    model: string
-    size: string
-    accessories: string
-    provider: string
 }

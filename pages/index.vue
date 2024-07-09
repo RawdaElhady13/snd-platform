@@ -48,7 +48,6 @@ const values = [
     <StaticServices />
     <StaticShippingFeature />
     <StaticOurServicesGallary />
-    <StaticDirectRequest/>
     
     
 <!-- <UserOrdersCardsCanceledOrderCard/>    -->

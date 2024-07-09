@@ -43,7 +43,7 @@ const handleProviderRequest=()=>{
             </div>
             <div class="d-flex ga-4">
 
-                <v-btn @click="handleProviderRequest" width="100" height="40" rounded="lg" color="red-accent-4">Decline</v-btn>
+                <v-btn  @click="handleProviderRequest" width="110" height="45" rounded="lg" color="primary" class="text-surface">Request</v-btn>
             </div>
         </div>
     </v-container>

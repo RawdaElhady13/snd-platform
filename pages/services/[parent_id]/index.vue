@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { bg, heros } from "~/core/manager/AssetsManager";
+import RoutesManager from "~/core/manager/RoutesManager";
 import type {
   UserServicesList,
   UserServicesListResponse,
@@ -15,7 +16,7 @@ const isOdd = (num: number) => num % 2;
 
 const fetchUserService = () => {
   useAppFetch<UserServicesListResponse>()
-    .eventGetUserService(route.params.id.toString())
+    .eventGetUserService(route.params.parent_id.toString())
     .then((response) => {
       serviceList.value = response.data;
 
@@ -58,8 +59,8 @@ onMounted(() => {
               <h1 class="text-primary mb-10">{{ item.name }}</h1>
               <p class="mb-5">
                 {{ item.description }}
-              </p>
-              <base-gradient-btn class="mt-7 mt-lg-12">
+              </p>'/services/__parent_id__/__child_id__/create'
+              <base-gradient-btn  @click="goTo(RoutesManager.createOrder.replace('__parent_id__', $route.params.parent_id.toString()).replace('__child_id__', $route.params.parent_id.toString()))" class="mt-7 mt-lg-12">
                 اطلب الخدمه
               </base-gradient-btn>
             </div>

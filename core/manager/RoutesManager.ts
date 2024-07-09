@@ -9,6 +9,7 @@ const userOrderOffers = '/user/orders/';
 
 const categories = '/services'
 const category = '/services/'
+const createOrder = '/services/__parent_id__/__child_id__/create'
 const introLogin = '/auth/intro'
 const login = '/auth/login'
 const logout = '/auth/logout'
@@ -35,7 +36,8 @@ export default {
     resetPassword,
     register,
     userOrderOffers,
-    notifications
+    notifications,
+    createOrder
     // mainCategories,
     // subCategories,
 }

@@ -3,6 +3,11 @@ import type {
   OrderOption,
   OrderOptionsResponse,
 } from "~/interfaces/user/orders/orderOptions.interface";
+import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
+
+const props = defineProps<{
+  service: UserServicesList
+}>();
 
 const sharedStore = useSharedStore();
 
@@ -17,7 +22,7 @@ const route = useRoute();
 const fetchOrderOptions = () => {
   loading.value = true;
   useAppFetch<OrderOptionsResponse>()
-    .eventGetOrderOptions(route.params.id.toString())
+    .eventGetOrderOptions(route.params.child_id.toString())
     .then((response) => {
       orderOptions.value = response;
 
@@ -88,18 +93,26 @@ const getItemValues = (orderOption: OrderOption) => {
           </v-col>
         </template>
       </v-row>
+      <!-- <div v-if="loading" class="d-flex justify-center align-center my-16">
+      <v-progress-circular
+        :size="50"
+        color="primary"
+        indeterminate
+      ></v-progress-circular>
+    </div> -->
 
-
-      <div class="d-flex align-center justify-center flex-column mt-10">
+      <div v-if="orderOptions && orderOptions.data.length" class="d-flex align-center justify-center flex-column mt-10">
         <base-gradient-btn
           class="mb-5"
           width="400"
+          v-if="service.type === 'all' || service.type === 'direct'"
         >
         طلب مباشر 
         </base-gradient-btn>
         <base-gradient-btn
           class="mb-5"
           width="400"
+          v-if="service.type === 'all' || service.type === 'bid'"
         >
         طلب عطاء 
         </base-gradient-btn>

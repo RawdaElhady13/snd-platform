@@ -19,7 +19,7 @@
                                     </v-img>
                                 </v-sheet>
                                 <p class="text-h5 font-weight-bold text-center"> {{ error?.statusMessage }} </p>
-                                <v-btn :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mb-16" width="150" height="50">Back To Home</v-btn>
+                                <v-btn @click="goTo(RoutesManager.home)" :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mb-16" width="150" height="50">Back To Home</v-btn>
                             </v-sheet>
                         </v-col>
                         <v-col v-else cols="12" >
@@ -29,7 +29,7 @@
                                     </v-img>
                                 </v-sheet>
                                 <p class="text-h5 font-weight-bold text-center"> {{ error?.statusMessage }} </p>
-                          <v-btn :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mt-10" width="150" height="50">Back To Home</v-btn>
+                          <v-btn @click="goTo(RoutesManager.home)" :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-surface mt-10" width="150" height="50">Back To Home</v-btn>
                             </v-sheet>
                         </v-col>
                     </v-row>

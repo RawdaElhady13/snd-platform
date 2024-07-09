@@ -42,6 +42,7 @@ return [(v: any) => !!v || 'required']
      color=primary
      :rules="requiredRule()"
      multiple
+      class="mt-1"
   ></v-combobox>
 </template>
 

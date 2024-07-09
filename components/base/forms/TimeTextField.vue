@@ -27,7 +27,7 @@ const requiredRule = () => {
 };
 </script>
 <template>
-  <label  class="text-h6 font-weight-medium">{{ props.label }}</label>
+  <label class="text-h6 font-weight-medium">{{ props.label }}</label>
   <vue-date-picker
     time-picker
     v-model="time"
@@ -35,6 +35,7 @@ const requiredRule = () => {
     :rules="requiredRule()"
     isMultiple
     :items="items"
+    class="mt-1"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-clock-outline</v-icon>

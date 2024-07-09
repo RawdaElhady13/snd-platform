@@ -40,6 +40,7 @@ return [(v: any) => !!v || 'required']
     :rules="requiredRule()"
     isMultiple
     :items="items"
+     class="mt-1"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>

@@ -5,6 +5,7 @@ import type {
 } from "~/interfaces/user/orders/orderOptions.interface";
 import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
 import { heros } from "~/core/manager/AssetsManager";
+import RoutesManager from "~/core/manager/RoutesManager";
 const props = defineProps<{
   service: UserServicesList;
 }>();
@@ -101,6 +102,7 @@ const getItemValues = (orderOption: OrderOption) => {
           class="mb-5"
           width="400"
           v-if="service.type === 'all' || service.type === 'direct'"
+          @click="goTo(RoutesManager.DirectRequest.replace('__parent_id__',$route.params.parent_id.toString()).replace('__child_id__',$route.params.child_id.toString()))"
         >
           طلب مباشر
         </base-gradient-btn>
@@ -150,7 +152,7 @@ const getItemValues = (orderOption: OrderOption) => {
       >
         <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
       </v-sheet>
-      <BaseGradientBtn :ripple="false"> الخدمه غير متاحه </BaseGradientBtn>
+      <BaseGradientBtn :ripple="false" @click="goTo(RoutesManager.categories)"> الخدمه غير متاحه </BaseGradientBtn>
     </div>
   </v-sheet>
   </div>

@@ -1,5 +1,5 @@
 <script setup>
-const type = ref("in_progress_live");
+const type = ref("pending");
 const changeOrderType = (ordertype) => {
   type.value = ordertype;
 };

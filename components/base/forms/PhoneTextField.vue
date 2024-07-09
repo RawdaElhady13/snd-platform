@@ -54,8 +54,8 @@ const requiredRule = () => {
     variant="solo-filled"
     type="phone"
     placeholder="text"
-    class="input-no-elevation"
-     :rules="requiredRule()"
+    class="input-no-elevation mt-1"
+    :rules="requiredRule()"
   >
     <template v-slot:prepend-inner>
       <v-menu>

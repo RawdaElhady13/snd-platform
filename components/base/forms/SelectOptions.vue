@@ -5,7 +5,7 @@ const props = defineProps([
   "label",
   "placeholder",
   "required",
-  'isMultiple'
+  "isMultiple",
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -25,9 +25,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label  class="text-h6 font-weight-medium">{{
-    label
-  }}</label>
+  <label class="text-h6 font-weight-medium">{{ label }}</label>
   <v-select
     variant="solo-filled"
     :items="items"
@@ -37,6 +35,7 @@ const requiredRule = () => {
     menu-icon="mdi-chevron-down"
     v-model="selectedValue"
     :rules="requiredRule()"
+    class="mt-1"
   >
   </v-select>
 </template>

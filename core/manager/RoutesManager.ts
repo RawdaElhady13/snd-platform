@@ -10,6 +10,7 @@ const userOrderOffers = '/user/orders/';
 const categories = '/services'
 const category = '/services/'
 const createOrder = '/services/__parent_id__/__child_id__/create'
+const DirectRequest = '/services/__parent_id__/__child_id__/providers'
 const introLogin = '/auth/intro'
 const login = '/auth/login'
 const logout = '/auth/logout'
@@ -37,7 +38,8 @@ export default {
     register,
     userOrderOffers,
     notifications,
-    createOrder
+    createOrder,
+    DirectRequest
     // mainCategories,
     // subCategories,
 }

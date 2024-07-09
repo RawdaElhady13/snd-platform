@@ -1,6 +1,6 @@
 <script setup>
 import { icons } from "~/core/manager/AssetsManager";
-import * as gmaps from '@googlemaps/js-api-loader';
+import * as gmaps from "@googlemaps/js-api-loader";
 const { Loader } = gmaps;
 
 const config = useRuntimeConfig();
@@ -9,7 +9,7 @@ const props = defineProps([
   "placeholder",
   "label",
   "default-location",
-  'required'
+  "required",
 ]);
 const emit = defineEmits(["update:modelValue", "set-location"]);
 
@@ -144,11 +144,9 @@ onMounted(() => {
 });
 
 const requiredRule = () => {
-
   if (!props.required) return [];
-  return [(v) => !!v || 'required']
-
-}
+  return [(v) => !!v || "required"];
+};
 </script>
 
 <template>
@@ -157,9 +155,18 @@ const requiredRule = () => {
       <label class="text-h6 font-weight-medium">
         {{ label }}
       </label>
-      <v-text-field @click="openDialog" :readonly="true" variant="solo-filled" v-bind="activatorProps" height="55"
-        color="primary" :placeholder="!!fullAddress.title ? fullAddress.title : placeholder" :rules="requiredRule()"
-        v-model="inputValue">
+      <v-text-field
+        @click="openDialog"
+        :readonly="true"
+        variant="solo-filled"
+        v-bind="activatorProps"
+        height="55"
+        color="primary"
+        :placeholder="!!fullAddress.title ? fullAddress.title : placeholder"
+        :rules="requiredRule()"
+        v-model="inputValue"
+        class="mt-1"
+      >
         <template v-slot:prepend-inner>
           <v-icon color="primary">mdi-map-marker-outline</v-icon>
         </template>

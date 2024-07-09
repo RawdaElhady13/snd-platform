@@ -6,14 +6,17 @@ import type {
   UserServicesListResponse,
 } from "~/interfaces/user/services-list/servicesList.interface.ts";
 
+const sharedStore = useSharedStore();
 const localePath = useLocalePath();
 const heroHeight = ref("450px");
+const loading = ref(false);
 
 const serviceList = ref<Parent[]>([]);
 
 const isOdd = (num: number) => num % 2;
 
 const fetchUserServices = () => {
+  loading.value = true;
   useAppFetch<UserServicesListResponse>()
     .eventGetUserServices()
     .then((response) => {
@@ -26,6 +29,12 @@ const fetchUserServices = () => {
           serviceList.value.push(item.parent);
         }
       });
+    })
+    .catch((error) => {
+      sharedStore.SET_ERROR(error);
+    })
+    .finally(() => {
+      loading.value = false;
     });
 };
 onMounted(() => {
@@ -35,8 +44,16 @@ onMounted(() => {
 
 <template>
   <v-container>
-    <v-card theme="dark" width="100%" height="50vh" :image="bg.bg_4" class="d-flex align-end justify-end pa-8" >
-      <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">الخدمات الرئيسيه</h1>
+    <v-card
+      theme="dark"
+      width="100%"
+      height="50vh"
+      :image="bg.bg_4"
+      class="d-flex align-end justify-end pa-8"
+    >
+      <h1 class="text-h4 text-sm-h3 text-md-h2 text-lg-h1 shadow">
+        الخدمات الرئيسيه
+      </h1>
     </v-card>
   </v-container>
   <v-sheet class="service-list" v-for="(item, index) in serviceList">
@@ -49,16 +66,23 @@ onMounted(() => {
               <p class="mb-5">
                 {{ item.description }}
               </p>
-              <base-gradient-btn :to="localePath(RoutesManager.category + item.id)" class="mt-7 mt-lg-12">
+              <base-gradient-btn
+                :to="localePath(RoutesManager.category + item.id)"
+                class="mt-7 mt-lg-12"
+              >
                 اعرف المزيد
               </base-gradient-btn>
             </div>
           </v-col>
           <v-col cols="12" md="6">
-            <v-card :elevation="0" width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" rounded="lg" >
-
+            <v-card
+              :elevation="0"
+              width="100%"
+              :height="$vuetify.display.mobile ? '250px' : heroHeight"
+              rounded="lg"
+            >
               <template v-slot:image>
-                <v-img  :src="item.icon_path" ></v-img>
+                <v-img :src="item.icon_path"></v-img>
               </template>
             </v-card>
           </v-col>
@@ -70,13 +94,19 @@ onMounted(() => {
       <v-container>
         <v-row>
           <v-col cols="12" md="6">
-            <v-card :elevation="0" width="100%" :height="$vuetify.display.mobile ? '250px' : heroHeight" 
-              rounded="lg">
+            <v-card
+              :elevation="0"
+              width="100%"
+              :height="$vuetify.display.mobile ? '250px' : heroHeight"
+              rounded="lg"
+            >
               <template v-slot:image>
-                <v-img :src="item.icon_path" :cover="false"  :elevation="0"></v-img>
+                <v-img
+                  :src="item.icon_path"
+                  :cover="false"
+                  :elevation="0"
+                ></v-img>
               </template>
-            
-            
             </v-card>
           </v-col>
           <v-col cols="12" md="6">
@@ -85,7 +115,10 @@ onMounted(() => {
               <p class="mb-5">
                 {{ item.description }}
               </p>
-              <base-gradient-btn :to="localePath(RoutesManager.category + item.id)" class="mt-7 mt-lg-12">
+              <base-gradient-btn
+                :to="localePath(RoutesManager.category + item.id)"
+                class="mt-7 mt-lg-12"
+              >
                 اعرف المزيد
               </base-gradient-btn>
             </div>
@@ -94,6 +127,13 @@ onMounted(() => {
       </v-container>
     </v-sheet>
   </v-sheet>
+  <div v-if="loading" class="d-flex justify-center align-center my-16">
+    <v-progress-circular
+      :size="50"
+      color="primary"
+      indeterminate
+    ></v-progress-circular>
+  </div>
 </template>
 
 <style lang="scss" scoped>

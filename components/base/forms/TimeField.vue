@@ -28,7 +28,7 @@ const time = computed({
   <div class="d-flex flex-column" width="100%" height="100%">
     <label class="text-h6 font-weight-medium">{{ props.label }}</label>
 
-    <div class="time-picker-wrap">
+    <div class="time-picker-wrap mt-1">
       <div class="icon-box">
         <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
       </div>
@@ -37,7 +37,6 @@ const time = computed({
         v-model="time"
         format="h:mm A"
         :placeholder="props.placeholder"
-        class="mt-1"
       >
       </vue-timepicker>
     </div>
@@ -53,10 +52,10 @@ const time = computed({
   background-color: #f6f6f6;
   display: flex;
   align-items: center;
- .icon-box{
-  width: 13%;
-  text-align: center;
- }
+  .icon-box {
+    width: 13%;
+    text-align: center;
+  }
 
   .vue__time-picker {
     width: 100%;

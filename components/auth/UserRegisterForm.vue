@@ -24,8 +24,8 @@ const formData = ref({
     city_id: null,
     device_token: Math.random() * 10000 + 1,
     device_version: 12,
-    current_user_lat: 0,
-    current_user_lng: 0,
+    current_user_lat: '0',
+    current_user_lng: '0',
 })
 const confirmPassword = ref(null);
 const selectedCountry = ref<Country | null>(null);
@@ -89,11 +89,11 @@ const getLocation = () => {
     if (navigator.geolocation) {
 
         navigator.geolocation.getCurrentPosition(position => {
-            console.log('lat', position.coords.latitude)
-            console.log('lng', position.coords.longitude)
+            // console.log('lat', position.coords.latitude)
+            // console.log('lng', position.coords.longitude)
 
-            formData.value.current_user_lat = position.coords.latitude;
-            formData.value.current_user_lng = position.coords.longitude;
+            formData.value.current_user_lat = position.coords.latitude.toString();
+            formData.value.current_user_lng = position.coords.longitude.toString();
         });
 
     } else {

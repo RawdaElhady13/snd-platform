@@ -80,8 +80,8 @@ const showListingsOnMap = async () => {
       map.value.setCenter(marker.getPosition());
       // console.log(map.value.get)
       await geocodeLatLng(marker.getPosition());
-      fullAddress.value.lat = marker.getPosition().lat();
-      fullAddress.value.lng = marker.getPosition().lng();
+      fullAddress.value.lat = marker.getPosition().lat().toString();
+      fullAddress.value.lng = marker.getPosition().lng().toString();
 
       setLocation();
       console.log(fullAddress.value);
@@ -90,8 +90,8 @@ const showListingsOnMap = async () => {
       map.value.setCenter(marker.getPosition());
       // console.log(map.value.get)
       await geocodeLatLng(marker.getPosition());
-      fullAddress.value.lat = marker.getPosition().lat();
-      fullAddress.value.lng = marker.getPosition().lng();
+      fullAddress.value.lat = marker.getPosition().lat().toString();
+      fullAddress.value.lng = marker.getPosition().lng().toString();
 
       setLocation();
       console.log(fullAddress.value);

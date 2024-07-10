@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
+import moment from 'moment';
 
 const props = defineProps([
   "modelValue",
@@ -16,16 +17,18 @@ const date = computed({
     return props.modelValue;
   },
   set(value) {
-    emit("update:modelValue", value);
+
+    const d = moment(value).format('L');
+
+    emit("update:modelValue", d);
   },
 });
 
 const format = (dateValue: Date) => {
-  const day = dateValue.getDate();
-  const month = dateValue.getMonth() + 1;
-  const year = dateValue.getFullYear();
+  
+  const d = moment(dateValue).format('L');
 
-  return (date.value = `${year}-${month}-${day}`);
+  return (date.value = d);
 };
 
 const requiredRule = () => {
@@ -38,8 +41,8 @@ const requiredRule = () => {
   <label class="text-h6 font-weight-medium">{{ props.label }}</label>
   <vue-date-picker
     text-input
-    :format="format"
     v-model="date"
+    :format="format"
     :placeholder="props.placeholder"
     :rules="requiredRule()"
     :items="items"

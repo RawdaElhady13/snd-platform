@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
+import moment from 'moment';
 
 const props = defineProps([
   "modelValue",
@@ -16,9 +17,12 @@ const time = computed({
     return props.modelValue;
   },
   set(value) {
-    emit("update:modelValue", value);
+
+    const x = moment(value).format('LT');
+    emit("update:modelValue", x);
   },
 });
+
 
 const requiredRule = () => {
   if (!props.required) return [];
@@ -28,14 +32,8 @@ const requiredRule = () => {
 </script>
 <template>
   <label class="text-h6 font-weight-medium">{{ props.label }}</label>
-  <vue-date-picker
-    time-picker
-    v-model="time"
-    :placeholder="props.placeholder"
-    :rules="requiredRule()"
-    :items="items"
-    class="mt-1"
-  >
+  <vue-date-picker :is-24="false" time-picker v-model="time" :placeholder="props.placeholder" :rules="requiredRule()"
+    :items="items" class="mt-1">
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
     </template>
@@ -47,6 +45,7 @@ const requiredRule = () => {
   width: 100%;
   background-color: #f6f6f6;
 }
+
 .dp__input_icon {
   left: 12px;
 }
@@ -54,6 +53,7 @@ const requiredRule = () => {
 .dp__clear_icon {
   display: none;
 }
+
 .dp__input {
   height: 56px;
   border: none;
@@ -63,9 +63,11 @@ const requiredRule = () => {
   border-radius: 8px;
   color: #6a6a6a;
 }
+
 .dp__input_icon_pad {
   padding-inline-start: 50px;
 }
+
 .v-locale--is-rtl {
   .dp__input_icon {
     left: unset;

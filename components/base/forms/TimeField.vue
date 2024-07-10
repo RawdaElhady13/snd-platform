@@ -33,7 +33,6 @@ const requiredRule = () => {
     v-model="time"
     :placeholder="props.placeholder"
     :rules="requiredRule()"
-    isMultiple
     :items="items"
     class="mt-1"
   >

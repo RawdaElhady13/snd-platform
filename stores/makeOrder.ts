@@ -88,12 +88,18 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
                         console.log(item.id)
 
-                        fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, JSON.stringify(item.id))
+                        fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item.id)
                     })
                     
                 } else {
 
-                    fd.append(`service_options[${i}][native_value]`, JSON.stringify(values[i]))
+                    if (typeof values[i] === 'object') {
+                        
+                        fd.append(`service_options[${i}][native_value]`, JSON.stringify(values[i]))
+                    } else {
+
+                        fd.append(`service_options[${i}][native_value]`, values[i])
+                    }
 
                 }
                 

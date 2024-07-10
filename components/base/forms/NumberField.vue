@@ -31,7 +31,6 @@ const requiredRule = () => {
     type="number"
     :placeholder="props.placeholder"
     :rules="requiredRule()"
-    isMultiple
     :items="items"
   >
   </v-text-field>

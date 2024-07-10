@@ -1,8 +1,7 @@
-<script setup>
+<script setup lang="ts">
 const props = defineProps(["label", "placeholder", "modelValue", "required",'isMultiple',"items"]);
 const emit = defineEmits(["update:modelValue"]);
-
-const uploadFile = computed({
+const textInput = computed({
   get() {
     return props.modelValue;
   },
@@ -10,32 +9,28 @@ const uploadFile = computed({
     emit("update:modelValue", value);
   },
 });
+
 const requiredRule = () => {
   if (!props.required) return [];
 
-  return [(v) => !!v || "required"];
+  return [(v: any) => !!v || "required"];
 };
 </script>
 
 <template>
   <label  class="text-h6 font-weight-medium">{{
-    label
+    props.label
   }}</label>
-  <v-file-input
+  <v-text-field
+    v-model="textInput"
     class="mt-1"
     variant="solo-filled"
-    prepend-icon=""
-    label="Please Add Photo"
-    v-model="uploadFile"
+    type="text"
+    :placeholder="props.placeholder"
     :rules="requiredRule()"
-    multiple
-    isMultiple
     :items="items"
   >
-    <template v-slot:append-inner>
-      <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
-    </template>
-  </v-file-input>
+  </v-text-field>
 </template>
 
 <style lang="scss"></style>

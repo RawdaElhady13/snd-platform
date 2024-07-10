@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
 
-const props = defineProps(["modelValue",'required',"label", "placeholder",'isMultiple','items']);
+const props = defineProps([
+  "modelValue",
+  "required",
+  "label",
+  "placeholder",
+  "isMultiple",
+  "items",
+]);
 const emit = defineEmits(["update:modelValue"]);
 
 const date = computed({
@@ -13,34 +20,30 @@ const date = computed({
   },
 });
 
-const format = (date: Date) => {
-  const day = date.getDate();
-  const month = date.getMonth() + 1;
-  const year = date.getFullYear();
+const format = (dateValue: Date) => {
+  const day = dateValue.getDate();
+  const month = dateValue.getMonth() + 1;
+  const year = dateValue.getFullYear();
 
-  return ` ${day}/${month}/${year}`;
+  return (date.value = `${year}-${month}-${day}`);
 };
 
 const requiredRule = () => {
+  if (!props.required) return [];
 
-if (!props.required) return [];
-
-
-return [(v: any) => !!v || 'required']
-
-}
+  return [(v: any) => !!v || "required"];
+};
 </script>
 <template>
-  <label  class="text-h6 font-weight-medium">{{props.label}}</label>
+  <label class="text-h6 font-weight-medium">{{ props.label }}</label>
   <vue-date-picker
     text-input
     :format="format"
     v-model="date"
     :placeholder="props.placeholder"
     :rules="requiredRule()"
-     isMultiple
     :items="items"
-     class="mt-1"
+    class="mt-1"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>

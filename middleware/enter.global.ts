@@ -12,7 +12,9 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     // if (process.client) return
 
     const authStore = useAuthStore();
+    const notificationStore = useNotificationsStore();
 
     authStore.enter();
+    notificationStore.init();
 
 });

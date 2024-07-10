@@ -33,16 +33,10 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
     "nuxt-swiper",
-    "nuxt-vuefire"
+    "@vite-pwa/nuxt"
   ],
-  vuefire: {
-    config: {
-      apiKey: '...',
-      authDomain: '...',
-      projectId: '...',
-      appId: '...',
-      // there could be other properties depending on the project
-    },
+  pwa: {
+    /* your pwa options */
   },
   pinia: {
     storesDirs: ["./stores/**"],

@@ -22,7 +22,7 @@ const formData = ref({
     password: null,
     country_code: null,
     city_id: null,
-    device_token: Math.random() * 10000 + 1,
+    device_token: '',
     device_version: 12,
     current_user_lat: '0',
     current_user_lng: '0',
@@ -60,26 +60,34 @@ const onSubmit = async () => {
 
     if (!valid) return;
 
+    loading.value = true;
+
+    const deviceToken = await getDeviceToken();
 
     const fd = new FormData();
 
     for (const name in formData.value) {
 
-        //@ts-ignore
-        fd.append(name, formData.value[name].toString())
+        if (name === 'device_token') {
+
+            fd.append(name, deviceToken)
+        } else {
+
+            //@ts-ignore
+            fd.append(name, formData.value[name].toString())
+        }
 
     }
 
 
-    loading.value = true;
     register(fd)
-    .then(() => {
+        .then(() => {
 
-        if (authStore.isLoggedIn) {
-            goTo(RoutesManager.home)
-        }
-        loading.value = false;
-    })
+            if (authStore.isLoggedIn) {
+                goTo(RoutesManager.home)
+            }
+            loading.value = false;
+        })
 
 }
 
@@ -133,23 +141,25 @@ onMounted(() => {
                 <label for="country" class="font-weight-medium">Country of residence*</label>
                 <v-select v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
                     item-value="country_code" item-title="slug" id="country" variant="solo-filled"
-                    :rules="[validationRules.required]" placeholder="Select your country of residence" class="mt-1"></v-select>
+                    :rules="[validationRules.required]" placeholder="Select your country of residence"
+                    class="mt-1"></v-select>
             </v-col>
 
             <!-- CITY -->
             <v-col cols="12" md="4">
                 <label for="city" class="font-weight-medium">City*</label>
-                <v-select v-model="formData.city_id" :items="selectedCountry?.cities" item-value="id" item-title="name" id="city"
-                    variant="solo-filled" :rules="[validationRules.required]" placeholder="Select your City"
+                <v-select v-model="formData.city_id" :items="selectedCountry?.cities" item-value="id" item-title="name"
+                    id="city" variant="solo-filled" :rules="[validationRules.required]" placeholder="Select your City"
                     class="mt-1"></v-select>
             </v-col>
 
             <!-- PHONE NUMBER -->
             <v-col cols="12" md="4">
                 <label for="phone_number" class="font-weight-medium">Phone number*</label>
-                <BaseFormsPhoneTextField :country-no-change="true" :country="selectedCountry" v-model="formData.phone_number" id="phone_number"
-                    variant="solo-filled" :rules="[validationRules.required]" placeholder="Type your phone number" class="mt-1">
-                </BaseFormsPhoneTextField>
+                <BaseFormsPhoneField :country-no-change="true" :country="selectedCountry"
+                    v-model="formData.phone_number" id="phone_number" variant="solo-filled"
+                    :rules="[validationRules.required]" placeholder="Type your phone number" class="mt-1">
+                </BaseFormsPhoneField>
             </v-col>
 
             <!-- PASSWORD -->
@@ -157,8 +167,8 @@ onMounted(() => {
                 <label for="password" class="font-weight-medium">Password*</label>
                 <v-text-field v-model="formData.password" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
                     @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
-                    :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]" placeholder="Your password"
-                    class="mt-1"></v-text-field>
+                    :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]"
+                    placeholder="Your password" class="mt-1"></v-text-field>
             </v-col>
             <!-- CONFIRM PASSWORD -->
             <v-col cols="12" md="6">
@@ -183,7 +193,8 @@ onMounted(() => {
             </v-col>
             <!-- SUBMIT BTN -->
             <v-col cols="12" md="7" class="mx-auto mt-5">
-                <v-btn :disabled="loading" :loading="loading" color="primary" type="submit" height="50" rounded="lg" class="text-white" block>
+                <v-btn :disabled="loading" :loading="loading" color="primary" type="submit" height="50" rounded="lg"
+                    class="text-white" block>
                     Agree and continue
                 </v-btn>
             </v-col>

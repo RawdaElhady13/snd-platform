@@ -1,0 +1,114 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp, getApps } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+import { getAuth, OAuthProvider, GoogleAuthProvider, signInWithPopup, type UserCredential } from 'firebase/auth';
+import { getMessaging, getToken, onMessage, } from "firebase/messaging";
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyAHSeUPojtjhIVr-E6KRDhBMpbZZsy9rmI",
+    authDomain: "trio-snd-plus.firebaseapp.com",
+    projectId: "trio-snd-plus",
+    storageBucket: "trio-snd-plus.appspot.com",
+    messagingSenderId: "29178031889",
+    appId: "1:29178031889:web:362b6bbe0cf2c6232626b0",
+    measurementId: "G-TCDZ7W38VH"
+};
+// const firebaseConfig = {
+//     apiKey: "AIzaSyBsytAti2G4xC2Tl9-2miOrG5yT1ziXVQg",
+//     authDomain: "fcm-test-d2241.firebaseapp.com",
+//     projectId: "fcm-test-d2241",
+//     storageBucket: "fcm-test-d2241.appspot.com",
+//     messagingSenderId: "510772282055",
+//     appId: "1:510772282055:web:f6d486cf6d88ae5f46f4e2",
+//     measurementId: "G-RELJSVENWY"
+// };
+
+const firebaseApps = getApps()
+
+// Initialize Firebase
+export const FIREBASE_APP = !!firebaseApps.length ? firebaseApps[0] :  initializeApp(firebaseConfig);
+// const analytics = getAnalytics(FIREBASE_APP);
+
+const googleProvider = new GoogleAuthProvider();
+const appleProvider = new OAuthProvider('apple.com');
+
+googleProvider.setCustomParameters({
+    prompt: "select_account"
+});
+
+// appleProvider.addScope('email');
+// appleProvider.addScope('name');
+
+export const auth = getAuth();
+export const googleLoginPopup = () => signInWithPopup(auth, googleProvider)
+export const appleLoginPopup = () => signInWithPopup(auth, appleProvider)
+export const googleCredentialResult = (payload: UserCredential) => GoogleAuthProvider.credentialFromResult(payload)
+export const appleCredentialResult = (payload: UserCredential) => OAuthProvider.credentialFromResult(payload)
+
+
+
+
+export const initializeFirebaseMessaging = () => {
+
+    
+    const firebaseMessaging = getMessaging(FIREBASE_APP);
+
+
+
+    
+
+    return  {
+        firebaseMessaging,
+    }
+
+    // onMessage(firebaseMessaging, (payload) => {
+    //     console.log('Message received. ', payload);
+    //     // ...
+
+    //     notify({
+    //         type: 'success',
+    //         title: payload.notification?.title,
+    //         text: payload.notification?.body
+    //     })
+    // });
+}
+
+export const getDeviceToken = async () => {
+
+    let token = '';
+
+    await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BLtTluPnrPi6FPqPY4pKy7-mORMo-8PKrjVY4ip9XkL89nrzxrRHe8uPZ_jlW2sAEi86G6MEZUHxlrB2VFdHFmU'})
+    // await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BKBwyLnxGmVHeHRbrFzxCCjIAMJs2p6sRw-4BUtwWdJdGDSZ8kFKr3POG6Vb0-7UdD2AWFBbu_kE05gCh2zcGnY'})
+            .then(currentToken => {
+    
+                if (currentToken) {
+                    // Send the token to your server and update the UI if necessary
+                    // ...
+    
+                    token = currentToken;
+                    // console.log('currentToken', currentToken)
+                } else {
+                    // // Show permission request UI
+                    // console.log('No registration token available. Request permission to generate one.');
+                    // // ...
+    
+                    // Notification.requestPermission()
+                    //     .then(function () {
+                            
+                    //         console.log('Notification permission granted.');
+                    //         // TODO(developer): Retrieve a Instance ID token for use with FCM.
+                    //         // ...
+                    //     })
+                    //     .catch(function (err) {
+                    //         console.log('Unable to get permission to notify. ', err);
+                    //     });
+                }
+            }).catch((err) => {
+                console.log('An error occurred while retrieving token. ', err);
+                // ...
+            });
+
+
+    return token;
+}

@@ -6,8 +6,8 @@ import type { Notification } from '~/interfaces/user/notifications/notification.
 const props=defineProps(['notification'])
 const emit=defineEmits(['mark-read']);
 
-const handleMarkRead=(id:number)=>{
-    emit('mark-read',id)
+const handleMarkRead=(id:number,index:number)=>{
+    emit('mark-read',id,index)
 }
 const notifications = ref<Notification[]>([])
     const sharedStore = useSharedStore();
@@ -36,7 +36,7 @@ const notifications = ref<Notification[]>([])
 
 <template>
  <!-- <template v-for="(item, index) in notification"> -->
-<v-card v-if=" notification.type == getParam('notification-type')" class="pa-5 mb-5 "
+<v-card class="pa-5 mb-5  "
                     :class="[$vuetify.display.smAndDown ? 'flex-column ga-3' : '', notification.is_read ? 'card-border-not-read' : 'card-border-read']"
                     rounded="lg">
 
@@ -44,7 +44,7 @@ const notifications = ref<Notification[]>([])
                     <div class="d-flex justify-space-between">
 
                         <span>
-                            <v-icon @click="handleMarkRead(notification.id)" v-if="!notification.is_read" size="25"
+                            <v-icon @click="handleMarkRead(notification.id,index)" v-if="!notification.is_read" size="25"
                                 color="blue-grey-lighten-1">mdi-close-box</v-icon>
                         </span>
 
@@ -72,7 +72,13 @@ const notifications = ref<Notification[]>([])
 
 
 <style lang="scss">
+.card-border-read {
+    box-shadow: 0 0 0 0.5px #FFB200 !important;
+}
 
+.card-border-not-read {
+    box-shadow: 0 0 0 0.5px grey !important;
+}
 
 
 </style>

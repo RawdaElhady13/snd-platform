@@ -55,13 +55,13 @@ const handleSignOut = () => {
 const navlinks = {
   1: { link: RoutesManager.home, name: "الرئيسيه" },
   2: { link: RoutesManager.about, name: "من نحن" },
-  3: { link: RoutesManager.contact, name: "تتبع طلبك" },
+  3: { link: RoutesManager.orders, name: "تتبع طلبك" },
   4: { link: RoutesManager.categories, name: 'خدماتنا' }
 };
 
 const notifications = {
-  1: { link: RoutesManager.notifications, type: 'SERVICE_ORDER_BID_CREATED', name: 'الاشعارات العامه' },
-  2: { link: RoutesManager.notifications, type: 'SERVICE_ORDER_BID_CREATED', name: 'اشعارات الطلبات' }
+  1: { link: RoutesManager.notifications, name: 'الاشعارات العامه' },
+  2: { link: RoutesManager.notificationsOrder, name: 'اشعارات الطلبات' }
 }
 
 // const serviceLinks = {
@@ -176,11 +176,12 @@ const notifications = {
           <v-list-item 
           width="250"
           rounded="lg"
-            v-for="(item, index) in notifications"
+            v-for="(item) in notifications"
             :key="index"
-            :value="index"
+           
+         
           >
-            <v-list-item-title @click="goTo(item.link + '?notification-type=' + item.type)">{{ item.name }}</v-list-item-title>
+            <v-list-item-title class="cursor-pointer" @click="goTo(item.link)">{{ item.name }}</v-list-item-title>
             
           </v-list-item>
         </v-list>

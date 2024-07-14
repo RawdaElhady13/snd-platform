@@ -24,6 +24,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
     const init = async () => {
 
+        await fetchNotifications()
+
         onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
             console.log('Message received. ', payload);
             // ...

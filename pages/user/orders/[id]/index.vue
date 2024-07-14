@@ -3,10 +3,7 @@
     <v-container>
       <UserOrdersCardsOrderOfferCardHorizontalWithDetailsBtn v-if="userOffer" :user-offer="userOffer" />
       <ProviderOrdersCardsAcceptAndRejectOrderCardHorizontal :availableProvider="item"   v-for="(item ,index) in userBids" @remove-item="removeItemFromList(index)" />
-<<<<<<< HEAD
      
-=======
->>>>>>> e97315cd8448c8989a03a8eb23d49b04c0253fc9
     </v-container>
   </v-sheet>
 </template>

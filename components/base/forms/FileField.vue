@@ -1,5 +1,5 @@
 <script setup>
-const props = defineProps(["label", "placeholder", "modelValue", "required",'isMultiple',"items"]);
+const props = defineProps(["label", "placeholder", "modelValue", "required",'isMultiple',"items",'disabled']);
 const emit = defineEmits(["update:modelValue"]);
 
 const uploadFile = computed({
@@ -30,6 +30,7 @@ const requiredRule = () => {
     :rules="requiredRule()"
     multiple
     :items="items"
+    :disabled='disabled'
   >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>

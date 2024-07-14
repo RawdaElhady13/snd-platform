@@ -6,6 +6,7 @@ const props = defineProps([
   "placeholder",
   "required",
   "isMultiple",
+  'disabled'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -36,6 +37,7 @@ const requiredRule = () => {
     v-model="selectedValue"
     :rules="requiredRule()"
     class="mt-1"
+    :disabled='disabled'
   >
   </v-select>
 </template>

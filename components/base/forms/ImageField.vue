@@ -6,6 +6,7 @@ const props = defineProps([
   "required",
   "isMultiple",
   "items",
+  'disabled'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -31,11 +32,12 @@ const requiredRule = () => {
     class="mt-1"
     variant="solo-filled"
     prepend-icon=""
-    label="Please Add Photo"
+    :label="placeholder"
     v-model="uploadPhoto"
     :rules="requiredRule()"
     :multiple="isMultiple"
     :items="items"
+    :disabled="disabled"
   >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>

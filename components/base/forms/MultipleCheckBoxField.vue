@@ -6,7 +6,8 @@ const props = defineProps([
   "required",
   "placeholder",
   'required',
-  'isMultiple'
+  'isMultiple',
+  'disabled'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -43,6 +44,7 @@ return [(v: any) => !!v || 'required']
      :rules="requiredRule()"
      multiple
       class="mt-1"
+      :disabled="disabled"
   ></v-combobox>
 </template>
 

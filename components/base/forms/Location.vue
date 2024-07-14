@@ -10,6 +10,7 @@ const props = defineProps([
   "label",
   "default-location",
   "required",
+  "disabled"
 ]);
 const emit = defineEmits(["update:modelValue", "set-location"]);
 
@@ -26,6 +27,7 @@ const geocoder = ref(null);
 const fullAddress = ref({});
 
 const openDialog = () => {
+  
   setTimeout(() => {
     showListingsOnMap();
   }, 300);
@@ -141,6 +143,10 @@ const setLocation = () => {
 
 onMounted(() => {
   getLocation();
+
+  if (props.modelValue) {
+    fullAddress.value = props.modelValue
+  }
 });
 
 const requiredRule = () => {
@@ -157,7 +163,7 @@ const requiredRule = () => {
       </label>
       <v-text-field
         @click="openDialog"
-        :readonly="true"
+        :disabled="disabled"
         variant="solo-filled"
         v-bind="activatorProps"
         height="55"

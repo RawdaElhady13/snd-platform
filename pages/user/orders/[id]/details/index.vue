@@ -1,13 +1,63 @@
-<template>
-    <div>
+<script setup lang="ts">
+import RoutesManager from "~/core/manager/RoutesManager";
+import type { ResponseWithValue } from "~/interfaces/response/response.interface";
+import type { UserOffer } from "~/interfaces/user/orders/order.interface";
+import type { Option } from "~/interfaces/user/orders/order.interface";
+import type { OrderOption } from "~/interfaces/user/orders/orderOptions.interface";
+const route = useRoute();
 
-    </div>
+const orderDetails = ref<UserOffer | null>(null);
+const localePath = useLocalePath();
+const fetchOrderOffer = () => {
+  useAppFetch<ResponseWithValue<UserOffer>>()
+    .eventGetUserOrder(route.params.id.toString())
+    .then((response) => {
+      orderDetails.value = response.data;
+    });
+};
+
+onMounted(() => {
+  fetchOrderOffer();
+});
+</script>
+<template>
+  <v-sheet class="py-16">
+    <v-container>
+      <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
+        <NuxtLink class="text-brand-color-text-default" :to="localePath(RoutesManager.orders)"> 
+          الطلبات
+          </NuxtLink>
+        <v-icon>mdi-chevron-right</v-icon>
+        <NuxtLink class="text-primary"> {{ orderDetails?.uid }}  </NuxtLink>
+      </div>
+      <v-row>
+        <template v-for="orderDetail in orderDetails?.options">
+          <v-col cols="12" sm="6" v-if="orderDetail.type === 'image'">
+            <label class="text-h6 font-weight-medium">{{orderDetail.name}}</label>
+            <v-img
+              width="150"
+              height="150"
+              :src="orderDetail.native_value"
+              class="image-box"
+            ></v-img>
+          </v-col>
+          <v-col cols="12" sm="6" v-else>
+            <component
+              :is="dynamicTextFieldComponent(orderDetail)"
+              :label="orderDetail.name"
+              v-model="orderDetail.native_value"
+              :disabled="true"
+            ></component>
+          </v-col>
+        </template>
+      </v-row>
+    </v-container>
+  </v-sheet>
 </template>
 
-<script setup lang="ts">
-
-</script>
-
 <style scoped>
-
+.image-box{
+  box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
+  border-radius: 8px;
+}
 </style>

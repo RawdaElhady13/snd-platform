@@ -7,7 +7,7 @@
     rounded="lg"
   >
     <div
-      v-if="status === 'pending' &&  userOrder.bids_count > 0"
+      v-if="status === 'pending' && userOrder.bids_count > 0"
       class="d-flex align-center justify-end w-100"
     >
       <v-badge
@@ -49,8 +49,14 @@ const props = defineProps<{
 const handleOpenCardDetails = () => {
   if (props.status === "pending") {
     goTo(RoutesManager.userOrderOffers + props.userOrder.id);
+  } else {
+    goTo(
+      RoutesManager.userOrderDetails.replace(
+        "__order_id__",
+        props.userOrder.id.toString()
+      )
+    );
   }
-  goTo(RoutesManager.userOrderDetails.replace('__order_id__',props.userOrder.id.toString()))
 };
 </script>
 

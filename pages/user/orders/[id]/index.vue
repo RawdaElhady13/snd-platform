@@ -3,7 +3,7 @@
     <v-container>
       <UserOrdersCardsOrderOfferCardHorizontalWithDetailsBtn v-if="userOffer" :user-offer="userOffer" />
       <ProviderOrdersCardsAcceptAndRejectOrderCardHorizontal :availableProvider="item"   v-for="(item ,index) in userBids" @remove-item="removeItemFromList(index)" />
-      <ProviderOrdersCardsDirectRequestCard :availableProvider="item" v-for="item in userBidsOfDirectRequest" />
+     
     </v-container>
   </v-sheet>
 </template>
@@ -17,8 +17,7 @@ import type { orderBids } from "~/interfaces/user/orders/orderBids.interface";
 
 const userOffer = ref<UserOffer | null>(null)
 const userBids=ref<orderBids[] |null> (null)
-  const userBidsOfDirectRequest = ref<orderBids[] | null>(null)
-
+ 
 const route = useRoute();
 
 
@@ -37,11 +36,7 @@ const fetchAvailableProvider=()=>{
   
 }
 
-const fetchUserBidsOfDirectRequest = () => {
-    useAppFetch<ResponseData<orderBids>>().eventGetUserOrderBids(route.params.id.toString()).then((response) => {
-        userBidsOfDirectRequest.value = response.data
-    })
-}
+
 
 const removeItemFromList = (index:number) => {
   userBids.value?.splice(index,1)
@@ -50,7 +45,7 @@ const removeItemFromList = (index:number) => {
 onMounted(() => {
   fetchOrderOffer();
   fetchAvailableProvider();
-  fetchUserBidsOfDirectRequest();
+ 
 })
 
 

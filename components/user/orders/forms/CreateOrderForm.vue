@@ -111,7 +111,7 @@ const getItemValues = (orderOption: OrderOption) => {
 
       <template v-if="orderOptions && orderOptions.data.length">
         <div class="d-flex align-center justify-center flex-column mt-10">
-          <base-gradient-btn @click="submitHandler('direct')" :disabled="true || loadingSubmit" :loading="loadingSubmit && loadingType === 'direct'" class="mb-5" width="400"
+          <base-gradient-btn @click="submitHandler('direct')" :disabled="loadingSubmit" :loading="loadingSubmit && loadingType === 'direct'" class="mb-5" width="400"
             v-if="service.type === 'all' || service.type === 'direct'" >
             طلب مباشر
           </base-gradient-btn>

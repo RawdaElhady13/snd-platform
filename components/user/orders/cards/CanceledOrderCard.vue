@@ -4,6 +4,7 @@
     max-width="280"
     variant="elevated"
     rounded="lg"
+     @click="goTo(RoutesManager.userOrderDetails.replace('__order_id__',userOrder.id.toString()))"
   >
     <v-img :src="userOrder.service.icon_path" width="100%" height="115px"></v-img>
     <v-chip
@@ -33,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import RoutesManager from "~/core/manager/RoutesManager";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 
 defineProps<{

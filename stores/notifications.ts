@@ -3,8 +3,7 @@ import { defineStore } from "pinia";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { Meta, ResponseData } from "~/interfaces/response/response.interface";
 import type { Notification } from "~/interfaces/user/notifications/notification.interface";
-import { getMessaging, getToken, onMessage,  } from "firebase/messaging";
-import { signInAnonymously } from "firebase/auth";
+import { onMessage,  } from "firebase/messaging";
 
 
 export const useNotificationsStore = defineStore('notifications', () => {
@@ -21,14 +20,10 @@ export const useNotificationsStore = defineStore('notifications', () => {
     const notificationType = ref('');
     const loading = ref(false);
     const showLoadMoreBtn = ref(false);
-    const messagingD = ref();
 
 
     const init = async () => {
 
-        // await signInAnonymously(auth)
-        // getDeviceToken();
-    
         onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
             console.log('Message received. ', payload);
             // ...
@@ -106,7 +101,6 @@ export const useNotificationsStore = defineStore('notifications', () => {
         meta,
         page,
         notificationType,
-        messagingD,
         init,
         fetchNotifications,
         markAsRead,

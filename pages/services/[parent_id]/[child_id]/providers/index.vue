@@ -11,19 +11,19 @@ const providers = ref<Provider[]>([])
 const route = useRoute();
 
 const fetchProviders = () => {
-  loading.value = true;
-  useAppFetch<ResponseData<Provider>>()
-    .eventGetUserServiceProviders(route.params.child_id.toString())
-    .then((response) => {
-        
-        providers.value = response.data
-    })
-    .catch((error) => {
-      sharedStore.SET_ERROR(error);
-    })
-    .finally(() => {
-      loading.value = false;
-    });
+    loading.value = true;
+    useAppFetch<ResponseData<Provider>>()
+        .eventGetUserServiceProviders(route.params.child_id.toString())
+        .then((response) => {
+
+            providers.value = response.data
+        })
+        .catch((error) => {
+            sharedStore.SET_ERROR(error);
+        })
+        .finally(() => {
+            loading.value = false;
+        });
 };
 
 
@@ -44,6 +44,4 @@ onMounted(() => {
 
 
 
-<style scoped>
-
-</style>
+<style scoped></style>

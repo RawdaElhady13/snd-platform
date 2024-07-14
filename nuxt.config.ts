@@ -33,7 +33,11 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
     "nuxt-swiper",
+    "@vite-pwa/nuxt"
   ],
+  pwa: {
+    /* your pwa options */
+  },
   pinia: {
     storesDirs: ["./stores/**"],
   },

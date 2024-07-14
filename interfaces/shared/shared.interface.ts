@@ -30,8 +30,8 @@ export interface Truck {
 
 export interface MapAddress {
     title: string;
-    lat: number;
-    lng: number;
+    lat: string;
+    lng: string;
 }
 
 export interface StatisticsResponse {

@@ -1,15 +1,15 @@
 import type { OrderOption } from "~/interfaces/user/orders/orderOptions.interface";
-import NumberInputTextField from "~/components/base/forms/NumberInputTextField.vue";
+import NumberField from "~/components/base/forms/NumberField.vue";
 import Location from "~/components/base/forms/Location.vue";
-import DateTextField from "~/components/base/forms/DateTextField.vue";
-import PhoneTextField from "~/components/base/forms/PhoneTextField.vue";
-import SelectOptions from "~/components/base/forms/SelectOptions.vue";
-import TextInputWithTextField from "~/components/base/forms/TextInputWithTextField.vue";
-import TimeTextField from "~/components/base/forms/TimeTextField.vue";
-import UploadPhotoTextField from "~/components/base/forms/UploadPhotoTextField.vue";
-import CheckBoxTextField from "~/components/base/forms/CheckBoxTextField.vue";
-import UploadFileTextField from "~/components/base/forms/UploadFileTextField.vue";
-import DateTimeTextField from "~/components/base/forms/DateTimeTextField.vue";
+import DateField from "~/components/base/forms/DateField.vue";
+import PhoneField from "~/components/base/forms/PhoneField.vue";
+import SelectField from "~/components/base/forms/SelectField.vue";
+import TextField from "~/components/base/forms/TextField.vue";
+import TimeField from "~/components/base/forms/TimeField.vue";
+import ImageField from "~/components/base/forms/ImageField.vue";
+import MultipleCheckBoxField from "~/components/base/forms/MultipleCheckBoxField.vue";
+import FileField from "~/components/base/forms/FileField.vue";
+import DateTimeField from "~/components/base/forms/DateTimeField.vue";
 
 export const dynamicTextFieldComponent = (orderOption: OrderOption) => {
   // location
@@ -17,7 +17,7 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption) => {
   //file
   //date
   //image
-  //multi_image  
+  //multi_image
   // number
   // select
   // text
@@ -26,20 +26,20 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption) => {
   // multiselect
 
   if (orderOption.type === "location") return Location;
-  if (orderOption.type === "number") return NumberInputTextField;
-  if (orderOption.type === "select") return SelectOptions;
-  if (orderOption.type === "text") return TextInputWithTextField;
-    if (orderOption.type === "multicheckbox") return CheckBoxTextField;
-    if (orderOption.type === "multiselect") return CheckBoxTextField;
-  if (orderOption.type === "date") return DateTextField;
-  if (orderOption.type === "datetime") return DateTimeTextField;
-    if (orderOption.type === "time") return TimeTextField;
-  if (orderOption.type === "number") return PhoneTextField;
-  if (orderOption.type === "image") return UploadPhotoTextField;
-  if (orderOption.type === "multi_image") return UploadPhotoTextField;
-  if (orderOption.type === "file") return UploadFileTextField;
+  if (orderOption.type === "number") return NumberField;
+  if (orderOption.type === "select") return SelectField;
+  if (orderOption.type === "text") return TextField;
+  if (orderOption.type === "multicheckbox") return MultipleCheckBoxField;
+  if (orderOption.type === "multiselect") return MultipleCheckBoxField;
+  if (orderOption.type === "date") return DateField;
+  if (orderOption.type === "datetime") return DateTimeField;
+  if (orderOption.type === "time") return TimeField;
+  if (orderOption.type === "number") return PhoneField;
+  if (orderOption.type === "image") return ImageField;
+  if (orderOption.type === "multi_image") return ImageField;
+  if (orderOption.type === "file") return FileField;
 
-  return NumberInputTextField;
+  return NumberField;
 };
 export const goTo = (path: string) => {
   const localePath = useLocalePath();
@@ -54,7 +54,6 @@ export const replaceTo = (path: string) => {
   router.replace(localePath(path));
 };
 export const getParam = (paramName: string) => {
-
   const urlParam = new URLSearchParams(window.location.search).get(paramName);
 
   return urlParam || null;

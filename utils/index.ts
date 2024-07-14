@@ -10,8 +10,9 @@ import ImageField from "~/components/base/forms/ImageField.vue";
 import MultipleCheckBoxField from "~/components/base/forms/MultipleCheckBoxField.vue";
 import FileField from "~/components/base/forms/FileField.vue";
 import DateTimeField from "~/components/base/forms/DateTimeField.vue";
+import type { Option } from "~/interfaces/user/orders/order.interface";
 
-export const dynamicTextFieldComponent = (orderOption: OrderOption) => {
+export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => {
   // location
   //time
   //file

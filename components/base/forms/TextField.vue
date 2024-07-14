@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps(["label", "placeholder", "modelValue", "required",'isMultiple',"items"]);
+const props = defineProps(["label", "placeholder", "modelValue", "required",'isMultiple',"items",'disabled']);
 const emit = defineEmits(["update:modelValue"]);
 const textInput = computed({
   get() {
@@ -29,6 +29,7 @@ const requiredRule = () => {
     :placeholder="props.placeholder"
     :rules="requiredRule()"
     :items="items"
+    :disabled='disabled'
   >
   </v-text-field>
 </template>

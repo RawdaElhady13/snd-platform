@@ -3,7 +3,7 @@
 
 const home = '/';
 const about = '/about';
-const contact = '/user/orders';
+const orders = '/user/orders';
 const userOrderOffers = '/user/orders/';
 const userOrderDetails= '/user/orders/__order_id__/details'
 
@@ -30,7 +30,7 @@ const notificationsOrder = '/notifications/order'
 export default {
     home,
     about,
-    contact,
+    orders,
     categories,
     category,
     introLogin,

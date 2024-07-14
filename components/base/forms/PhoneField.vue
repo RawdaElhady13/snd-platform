@@ -2,7 +2,7 @@
 import type { ResponseData } from "~/interfaces/response/response.interface";
 import type { Country } from "~/interfaces/shared/shared.interface";
 
-const props = defineProps(["country", "countryNoChange", "required"]);
+const props = defineProps(["country", "countryNoChange", "required",'disabled']);
 const emit = defineEmits(["country-changed"]);
 
 const countries = ref<Country[]>([]);
@@ -56,6 +56,7 @@ const requiredRule = () => {
     placeholder="text"
     class="input-no-elevation mt-1"
     :rules="requiredRule()"
+    :disabled="disabled"
   >
     <template v-slot:prepend-inner>
       <v-menu>

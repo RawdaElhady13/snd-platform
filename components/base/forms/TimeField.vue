@@ -8,6 +8,7 @@ const props = defineProps([
   "placeholder",
   "isMultiple",
   "items",
+  'disabled'
 ]);
 
 const emit = defineEmits(["update:modelValue"]);
@@ -26,9 +27,9 @@ const time = computed({
 </script>
 <template>
   <div class="d-flex flex-column" width="100%" height="100%">
-    <label class="text-h6 font-weight-medium">{{ props.label }}</label>
+    <label class="text-h6 font-weight-medium mb-1">{{ props.label }}</label>
 
-    <div class="time-picker-wrap">
+    <div class="time-picker-wrap"  :class="{grayTime: disabled}" >
       <div class="icon-box">
         <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
       </div>
@@ -37,6 +38,8 @@ const time = computed({
         v-model="time"
         format="h:mm A"
         :placeholder="props.placeholder"
+        :disabled="disabled"
+         class="mt-1"
       >
       </vue-timepicker>
     </div>
@@ -52,6 +55,9 @@ const time = computed({
   background-color: #f6f6f6;
   display: flex;
   align-items: center;
+  &.grayTime{
+    filter: opacity(40%);
+  }
   .icon-box {
     width: 13%;
     text-align: center;

@@ -9,6 +9,7 @@ const props = defineProps([
   "placeholder",
   "isMultiple",
   "items",
+  'disabled'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -47,6 +48,8 @@ const requiredRule = () => {
     :rules="requiredRule()"
     :items="items"
     class="mt-1"
+    :class="{grayTime: disabled}"
+    :disabled="disabled"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>
@@ -58,6 +61,9 @@ const requiredRule = () => {
 .dp__main {
   width: 100%;
   background-color: #f6f6f6;
+  &.grayTime{
+    filter: opacity(40%);
+  }
 }
 .dp__input_icon {
   left: 12px;

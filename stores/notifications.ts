@@ -4,6 +4,7 @@ import { useNotification } from "@kyvg/vue3-notification";
 import type { Meta, ResponseData } from "~/interfaces/response/response.interface";
 import type { Notification } from "~/interfaces/user/notifications/notification.interface";
 import { onMessage, } from "firebase/messaging";
+import type { ComputedRefSymbol } from "@vue/reactivity";
 
 
 export const useNotificationsStore = defineStore('notifications', () => {
@@ -20,12 +21,17 @@ export const useNotificationsStore = defineStore('notifications', () => {
     const notificationType = ref('');
     const loading = ref(false);
     const showLoadMoreBtn = ref(false);
+    const isInitialized = ref(false);
     
 
 
     const init = async () => {
 
-        await fetchNotifications()
+        if (isInitialized.value) return;
+        isInitialized.value = true;
+
+        await fetchNotifications();
+
 
         onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
             console.log('Message received. ', payload);
@@ -49,6 +55,11 @@ export const useNotificationsStore = defineStore('notifications', () => {
     const publicNotifications = computed(() => {
         return notifications.value.filter((item) => !item.type.includes('ORDER'))
     })
+    const notReadNotification=computed(()=>{
+       return notifications.value.filter((item) => !item.is_read )
+    })
+    const notReadNotificationLength=computed(() => notReadNotification.value.length)
+    
     /*##########[ ACTIONS ]##########*/
     const fetchNotifications = async () => {
         loading.value=true
@@ -116,6 +127,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
         orderNotifications,
         publicNotifications,
         loading,
+        notReadNotification,
+        notReadNotificationLength,
         init,
         fetchNotifications,
         markAsRead,

@@ -20,7 +20,7 @@ const props = defineProps<{
         </v-img>
       </v-sheet>
 
-      <div class="d-flex flex-column text-md-h5 text-h6">
+      <div class="d-flex flex-column text-md-h5 text-h6 align-center">
         <span class="font-weight-bold text-center">رقم الطلب</span>
         <v-card-subtitle class="text-primary text-h6 font-weight-bold mt-2">
           {{ userOffer.uid }}

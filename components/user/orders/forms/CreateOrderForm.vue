@@ -90,11 +90,11 @@ const getItemValues = (orderOption: OrderOption) => {
   <div>
 
     <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-      <NuxtLink class="text-brand-color-text-default" :to="localePath(RoutesManager.categories)"> 
-        {{ orderServiceParent?.name }} 
+      <NuxtLink v-if="orderServiceParent" class="text-brand-color-text-default" :to="localePath(RoutesManager.categories)"> 
+        {{ orderServiceParent.name }} 
         </NuxtLink>
       <v-icon>mdi-chevron-right</v-icon>
-      <NuxtLink class="text-primary"> {{ orderService?.name }} </NuxtLink>
+      <NuxtLink v-if="orderService" class="text-primary"> {{ orderService.name }} </NuxtLink>
     </div>
 
     <v-form ref="createOrderForm" @submit.prevent="submit">

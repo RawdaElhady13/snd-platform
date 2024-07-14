@@ -25,7 +25,7 @@ const props = defineProps<{
           class="half-shadow"
         >
         </v-avatar>
-        <v-sheet width="200px" class="d-flex flex-column justify-center">
+        <v-sheet width="200px" class="d-flex flex-column justify-center align-center">
           <p
             class="text-md-h6 h6 font-weight-bold text-brand-color-text-default"
           >
@@ -63,7 +63,7 @@ const props = defineProps<{
         </p>
       </div>
       <div class="d-flex ga-4">
-        <v-btn :ripple="false" :href="props.downloadDetails.invoice_path" target="blank">
+        <v-btn icon :ripple="false" :href="props.downloadDetails.invoice_path" target="blank">
             <v-icon color="primary" size="x-large">mdi-download</v-icon>
         </v-btn>
       </div>

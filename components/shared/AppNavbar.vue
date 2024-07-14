@@ -5,6 +5,8 @@ import RoutesManager from "~/core/manager/RoutesManager";
 import { ref } from "vue";
 import { heros, brand } from "~/core/manager/AssetsManager";
 import { useAuthStore } from "~/stores/auth";
+const notificationsStore = useNotificationsStore();
+const { notReadNotificationLength } = storeToRefs(notificationsStore);
 
 /*##########[ DEFINES ]##########*/
 const { user, isLoggedIn, logout } = useAuthStore();
@@ -15,12 +17,12 @@ const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
 
 
+const test = ref(0)
 
 
 
 const localePath = useLocalePath();
 const router = useRouter();
-
 
 
 
@@ -71,14 +73,14 @@ const notifications = {
 </script>
 <template>
   <v-app-bar scroll-behavior="elevate fade-image inverted" class="px-3" elevation="0">
-    <v-sheet width="150px" height="100%" class="d-flex align-center ps-10 me-16">
+    <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10">
       <NuxtLink :to="localePath(RoutesManager.home)">
         <img src="@/assets/img/logo.png" height="30" alt="" />
       </NuxtLink>
     </v-sheet>
 
 
-    <div class="nav-wrap d-none d-md-flex ">
+    <div class="nav-wrap d-none d-md-flex ms-16 ">
       <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2" :to="localePath(item.link)">
         {{ item.name }}
       </NuxtLink>
@@ -102,52 +104,7 @@ const notifications = {
 
         <!-- <v-spacer></v-spacer> -->
 
-        <ClientOnly>
-          <v-menu v-if="isLoggedIn">
-            <template v-slot:activator="{ props }">
-              <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
-              <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
-              <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
-                <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                  :src="authStore.user?.avatar_path"></v-img>
-              </v-avatar>
-            </template>
-  
-            <v-list class="">
-              <v-list-item @click="$router.push(localePath(RoutesManager.home))">
-                <template v-slot:prepend>
-                  <v-avatar>
-                    <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                      :src="authStore.user?.avatar_path"></v-img>
-                  </v-avatar>
-                </template>
-                <v-list-item-title class="font-weight-bold">{{ authStore.user.name }}</v-list-item-title>
-                <v-list-item-subtitle>{{ authStore.user.email }}</v-list-item-subtitle>
-              </v-list-item>
-              <v-divider class="my-2"></v-divider>
-              <v-list-item class="pointer" @click="handleSignOut()">
-                <!-- <v-btn color="primary" block height="35" prepend-icon="mdi-logout" @click="handleSignOut()"> -->
-                <v-icon>mdi mdi-logout</v-icon>
-                Sign out
-                <!-- </v-btn> -->
-  
-              </v-list-item>
-            </v-list>
-  
-  
-          </v-menu>
-  
-          <template v-else>
-            <v-btn color="primary" variant="elevated" height="35px" rounded="lg" @click="goTo(RoutesManager.introLogin)">
-              سجل واشحن الان </v-btn>
-  
-            <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
-              @click="$router.push(`${RoutesManager.introLogin}`)">
-              تسجيل الدخول
-            </v-btn>
-  
-          </template>
-        </ClientOnly>
+
 
 
 
@@ -155,45 +112,90 @@ const notifications = {
         <!-- mdi-bell-outline -->
       </div>
 
+      <ClientOnly>
+        <v-menu v-if="isLoggedIn">
+          <template v-slot:activator="{ props }">
+            <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
+            <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
+            <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
+              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                :src="authStore.user?.avatar_path"></v-img>
+            </v-avatar>
+          </template>
+
+          <v-list class="">
+            <v-list-item @click="$router.push(localePath(RoutesManager.home))">
+              <template v-slot:prepend>
+                <v-avatar>
+                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                    :src="authStore.user?.avatar_path"></v-img>
+                </v-avatar>
+              </template>
+              <v-list-item-title class="font-weight-bold">{{ authStore.user.name }}</v-list-item-title>
+              <v-list-item-subtitle>{{ authStore.user.email }}</v-list-item-subtitle>
+            </v-list-item>
+            <v-divider class="my-2"></v-divider>
+            <v-list-item class="pointer" @click="handleSignOut()">
+              <!-- <v-btn color="primary" block height="35" prepend-icon="mdi-logout" @click="handleSignOut()"> -->
+              <v-icon>mdi mdi-logout</v-icon>
+              Sign out
+              <!-- </v-btn> -->
+
+            </v-list-item>
+          </v-list>
+
+
+        </v-menu>
+
+        <template v-else>
+          <div class="ga-2 d-none d-md-flex">
+            <v-btn color="primary" variant="elevated" height="35px" rounded="lg" @click="goTo(RoutesManager.introLogin)">
+              سجل واشحن الان </v-btn>
+  
+            <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
+              @click="$router.push(`${RoutesManager.introLogin}`)">
+              تسجيل الدخول
+            </v-btn>
+
+          </div>
+
+        </template>
+      </ClientOnly>
+
       <BaseColorModeToggle class="mx-1" />
       <BaseLocaleDropdown class="mx-1" />
 
 
-         
+
 
       <ClientOnly>
 
         <v-menu v-if="isLoggedIn">
-        <template v-slot:activator="{ props }">
-          <v-btn color="primary" size="small" variant="outlined"
-            v-bind="props"
-               icon=" mdi mdi-bell" 
-          >
-         
-          </v-btn>
-        </template>
-        <v-list>
-          <v-list-item 
-          width="250"
-          rounded="lg"
-            v-for="(item) in notifications"
-            :key="index"
-           
-         
-          >
-            <v-list-item-title class="cursor-pointer" @click="goTo(item.link)">{{ item.name }}</v-list-item-title>
-            
-          </v-list-item>
-        </v-list>
-      </v-menu>
+          <template v-slot:activator="{ props }">
+            <v-btn color="primary" size="small" variant="outlined" v-bind="props" icon=" mdi mdi-bell">
+
+              <v-badge v-if="!!notReadNotificationLength" color="success" :content="notReadNotificationLength">
+                <v-icon>mdi-bell</v-icon>
+              </v-badge>
+              <v-icon v-else>mdi-bell</v-icon>
+
+            </v-btn>
+          </template>
+          <v-list>
+            <v-list-item width="250" rounded="lg" v-for="(item) in notifications" :key="index">
+              <v-list-item-title class="cursor-pointer" @click="goTo(item.link)">{{ item.name }}</v-list-item-title>
+
+            </v-list-item>
+          </v-list>
+        </v-menu>
       </ClientOnly>
 
-    <v-btn @click="navDrawer = !navDrawer" rounded="circlur"  class="d-md-none" icon="mdi-menu"></v-btn>
+      <v-btn @click="navDrawer = !navDrawer" rounded="circlur" class="d-md-none" icon="mdi-menu"></v-btn>
 
-      </template>
+    </template>
   </v-app-bar>
 
- 
+
 </template>
 
 

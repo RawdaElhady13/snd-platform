@@ -30,7 +30,7 @@ onMounted(() => {
           الطلبات
         </NuxtLink>
         <v-icon>mdi-chevron-right</v-icon>
-        <NuxtLink class="text-primary"> {{ orderDetails?.uid }} </NuxtLink>
+        <NuxtLink v-if="orderDetails" class="text-primary"> {{ orderDetails.uid }} </NuxtLink>
       </div>
       <UserOrdersCardsOrderCardHorizontalWithDownloadBtn
         v-if="orderDetails && orderDetails.provider"

@@ -16,6 +16,12 @@ const navDrawer = computed({
     emit("update:modelValue", value);
   },
 });
+
+
+const authStore = useAuthStore();
+
+
+
 </script>
 
 <template>
@@ -47,11 +53,15 @@ const navDrawer = computed({
         >
       </div>
 
-      <v-btn color="primary" width="160px" height="35px" rounded="lg" @click="goTo(RoutesManager.introLogin)"> سجل واشحن الان </v-btn>
-
-        <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" @click="goTo(RoutesManager.introLogin)">
-          تسجيل الدخول
-        </v-btn>
+      <ClientOnly>
+        <template v-if="!authStore.isLoggedIn">
+          <v-btn color="primary" width="160px" height="35px" rounded="lg" @click="goTo(RoutesManager.introLogin)"> سجل واشحن الان </v-btn>
+    
+            <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" @click="goTo(RoutesManager.introLogin)">
+              تسجيل الدخول
+            </v-btn>
+        </template>
+      </ClientOnly>
     </v-sheet>
   </v-navigation-drawer>
 </template>

@@ -1,7 +1,8 @@
 /*##########[ IMPORTS ]##########*/
 import { defineStore } from "pinia";
 import RoutesManager from "~/core/manager/RoutesManager";
-import type { ResponseWithValue } from "~/interfaces/response/response.interface";
+import type { ResponseData, ResponseWithValue } from "~/interfaces/response/response.interface";
+import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import type { OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
 import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
@@ -25,6 +26,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const orderSelectedProvider = ref<Provider | null>(null);
     const isOrderCompletedSuccessfully = ref(false);
     const targetPrice = ref(null)
+    const submitLoading = ref(false);
+    const latestSubmitOrder = ref<UserOrder | null>(null)
     /*##########[ COMPUTED ]##########*/
     /*##########[ ACTIONS ]##########*/
     const fetchOrderService = async () => {
@@ -64,7 +67,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const submitMakeOrder = async () => {
 
             if (!orderService.value) return;
-
+            submitLoading.value = true;
             const fd = new FormData();
 
             if (orderSelectedProvider.value) {
@@ -107,13 +110,18 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
 
 
-            await useAppFetch().eventMakeOrder(fd)
+            await useAppFetch<ResponseWithValue<UserOrder>>().eventMakeOrder(fd)
                 .then(response => {
                     isOrderCompletedSuccessfully.value = true;
+                    orderFormData.value = {};
+                    latestSubmitOrder.value = response.data
                 })
                 .catch(error => {
                     isOrderCompletedSuccessfully.value = false;
                     sharedStore.SET_ERROR(error);
+                })
+                .finally(() => {
+                    submitLoading.value = false;
                 })
     }
     return {
@@ -124,6 +132,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         orderSelectedProvider,
         isOrderCompletedSuccessfully,
         targetPrice,
+        submitLoading,
+        latestSubmitOrder,
         fetchOrderService,
         fetchOrderServiceParent,
         fetchOrderOptions,

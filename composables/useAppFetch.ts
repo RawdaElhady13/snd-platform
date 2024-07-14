@@ -57,6 +57,7 @@ export const useAppFetch = <T>() => {
         eventGetStatistics: () => apiCall.get(`/statistics`),
 
         // user 
+        eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
         eventMakeOrder: (formData: FormData) => apiCall.post(`/service-orders`, formData),
         eventGetUserOrder: (id: string) => apiCall.get(`/service-orders/${id}`),
         eventGetUserOrderBids: (id: string) => apiCall.get(`/service-order-bids?service_order_id=${id}`),

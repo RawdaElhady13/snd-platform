@@ -1,25 +1,86 @@
 <script setup lang="ts">
 import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import { brand } from '~/core/manager/AssetsManager'
+import RoutesManager from "~/core/manager/RoutesManager";
+import { useNotification } from "@kyvg/vue3-notification";
 
 
 const makeOrderStore = useMakeOrderStore();
-const { orderSelectedProvider } =  storeToRefs(makeOrderStore);
+const { submitMakeOrder } = useMakeOrderStore();
+const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder } = storeToRefs(makeOrderStore);
 
 const props = defineProps<{
     availableProvider: Provider
 }>()
 
 
+const { notify } = useNotification()
+const sharedStore = useSharedStore();
+const timer = ref(60);
+const timerDialog = ref(false);
+const loading = ref(false);
+
+
+let intervalId: NodeJS.Timeout;
 
 const emit = defineEmits(['provider-request'])
 
 
 const handleProviderRequest = () => {
+
     orderSelectedProvider.value = props.availableProvider;
-    // replaceTo()
+
+    loading.value = true;
+
+    submitMakeOrder()
+        .finally(() => {
+
+            loading.value = false;
+
+            if (isOrderCompletedSuccessfully.value) {
+                timerDialog.value = true;
+                // notify({
+                //     type: 'success',
+                //     title: 'Your Order has been successfuly created'
+                // })
+
+                intervalId = setInterval(() => {
+                    timer.value--;
+
+                    if (timer.value <= 0) {
+
+                        clearInterval(intervalId)
+                        replaceTo(RoutesManager.orders)
+                    }
+                }, 1000)
+            }
+        })
 }
 
+const cancelOrder = async () => {
+
+    if (!latestSubmitOrder.value) return;
+    loading.value = true;
+    await useAppFetch().eventCancelOrder(latestSubmitOrder.value.id.toString())
+        .then(respose => {
+            notify({
+                type: 'success',
+                title: 'Your Order has been successfuly Canceled'
+            })
+            replaceTo(RoutesManager.orders)
+        })
+        .catch(error => {
+            sharedStore.SET_ERROR(error)
+        })
+        .finally(() => {
+            loading.value = false;
+
+        })
+}
+
+onBeforeUnmount(() => {
+    clearInterval(intervalId)
+})
 
 </script>
 
@@ -49,11 +110,27 @@ const handleProviderRequest = () => {
                 </template> -->
             </div>
             <div class="d-flex ga-4">
-
-                <v-btn @click="handleProviderRequest" width="110" height="45" rounded="lg" color="primary"
-                    class="text-surface">Request</v-btn>
+                <v-btn @click="handleProviderRequest" :loading="loading" :disabled="submitLoading" width="110"
+                    height="45" rounded="lg" color="primary" class="text-surface">Request</v-btn>
             </div>
         </div>
+        <v-dialog v-model="timerDialog" persistent max-width="300">
+            <v-card>
+                <v-card-text class="text-center">
+
+                    <h6 class="text-h5 font-weight-bold text-brand-text-color-default">برجاء الانتظار</h6>
+                    <h3 class="text-h4 font-weight-medium text-primary d-flex align-center justify-center ga-2 my-4">
+                        <v-icon size="35" color="primary">mdi-alarm-check</v-icon>
+                        {{ timer }}
+                    </h3>
+                    <p class="font-weight-bold text-brand-text-color-default">
+                        في انتظار تأكيد مقدم الخدمه
+                    </p>
+                    <v-btn @click="cancelOrder" :disabled="loading" :loading="loading" height="45" rounded="lg" block color="primary" class="mt-5 text-white"
+                        append-icon="mdi-close-circle-outline"> الغاء الطلب </v-btn>
+                </v-card-text>
+            </v-card>
+        </v-dialog>
     </v-container>
 
 </template>

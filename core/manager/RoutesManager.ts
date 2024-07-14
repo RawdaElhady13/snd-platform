@@ -5,6 +5,7 @@ const home = '/';
 const about = '/about';
 const contact = '/user/orders';
 const userOrderOffers = '/user/orders/';
+const userOrderDetails= '/user/orders/__order_id__/details'
 
 
 const categories = '/services'
@@ -18,6 +19,7 @@ const resetPassword = '/auth/forget-password'
 const register = '/auth/register'
 
 const notifications = '/notifications'
+const notificationsOrder = '/notifications/order'
 
 // const mainCategories = '/categories/main'
 // const subCategories = '/categories/sub'
@@ -39,7 +41,9 @@ export default {
     userOrderOffers,
     notifications,
     createOrder,
-    DirectRequest
+    DirectRequest,
+    userOrderDetails,
+    notificationsOrder
     // mainCategories,
     // subCategories,
 }

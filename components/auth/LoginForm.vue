@@ -206,7 +206,7 @@ onMounted(() => {
 
         <div class="d-flex align-start justify-center ga-5 mb-8">
             <v-avatar class="pointer" @click="loginWithGooglePopup" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
-            <v-avatar size="25" @click="loginWithApplePopup" :image="icons.icon_9"></v-avatar>
+            <!-- <v-avatar size="25" @click="loginWithApplePopup" :image="icons.icon_9"></v-avatar> -->
         </div>
         <NuxtLink :to="localePath(RoutesManager.register)"
             class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">

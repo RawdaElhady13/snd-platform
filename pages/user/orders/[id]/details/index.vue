@@ -2,8 +2,7 @@
 import RoutesManager from "~/core/manager/RoutesManager";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 import type { UserOffer } from "~/interfaces/user/orders/order.interface";
-import type { Option } from "~/interfaces/user/orders/order.interface";
-import type { OrderOption } from "~/interfaces/user/orders/orderOptions.interface";
+
 const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
@@ -24,16 +23,27 @@ onMounted(() => {
   <v-sheet class="py-16">
     <v-container>
       <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-        <NuxtLink class="text-brand-color-text-default" :to="localePath(RoutesManager.orders)"> 
+        <NuxtLink
+          class="text-brand-color-text-default"
+          :to="localePath(RoutesManager.orders)"
+        >
           الطلبات
-          </NuxtLink>
+        </NuxtLink>
         <v-icon>mdi-chevron-right</v-icon>
-        <NuxtLink class="text-primary"> {{ orderDetails?.uid }}  </NuxtLink>
+        <NuxtLink class="text-primary"> {{ orderDetails?.uid }} </NuxtLink>
       </div>
+      <UserOrdersCardsOrderCardHorizontalWithDownloadBtn
+        v-if="orderDetails && orderDetails.provider"
+        :availableProvider="orderDetails.provider"
+        :downloadDetails="orderDetails"
+        class="mb-16"
+      />
       <v-row>
         <template v-for="orderDetail in orderDetails?.options">
           <v-col cols="12" sm="6" v-if="orderDetail.type === 'image'">
-            <label class="text-h6 font-weight-medium">{{orderDetail.name}}</label>
+            <label class="text-h6 font-weight-medium">{{
+              orderDetail.name
+            }}</label>
             <v-img
               width="150"
               height="150"
@@ -56,7 +66,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.image-box{
+.image-box {
   box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
   border-radius: 8px;
 }

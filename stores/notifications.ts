@@ -26,8 +26,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
     const init = async () => {
 
-        await signInAnonymously(auth)
-        getDeviceToken();
+        // await signInAnonymously(auth)
+        // getDeviceToken();
     
         onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
             console.log('Message received. ', payload);

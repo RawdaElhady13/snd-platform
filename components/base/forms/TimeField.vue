@@ -28,7 +28,7 @@ const time = computed({
   <div class="d-flex flex-column" width="100%" height="100%">
     <label class="text-h6 font-weight-medium">{{ props.label }}</label>
 
-    <div class="time-picker-wrap mt-1">
+    <div class="time-picker-wrap">
       <div class="icon-box">
         <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
       </div>

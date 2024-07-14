@@ -3,7 +3,7 @@ import { defineStore } from "pinia";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { Meta, ResponseData } from "~/interfaces/response/response.interface";
 import type { Notification } from "~/interfaces/user/notifications/notification.interface";
-import { onMessage,  } from "firebase/messaging";
+import { onMessage, } from "firebase/messaging";
 
 
 export const useNotificationsStore = defineStore('notifications', () => {
@@ -20,6 +20,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
     const notificationType = ref('');
     const loading = ref(false);
     const showLoadMoreBtn = ref(false);
+    
 
 
     const init = async () => {
@@ -29,7 +30,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
         onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
             console.log('Message received. ', payload);
             // ...
-    
+
             notify({
                 type: 'success',
                 title: payload.notification?.title,
@@ -41,8 +42,16 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
 
     /*##########[ COMPUTED ]##########*/
+    const orderNotifications = computed(() => {
+
+        return notifications.value.filter(item => item.type.includes('ORDER'))
+    })
+    const publicNotifications = computed(() => {
+        return notifications.value.filter((item) => !item.type.includes('ORDER'))
+    })
     /*##########[ ACTIONS ]##########*/
     const fetchNotifications = async () => {
+        loading.value=true
         await useAppFetch<ResponseData<Notification>>()
             .eventGetUserNotifications(page.value).then((response) => {
                 notifications.value = response.data
@@ -58,6 +67,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
                 sharedStore.SET_ERROR(error)
             })
             .finally(() => {
+                loading.value=false
             })
     }
     const loadMoreHandler = () => {
@@ -103,6 +113,9 @@ export const useNotificationsStore = defineStore('notifications', () => {
         meta,
         page,
         notificationType,
+        orderNotifications,
+        publicNotifications,
+        loading,
         init,
         fetchNotifications,
         markAsRead,

@@ -5,7 +5,6 @@
     max-width="280"
     variant="elevated"
     rounded="lg"
-     @click="goTo(RoutesManager.userOrderDetails.replace('__order_id__',userOrder.id.toString())) "
   >
     <div
       v-if="status === 'pending' &&  userOrder.bids_count > 0"
@@ -51,6 +50,7 @@ const handleOpenCardDetails = () => {
   if (props.status === "pending") {
     goTo(RoutesManager.userOrderOffers + props.userOrder.id);
   }
+  goTo(RoutesManager.userOrderDetails.replace('__order_id__',props.userOrder.id.toString()))
 };
 </script>
 

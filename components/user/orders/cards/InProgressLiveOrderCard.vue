@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { heros } from "~/core/manager/AssetsManager";
-import RoutesManager from "~/core/manager/RoutesManager";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 defineProps<{
   userOrder: UserOrder;
@@ -13,7 +12,6 @@ defineProps<{
     max-width="280"
     variant="elevated"
     rounded="lg"
-     @click="goTo(RoutesManager.userOrderDetails.replace('__order_id__',$route.params.id.toString()))"
   >
     <v-img :src="userOrder.service.icon_path" width="100%" height="115px"></v-img>
     <v-card-text class="text-center text-md-h5 text-h6">

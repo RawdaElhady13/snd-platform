@@ -3,10 +3,8 @@ import { defineStore } from "pinia";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { Meta, ResponseData } from "~/interfaces/response/response.interface";
 import type { Notification } from "~/interfaces/user/notifications/notification.interface";
-import { initializeApp } from "firebase/app";
 import { getMessaging, getToken, onMessage,  } from "firebase/messaging";
-// import { onBackgroundMessage } from "firebase/messaging/sw"
-import { FIREBASE_APP } from "~/core/config/firebase.config";
+import { signInAnonymously } from "firebase/auth";
 
 
 export const useNotificationsStore = defineStore('notifications', () => {
@@ -25,45 +23,13 @@ export const useNotificationsStore = defineStore('notifications', () => {
     const showLoadMoreBtn = ref(false);
     const messagingD = ref();
 
-    messagingD.value = getMessaging(FIREBASE_APP);
 
     const init = async () => {
 
-        const messaging = await getMessaging(FIREBASE_APP);
+        // await signInAnonymously(auth)
+        // getDeviceToken();
     
-        console.log(messaging)
-    
-        // Add the public key generated from the console here.
-        getToken(messaging)
-            .then(currentToken => {
-    
-                if (currentToken) {
-                    // Send the token to your server and update the UI if necessary
-                    // ...
-    
-                    console.log('currentToken', currentToken)
-                } else {
-                    // Show permission request UI
-                    console.log('No registration token available. Request permission to generate one.');
-                    // ...
-    
-                    Notification.requestPermission()
-                        .then(function () {
-                            
-                            console.log('Notification permission granted.');
-                            // TODO(developer): Retrieve a Instance ID token for use with FCM.
-                            // ...
-                        })
-                        .catch(function (err) {
-                            console.log('Unable to get permission to notify. ', err);
-                        });
-                }
-            }).catch((err) => {
-                console.log('An error occurred while retrieving token. ', err);
-                // ...
-            });
-    
-        onMessage(messaging, (payload) => {
+        onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
             console.log('Message received. ', payload);
             // ...
     
@@ -74,19 +40,6 @@ export const useNotificationsStore = defineStore('notifications', () => {
             })
         });
     }
-
-
-    // onBackgroundMessage(messaging, (payload) => {
-    //     console.log('[firebase-messaging-sw.js] Received background message ', payload);
-    //     // Customize notification here
-
-    //     notify({
-    //         type: 'success',
-    //         title: payload.notification?.title,
-    //         text: payload.notification?.body
-    //     })
-    //     // self.registration.showNotification(payload.notification?.title, notificationOptions);
-    // });
 
 
 

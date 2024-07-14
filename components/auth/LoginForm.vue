@@ -4,12 +4,14 @@ import RoutesManager from '~/core/manager/RoutesManager';
 import type { Country } from '~/interfaces/shared/shared.interface';
 import type { AuthResponse } from '~/interfaces/auth/auth.interface';
 import * as jose from 'jose'
+import type { UserInfo } from 'firebase/auth';
 
 
 const router = useRouter();
 const localePath = useLocalePath();
 const { login, loginWithSocial } = useAuthStore();
 const authStore = useAuthStore();
+const {init} = useNotificationsStore()
 
 //  const formData = ref('');
 const showPassword = ref(false);
@@ -18,7 +20,7 @@ const formData = ref({
     phone_number: '',
     password: '',
     country_code: '',
-    device_token: Math.random() * 10000 + 1,
+    device_token: '',
     device_version: 12,
 });
 const loading = ref(false);
@@ -38,20 +40,29 @@ const onSubmit = async () => {
     const { valid } = await formRef.value.validate();
 
     if (!valid) return;
+    
+    loading.value = true;
 
-
+    const deviceToken = await getDeviceToken();
+    
     const fd = new FormData();
 
     for (const name in formData.value) {
 
-        //@ts-ignore
-        fd.append(name, formData.value[name].toString())
+        if (name === 'device_token') {
+
+            fd.append(name, deviceToken)
+        } else {
+
+            //@ts-ignore
+            fd.append(name, formData.value[name].toString())
+        } 
+        
 
     }
 
 
 
-    loading.value = true;
     login(fd)
         .then(() => {
 
@@ -68,38 +79,41 @@ const onSubmit = async () => {
 
 
 
-//@ts-ignore
-const onGoogleLoginSuccess = async (response) => {
+const googleSocialSubmit = async (payload: UserInfo) => {
+    
+    loading.value = true;
+    const deviceToken = await getDeviceToken()
+    const fd = new FormData();
+
+    fd.append('name', payload.displayName?.toString() || '')
+    fd.append('email', payload.email?.toString()|| '')
+    fd.append('avatar_path', payload.photoURL?.toString() || '')
+    fd.append('social_id', payload.uid.toString() || '')
+    fd.append('device_token', deviceToken.toString())
+    fd.append('social_type', 'google')
 
 
-    interface GoogleResponse {
-        iss: string
-        azp: string
-        aud: string
-        sub: string
-        email: string
-        email_verified: boolean
-        nbf: number
-        name: string
-        picture: string
-        given_name: string
-        family_name: string
-        iat: number
-        exp: number
-        jti: string
-    }
+    loginWithSocial(fd)
+        .then(() => {
+            
+            if (authStore.isLoggedIn) {
+                router.push(localePath(RoutesManager.home))
+            }
+        })
+        .finally(() => {
 
+            loading.value = false;
+        })
 
-
-    const payload: GoogleResponse = jose.decodeJwt(response.credential)
-
+}
+const appleSocialSubmit = async (payload: UserInfo) => {
 
     const fd = new FormData();
 
-    fd.append('name', payload.name.toString())
-    fd.append('email', payload.email.toString())
-    fd.append('avatar_path', payload.picture.toString())
-    fd.append('social_id', payload.nbf.toString())
+    fd.append('name', payload.displayName?.toString() || '')
+    fd.append('email', payload.email?.toString()|| '')
+    fd.append('avatar_path', payload.photoURL?.toString() || '')
+    fd.append('social_id', payload.uid.toString() || '')
     fd.append('device_token', formData.value.device_token.toString())
     fd.append('social_type', 'google')
 
@@ -118,53 +132,46 @@ const onGoogleLoginSuccess = async (response) => {
         })
 
 }
-const onSignIn = (googleUser) => {
 
-    const profile = googleUser.getBasicProfile();
-    console.log('ID: ' + profile.getId()); // Do not send to your backend! Use an ID token instead.
-    console.log('Name: ' + profile.getName());
-    console.log('Image URL: ' + profile.getImageUrl());
-    console.log('Email: ' + profile.getEmail()); // This is null if the 'email' scope is not present.
+const loginWithGooglePopup = async () => {
+
+    await googleLoginPopup()
+        .then(async response => {
+            const credential = googleCredentialResult(response)
+            const token = credential?.accessToken;
+            const [user] = response.user.providerData;
+            
+
+            googleSocialSubmit(user)
+
+        })
+        .catch(error => {
+            console.log('google login popup error ', error.code);
+        })
 }
+const loginWithApplePopup = async () => {
 
-const go = () => {
+    await appleLoginPopup()
+        .then(async response => {
+            console.log(response)
+            const credential = appleCredentialResult(response)
+            const token = credential?.accessToken;
+            const [user] = response.user.providerData;
+            
 
-    // gapi.load('auth2', async function () {
-    //     const auth2 = await gapi.auth2.init({
-    //         client_id: '74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com',
-    //     });
+            // googleSocialSubmit(user)
 
-    //     auth2.signIn()
-    //     .then( googleUser => {
-    //         onSignIn(googleUser);
-    //     });
-    // });
-
-    //@ts-ignore
-    google.accounts.id.prompt((notification) => {
-        if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-            // try next provider if OneTap is not displayed or skipped
-            console.log('Here !!');
-        }
-    });
+            console.log(token)
+            console.log(user)
+        })
+        .catch(error => {
+            console.log('google login popup error ', error.code);
+        })
 }
 
 
 onMounted(() => {
 
-
-    //@ts-ignore
-    google.accounts.id.initialize({
-        client_id: "74305358570-oan55m9h9mkuune0f72ogm7hcdr9eg5u.apps.googleusercontent.com",
-        callback: onGoogleLoginSuccess
-    });
-    google.accounts.id.prompt((notification) => {
-        if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-            // try next provider if OneTap is not displayed or skipped
-            console.log('Here !!');
-        }
-    });
-    // google.accounts.id.prompt(); // also display the One Tap dialog
 })
 
 </script>
@@ -176,7 +183,7 @@ onMounted(() => {
             class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>
 
         <label for="phone-number" class="font-weight-medium">Phone number</label>
-        <BaseFormsPhoneTextField @country-changed="handleCountry" id="phone-number" placeholder="Your phone number"
+        <BaseFormsPhoneField @country-changed="handleCountry" id="phone-number" placeholder="Your phone number"
             v-model="formData.phone_number" :rules="[validationRules.required]" />
 
 
@@ -198,8 +205,8 @@ onMounted(() => {
         <p class="text-center text-primary mb-5">OR login with</p>
 
         <div class="d-flex align-start justify-center ga-5 mb-8">
-            <v-avatar class="pointer" @click="go" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
-            <v-avatar size="25" :image="icons.icon_9"></v-avatar>
+            <v-avatar class="pointer" @click="loginWithGooglePopup" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
+            <v-avatar size="25" @click="loginWithApplePopup" :image="icons.icon_9"></v-avatar>
         </div>
         <NuxtLink :to="localePath(RoutesManager.register)"
             class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">

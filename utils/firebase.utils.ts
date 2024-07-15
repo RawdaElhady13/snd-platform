@@ -27,7 +27,7 @@ const firebaseConfig = {
 const firebaseApps = getApps()
 
 // Initialize Firebase
-export const FIREBASE_APP = !!firebaseApps.length ? firebaseApps[0] :  initializeApp(firebaseConfig);
+export const FIREBASE_APP = !!firebaseApps.length ? firebaseApps[0] : initializeApp(firebaseConfig);
 // const analytics = getAnalytics(FIREBASE_APP);
 
 const googleProvider = new GoogleAuthProvider();
@@ -51,14 +51,14 @@ export const appleCredentialResult = (payload: UserCredential) => OAuthProvider.
 
 export const initializeFirebaseMessaging = () => {
 
-    
+
     const firebaseMessaging = getMessaging(FIREBASE_APP);
 
 
 
-    
 
-    return  {
+
+    return {
         firebaseMessaging,
     }
 
@@ -76,39 +76,62 @@ export const initializeFirebaseMessaging = () => {
 
 export const getDeviceToken = async () => {
 
-    let token = '';
+    let token = (Math.random() * 10000000).toString();
 
-    await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BLtTluPnrPi6FPqPY4pKy7-mORMo-8PKrjVY4ip9XkL89nrzxrRHe8uPZ_jlW2sAEi86G6MEZUHxlrB2VFdHFmU'})
-    // await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BKBwyLnxGmVHeHRbrFzxCCjIAMJs2p6sRw-4BUtwWdJdGDSZ8kFKr3POG6Vb0-7UdD2AWFBbu_kE05gCh2zcGnY'})
-            .then(currentToken => {
-    
-                if (currentToken) {
-                    // Send the token to your server and update the UI if necessary
-                    // ...
-    
-                    token = currentToken;
-                    // console.log('currentToken', currentToken)
-                } else {
-                    // // Show permission request UI
-                    // console.log('No registration token available. Request permission to generate one.');
-                    // // ...
-    
-                    // Notification.requestPermission()
-                    //     .then(function () {
-                            
-                    //         console.log('Notification permission granted.');
-                    //         // TODO(developer): Retrieve a Instance ID token for use with FCM.
-                    //         // ...
-                    //     })
-                    //     .catch(function (err) {
-                    //         console.log('Unable to get permission to notify. ', err);
-                    //     });
-                }
-            }).catch((err) => {
-                console.log('An error occurred while retrieving token. ', err);
+    const getTokenListener = async () => {
+        await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BLtTluPnrPi6FPqPY4pKy7-mORMo-8PKrjVY4ip9XkL89nrzxrRHe8uPZ_jlW2sAEi86G6MEZUHxlrB2VFdHFmU' })
+        // await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BKBwyLnxGmVHeHRbrFzxCCjIAMJs2p6sRw-4BUtwWdJdGDSZ8kFKr3POG6Vb0-7UdD2AWFBbu_kE05gCh2zcGnY'})
+        .then(currentToken => {
+
+            if (currentToken) {
+                // Send the token to your server and update the UI if necessary
                 // ...
-            });
 
+                token = currentToken;
+                // console.log('currentToken', currentToken)
+            } else {
+                // // Show permission request UI
+                // console.log('No registration token available. Request permission to generate one.');
+                // // ...
+
+                // Notification.requestPermission()
+                //     .then(function () {
+
+                //         console.log('Notification permission granted.');
+                //         // TODO(developer): Retrieve a Instance ID token for use with FCM.
+                //         // ...
+                //     })
+                //     .catch(function (err) {
+                //         console.log('Unable to get permission to notify. ', err);
+                //     });
+            }
+        }).catch((err) => {
+            console.log('An error occurred while retrieving token. ', err);
+            // ...
+        });
+    }
+
+    if (!("Notification" in window)) {
+        alert("This browser does not support desktop notification");
+    } else if (Notification.permission === "granted") {
+        // If the user has already granted permission, create a notification
+        // new Notification("You are already subscribed to notifications!");
+        getTokenListener();
+    } else if (Notification.permission !== "denied") {
+        // Otherwise, ask the user for permission
+        Notification.requestPermission().then(function (permission) {
+            if (permission === "granted") {
+                // If the user accepts, create a notification
+                // new Notification("Thank you for enabling notifications!");
+                getTokenListener();
+            } else {
+                alert("Notifications are disabled. You can enable them in your browser settings.");
+            }
+        });
+    } else {
+        // The user has previously denied notifications
+        alert("You have denied notifications. To enable them, change your browser settings.");
+    }
 
     return token;
 }

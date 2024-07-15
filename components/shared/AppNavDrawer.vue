@@ -26,6 +26,7 @@ const authStore = useAuthStore();
 
 <template>
   <v-navigation-drawer temporary v-model="navDrawer" location="end">
+    
     <v-sheet height="90px" class="d-flex align-center">
       <v-btn
         @click="navDrawer = !navDrawer"
@@ -38,6 +39,7 @@ const authStore = useAuthStore();
       height="calc(100% - 100px)"
       class="d-flex flex-column align-center justify-center ga-7 pb-16"
     >
+    
       <div class="nav-wrap">
         <NuxtLink class="link-item" :to="localePath(RoutesManager.home)"
           >الرئيسيه</NuxtLink
@@ -45,7 +47,7 @@ const authStore = useAuthStore();
         <NuxtLink class="link-item" :to="localePath(RoutesManager.about)"
           >من نحن</NuxtLink
         >
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.contact)"
+        <NuxtLink class="link-item" :to="localePath(RoutesManager.orders)"
           >تتبع طلبك</NuxtLink
         >
          <NuxtLink class="link-item" :to="localePath(RoutesManager.categories)"

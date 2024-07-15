@@ -3,11 +3,12 @@ import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import { brand } from '~/core/manager/AssetsManager'
 import RoutesManager from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
+import { heros } from "~/core/manager/AssetsManager";
 
 
 const makeOrderStore = useMakeOrderStore();
 const { submitMakeOrder } = useMakeOrderStore();
-const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder } = storeToRefs(makeOrderStore);
+const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder,providerLoading } = storeToRefs(makeOrderStore);
 
 const props = defineProps<{
     availableProvider: Provider
@@ -27,6 +28,7 @@ const emit = defineEmits(['provider-request'])
 
 
 const handleProviderRequest = () => {
+
 
     orderSelectedProvider.value = props.availableProvider;
 
@@ -88,6 +90,9 @@ onBeforeUnmount(() => {
 
 <template>
     <v-container>
+        <div v-if="providerLoading" class="d-flex justify-center align-center my-16">
+            <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
+        </div>
         <div class="d-flex  justify-space-between align-center"
             :class="$vuetify.display.smAndDown ? 'flex-column ga-4' : ''">
             <div class="d-flex ga-6 " :class="$vuetify.display.smAndDown ? 'flex-column align-center' : ''">
@@ -114,6 +119,9 @@ onBeforeUnmount(() => {
                     height="45" rounded="lg" color="primary" class="text-surface">Request</v-btn>
             </div>
         </div>
+
+
+
         <v-dialog v-model="timerDialog" persistent max-width="300">
             <v-card>
                 <v-card-text class="text-center">
@@ -126,11 +134,21 @@ onBeforeUnmount(() => {
                     <p class="font-weight-bold text-brand-text-color-default">
                         في انتظار تأكيد مقدم الخدمه
                     </p>
-                    <v-btn @click="cancelOrder" :disabled="loading" :loading="loading" height="45" rounded="lg" block color="primary" class="mt-5 text-white"
-                        append-icon="mdi-close-circle-outline"> الغاء الطلب </v-btn>
+                    <v-btn @click="cancelOrder" :disabled="loading" :loading="loading" height="45" rounded="lg" block
+                        color="primary" class="mt-5 text-white" append-icon="mdi-close-circle-outline"> الغاء الطلب
+                    </v-btn>
                 </v-card-text>
             </v-card>
         </v-dialog>
+
+
+        <!-- <div v-if="!loading || !orderSelectedProvider" class="d-flex align-center justify-center flex-column">
+            <v-sheet color="transparent" width="100%" max-width="600"
+                :height="$vuetify.display.smAndDown ? '400' : '600'">
+                <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
+            </v-sheet>
+            <BaseGradientBtn :ripple="false"> لا توجد اشعارات</BaseGradientBtn>
+        </div> -->
     </v-container>
 
 </template>

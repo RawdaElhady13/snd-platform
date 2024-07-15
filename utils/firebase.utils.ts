@@ -115,15 +115,17 @@ export const getDeviceToken = async () => {
         alert("This browser does not support desktop notification");
     } else if (Notification.permission === "granted") {
         // If the user has already granted permission, create a notification
-        // new Notification("You are already subscribed to notifications!");
-        getTokenListener();
+        new Notification("You are already subscribed to notifications!");
+        await getTokenListener();
+        
     } else if (Notification.permission !== "denied") {
         // Otherwise, ask the user for permission
-        Notification.requestPermission().then(function (permission) {
+        Notification.requestPermission().then(async function (permission) {
             if (permission === "granted") {
                 // If the user accepts, create a notification
                 // new Notification("Thank you for enabling notifications!");
-                getTokenListener();
+                await getTokenListener();
+
             } else {
                 alert("Notifications are disabled. You can enable them in your browser settings.");
             }

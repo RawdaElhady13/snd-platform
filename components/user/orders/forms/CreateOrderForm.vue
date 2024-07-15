@@ -25,6 +25,7 @@ const loadingType = ref('direct');
 
 const createOrderForm = ref(null);
 const route = useRoute();
+// const { params } = useRoute();
 
 
 const submit = async () => {
@@ -67,10 +68,11 @@ const submitHandler = (type: string) => {
   submit()
 }
 
+
 onMounted(() => {
-  fetchOrderOptions()
-  fetchOrderService()
-  fetchOrderServiceParent();
+  fetchOrderOptions(route.params.child_id.toString())
+  fetchOrderService(route.params.child_id.toString())
+  fetchOrderServiceParent(route.params.parent_id.toString());
 });
 
 const getItemValues = (orderOption: OrderOption) => {

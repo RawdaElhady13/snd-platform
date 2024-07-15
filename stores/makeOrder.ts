@@ -30,9 +30,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const latestSubmitOrder = ref<UserOrder | null>(null)
     /*##########[ COMPUTED ]##########*/
     /*##########[ ACTIONS ]##########*/
-    const fetchOrderService = async () => {
+    const fetchOrderService = async (child_id: string) => {
         await useAppFetch<ResponseWithValue<UserServicesList>>()
-            .eventGetUserServiceShow(route.params.child_id.toString())
+            .eventGetUserServiceShow(child_id)
             .then((response) => {
                 orderService.value = response.data;
             })
@@ -40,9 +40,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
                 sharedStore.SET_ERROR(error);
             })
     };
-    const fetchOrderServiceParent = async () => {
+    const fetchOrderServiceParent = async (parent_id: string) => {
         await useAppFetch<ResponseWithValue<UserServicesList>>()
-            .eventGetUserServiceShow(route.params.parent_id.toString())
+            .eventGetUserServiceShow(parent_id)
             .then((response) => {
                 orderServiceParent.value = response.data;
             })
@@ -50,9 +50,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
                 sharedStore.SET_ERROR(error);
             })
     };
-    const fetchOrderOptions = async () => {
+    const fetchOrderOptions = async (child_id: string) => {
         await useAppFetch<OrderOptionsResponse>()
-            .eventGetOrderOptions(route.params.child_id.toString())
+            .eventGetOrderOptions(child_id)
             .then((response) => {
 
                 orderOptions.value = response;

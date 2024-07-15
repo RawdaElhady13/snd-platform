@@ -33,6 +33,8 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => 
   if (orderOption.type === "multicheckbox") return MultipleCheckBoxField;
   if (orderOption.type === "multiselect") return MultipleCheckBoxField;
   if (orderOption.type === "date") return DateField;
+  if (orderOption.type === "date_from") return DateField;
+  if (orderOption.type === "date_to") return DateField;
   if (orderOption.type === "datetime") return DateTimeField;
   if (orderOption.type === "time") return TimeField;
   if (orderOption.type === "number") return PhoneField;

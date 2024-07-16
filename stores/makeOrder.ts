@@ -27,6 +27,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const isOrderCompletedSuccessfully = ref(false);
     const targetPrice = ref(null)
     const submitLoading = ref(false);
+    const optionsLoading = ref(false);
     const latestSubmitOrder = ref<UserOrder | null>(null)
     /*##########[ COMPUTED ]##########*/
     /*##########[ ACTIONS ]##########*/
@@ -51,18 +52,22 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
             })
     };
     const fetchOrderOptions = async (child_id: string) => {
+        optionsLoading.value = true;
         await useAppFetch<OrderOptionsResponse>()
-            .eventGetOrderOptions(child_id)
-            .then((response) => {
-
-                orderOptions.value = response;
-                orderOptions.value.data.forEach((item) => {
-                    orderFormData.value[item.id] = null;
-                });
-            })
-            .catch(error => {
-                sharedStore.SET_ERROR(error);
-            })
+        .eventGetOrderOptions(child_id)
+        .then((response) => {
+            
+            orderOptions.value = response;
+            orderOptions.value.data.forEach((item) => {
+                orderFormData.value[item.id] = null;
+            });
+        })
+        .catch(error => {
+            sharedStore.SET_ERROR(error);
+        })
+        .finally(() => {
+            optionsLoading.value = false;
+        })
     };
     const submitMakeOrder = async () => {
 
@@ -84,6 +89,18 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
             for (const i in values) {
 
                 fd.append(`service_options[${i}][option_id]`, ids[i])
+                fd.append(`service_options[${i}][data]`, ids[i])
+                fd.append(`service_options[${i}][test]`, ids[i])
+                fd.append(`service_options[${i}][test_2]`, ids[i])
+
+                [
+                    {
+                        option_id: 5,
+                        data: 5,
+                        test: 5,
+                        test_2: 84
+                    }
+                ]
 
                 if (Array.isArray(values[i])) {
 
@@ -134,6 +151,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         targetPrice,
         submitLoading,
         latestSubmitOrder,
+        optionsLoading,
         fetchOrderService,
         fetchOrderServiceParent,
         fetchOrderOptions,

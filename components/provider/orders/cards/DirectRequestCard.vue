@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
 
 <template>
     <v-container>
-        <div class="d-flex  justify-space-between align-center"
+        <div class="d-flex  justify-space-between align-center direct-request-border pa-8 rounded-lg"
             :class="$vuetify.display.smAndDown ? 'flex-column ga-4' : ''">
             <div class="d-flex ga-6 " :class="$vuetify.display.smAndDown ? 'flex-column align-center' : ''">
                 <v-avatar rounded="lg" size="70" class="half-shadow">
@@ -137,4 +137,9 @@ onBeforeUnmount(() => {
 
 
 
-<style lang="scss"></style>
+<style lang="scss">
+.direct-request-border{
+    box-shadow: 0 0 0 1px #91919150 !important;
+}
+
+</style>

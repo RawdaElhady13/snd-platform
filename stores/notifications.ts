@@ -88,7 +88,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
 
             })
             .catch((error) => {
-                sharedStore.SET_ERROR(error)
+                // sharedStore.SET_ERROR(error)
             })
             .finally(() => {
                 loading.value=false

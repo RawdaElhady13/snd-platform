@@ -13,6 +13,8 @@ export const useNotificationsStore = defineStore('notifications', () => {
     /*##########[ DEFINES ]##########*/
     const { notify } = useNotification()
     const sharedStore = useSharedStore();
+    const makeOrderStore = useMakeOrderStore();
+    const {isDirectOrderAccepted ,isDirectOrderRejected}  = storeToRefs(makeOrderStore)
 
     /*##########[ STATE ]##########*/
     const notifications = ref<Notification[]>([]);
@@ -36,6 +38,16 @@ export const useNotificationsStore = defineStore('notifications', () => {
         onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
             console.log('Message received. ', payload);
             // ...
+
+            if (payload.data && payload.data.type === 'SERVICE_ORDER_IN_PROGRESS') {
+
+                isDirectOrderAccepted.value = true;
+            } 
+            if (payload.data && payload.data.type === "SERVICE_ORDER_REJECTED") {
+
+                console.log('test')
+                isDirectOrderRejected.value = true;
+            } 
 
             notify({
                 type: 'success',
@@ -73,6 +85,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
                 } else {
                     showLoadMoreBtn.value = false;
                 }
+
             })
             .catch((error) => {
                 sharedStore.SET_ERROR(error)

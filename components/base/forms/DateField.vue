@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
-import moment from 'moment';
+import moment from "moment";
+
+const makeOrderStore = useMakeOrderStore();
+const { invalidInputs } = storeToRefs(makeOrderStore);
 
 const props = defineProps([
   "modelValue",
@@ -9,7 +12,8 @@ const props = defineProps([
   "placeholder",
   "isMultiple",
   "items",
-  'disabled'
+  "disabled",
+  "orderOptionValue",
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -18,24 +22,20 @@ const date = computed({
     return props.modelValue;
   },
   set(value) {
-
-    const d = moment(value).format('L');
-
-    emit("update:modelValue", d);
+    const d = moment(value).format("L");
+    if (d === "Invalid date") {
+      emit("update:modelValue", null);
+      date.value = "";
+    } else {
+      emit("update:modelValue", d);
+    }
   },
 });
 
 const format = (dateValue: Date) => {
-  
-  const d = moment(dateValue).format('L');
+  const d = moment(dateValue).format("L");
 
   return (date.value = d);
-};
-
-const requiredRule = () => {
-  if (!props.required) return [];
-
-  return [(v: any) => !!v || "required"];
 };
 </script>
 <template>
@@ -45,23 +45,26 @@ const requiredRule = () => {
     v-model="date"
     :format="format"
     :placeholder="props.placeholder"
-    :rules="requiredRule()"
-    :items="items"
     class="mt-1"
-    :class="{grayTime: disabled}"
+    :class="{ grayTime: disabled }"
     :disabled="disabled"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>
     </template>
   </vue-date-picker>
+  <div class="error-msg">
+    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
+      requird
+    </p>
+  </div>
 </template>
 
 <style lang="scss">
 .dp__main {
   width: 100%;
   background-color: #f6f6f6;
-  &.grayTime{
+  &.grayTime {
     filter: opacity(40%);
   }
 }
@@ -88,6 +91,29 @@ const requiredRule = () => {
   .dp__input_icon {
     left: unset;
     right: 12px;
+  }
+}
+
+.error-msg {
+  padding-inline: 16px;
+  align-items: flex-end;
+  display: flex;
+  font-size: 0.75rem;
+  font-weight: 400;
+  grid-area: messages;
+  letter-spacing: 0.0333333333em;
+  line-height: normal;
+  min-height: 22px;
+  padding-top: 6px;
+  overflow: hidden;
+  justify-content: space-between;
+  .msg {
+    line-height: 12px;
+    word-break: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    transition-duration: 150ms;
+    color: rgb(var(--v-theme-error));
   }
 }
 </style>

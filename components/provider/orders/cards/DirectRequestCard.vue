@@ -6,8 +6,11 @@ import { useNotification } from "@kyvg/vue3-notification";
 
 
 const makeOrderStore = useMakeOrderStore();
+const notificationsStore = useNotificationsStore();
+const {notifications} = storeToRefs(notificationsStore);
+const {fetchNotifications} =useNotificationsStore();
 const { submitMakeOrder } = useMakeOrderStore();
-const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder } = storeToRefs(makeOrderStore);
+const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder, isDirectOrderAccepted ,isDirectOrderRejected} = storeToRefs(makeOrderStore);
 
 const props = defineProps<{
     availableProvider: Provider
@@ -22,6 +25,8 @@ const loading = ref(false);
 
 
 let intervalId: NodeJS.Timeout;
+let restTimeout: NodeJS.Timeout;
+
 
 const emit = defineEmits(['provider-request'])
 
@@ -39,6 +44,7 @@ const handleProviderRequest = () => {
 
             if (isOrderCompletedSuccessfully.value) {
                 timerDialog.value = true;
+                timer.value = 60;
                 // notify({
                 //     type: 'success',
                 //     title: 'Your Order has been successfuly created'
@@ -46,11 +52,11 @@ const handleProviderRequest = () => {
 
                 intervalId = setInterval(() => {
                     timer.value--;
-
+                   
                     if (timer.value <= 0) {
 
                         clearInterval(intervalId)
-                        replaceTo(RoutesManager.orders)
+                        timerDialog.value=false
                     }
                 }, 1000)
             }
@@ -78,8 +84,35 @@ const cancelOrder = async () => {
         })
 }
 
+watch(isDirectOrderAccepted, (newValue) => {
+    
+
+    if (newValue) {
+        clearInterval(intervalId);
+        replaceTo(RoutesManager.orders);
+        restTimeout = setTimeout(() => {
+            isDirectOrderAccepted.value=false;
+            clearTimeout(restTimeout)            
+        }, 300);
+        
+    }
+})
+watch(isDirectOrderRejected, (newValue) => {
+    
+
+    if (newValue) {
+        clearInterval(intervalId);
+        timerDialog.value=false;
+        restTimeout = setTimeout(() => {
+            isDirectOrderRejected.value=false;
+            clearTimeout(restTimeout)            
+        }, 300);
+        
+    }
+})
 onBeforeUnmount(() => {
     clearInterval(intervalId)
+    clearTimeout(restTimeout)            
 })
 
 </script>

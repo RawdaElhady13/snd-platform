@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import VueDatePicker from "@vuepic/vue-datepicker";
+import moment from "moment";
+
+const makeOrderStore = useMakeOrderStore();
+const { invalidInputs } = storeToRefs(makeOrderStore)
 
 const props = defineProps([
   "modelValue",
@@ -8,7 +12,8 @@ const props = defineProps([
   "placeholder",
   "isMultiple",
   "items",
-  'disabled'
+  'disabled',
+  'orderOptionValue'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 
@@ -17,7 +22,13 @@ const date = computed({
     return props.modelValue;
   },
   set(value) {
-    emit("update:modelValue", value);
+    const d = moment(value).format("L");
+    if (d === "Invalid date") {
+      emit("update:modelValue", null);
+      date.value = "";
+    } else {
+      emit("update:modelValue", d);
+    }
   },
 });
 
@@ -29,11 +40,6 @@ const format = (dateValue: Date) => {
   return (date.value = `${year}-${month}-${day}`);
 };
 
-const requiredRule = () => {
-  if (!props.required) return [];
-
-  return [(v: any) => !!v || "required"];
-};
 </script>
 <template>
   <label class="text-h6 font-weight-medium">{{ props.label }}</label>
@@ -42,8 +48,6 @@ const requiredRule = () => {
     :format="format"
     v-model="date"
     :placeholder="props.placeholder"
-    :rules="requiredRule()"
-    :items="items"
     class="mt-1"
     :disabled='disabled'
     :class="{grayTime: disabled}"
@@ -52,6 +56,11 @@ const requiredRule = () => {
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>
     </template>
   </vue-date-picker>
+  <div class="error-msg">
+    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
+      requird
+    </p>
+  </div>
 </template>
 
 <style lang="scss">
@@ -85,6 +94,29 @@ const requiredRule = () => {
   .dp__input_icon {
     left: unset;
     right: 12px;
+  }
+}
+
+.error-msg {
+  padding-inline: 16px;
+  align-items: flex-end;
+  display: flex;
+  font-size: 0.75rem;
+  font-weight: 400;
+  grid-area: messages;
+  letter-spacing: 0.0333333333em;
+  line-height: normal;
+  min-height: 22px;
+  padding-top: 6px;
+  overflow: hidden;
+  justify-content: space-between;
+  .msg {
+    line-height: 12px;
+    word-break: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+    transition-duration: 150ms;
+    color: rgb(var(--v-theme-error));
   }
 }
 </style>

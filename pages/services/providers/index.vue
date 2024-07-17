@@ -27,6 +27,8 @@ const fetchProviders = () => {
         });
 };
 
+definePageMeta({middleware:'auth'})
+
 
 onMounted(() => {
     fetchProviders();

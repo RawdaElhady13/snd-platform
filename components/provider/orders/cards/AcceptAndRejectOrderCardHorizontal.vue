@@ -21,29 +21,29 @@ const acceptOffer = () => {
 
     actionBtnLoading.value = true;
     useAppFetch().eventOrderBidsAccept(props.availableProvider.id.toString())
-    .then(() => {
-        replaceTo(RoutesManager.userOrderOffers);
-    })
-    .catch((error) => {
-        sharedStore.SET_ERROR(error);
-    })
-    .finally(() => {
-        actionBtnLoading.value = false;
-    })
+        .then(() => {
+            replaceTo(RoutesManager.userOrderOffers);
+        })
+        .catch((error) => {
+            sharedStore.SET_ERROR(error);
+        })
+        .finally(() => {
+            actionBtnLoading.value = false;
+        })
 }
 const declineOffer = () => {
 
     actionBtnLoading.value = true;
     useAppFetch().eventOrderBidsReject(props.availableProvider.id.toString())
-    .then(() => {
-        emit('remove-item');
-    })
-    .catch((error) => {
-        sharedStore.SET_ERROR(error);
-    })
-    .finally(() => {
-        actionBtnLoading.value = false;
-    })
+        .then(() => {
+            emit('remove-item');
+        })
+        .catch((error) => {
+            sharedStore.SET_ERROR(error);
+        })
+        .finally(() => {
+            actionBtnLoading.value = false;
+        })
 }
 
 </script>
@@ -63,18 +63,23 @@ const declineOffer = () => {
                 </v-sheet>
             </div>
             <div class="d-flex flex-column align-center ga-2">
-                <p class="text-primary font-weight-bold text-md-h5 h6 text-center">{{ availableProvider.price }}</p>
+                <p class="text-primary font-weight-bold text-md-h5 h6 text-center ">{{ availableProvider.price }}</p>
                 <!-- <span  class="mdi mdi-star text-primary "></span> -->
-                <v-rating size="25" active-color="primary" readonly empty-icon="mdi-star" color="blue-grey-lighten-5"
-                    v-model="availableProvider.provider.avg_rate"></v-rating>
-                <!-- <template v-for="index in 5">
-                    <v-icon v-if="index <= userRate" color="primary"> mdi-star </v-icon>
-                    <v-icon color="blue-grey-lighten-5" v-else> mdi-star </v-icon>
-                </template> -->
+                <!-- <v-rating size="25" active-color="primary" readonly empty-icon="mdi-star" color="blue-grey-lighten-5"
+                    v-model="availableProvider.provider.avg_rate"></v-rating> -->
+
+
+                <div class="d-flex">
+                    <v-icon size="25" v-for="star in 5"
+                        :color="star <= availableProvider.provider.avg_rate ? 'primary' : 'blue-grey-lighten-5'">
+                        mdi-star
+                    </v-icon>
+                </div>
+
+
             </div>
             <div class="d-flex ga-4">
-                <v-btn @click="acceptOffer" width="100" height="40" rounded="lg"
-                    color="green-darken-1">Approve</v-btn>
+                <v-btn @click="acceptOffer" width="100" height="40" rounded="lg" color="green-darken-1">Approve</v-btn>
                 <v-btn @click="declineOffer" width="100" height="40" rounded="lg" color="red-accent-4">Decline</v-btn>
             </div>
         </div>

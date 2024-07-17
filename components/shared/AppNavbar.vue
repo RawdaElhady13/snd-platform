@@ -124,7 +124,7 @@ const notifications = {
           </template>
 
           <v-list class="">
-            <v-list-item @click="$router.push(localePath(RoutesManager.home))">
+            <v-list-item @click="goTo(RoutesManager.profile)">
               <template v-slot:prepend>
                 <v-avatar>
                   <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"

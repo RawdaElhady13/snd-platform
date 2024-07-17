@@ -5,6 +5,7 @@ const makeOrderStore = useMakeOrderStore();
 
 const { fetchOrderOptions } = useMakeOrderStore();
 
+definePageMeta({middleware:'auth'})
 onMounted(() => {
   fetchOrderOptions()
 });

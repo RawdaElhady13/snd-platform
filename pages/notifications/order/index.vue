@@ -8,7 +8,7 @@ const { notifications, orderNotifications } = storeToRefs(notificationsStore);
 
 
 
-
+definePageMeta({middleware:'auth'})
 onMounted(() => {
 
     // loading.value = true;

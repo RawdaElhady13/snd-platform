@@ -8,7 +8,7 @@ import type {
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import type { OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
-import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
+import type { UserServicesList, Parent } from "~/interfaces/user/services-list/servicesList.interface";
 
 export const useMakeOrderStore = defineStore("makeOrder", () => {
   /*##########[ DEFINES ]##########*/
@@ -17,8 +17,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const sharedStore = useSharedStore();
   /*##########[ STATE ]##########*/
   const orderFormData = ref<{ [key: string]: any }>({});
-  const orderService = ref<UserServicesList | null>(null);
-  const orderServiceParent = ref<UserServicesList | null>(null);
+  const selectedParentService = ref<Parent | null>(null)
+  const selectedChildService = ref<UserServicesList | null>(null)
   const orderOptions = ref<OrderOptionsResponse | null>(null);
   const orderSelectedProvider = ref<Provider | null>(null);
   const isOrderCompletedSuccessfully = ref(false);
@@ -63,34 +63,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     latestSubmitOrder.value = null;
     invalidInputs.value = [];
   };
-
-  const fetchOrderService = async (child_id: string) => {
-    await useAppFetch<ResponseWithValue<UserServicesList>>()
-      .eventGetUserServiceShow(child_id)
-      .then((response) => {
-        orderService.value = response.data;
-      })
-      .catch((error) => {
-        sharedStore.SET_ERROR(error);
-      });
-  };
-  const fetchOrderServiceParent = async (parent_id: string) => {
-    await useAppFetch<ResponseWithValue<UserServicesList>>()
-      .eventGetUserServiceShow(parent_id)
-      .then((response) => {
-        orderServiceParent.value = response.data;
-      })
-      .catch((error) => {
-        sharedStore.SET_ERROR(error);
-      });
-  };
-  const fetchOrderOptions = async (child_id: string) => {
+  
+  const fetchOrderOptions = async () => {
+    if (!selectedChildService.value) return;
     optionsLoading.value = true;
     await useAppFetch<OrderOptionsResponse>()
-      .eventGetOrderOptions(child_id)
+      .eventGetOrderOptions(selectedChildService.value.id.toString())
       .then((response) => {
         orderOptions.value = response;
-        orderFormData.value={};
+        orderFormData.value = {};
         orderOptions.value.data.forEach((item) => {
           orderFormData.value[item.id] = '';
         });
@@ -104,7 +85,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   };
 
   const saveOrder = async () => {
-    if (!orderService.value) return;
+    if (!selectedChildService.value) return;
 
     if (!orderValidate()) return;
     submitLoading.value = true;
@@ -116,7 +97,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (targetPrice.value) {
       fd.append("target_price", targetPrice.value);
     }
-    fd.append("service_id", orderService.value.id.toString());
+    fd.append("service_id", selectedChildService.value.id.toString());
 
     const ids = Object.keys(orderFormData.value);
     const values = Object.values(orderFormData.value);
@@ -162,7 +143,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   };
 
   const submitMakeOrder = async () => {
-    if (!orderService.value) return;
+    if (!selectedChildService.value) return;
 
     if (!orderValidate()) return;
 
@@ -175,7 +156,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (targetPrice.value) {
       fd.append("target_price", targetPrice.value);
     }
-    fd.append("service_id", orderService.value.id.toString());
+    fd.append("service_id", selectedChildService.value.id.toString());
 
     const ids = Object.keys(orderFormData.value);
     const values = Object.values(orderFormData.value);
@@ -216,13 +197,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       })
       .finally(() => {
         submitLoading.value = false;
-     
+
       });
   };
   return {
     orderFormData,
-    orderService,
-    orderServiceParent,
+    selectedChildService,
+    selectedParentService,
     orderOptions,
     orderSelectedProvider,
     isOrderCompletedSuccessfully,
@@ -233,8 +214,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     invalidInputs,
     latestSubmitOrder,
     optionsLoading,
-    fetchOrderService,
-    fetchOrderServiceParent,
     fetchOrderOptions,
     submitMakeOrder,
     saveOrder,

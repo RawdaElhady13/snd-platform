@@ -24,7 +24,7 @@ const date = computed({
   set(value) {
     const d = moment(value).format("L");
     if (d === "Invalid date") {
-      emit("update:modelValue", null);
+      emit("update:modelValue", '');
       date.value = "";
     } else {
       emit("update:modelValue", d);

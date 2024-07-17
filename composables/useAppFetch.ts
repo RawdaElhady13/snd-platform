@@ -58,6 +58,7 @@ export const useAppFetch = <T>() => {
 
         // user 
         eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
+        eventSaveOrder: (formData : FormData) => apiCall.post(`/service-orders/save` ,formData),
         eventMakeOrder: (formData: FormData) => apiCall.post(`/service-orders`, formData),
         eventGetUserOrder: (id: string) => apiCall.get(`/service-orders/${id}`),
         eventGetUserOrderBids: (id: string) => apiCall.get(`/service-order-bids?service_order_id=${id}`),

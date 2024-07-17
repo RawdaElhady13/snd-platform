@@ -36,7 +36,9 @@ onMounted(() => {
         :pagination="true"
         :loop="true"
       >
-      <SwiperSlide v-if="!userBanners || (userBanners && !userBanners.data.length)">
+        <SwiperSlide
+          v-if="!userBanners || (userBanners && !userBanners.data.length)"
+        >
           <v-card
             width="100%"
             height="80vh"
@@ -52,14 +54,16 @@ onMounted(() => {
             width="100%"
             height="80vh"
             class="pt-16 d-flex flex-column justify-center"
-            :image="userBanner.image_path"
           >
+            <template v-slot:image>
+              <v-img :src="userBanner.image_path" position="top" cover></v-img>
+            </template>
             <v-container>
               <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
                 {{ userBanner.name }}
               </h1>
               <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
-               {{ userBanner.description }}
+                {{ userBanner.description }}
               </p>
               <BaseGradientBtn> اكتشف الان </BaseGradientBtn>
             </v-container>

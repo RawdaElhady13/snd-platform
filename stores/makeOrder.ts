@@ -56,7 +56,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   };
 
   const reset = () => {
-
     orderFormData.value = {};
     orderSelectedProvider.value = null;
     isOrderCompletedSuccessfully.value = false;
@@ -91,9 +90,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       .eventGetOrderOptions(child_id)
       .then((response) => {
         orderOptions.value = response;
-        // reset();
+        orderFormData.value={};
         orderOptions.value.data.forEach((item) => {
-          orderFormData.value[item.id] = null;
+          orderFormData.value[item.id] = '';
         });
       })
       .catch((error) => {
@@ -103,6 +102,65 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         optionsLoading.value = false;
       });
   };
+
+  const saveOrder = async () => {
+    if (!orderService.value) return;
+
+    if (!orderValidate()) return;
+    submitLoading.value = true;
+    const fd = new FormData();
+
+    if (orderSelectedProvider.value) {
+      fd.append("provider_id", orderSelectedProvider.value.id.toString());
+    }
+    if (targetPrice.value) {
+      fd.append("target_price", targetPrice.value);
+    }
+    fd.append("service_id", orderService.value.id.toString());
+
+    const ids = Object.keys(orderFormData.value);
+    const values = Object.values(orderFormData.value);
+
+    for (const i in values) {
+      fd.append(`service_options[${i}][option_id]`, ids[i]);
+
+      if (Array.isArray(values[i])) {
+        values[i].forEach((item, index) => {
+          console.log(item.id);
+
+          fd.append(
+            `service_options[${i}][option_values][${index}][option_value_id]`,
+            item.id
+          );
+        });
+      } else {
+        if (typeof values[i] === "object") {
+          fd.append(
+            `service_options[${i}][native_value]`,
+            JSON.stringify(values[i])
+          );
+        } else {
+          fd.append(`service_options[${i}][native_value]`, values[i]);
+        }
+      }
+    }
+
+    await useAppFetch<ResponseWithValue<UserOrder>>()
+      .eventSaveOrder(fd)
+      .then((response) => {
+        isOrderCompletedSuccessfully.value = true;
+        latestSubmitOrder.value = response.data;
+      })
+      .catch((error) => {
+        isOrderCompletedSuccessfully.value = false;
+        sharedStore.SET_ERROR(error);
+      })
+      .finally(() => {
+        submitLoading.value = false;
+      });
+
+  };
+
   const submitMakeOrder = async () => {
     if (!orderService.value) return;
 
@@ -158,6 +216,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       })
       .finally(() => {
         submitLoading.value = false;
+     
       });
   };
   return {
@@ -178,7 +237,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     fetchOrderServiceParent,
     fetchOrderOptions,
     submitMakeOrder,
+    saveOrder,
     orderValidate,
-    reset
+    reset,
   };
 });

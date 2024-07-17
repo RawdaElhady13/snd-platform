@@ -28,7 +28,6 @@ const requiredRule = () => {
     type="text"
     :placeholder="props.placeholder"
     :rules="requiredRule()"
-    :items="items"
     :disabled='disabled'
   >
   </v-text-field>

@@ -7,14 +7,14 @@ export interface AuthResponse {
 export interface User {
     id: number
     name: string
-    phone_number: string
+    phone_number: string | null;
     country_code: string
     email: string
     is_active: boolean
     complete_data: boolean
-    avatar_path: any
-    city: City
-    verification_cards: any
+    avatar_path: string | null;
+    city: City  | null;
+    verification_cards: string[] | null;
 }
 
 export interface City {

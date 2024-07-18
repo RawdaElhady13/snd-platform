@@ -53,7 +53,7 @@
             </v-col>
             <v-col cols="12" md="10">
                 <div class="">
-                    <span class="text-dark-grey">{{ user?.city.name }}</span>
+                    <span class="text-dark-grey">{{ user?.city?.name }}</span>
                 </div>
             </v-col>
         </v-row>

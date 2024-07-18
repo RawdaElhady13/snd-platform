@@ -13,24 +13,18 @@ const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
 const {
-  fetchOrderOptions,
-  fetchOrderService,
   submitMakeOrder,
-  fetchOrderServiceParent,
   orderValidate,
   saveOrder,
 } = useMakeOrderStore();
 const {
   orderFormData,
   orderOptions,
-  orderSelectedProvider,
-  invalidInputs,
-  orderService,
-  orderServiceParent,
   isOrderCompletedSuccessfully,
   targetPrice,
-  latestSubmitOrder,
   submitLoading,
+  selectedChildService,
+  selectedParentService
 } = storeToRefs(makeOrderStore);
 
 const loading = ref(false);
@@ -47,18 +41,7 @@ const submit = async () => {
   console.log(valid);
   if (!valid) return;
 
-  if (loadingType.value === "save") {
-    saveOrder().finally(() => {
-      if (isOrderCompletedSuccessfully.value) {
-        notify({
-          type: "success",
-          title: "Your Order has been successfuly saved",
-        });
-        replaceTo(RoutesManager.orders);
-      }
-    });
-    return;
-  }
+
 
   submitMakeOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
@@ -80,14 +63,21 @@ const submitHandler = async (type: string) => {
 
   if (type === "direct") {
     if (!orderValidate()) return;
-
     goTo(
-      RoutesManager.DirectRequest.replace(
-        "__parent_id__",
-        route.params.parent_id.toString()
-      ).replace("__child_id__", route.params.child_id.toString())
+      RoutesManager.DirectRequest
     );
-    targetPrice.value=null;
+    return;
+  }
+  if(type === 'save'){
+    saveOrder().finally(() => {
+      if (isOrderCompletedSuccessfully.value) {
+        notify({
+          type: "success",
+          title: "Your Order has been successfuly saved",
+        });
+        replaceTo(RoutesManager.orders);
+      }
+    });
     return;
   }
   if (type === "bid") {
@@ -97,11 +87,7 @@ const submitHandler = async (type: string) => {
 
   submit();
 };
-
 onMounted(() => {
-  fetchOrderOptions(route.params.child_id.toString())
-  // fetchOrderService(route.params.child_id.toString())
-  // fetchOrderServiceParent(route.params.parent_id.toString());
 });
 
 const getItemValues = (orderOption: OrderOption) => {
@@ -126,15 +112,15 @@ const formDate = ref({
   <div>
     <div class="d-flex align-center justify-space-between">
       <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-        <template v-if="orderServiceParent && orderService">
+        <template v-if="selectedParentService && selectedChildService">
           <NuxtLink
             class="text-brand-color-text-default"
             :to="localePath(RoutesManager.categories)"
           >
-            {{ orderServiceParent.name }}
+            {{ selectedParentService.name }}
           </NuxtLink>
           <v-icon>mdi-chevron-right</v-icon>
-          <NuxtLink class="text-primary"> {{ orderService.name }} </NuxtLink>
+          <NuxtLink class="text-primary"> {{ selectedChildService.name }} </NuxtLink>
         </template>
       </div>
       <BaseGradientBtn
@@ -166,7 +152,7 @@ const formDate = ref({
         </template>
       </v-row>
 
-      <template v-if="orderOptions && orderOptions.data.length && orderService">
+      <template v-if="orderOptions && orderOptions.data.length && selectedChildService">
         <div class="d-flex align-center justify-center flex-column mt-10">
           <base-gradient-btn
             @click="submitHandler('direct')"
@@ -174,7 +160,7 @@ const formDate = ref({
             :loading="submitLoading && loadingType === 'direct'"
             class="mb-5"
             width="400"
-            v-if="orderService.type === 'all' || orderService.type === 'direct'"
+            v-if="selectedChildService.type === 'all' || selectedChildService.type === 'direct'"
           >
             طلب مباشر
           </base-gradient-btn>
@@ -185,7 +171,7 @@ const formDate = ref({
             :loading="submitLoading && loadingType === 'bid'"
             class="mb-5"
             width="400"
-            v-if="orderService.type === 'all' || orderService.type === 'bid'"
+            v-if="selectedChildService.type === 'all' || selectedChildService.type === 'bid'"
           >
             طلب عطاء
           </base-gradient-btn>

@@ -11,10 +11,15 @@ const sharedStore = useSharedStore();
 const providers = ref<Provider[]>([])
 const route = useRoute();
 
+const makeOrderStore = useMakeOrderStore();
+const {selectedChildService}=storeToRefs(makeOrderStore)
+
+
 const fetchProviders = () => {
+    if(!selectedChildService.value) return;
     loading.value = true;
     useAppFetch<ResponseData<Provider>>()
-        .eventGetUserServiceProviders(route.params.child_id.toString())
+        .eventGetUserServiceProviders(selectedChildService.value.id.toString())
         .then((response) => {
 
             providers.value = response.data

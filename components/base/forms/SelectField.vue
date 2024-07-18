@@ -6,7 +6,8 @@ const props = defineProps([
   "placeholder",
   "required",
   "isMultiple",
-  'disabled'
+  'disabled',
+  'orderOptionValue'
 ]);
 const emit = defineEmits(["update:modelValue"]);
 

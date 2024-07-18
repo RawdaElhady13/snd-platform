@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps(["label", "placeholder", "modelValue", 'required','isMultiple','items','disabled']);
+const props = defineProps(["label", "placeholder", "modelValue", 'required','isMultiple','items','disabled','orderOptionValue']);
 const emit = defineEmits(["update:modelValue"]);
 const textInput = computed({
   get() {

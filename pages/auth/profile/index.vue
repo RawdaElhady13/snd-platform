@@ -26,16 +26,16 @@ definePageMeta({middleware:'auth'})
             <div class="d-flex ga-10 pt-16 text-brand-color-text-default">
                 <span @click="handleChangeType(item.type)" :class="{ 'text-primary': item.type == selectedType }"
                     v-for="(item, index) in profileLinks" :key="index"
-                    class="cursor-pointer text-body font-weight-medium ">
+                    class="cursor-pointer text-body font-weight-bold ">
                     {{ item.name }}
                 </span>
-                <NuxtLink class="cursor-pointer text-body font-weight-medium text-brand-color-text-default "
+                <NuxtLink class="cursor-pointer text-body font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.orders)">
                     My Orders
                 </NuxtLink>
             </div>
 
-            <div class="py-10 d-flex ga-6 align-center font-weight-bold text-h6">
+            <div class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
                 <v-avatar size="80">
                     <v-img :lazy-src="brand.avatar" :src="user?.avatar_path"></v-img>
                 </v-avatar>

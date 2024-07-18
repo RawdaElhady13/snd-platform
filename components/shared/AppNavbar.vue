@@ -72,7 +72,7 @@ const notifications = {
 // };
 </script>
 <template>
-  <v-app-bar scroll-behavior="elevate fade-image inverted" class="px-3" elevation="0">
+  <v-app-bar scroll-behavior="elevate" class="px-3" >
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10">
       <NuxtLink :to="localePath(RoutesManager.home)">
         <img src="@/assets/img/logo.png" height="30" alt="" />

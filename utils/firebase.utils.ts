@@ -127,12 +127,12 @@ export const getDeviceToken = async () => {
                 await getTokenListener();
 
             } else {
-                alert("Notifications are disabled. You can enable them in your browser settings.");
+                // alert("Notifications are disabled. You can enable them in your browser settings.");
             }
         });
     } else {
         // The user has previously denied notifications
-        alert("You have denied notifications. To enable them, change your browser settings.");
+        // alert("You have denied notifications. To enable them, change your browser settings.");
     }
 
     return token;

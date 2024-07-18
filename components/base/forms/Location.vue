@@ -10,7 +10,8 @@ const props = defineProps([
   "label",
   "default-location",
   "required",
-  "disabled"
+  "disabled",
+  'orderOptionValue'
 ]);
 const emit = defineEmits(["update:modelValue", "set-location"]);
 

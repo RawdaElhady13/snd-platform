@@ -73,7 +73,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         orderOptions.value = response;
         orderFormData.value = {};
         orderOptions.value.data.forEach((item) => {
-          orderFormData.value[item.id] = '';
+          orderFormData.value[item.id] = null;
         });
       })
       .catch((error) => {
@@ -103,25 +103,28 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const values = Object.values(orderFormData.value);
 
     for (const i in values) {
-      fd.append(`service_options[${i}][option_id]`, ids[i]);
 
-      if (Array.isArray(values[i])) {
-        values[i].forEach((item, index) => {
-          console.log(item.id);
-
-          fd.append(
-            `service_options[${i}][option_values][${index}][option_value_id]`,
-            item.id
-          );
-        });
-      } else {
-        if (typeof values[i] === "object") {
-          fd.append(
-            `service_options[${i}][native_value]`,
-            JSON.stringify(values[i])
-          );
+      if (values[i]) {
+        fd.append(`service_options[${i}][option_id]`, ids[i]);
+  
+        if (Array.isArray(values[i])) {
+          values[i].forEach((item, index) => {
+            console.log(item.id);
+  
+            fd.append(
+              `service_options[${i}][option_values][${index}][option_value_id]`,
+              item.id
+            );
+          });
         } else {
-          fd.append(`service_options[${i}][native_value]`, values[i]);
+          if (typeof values[i] === "object") {
+            fd.append(
+              `service_options[${i}][native_value]`,
+              JSON.stringify(values[i])
+            );
+          } else {
+            fd.append(`service_options[${i}][native_value]`, values[i]);
+          }
         }
       }
     }

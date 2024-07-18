@@ -2,7 +2,7 @@
 import type { ResponseData } from "~/interfaces/response/response.interface";
 import type { Country } from "~/interfaces/shared/shared.interface";
 
-const props = defineProps(["country", "countryNoChange", "required",'disabled']);
+const props = defineProps(["country", "countryNoChange", "required",'disabled','orderOptionValue']);
 const emit = defineEmits(["country-changed"]);
 
 const countries = ref<Country[]>([]);

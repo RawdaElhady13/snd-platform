@@ -81,6 +81,7 @@ const fetchUserSubService = () => {
 };
 const selectChild = (childService: UserServicesList) => {
   selectedChildService.value = childService;
+  goTo(RoutesManager.createOrder)
 }
 onMounted(() => {
   fetchUserServices();

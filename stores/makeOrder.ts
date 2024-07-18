@@ -8,7 +8,10 @@ import type {
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import type { OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
-import type { UserServicesList, Parent } from "~/interfaces/user/services-list/servicesList.interface";
+import type {
+  UserServicesList,
+  Parent,
+} from "~/interfaces/user/services-list/servicesList.interface";
 
 export const useMakeOrderStore = defineStore("makeOrder", () => {
   /*##########[ DEFINES ]##########*/
@@ -17,8 +20,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const sharedStore = useSharedStore();
   /*##########[ STATE ]##########*/
   const orderFormData = ref<{ [key: string]: any }>({});
-  const selectedParentService = ref<Parent | null>(null)
-  const selectedChildService = ref<UserServicesList | null>(null)
+  const selectedParentService = ref<Parent | null>(null);
+  const selectedChildService = ref<UserServicesList | null>(null);
   const orderOptions = ref<OrderOptionsResponse | null>(null);
   const orderSelectedProvider = ref<Provider | null>(null);
   const isOrderCompletedSuccessfully = ref(false);
@@ -39,15 +42,18 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (!orderOptions.value) return false;
 
     orderOptions.value.data.forEach((item) => {
-      if (item.is_required) {
-        if (!!!orderFormData.value[item.id]) {
-          if (!invalidInputs.value.includes(item.id)) {
-            invalidInputs.value.push(item.id);
-          }
-        } else {
-          invalidInputs.value.splice(invalidInputs.value.indexOf(item.id), 1);
-        }
+
+
+      if (!item.is_required) return;
+
+      if (!!!orderFormData.value[item.id] && !invalidInputs.value.includes(item.id)) {
+        invalidInputs.value.push(item.id);
       }
+      if (!!orderFormData.value[item.id] && invalidInputs.value.includes(item.id)) {
+        invalidInputs.value.splice(invalidInputs.value.indexOf(item.id), 1);
+      }
+
+        
     });
 
     if (!!invalidInputs.value.length) return false;
@@ -63,7 +69,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     latestSubmitOrder.value = null;
     invalidInputs.value = [];
   };
-  
+
   const fetchOrderOptions = async () => {
     if (!selectedChildService.value) return;
     optionsLoading.value = true;
@@ -86,8 +92,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
   const saveOrder = async () => {
     if (!selectedChildService.value) return;
-
-    if (!orderValidate()) return;
     submitLoading.value = true;
     const fd = new FormData();
 
@@ -103,14 +107,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const values = Object.values(orderFormData.value);
 
     for (const i in values) {
-
       if (values[i]) {
         fd.append(`service_options[${i}][option_id]`, ids[i]);
-  
+
         if (Array.isArray(values[i])) {
           values[i].forEach((item, index) => {
             console.log(item.id);
-  
+
             fd.append(
               `service_options[${i}][option_values][${index}][option_value_id]`,
               item.id
@@ -142,13 +145,10 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       .finally(() => {
         submitLoading.value = false;
       });
-
   };
 
   const submitMakeOrder = async () => {
     if (!selectedChildService.value) return;
-
-    if (!orderValidate()) return;
 
     submitLoading.value = true;
     const fd = new FormData();
@@ -165,25 +165,27 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const values = Object.values(orderFormData.value);
 
     for (const i in values) {
-      fd.append(`service_options[${i}][option_id]`, ids[i]);
+      if (values[i]) {
+        fd.append(`service_options[${i}][option_id]`, ids[i]);
 
-      if (Array.isArray(values[i])) {
-        values[i].forEach((item, index) => {
-          console.log(item.id);
+        if (Array.isArray(values[i])) {
+          values[i].forEach((item, index) => {
+            console.log(item.id);
 
-          fd.append(
-            `service_options[${i}][option_values][${index}][option_value_id]`,
-            item.id
-          );
-        });
-      } else {
-        if (typeof values[i] === "object") {
-          fd.append(
-            `service_options[${i}][native_value]`,
-            JSON.stringify(values[i])
-          );
+            fd.append(
+              `service_options[${i}][option_values][${index}][option_value_id]`,
+              item.id
+            );
+          });
         } else {
-          fd.append(`service_options[${i}][native_value]`, values[i]);
+          if (typeof values[i] === "object") {
+            fd.append(
+              `service_options[${i}][native_value]`,
+              JSON.stringify(values[i])
+            );
+          } else {
+            fd.append(`service_options[${i}][native_value]`, values[i]);
+          }
         }
       }
     }
@@ -200,7 +202,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       })
       .finally(() => {
         submitLoading.value = false;
-
       });
   };
   return {

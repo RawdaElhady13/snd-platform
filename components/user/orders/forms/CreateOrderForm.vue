@@ -12,11 +12,7 @@ const { notify } = useNotification();
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
-const {
-  submitMakeOrder,
-  orderValidate,
-  saveOrder,
-} = useMakeOrderStore();
+const { submitMakeOrder, orderValidate, saveOrder } = useMakeOrderStore();
 const {
   orderFormData,
   orderOptions,
@@ -24,7 +20,7 @@ const {
   targetPrice,
   submitLoading,
   selectedChildService,
-  selectedParentService
+  selectedParentService,
 } = storeToRefs(makeOrderStore);
 
 const loading = ref(false);
@@ -38,37 +34,28 @@ const submit = async () => {
   //   if (!resetForm.value) return;
   //@ts-ignore
   const { valid } = await createOrderForm.value.validate();
+  if (!orderValidate() || !valid) return;
   console.log(valid);
-  if (!valid) return;
 
-
-
-  submitMakeOrder().finally(() => {
+  submitMakeOrder()
+  .finally(() => {
     if (isOrderCompletedSuccessfully.value) {
       notify({
         type: "success",
         title: "Your Order has been successfuly created",
       });
-      replaceTo(RoutesManager.userOrderOffers);
+      replaceTo(RoutesManager.orders);
     }
   });
 };
 
-const submitHandler = async (type: string) => {
+const submitSave = async () => {
+  //   if (!resetForm.value) return;
   //@ts-ignore
   const { valid } = await createOrderForm.value.validate();
+  if (!orderValidate() || !valid) return;
   console.log(valid);
-  if (!valid) return;
-  loadingType.value = type;
 
-  if (type === "direct") {
-    if (!orderValidate()) return;
-    goTo(
-      RoutesManager.DirectRequest
-    );
-    return;
-  }
-  if(type === 'save'){
     saveOrder().finally(() => {
       if (isOrderCompletedSuccessfully.value) {
         notify({
@@ -79,16 +66,30 @@ const submitHandler = async (type: string) => {
       }
     });
     return;
+};
+
+const submitHandler = async (type: string) => {
+  //@ts-ignore
+  const { valid } = await createOrderForm.value.validate();
+  if (!orderValidate() || !valid) return;
+  loadingType.value = type;
+
+  if (type === "direct") {
+    goTo(RoutesManager.DirectRequest);
+    return;
+  }
+  if (type === "save") {
+    submitSave();
   }
   if (type === "bid") {
   }
   if (type === "targetPrice") {
   }
 
-  submit();
+  submit()
+  
 };
-onMounted(() => {
-});
+onMounted(() => {});
 
 const getItemValues = (orderOption: OrderOption) => {
   if (
@@ -120,7 +121,9 @@ const formDate = ref({
             {{ selectedParentService.name }}
           </NuxtLink>
           <v-icon>mdi-chevron-right</v-icon>
-          <NuxtLink class="text-primary"> {{ selectedChildService.name }} </NuxtLink>
+          <NuxtLink class="text-primary">
+            {{ selectedChildService.name }}
+          </NuxtLink>
         </template>
       </div>
       <BaseGradientBtn
@@ -152,7 +155,9 @@ const formDate = ref({
         </template>
       </v-row>
 
-      <template v-if="orderOptions && orderOptions.data.length && selectedChildService">
+      <template
+        v-if="orderOptions && orderOptions.data.length && selectedChildService"
+      >
         <div class="d-flex align-center justify-center flex-column mt-10">
           <base-gradient-btn
             @click="submitHandler('direct')"
@@ -160,7 +165,10 @@ const formDate = ref({
             :loading="submitLoading && loadingType === 'direct'"
             class="mb-5"
             width="400"
-            v-if="selectedChildService.type === 'all' || selectedChildService.type === 'direct'"
+            v-if="
+              selectedChildService.type === 'all' ||
+              selectedChildService.type === 'direct'
+            "
           >
             طلب مباشر
           </base-gradient-btn>
@@ -171,7 +179,10 @@ const formDate = ref({
             :loading="submitLoading && loadingType === 'bid'"
             class="mb-5"
             width="400"
-            v-if="selectedChildService.type === 'all' || selectedChildService.type === 'bid'"
+            v-if="
+              selectedChildService.type === 'all' ||
+              selectedChildService.type === 'bid'
+            "
           >
             طلب عطاء
           </base-gradient-btn>
@@ -188,7 +199,7 @@ const formDate = ref({
                 height="48"
                 class="font-weight-bold"
                 rounded="lg"
-                 @click="submitHandler('targetPrice')"
+                @click="submitHandler('targetPrice')"
               >
                 تحديد سعر
                 <template v-slot:prepend>

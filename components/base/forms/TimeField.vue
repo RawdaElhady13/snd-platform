@@ -1,5 +1,4 @@
-<script setup lang="ts">
-import VueDatePicker from "@vuepic/vue-datepicker";
+<script setup>
 import VueTimepicker from "vue3-timepicker";
 
 const makeOrderStore = useMakeOrderStore();

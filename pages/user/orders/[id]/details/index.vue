@@ -58,6 +58,7 @@ onMounted(() => {
               :label="orderDetail.name"
               v-model="orderDetail.native_value"
               :disabled="true"
+              :orderOptionValue="orderDetail.id"
             ></component>
           </v-col>
         </template>

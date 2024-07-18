@@ -54,7 +54,7 @@ definePageMeta({
               rounded="pill"
               :class="
                 type === `${tab.slug}`
-                  ? 'text-md-h5 text-white pb-1'
+                  ? 'text-md-h6 text-white pb-1'
                   : 'text-sm-h6'
               "
               :color="type === `${tab.slug}` ? 'primary' : 'transparent'"

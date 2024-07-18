@@ -9,7 +9,7 @@ const profileLinks = {
     3: { name: 'Change Password', type: 'change-password' },
 }
 const LocalePath = useLocalePath();
-const selectedType = ref('change-password');
+const selectedType = ref('data');
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore)
 const handleChangeType = (type) => {

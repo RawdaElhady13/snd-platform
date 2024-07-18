@@ -2,11 +2,13 @@ import { defineStore } from "pinia";
 import { useSharedStore } from "~/stores/shared";
 import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
 import type { ResponseError } from "~/interfaces/response/response.interface";
+import { useNotification } from "@kyvg/vue3-notification";
 
 export const useAuthStore = defineStore("auth", () => {
   // /*##########[ DEFINES ]##########*/
   const userType = ref("user");
   const sharedStore = useSharedStore();
+  const { notify } = useNotification()
 
   // /*##########[ STATE ]##########*/
   const user = ref<User | null>(null);
@@ -14,16 +16,18 @@ export const useAuthStore = defineStore("auth", () => {
   const token = ref<string>("");
   const authError = ref<ResponseError>();
   const resetPasswordSuccessMessage = ref("");
+  const isPasswordChange = ref(false);
 
-//   const userCookie = useCookie("user",{
-//     maxAge:60*60*24
-//   });
-//   const tokenCookie = useCookie("token",{
-//     maxAge:60*60*24
-//   });
-//   const isLoggedInCookie = useCookie("isLoggedIn",{
-//     maxAge:60*60*24
-//   });
+
+  //   const userCookie = useCookie("user",{
+  //     maxAge:60*60*24
+  //   });
+  //   const tokenCookie = useCookie("token",{
+  //     maxAge:60*60*24
+  //   });
+  //   const isLoggedInCookie = useCookie("isLoggedIn",{
+  //     maxAge:60*60*24
+  //   });
 
   // /*##########[ COMPUTED ]##########*/
 
@@ -37,7 +41,7 @@ export const useAuthStore = defineStore("auth", () => {
 
         console.log(authError.value);
       }
-    } catch (error) {}
+    } catch (error) { }
   };
   const SET_TOKEN = (t: string) => {
     window.localStorage.removeItem("token");
@@ -75,9 +79,9 @@ export const useAuthStore = defineStore("auth", () => {
   const enter = () => {
     try {
       authError.value = undefined;
-        const storedToken = window.localStorage.getItem("token");
-        const storedUser = window.localStorage.getItem("user");
-        const storedIsLoggedIn = window.localStorage.getItem("isLoggedIn");
+      const storedToken = window.localStorage.getItem("token");
+      const storedUser = window.localStorage.getItem("user");
+      const storedIsLoggedIn = window.localStorage.getItem("isLoggedIn");
       if (
         !!storedToken &&
         !!storedUser &&
@@ -104,7 +108,7 @@ export const useAuthStore = defineStore("auth", () => {
         DISTROY_AUTH();
         SET_ERROR(error);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
   const login = async (formData: FormData) => {
     authError.value = undefined;
@@ -118,7 +122,7 @@ export const useAuthStore = defineStore("auth", () => {
         DISTROY_AUTH();
         SET_ERROR(error);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
   const loginWithSocial = async (formData: FormData) => {
     authError.value = undefined;
@@ -132,7 +136,7 @@ export const useAuthStore = defineStore("auth", () => {
         SET_ERROR(error);
         DISTROY_AUTH();
       })
-      .finally(() => {});
+      .finally(() => { });
   };
   const resetPassword = async (formData: FormData) => {
     authError.value = undefined;
@@ -144,7 +148,7 @@ export const useAuthStore = defineStore("auth", () => {
       .catch((error) => {
         SET_ERROR(error);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
   const register = async (formData: FormData) => {
     authError.value = undefined;
@@ -158,7 +162,7 @@ export const useAuthStore = defineStore("auth", () => {
         DISTROY_AUTH();
         SET_ERROR(error);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
   const logout = async () => {
     authError.value = undefined;
@@ -176,20 +180,36 @@ export const useAuthStore = defineStore("auth", () => {
       });
   };
   const update = async (formData: FormData) => {
-    // authError.value = undefined;
-    // await useAppFetch<string>()
-    //     .updateEvent(formData)
-    //     .then((response) => {
-    //         const data: AuthResponse = ENC._encDec(response);
-    //         SET_AUTH(data);
-    //         // SET_TOKEN(response.meta.token);
-    //     })
-    //     .catch((error) => {
-    //         SET_ERROR(error);
-    //     })
-    //     .finally(() => {
-    //     });
+    authError.value = undefined;
+    await useAppFetch<AuthResponse>()
+      .updateEvent(formData)
+      .then((response) => {
+        SET_AUTH(response);
+      })
+      .catch((error) => {
+        SET_ERROR(error);
+      })
+      .finally(() => { });
   };
+
+  const changePassword = async (formData: FormData) => {
+    authError.value = undefined
+
+    isPasswordChange.value = false
+    await useAppFetch<AuthResponse>().changePassword(formData).then((response) => {
+
+      isPasswordChange.value = true
+      notify({
+        type: 'success',
+        title: response.meta.message
+
+      })
+    }).catch((error) => {
+      SET_ERROR(error)
+    }).finally(() => {
+
+    })
+  }
 
   return {
     userType,
@@ -198,6 +218,7 @@ export const useAuthStore = defineStore("auth", () => {
     token,
     authError,
     resetPasswordSuccessMessage,
+    isPasswordChange,
     DISTROY_AUTH,
     SET_AUTH,
     enter,
@@ -206,7 +227,9 @@ export const useAuthStore = defineStore("auth", () => {
     loginWithSocial,
     register,
     logout,
-    // update,
+
+    update,
+    changePassword,
     resetPassword,
     // // updateProfile,
   };

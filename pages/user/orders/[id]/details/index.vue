@@ -15,6 +15,7 @@ const fetchOrderOffer = () => {
     });
 };
 
+definePageMeta({middleware:'auth'})
 onMounted(() => {
   fetchOrderOffer();
 });

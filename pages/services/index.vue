@@ -32,12 +32,15 @@ const changeService = (service: Parent) => {
   }
 
 }
+
 const fetchUserServices = () => {
   loading.value = true;
+ 
   useAppFetch<UserServicesListResponse>()
     .eventGetUserServices()
     .then((response) => {
       response.data.forEach((item) => {
+       
         const ar = serviceList.value.filter(
           (storedItem) => storedItem.id == item.parent.id
         );

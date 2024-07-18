@@ -7,18 +7,24 @@
 
         <label for="password" class="font-weight-medium">New Password*</label>
         <v-text-field v-model="formData.newPassword" class="mt-1" type="password" id="password" variant="solo-filled"
-            placeholder="type your new password" :rules="[validationRules.required,validationRules.min]"></v-text-field>
+            placeholder="type your new password" :rules="[validationRules.required, validationRules.min]"></v-text-field>
 
 
         <label for="password" class="font-weight-medium">Confirm New Password*</label>
-        <v-text-field  v-model="formData.confirmedPassword" class="mt-1" type="password" id="password"
-            variant="solo-filled" placeholder="confirm the new password" :rules="[validationRules.required,validationRules.match]"></v-text-field>
+        <v-text-field v-model="formData.confirmedPassword" class="mt-1" type="password" id="password"
+            variant="solo-filled" placeholder="confirm the new password"
+            :rules="[validationRules.required, validationRules.match]"></v-text-field>
 
 
-        <div class="d-flex justify-center ">
-            <v-btn rounded="lg" color="primary" width="40%" type="submit" class="text-surface mt-5"
-                height="55">save</v-btn>
-        </div>
+        <v-row>
+
+            <!-- BUTTON -->
+            <v-col cols="12" md="6" class="mx-auto mt-7">
+                    <v-btn rounded="lg" :disabled="changeBtnloading"  color="primary" type="submit" block class="text-surface mt-5"
+                        height="55" :loading="changeBtnloading">save
+                    </v-btn>
+                </v-col>
+        </v-row>
     </v-form>
 
 </template>
@@ -30,19 +36,41 @@ const formData = ref({
     confirmedPassword: null
 
 })
+const { changePassword } = useAuthStore();
+const changeBtnloading = ref(false)
+const  authStore=useAuthStore();
+const {isPasswordChange}=storeToRefs(authStore)
 
 
-const validationRules={
-    required:(v:any)=>!!v || 'required',
-    min:(v:any)=>v.length>=8 || 'at least 8 character',
-    match:(v:any)=>v==formData.value.newPassword ||'password not match'
+const validationRules = {
+    required: (v: any) => !!v || 'required',
+    min: (v: any) => v.length >= 8 || 'at least 8 character',
+    match: (v: any) => v == formData.value.newPassword || 'password not match'
 }
 const changePasswordFormRef = ref(null);
 
-const changePasswordSubmit = () => {
+const changePasswordSubmit = async () => {
     if (!changePasswordFormRef.value) return
-    //@ts-ignore
-    if (!changePasswordFormRef.value.validate()) return
+    // @ts-ignore
+    const { valid } = await changePasswordFormRef.value.validate()
+    if (!valid) return
+    changeBtnloading.value = true
+
+    const fd = new FormData();
+    // @ts-ignore
+    fd.append('new_password', formData.value.newPassword.toString())
+    changePassword(fd).then(() => {
+        if(!!isPasswordChange){
+            formData.value.confirmedPassword = null;
+            formData.value.newPassword = null;
+            formData.value.password = null;
+        }
+        changeBtnloading.value = false
+    })
+
+
+
+
 }
 </script>
 

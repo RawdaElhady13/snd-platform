@@ -6,9 +6,14 @@ const props = defineProps([
   "required",
   "isMultiple",
   "items",
-  'disabled',
-  'orderOptionValue'
+  "disabled",
+  "orderOptionValue",
 ]);
+
+
+const makeOrderStore = useMakeOrderStore();
+const { invalidInputs } = storeToRefs(makeOrderStore);
+
 const emit = defineEmits(["update:modelValue"]);
 
 const uploadPhoto = computed({
@@ -46,6 +51,7 @@ const uploadPhoto = computed({
 </template>
 
 <style lang="scss">
+
 .error-msg {
   padding-inline: 16px;
   align-items: flex-end;
@@ -68,6 +74,4 @@ const uploadPhoto = computed({
     color: rgb(var(--v-theme-error));
   }
 }
-
-
 </style>

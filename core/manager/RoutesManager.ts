@@ -20,6 +20,7 @@ const register = '/auth/register'
 
 const notifications = '/notifications'
 const notificationsOrder = '/notifications/order'
+const profile='/auth/profile'
 
 // const mainCategories = '/categories/main'
 // const subCategories = '/categories/sub'
@@ -43,7 +44,8 @@ export default {
     createOrder,
     DirectRequest,
     userOrderDetails,
-    notificationsOrder
+    notificationsOrder,
+    profile
     // mainCategories,
     // subCategories,
 }

@@ -13,7 +13,7 @@ import vuetify from "~/plugins/vuetify";
 // const loading = ref(false);
 
 
-
+definePageMeta({middleware:'auth'})
 
 onMounted(() => {
 

@@ -9,12 +9,13 @@ const profileLinks = {
     3: { name: 'Change Password', type: 'change-password' },
 }
 const LocalePath = useLocalePath();
-const selectedType = ref('edit');
+const selectedType = ref('change-password');
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore)
 const handleChangeType = (type) => {
     selectedType.value = type;
 }
+definePageMeta({middleware:'auth'})
 
 </script>
 
@@ -43,6 +44,7 @@ const handleChangeType = (type) => {
 
             <AuthUserProfileDetailsCard v-if="selectedType=='data'"/>
             <AuthUserEditProfileCard v-if="selectedType=='edit'"/>
+            <AuthUserProfileChangePassword v-if="selectedType=='change-password'"/>
         </v-container>
 
     </v-sheet>

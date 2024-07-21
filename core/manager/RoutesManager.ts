@@ -22,6 +22,9 @@ const notifications = '/notifications'
 const notificationsOrder = '/notifications/order'
 const profile='/auth/profile'
 
+
+const editOrderForm='/user/orders/__order_id__/details/edit'
+
 // const mainCategories = '/categories/main'
 // const subCategories = '/categories/sub'
 
@@ -45,7 +48,8 @@ export default {
     DirectRequest,
     userOrderDetails,
     notificationsOrder,
-    profile
+    profile,
+    editOrderForm
     // mainCategories,
     // subCategories,
 }

@@ -7,6 +7,8 @@ import type { UserServicesList } from "~/interfaces/user/services-list/servicesL
 import { heros } from "~/core/manager/AssetsManager";
 import RoutesManager from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
+import type { ResponseWithValue } from "~/interfaces/response/response.interface";
+import type { UserOffer } from "~/interfaces/user/orders/order.interface";
 
 const { notify } = useNotification();
 const localePath = useLocalePath();
@@ -24,12 +26,30 @@ const {
   orderType
 } = storeToRefs(makeOrderStore);
 
+const orderDetails = ref<UserOffer | null>(null);
+
 const loading = ref(false);
 const loadingType = ref("direct");
 
 const createOrderForm = ref(null);
 const route = useRoute();
 // const { params } = useRoute();
+
+
+const fetchOrderOffer = () => {
+  useAppFetch<ResponseWithValue<UserOffer>>()
+    .eventGetUserOrder(route.params.id.toString())
+    .then((response) => {
+      orderDetails.value = response.data;
+    });
+};
+
+
+onMounted(()=>{
+  fetchOrderOffer()
+})
+
+
 
 const submit = async () => {
   //   if (!resetForm.value) return;
@@ -94,7 +114,7 @@ const submitHandler = async (type: string) => {
   submit()
 
 };
-onMounted(() => { });
+
 
 const getItemValues = (orderOption: OrderOption) => {
   if (

@@ -50,9 +50,9 @@ export const useAppFetch = <T>() => {
         registerEvent: (formData: FormData) => apiCall.post(`/auth/register`, formData),
         resetPasswordEvent: (formData: FormData) => apiCall.post(`/auth/forget-password`, formData),
         updateEvent: (formData: FormData) => apiCall.post(`/auth/update`, formData),
-        changePassword:(FormData:FormData)=>apiCall.post(`/auth/change-password`,FormData),
+        changePassword: (FormData: FormData) => apiCall.post(`/auth/change-password`, FormData),
         loginEvent: (formData: FormData) => apiCall.post(`/auth/login`, formData),
-
+        markOrderAsPending: (id: string) => apiCall.post(`/service-orders/${id}/mark-as-pending`),
 
         //shared
         eventGetCountries: () => apiCall.get(`/countries`),
@@ -60,7 +60,7 @@ export const useAppFetch = <T>() => {
 
         // user 
         eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
-        eventSaveOrder: (formData : FormData) => apiCall.post(`/service-orders/save` ,formData),
+        eventSaveOrder: (formData: FormData) => apiCall.post(`/service-orders/save`, formData),
         eventMakeOrder: (formData: FormData) => apiCall.post(`/service-orders`, formData),
         eventGetUserOrder: (id: string) => apiCall.get(`/service-orders/${id}`),
         eventGetUserOrderBids: (id: string) => apiCall.get(`/service-order-bids?service_order_id=${id}`),
@@ -69,13 +69,13 @@ export const useAppFetch = <T>() => {
         eventGetUserOrders: (status: string, page: number) => apiCall.get(`/service-orders?status=${status}&type=all&page=${page}`),
         eventGetOrderOptions: (service_id: string) => apiCall.get(`/service-options?service_id=${service_id}`),
         eventGetUserBanners: () => apiCall.get(`/banners`),
-        eventGetUserServices:()=>apiCall.get(`/services`),
-        eventGetUserService:(id: string)=>apiCall.get(`/services?parent_id=${id}`),
-        eventGetUserServiceShow:(id: string)=>apiCall.get(`/services/${id}`),
-        eventGetUserServiceFormOptions: (id: string)=>apiCall.get(`/service-options?service_id=${id}`),
-        eventGetUserServiceProviders: (id: string)=>apiCall.get(`/providers?service_id=${id}`),
-        eventGetUserNotifications:(page: number)=>apiCall.get(`/notifications?page=${page}`),
-        eventMarkOneNotificationAsRead:(id: string)=>apiCall.post(`/notifications/mark-as-read/${id}`),
-        eventMarkAllNotificationAsRead:()=>apiCall.post(`/notifications/mark-as-read`)
+        eventGetUserServices: () => apiCall.get(`/services`),
+        eventGetUserService: (id: string) => apiCall.get(`/services?parent_id=${id}`),
+        eventGetUserServiceShow: (id: string) => apiCall.get(`/services/${id}`),
+        eventGetUserServiceFormOptions: (id: string) => apiCall.get(`/service-options?service_id=${id}`),
+        eventGetUserServiceProviders: (id: string) => apiCall.get(`/providers?service_id=${id}`),
+        eventGetUserNotifications: (page: number) => apiCall.get(`/notifications?page=${page}`),
+        eventMarkOneNotificationAsRead: (id: string) => apiCall.post(`/notifications/mark-as-read/${id}`),
+        eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`)
     };
 };

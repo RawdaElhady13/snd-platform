@@ -26,7 +26,7 @@ onMounted(() => {
                 <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false"> الخدمه غير متاحه
                 </BaseGradientBtn>
             </div>
-            <UserOrdersFormsCreateOrderForm />
+            <UserOrdersFormsEditOrderForm />
         </v-container>
     </v-sheet>
 </template>

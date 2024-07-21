@@ -5,6 +5,8 @@ import type { UserOffer } from "~/interfaces/user/orders/order.interface";
 
 const route = useRoute();
 
+
+
 const orderDetails = ref<UserOffer | null>(null);
 const localePath = useLocalePath();
 const fetchOrderOffer = () => {
@@ -14,6 +16,13 @@ const fetchOrderOffer = () => {
       orderDetails.value = response.data;
     });
 };
+
+
+const markOrderAsPending=()=>{
+  useAppFetch().markOrderAsPending(route.params.id.toString()).then(()=>{
+    goTo(RoutesManager.editOrderForm.replace('__order_id__',route.params.id.toString()))
+  })
+}
 
 definePageMeta({middleware:'auth'})
 onMounted(() => {
@@ -62,6 +71,11 @@ onMounted(() => {
             ></component>
           </v-col>
         </template>
+      </v-row>
+      <v-row>
+        <v-col cols="12" md="6" class="mx-auto">
+          <v-btn v-if="orderDetails?.status=='saved'" height="45" @click="markOrderAsPending"  block color="primary" class="text-surface">Reorder</v-btn>
+        </v-col>
       </v-row>
     </v-container>
   </v-sheet>

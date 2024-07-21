@@ -84,7 +84,6 @@ const notifications = {
       <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2" :to="localePath(item.link)">
         {{ item.name }}
       </NuxtLink>
-
     </div>
 
 

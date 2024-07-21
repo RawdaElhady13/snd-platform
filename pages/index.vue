@@ -44,7 +44,7 @@ const values = [
     <StaticClientStatistics />
     <StaticAboutUs />
     <StaticContactUsCardWithImage />
-    <StaticTrackYourOrder />
+    <!-- <StaticTrackYourOrder /> -->
     <StaticServices />
     <StaticShippingFeature />
     <StaticOurServicesGallary />

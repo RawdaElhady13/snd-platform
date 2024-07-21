@@ -1,5 +1,9 @@
 import RoutesManager from "~/core/manager/RoutesManager";
 import { useMakeOrderStore } from "./../stores/makeOrder";
+import type {
+  UserServicesList,
+  Parent,
+} from "~/interfaces/user/services-list/servicesList.interface";
 
 export default defineNuxtRouteMiddleware(async (from, to) => {
   if (process.server) return;
@@ -7,9 +11,25 @@ export default defineNuxtRouteMiddleware(async (from, to) => {
   const LocalePath = useLocalePath();
   const makeOrderStore = useMakeOrderStore();
 
-  const { selectedParentService, selectedChildService } =
-    storeToRefs(makeOrderStore);
+  const { selectedParentService, selectedChildService } = storeToRefs(makeOrderStore);
 
-  if (!selectedParentService.value && !selectedChildService.value)
-    return navigateTo(LocalePath(RoutesManager.categories));
+  if (!selectedParentService.value && !selectedChildService.value) {
+
+    try {
+      const child = window.localStorage.getItem('selectedChildService')
+      const parent = window.localStorage.getItem('selectedChildService')
+      
+      if (child && parent) {
+        selectedChildService.value = JSON.parse(child);
+        selectedParentService.value = JSON.parse(parent);
+      } else {
+        
+        return goTo(RoutesManager.categories);
+        // return navigateTo(LocalePath(RoutesManager.categories));
+      }
+    
+    } catch (error) {
+      console.log('save selectedChildService To Localestorage error ', error)
+    }
+  }
 });

@@ -26,28 +26,19 @@ const uploadPhoto = computed({
 });
 const requiredRule = () => {
 
-if (!props.required) return [];
+  if (!props.required) return [];
 
 
-return [(v) => !v || 'required']
- 
+  return [(v) => !v || !v.length || 'required']
+
 }
 
 </script>
 
 <template>
   <label class="text-h6 font-weight-medium">{{ label }}</label>
-  <v-file-input
-    accept="image/png, image/jpeg, image/jpg"
-    class="mt-1"
-    variant="solo-filled"
-    prepend-icon=""
-    :label="placeholder"
-    v-model="uploadPhoto"
-    :multiple="isMultiple"
-    :disabled="disabled"
-    :rules="requiredRule()"
-  >
+  <v-file-input accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
+    :label="placeholder" v-model="uploadPhoto" :multiple="isMultiple" :disabled="disabled" :rules="requiredRule()">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
@@ -60,7 +51,6 @@ return [(v) => !v || 'required']
 </template>
 
 <style lang="scss">
-
 // .error-msg {
 //   padding-inline: 16px;
 //   align-items: flex-end;
@@ -82,5 +72,4 @@ return [(v) => !v || 'required']
 //     transition-duration: 150ms;
 //     color: rgb(var(--v-theme-error));
 //   }
-// }
-</style>
+// }</style>

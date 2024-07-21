@@ -9,7 +9,7 @@ const makeOrderStore = useMakeOrderStore();
 const notificationsStore = useNotificationsStore();
 const {notifications} = storeToRefs(notificationsStore);
 const {fetchNotifications} =useNotificationsStore();
-const { submitMakeOrder } = useMakeOrderStore();
+const { submitMakeOrder, resetMakeOrderFormData } = useMakeOrderStore();
 const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder, isDirectOrderAccepted ,isDirectOrderRejected} = storeToRefs(makeOrderStore);
 
 const props = defineProps<{
@@ -90,6 +90,7 @@ watch(isDirectOrderAccepted, (newValue) => {
     if (newValue) {
         clearInterval(intervalId);
         replaceTo(RoutesManager.orders);
+        resetMakeOrderFormData()
         restTimeout = setTimeout(() => {
             isDirectOrderAccepted.value=false;
             clearTimeout(restTimeout)            

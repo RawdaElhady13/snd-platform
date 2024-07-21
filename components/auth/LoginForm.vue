@@ -97,7 +97,7 @@ const googleSocialSubmit = async (payload: UserInfo) => {
         .then(() => {
             
             if (authStore.isLoggedIn) {
-                router.push(localePath(RoutesManager.home))
+                replaceTo(RoutesManager.home)
             }
         })
         .finally(() => {

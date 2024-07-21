@@ -28,19 +28,19 @@ const changeService = (service: Parent) => {
 
   if (childServicesSection.value) {
 
-    childServicesSection.value.scrollIntoView({behavior: 'smooth'})
+    childServicesSection.value.scrollIntoView({ behavior: 'smooth' })
   }
 
 }
 
 const fetchUserServices = () => {
   loading.value = true;
- 
+
   useAppFetch<UserServicesListResponse>()
     .eventGetUserServices()
     .then((response) => {
       response.data.forEach((item) => {
-       
+
         const ar = serviceList.value.filter(
           (storedItem) => storedItem.id == item.parent.id
         );
@@ -54,6 +54,11 @@ const fetchUserServices = () => {
 
       if (!!response.data.length) {
         selectedParentService.value = response.data[0].parent;
+        try {
+          window.localStorage.setItem('selectedParentService', JSON.stringify(selectedParentService.value))
+        } catch (error) {
+          console.log('save selectedParentService To Localestorage error ', error)
+        }
         fetchUserSubService();
       }
     })
@@ -84,6 +89,11 @@ const fetchUserSubService = () => {
 };
 const selectChild = (childService: UserServicesList) => {
   selectedChildService.value = childService;
+  try {
+    window.localStorage.setItem('selectedChildService', JSON.stringify(childService))
+  } catch (error) {
+    console.log('save selectedChildService To Localestorage error ', error)
+  }
   goTo(RoutesManager.createOrder)
 }
 onMounted(() => {
@@ -114,14 +124,19 @@ onMounted(() => {
         </h1>
       </v-card>
 
-      <div class="services-tabs-wrap my-16">
-        <template v-for="(item, index) in serviceList">
-          <v-btn @click="changeService(item)" class="font-weight-bold" height="50" rounded="lg"
-            :color="selectedParentService && selectedParentService.id == item.id ? 'primary' : 'grey-darken-1'"
-            :class="selectedParentService && selectedParentService.id == item.id ? 'text-white' : ''"> {{ item.name }} </v-btn>
-        </template>
+    </v-container>
+
+    <v-container class="mt-0 mb-16">
+      <div class="services-tabs-wrap">
+        <v-btn v-for="(item, index) in serviceList" :key="item.id" @click="changeService(item)" class="font-weight-bold"
+          height="50" rounded="lg"
+          :color="selectedParentService && selectedParentService.id == item.id ? 'primary' : 'grey-darken-1'"
+          :class="selectedParentService && selectedParentService.id == item.id ? 'text-white' : ''"> {{ item.name }}
+        </v-btn>
       </div>
     </v-container>
+
+
     <div v-if="loading" class="d-flex justify-center align-center my-16">
       <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
     </div>

@@ -24,6 +24,14 @@ const uploadPhoto = computed({
     emit("update:modelValue", value);
   },
 });
+const requiredRule = () => {
+
+if (!props.required) return [];
+
+
+return [(v) => !v || 'required']
+ 
+}
 
 </script>
 
@@ -38,40 +46,41 @@ const uploadPhoto = computed({
     v-model="uploadPhoto"
     :multiple="isMultiple"
     :disabled="disabled"
+    :rules="requiredRule()"
   >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
   </v-file-input>
-  <div class="error-msg">
+  <!-- <div class="error-msg">
     <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
       requird
     </p>
-  </div>
+  </div> -->
 </template>
 
 <style lang="scss">
 
-.error-msg {
-  padding-inline: 16px;
-  align-items: flex-end;
-  display: flex;
-  font-size: 0.75rem;
-  font-weight: 400;
-  grid-area: messages;
-  letter-spacing: 0.0333333333em;
-  line-height: normal;
-  min-height: 22px;
-  padding-top: 6px;
-  overflow: hidden;
-  justify-content: space-between;
-  .msg {
-    line-height: 12px;
-    word-break: break-word;
-    word-wrap: break-word;
-    hyphens: auto;
-    transition-duration: 150ms;
-    color: rgb(var(--v-theme-error));
-  }
-}
+// .error-msg {
+//   padding-inline: 16px;
+//   align-items: flex-end;
+//   display: flex;
+//   font-size: 0.75rem;
+//   font-weight: 400;
+//   grid-area: messages;
+//   letter-spacing: 0.0333333333em;
+//   line-height: normal;
+//   min-height: 22px;
+//   padding-top: 6px;
+//   overflow: hidden;
+//   justify-content: space-between;
+//   .msg {
+//     line-height: 12px;
+//     word-break: break-word;
+//     word-wrap: break-word;
+//     hyphens: auto;
+//     transition-duration: 150ms;
+//     color: rgb(var(--v-theme-error));
+//   }
+// }
 </style>

@@ -84,7 +84,7 @@ const onSubmit = async () => {
         .then(() => {
 
             if (authStore.isLoggedIn) {
-                goTo(RoutesManager.home)
+                replaceTo(RoutesManager.home)
             }
             loading.value = false;
         })
@@ -120,6 +120,9 @@ onMounted(() => {
     <v-form ref="formRef" @submit.prevent="onSubmit">
         <h6 class="text-h6 font-weight-bold mt-2 mb-3">Finish signing up</h6>
 
+        <p v-if="authStore.authError && !authStore.authError.success"
+            class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>
+
         <v-row>
 
             <!-- NAME -->
@@ -140,7 +143,7 @@ onMounted(() => {
             <v-col cols="12" md="4">
                 <label for="country" class="font-weight-medium">Country of residence*</label>
                 <v-select v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
-                    item-value="country_code" item-title="slug" id="country" variant="solo-filled"
+                    item-value="country_code" item-title="name" id="country" variant="solo-filled"
                     :rules="[validationRules.required]" placeholder="Select your country of residence"
                     class="mt-1"></v-select>
             </v-col>

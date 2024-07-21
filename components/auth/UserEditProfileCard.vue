@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { useNotification } from '@kyvg/vue3-notification';
 import type { ResponseData } from '~/interfaces/response/response.interface';
 import type { Country } from '~/interfaces/shared/shared.interface';
 
 const countries = ref<Country[]>([])
 const selectedCountry = ref<Country | null>(null)
 const authStore = useAuthStore();
-const { user } = storeToRefs(authStore)
+const { user,authError } = storeToRefs(authStore)
 const { update } = useAuthStore();
 const updateBtnLoading=ref(false);
 interface EditUserFormData {
@@ -23,6 +24,8 @@ const formData = ref<EditUserFormData>({
     country_code: null,
     city_id: null
 })
+const {notify}=useNotification()
+
 
 
 
@@ -76,10 +79,15 @@ const editFormSubmit =async () => {
         // @ts-ignore
         fd.append(name, formData.value[name].toString())
     }
-    update(fd).then(()=>{ updateBtnLoading.value=false})
-
-
-
+    update(fd).then(()=>{
+        updateBtnLoading.value=false
+        if(authError.value && !authError.value.success) return
+        notify({
+            type:'success',
+            title:'Your Profile has been updated'
+        })    
+    
+    })
 }
 onMounted(() => {
     fetchCountries()

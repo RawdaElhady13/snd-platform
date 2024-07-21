@@ -5,7 +5,7 @@ import RoutesManager from '~/core/manager/RoutesManager';
 
 const profileLinks = {
     1: { name: 'My Data', type: 'data' },
-    2: { name: ' EDIT', type: 'edit' },
+    2: { name: ' Edit', type: 'edit' },
     3: { name: 'Change Password', type: 'change-password' },
 }
 const LocalePath = useLocalePath();
@@ -15,7 +15,7 @@ const { user } = storeToRefs(authStore)
 const handleChangeType = (type) => {
     selectedType.value = type;
 }
-definePageMeta({middleware:'auth'})
+definePageMeta({ middleware: 'auth' })
 
 </script>
 
@@ -23,13 +23,13 @@ definePageMeta({middleware:'auth'})
     <v-sheet color="transparent" width="100%" min-height="100vh" class="pt-15">
 
         <v-container>
-            <div class="d-flex ga-10 pt-16 text-brand-color-text-default">
+            <div class="d-flex ga-5 ga-sm-7 ga-md-10 pt-16 text-brand-color-text-default overflow-auto pb-2">
                 <span @click="handleChangeType(item.type)" :class="{ 'text-primary': item.type == selectedType }"
                     v-for="(item, index) in profileLinks" :key="index"
-                    class="cursor-pointer text-body font-weight-bold ">
+                    class="cursor-pointer font-weight-bold profile-tab-item   ">
                     {{ item.name }}
                 </span>
-                <NuxtLink class="cursor-pointer text-body font-weight-bold text-brand-color-text-default "
+                <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.orders)">
                     My Orders
                 </NuxtLink>
@@ -42,12 +42,34 @@ definePageMeta({middleware:'auth'})
                 <span>{{ user?.name }}</span>
             </div>
 
-            <AuthUserProfileDetailsCard v-if="selectedType=='data'"/>
-            <AuthUserEditProfileCard v-if="selectedType=='edit'"/>
-            <AuthUserProfileChangePassword v-if="selectedType=='change-password'"/>
+            <AuthUserProfileDetailsCard v-if="selectedType == 'data'" />
+            <AuthUserEditProfileCard v-if="selectedType == 'edit'" />
+            <AuthUserProfileChangePassword v-if="selectedType == 'change-password'" />
         </v-container>
 
     </v-sheet>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.profile-tab-item {
+    font-size: 14px;
+    text-wrap: nowrap;
+
+
+    @include media-breakpoint-up(sm) {
+        font-size: 16px;
+    }
+
+    @include media-breakpoint-up(md) {
+        font-size: 18px;
+    }
+
+    @include media-breakpoint-up(lg) {
+        font-size: 18px;
+    }
+
+    @include media-breakpoint-up(xl) {
+        font-size: 18px;
+    }
+}
+</style>

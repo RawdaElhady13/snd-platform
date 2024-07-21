@@ -41,7 +41,7 @@ onMounted(() => {
         >
           <v-card
             width="100%"
-            height="80vh"
+            min-height="25vh"
             class="pt-16 d-flex flex-column justify-center"
           >
           </v-card>
@@ -52,20 +52,20 @@ onMounted(() => {
         >
           <v-card
             width="100%"
-            height="80vh"
+            :min-height="$vuetify.display.smAndDown ? '25vh' : '75vh'"
             class="pt-16 d-flex flex-column justify-center"
           >
             <template v-slot:image>
               <v-img :src="userBanner.image_path" position="top" cover></v-img>
             </template>
             <v-container>
-              <h1 class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
+              <h1 v-if="userBanner.name" class="text-md-h1 text-sm-h2 text-h3 font-weight-black pb-10">
                 {{ userBanner.name }}
               </h1>
-              <p class="text-md-h4 text-sm-h5 text-h6 pb-16">
+              <p v-if="userBanner.description" class="text-md-h4 text-sm-h5 text-h6 pb-16">
                 {{ userBanner.description }}
               </p>
-              <BaseGradientBtn> اكتشف الان </BaseGradientBtn>
+              <BaseGradientBtn :href="userBanner.action_path" v-if="userBanner.action_path"> اكتشف الان </BaseGradientBtn>
             </v-container>
           </v-card>
         </SwiperSlide>

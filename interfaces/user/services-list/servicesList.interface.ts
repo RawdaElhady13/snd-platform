@@ -14,6 +14,7 @@ export interface UserServicesListResponse {
     children: any[]
     parent: Parent
     banners: Banner[]
+    is_target_price: boolean;
   }
   
   export interface Parent {
@@ -22,6 +23,7 @@ export interface UserServicesListResponse {
     description: any
     icon_path: string
     featured: boolean
+    is_target_price: boolean;
     type: string
     banners: Banner[]
   }

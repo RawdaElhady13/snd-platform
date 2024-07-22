@@ -78,7 +78,7 @@ export const distanceInKm = (lat1: number, lon1: number, lat2: number, lon2: num
 }
 
 
-const fileToBase64 = (file: File): Promise<string> => {
+export const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
 

@@ -5,7 +5,7 @@
             color="primary" rounded="lg">
             <img v-if="imageUrl" class="identity-image" width="100" height="100" :src=imageUrl alt="">
             <v-icon v-if="showIcon" class="" size="40"  color="grey">mdi-card-account-details</v-icon>
-            <input class="file" type="file" name="" id="" @change="handleFileUpload" @click="sendFile">
+            <input class="file" type="file" name="" id="" @change="handleFileUpload" >
 
         </v-card>
     </div>
@@ -32,7 +32,7 @@ const handleFileUpload=(event:Event)=>{
       }
     };
     reader.readAsDataURL(file.value);
-    emit('sendFile',file.value)
+    emit('sendFile',imageUrl.value)
   }
 
 }

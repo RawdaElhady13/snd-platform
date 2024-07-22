@@ -175,36 +175,43 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     fd.append("service_id", selectedChildService.value.id.toString());
 
-    // const ids = Object.keys(orderFormData.value);
-    // const values = Object.values(orderFormData.value);
 
     orderFormData.value.forEach((data, i) => {
 
-      if (data.native_value) {
-        fd.append(`service_options[${i}][option_id]`, data.id.toString());
-
-        if (Array.isArray(data.native_value)) {
+      if (!data.native_value) return;
 
 
-          data.native_value.map((item, index) => {
-
-            fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
-            
-            
-          })
+      fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
 
-        } else {
-          if (typeof data.native_value === "object") {
-            fd.append(
-              `service_options[${i}][native_value]`,
-              JSON.stringify(data.native_value)
-            );
-          } else {
-            fd.append(`service_options[${i}][native_value]`, data.native_value);
-          }
-        }
+
+      if (Array.isArray(data.native_value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+        data.native_value.map((item, index) => {
+
+          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
+
+        })
+
+        return;
       }
+
+      if (Array.isArray(data.native_value) && (data.type === 'multi_image' || data.type === 'image')) {
+        data.native_value.map((item, index) => {
+
+          fd.append(`service_options[${i}][native_value][${index}]`, item);
+
+        })
+
+        return;
+      }
+
+      if (data.type === "location") {
+        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.native_value));
+
+        return;
+      }
+
+      fd.append(`service_options[${i}][native_value]`, data.native_value);
 
     })
 
@@ -220,13 +227,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         if (orderType.value === 'direct') {
 
           if (isDirectOrderRejected.value) return;
-          resetMakeOrderFormData();
+          // resetMakeOrderFormData();
         }
         if (orderType.value === 'bid') {
-          resetMakeOrderFormData();
+          // resetMakeOrderFormData();
         }
         if (orderType.value === 'target-price') {
-          resetMakeOrderFormData();
+          // resetMakeOrderFormData();
         }
       })
       .catch((error) => {
@@ -237,7 +244,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         submitLoading.value = false;
       });
   };
-  
+
 
 
   return {

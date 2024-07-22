@@ -19,8 +19,23 @@ const uploadPhoto = computed({
   get() {
     return props.modelValue;
   },
-  set(value) {
-    emit("update:modelValue", value);
+  async set(value) {
+    const ar = [];
+
+    // if (!props.isMultiple) {
+
+    //   ar.push(await fileToBase64(item))
+    //   emit("update:modelValue", ar);
+    //   return;
+    // }
+
+
+    await value.forEach( async item => {
+      ar.push(await fileToBase64(item))
+    });
+    
+    
+    emit("update:modelValue", ar);
   },
 });
 const requiredRule = () => {

@@ -32,7 +32,7 @@ const requiredRule = () => {
     :placeholder="props.placeholder"
     :rules="requiredRule()"
     :items="items"
-    :disabled="disabled"
+    :readonly="disabled"
   >
   </v-text-field>
 </template>

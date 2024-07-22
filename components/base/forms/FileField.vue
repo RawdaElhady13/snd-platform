@@ -1,5 +1,14 @@
 <script setup>
-const props = defineProps(["label", "placeholder", "modelValue", "required",'isMultiple',"items",'disabled','orderOptionValue']);
+const props = defineProps([
+  "label",
+  "placeholder",
+  "modelValue",
+  "required",
+  "isMultiple",
+  "items",
+  "disabled",
+  "orderOptionValue",
+]);
 const emit = defineEmits(["update:modelValue"]);
 
 const uploadFile = computed({
@@ -18,9 +27,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label  class="text-h6 font-weight-medium">{{
-    label
-  }}</label>
+  <label class="text-h6 font-weight-medium">{{ label }}</label>
   <v-file-input
     class="mt-1"
     variant="solo-filled"
@@ -30,7 +37,7 @@ const requiredRule = () => {
     :rules="requiredRule()"
     multiple
     :items="items"
-    :disabled='disabled'
+    :readonly="disabled"
   >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>

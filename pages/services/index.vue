@@ -274,7 +274,7 @@ onMounted(() => {
                   height="45"
                   color="primary"
                   class="mt-5 text-white"
-                  >التفاصيل</v-btn
+                  >اطلب الخدمه </v-btn
                 >
               </v-card>
             </v-col>

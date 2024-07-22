@@ -32,7 +32,7 @@ const time = computed({
   <div class="d-flex flex-column" width="100%" height="100%">
     <label class="text-h6 font-weight-medium mb-1">{{ props.label }}</label>
 
-    <div class="time-picker-wrap" :class="{ grayTime: disabled }">
+    <div class="time-picker-wrap">
       <div class="icon-box">
         <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
       </div>
@@ -48,7 +48,7 @@ const time = computed({
     </div>
   </div>
   <div class="error-msg">
-    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
+    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id) && !time">
       requird
     </p>
   </div>
@@ -114,6 +114,4 @@ const time = computed({
     color: rgb(var(--v-theme-error));
   }
 }
-
-
 </style>

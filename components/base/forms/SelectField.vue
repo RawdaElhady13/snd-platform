@@ -38,7 +38,7 @@ const requiredRule = () => {
     v-model="selectedValue"
     :rules="requiredRule()"
     class="mt-1"
-    :disabled='disabled'
+    :readonly='disabled'
   >
   </v-select>
 </template>

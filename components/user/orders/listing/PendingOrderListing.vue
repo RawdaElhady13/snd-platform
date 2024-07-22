@@ -12,7 +12,7 @@ const loading = ref(false);
 const fetchOrdersListing = () => {
   loading.value = true;
   useAppFetch<ResponseData<UserOrder>>()
-    .eventGetUserOrders(status.value, page.value)
+    .eventGetUserOrders(status.value, "bidding", page.value)
     .then((response) => {
       // has list
       if (orders.value) {

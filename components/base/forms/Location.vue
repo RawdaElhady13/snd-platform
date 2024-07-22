@@ -11,13 +11,14 @@ const props = defineProps([
   "default-location",
   "required",
   "disabled",
-  'orderOptionValue'
+  "orderOptionValue",
 ]);
 const emit = defineEmits(["update:modelValue", "set-location"]);
 
 const inputValue = ref(null);
 const center = ref({ lat: 0, lng: 0 });
 const map = ref(null);
+const dialog  = ref(false);
 const markersData = [
   { position: { lat: 40.7128, lng: -74.006 }, icon: icons.iconMarkerPrimary }, // New York
   { position: { lat: 34.0522, lng: -118.2437 }, icon: icons.iconMarkerPrimary }, // Los Angeles
@@ -29,6 +30,9 @@ const fullAddress = ref({});
 
 const openDialog = () => {
   
+  if (props.disabled) return;
+  // console.log("open");
+  dialog.value = true;
   setTimeout(() => {
     showListingsOnMap();
   }, 300);
@@ -142,11 +146,13 @@ const setLocation = () => {
   inputValue.value = fullAddress.value.title;
 };
 
+
 onMounted(() => {
   getLocation();
-
+  
   if (props.modelValue) {
-    fullAddress.value = props.modelValue
+    fullAddress.value = props.modelValue;
+    inputValue.value = fullAddress.value.title;
   }
 });
 
@@ -157,33 +163,28 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <v-dialog max-width="800">
-    <template v-slot:activator="{ props: activatorProps }">
-      <label class="text-h6 font-weight-medium">
-        {{ label }}
-      </label>
-      <v-text-field
-        @click="openDialog"
-        :disabled="disabled"
-        variant="solo-filled"
-        v-bind="activatorProps"
-        height="55"
-        color="primary"
-        :placeholder="!!fullAddress.title ? fullAddress.title : placeholder"
-        :rules="requiredRule()"
-        v-model="inputValue"
-        class="mt-1"
-      >
-        <template v-slot:prepend-inner>
-          <v-icon color="primary">mdi-map-marker-outline</v-icon>
-        </template>
-      </v-text-field>
+  <label class="text-h6 font-weight-medium">
+    {{ label }}
+  </label>
+  <v-text-field
+    @click="openDialog"
+    :readonly="true"
+    variant="solo-filled"
+    height="55"
+    color="primary"
+    :placeholder="!!fullAddress.title ? fullAddress.title : placeholder"
+    :rules="requiredRule()"
+    v-model="inputValue"
+    class="mt-1"
+  >
+    <template v-slot:prepend-inner>
+      <v-icon color="primary">mdi-map-marker-outline</v-icon>
     </template>
-    <template v-slot:default="{ isActive }">
-      <v-card rounded="xl">
-        <div id="get-location-map"></div>
-      </v-card>
-    </template>
+  </v-text-field>
+  <v-dialog v-model="dialog" max-width="800">
+    <v-card rounded="xl">
+      <div id="get-location-map"></div>
+    </v-card>
   </v-dialog>
 </template>
 

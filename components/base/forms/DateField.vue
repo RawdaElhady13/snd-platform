@@ -46,15 +46,14 @@ const format = (dateValue: Date) => {
     :format="format"
     :placeholder="props.placeholder"
     class="mt-1"
-    :class="{ grayTime: disabled }"
-    :disabled="disabled"
+    :readonly="disabled"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>
     </template>
   </vue-date-picker>
   <div class="error-msg">
-    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
+    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id) && !date">
       requird
     </p>
   </div>
@@ -64,9 +63,9 @@ const format = (dateValue: Date) => {
 .dp__main {
   width: 100%;
   background-color: #f6f6f6;
-  &.grayTime {
-    filter: opacity(40%);
-  }
+  // &.grayTime {
+  //   filter: opacity(40%);
+  // }
 }
 .dp__input_icon {
   left: 12px;

@@ -45,7 +45,7 @@ return [(v: any) => !!v || 'required']
      :rules="requiredRule()"
      multiple
       class="mt-1"
-      :disabled="disabled"
+      :readonly="disabled"
   ></v-combobox>
 </template>
 

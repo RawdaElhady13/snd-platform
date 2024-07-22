@@ -49,8 +49,7 @@ const format = (dateValue: Date) => {
     v-model="date"
     :placeholder="props.placeholder"
     class="mt-1"
-    :disabled='disabled'
-    :class="{grayTime: disabled}"
+    :readonly='disabled'
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>
@@ -67,9 +66,9 @@ const format = (dateValue: Date) => {
 .dp__main {
   width: 100%;
   background-color: #f6f6f6;
-  &.grayTime{
-    filter: opacity(40%);
-  }
+  // &.grayTime{
+  //   filter: opacity(40%);
+  // }
 }
 .dp__input_icon {
   left: 12px;

@@ -56,7 +56,7 @@ const requiredRule = () => {
     placeholder="text"
     class="input-no-elevation mt-1"
     :rules="requiredRule()"
-    :disabled="disabled"
+    :readonly="disabled"
   >
     <template v-slot:prepend-inner>
       <v-menu>

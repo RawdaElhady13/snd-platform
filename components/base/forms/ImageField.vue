@@ -10,7 +10,6 @@ const props = defineProps([
   "orderOptionValue",
 ]);
 
-
 const makeOrderStore = useMakeOrderStore();
 const { invalidInputs } = storeToRefs(makeOrderStore);
 
@@ -25,20 +24,29 @@ const uploadPhoto = computed({
   },
 });
 const requiredRule = () => {
-
   if (!props.required) return [];
 
-
-  return [(v) => !v || !v.length || 'required']
-
-}
-
+  return [(v) => !v || !v.length || "required"];
+};
 </script>
 
 <template>
   <label class="text-h6 font-weight-medium">{{ label }}</label>
-  <v-file-input accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
-    :label="placeholder" v-model="uploadPhoto" :multiple="isMultiple" :disabled="disabled" :error-messages="invalidInputs.includes(orderOptionValue.id) && !uploadPhoto ? 'required' : '' ">
+  <v-file-input
+    accept="image/png, image/jpeg, image/jpg"
+    class="mt-1"
+    variant="solo-filled"
+    prepend-icon=""
+    :label="placeholder"
+    v-model="uploadPhoto"
+    :multiple="isMultiple"
+    :readonly="disabled"
+    :error-messages="
+      invalidInputs.includes(orderOptionValue.id) && !uploadPhoto
+        ? 'required'
+        : ''
+    "
+  >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
@@ -72,4 +80,5 @@ const requiredRule = () => {
 //     transition-duration: 150ms;
 //     color: rgb(var(--v-theme-error));
 //   }
-// }</style>
+// }
+</style>

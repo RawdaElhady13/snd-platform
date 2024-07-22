@@ -17,9 +17,12 @@
       >
       </v-badge>
     </div>
-
-    <p class="text-center text-h6 font-weight-medium mb-2">رقم الطلب</p>
-    <p class="text-primary text-h6 font-weight-medium mb-7">
+    <p class="text-brand-color-text-default text-h6 font-weight-medium w-100">
+      {{ userOrder.service.name }}
+    </p>
+    <v-divider width="70%" color="primary" class="mt-5 mb-4" thickness="2"></v-divider>
+    <p class="text-center text-h6 font-weight-medium mb-1 text-brand-color-text-muted">رقم الطلب</p>
+    <p class="text-primary text-h6 font-weight-medium mb-2">
       {{ userOrder.uid }}
     </p>
 

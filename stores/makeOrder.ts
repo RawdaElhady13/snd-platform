@@ -79,6 +79,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         orderOptions.value = response;
         orderFormData.value = {};
         orderOptions.value.data.forEach((item) => {
+          console.log(item.id)
           orderFormData.value[item.id] = null;
         });
       })

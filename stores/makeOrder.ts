@@ -19,7 +19,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const router = useRouter();
   const sharedStore = useSharedStore();
   /*##########[ STATE ]##########*/
-  const orderFormData = ref< MakeOrderFormDataItem[]>([]);
+  const orderFormData = ref<MakeOrderFormDataItem[]>([]);
   const orderType = ref('')
   const selectedParentService = ref<Parent | null>(null);
   const selectedChildService = ref<UserServicesList | null>(null);
@@ -42,19 +42,19 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     if (!orderOptions.value) return false;
 
-    orderOptions.value.data.forEach((item) => {
+    orderOptions.value.data.forEach((item, index) => {
 
 
       if (!item.is_required) return;
 
-      if (!!!orderFormData.value[item.id] && !invalidInputs.value.includes(item.id)) {
+      if (!!!orderFormData.value[index].id && !invalidInputs.value.includes(item.id)) {
         invalidInputs.value.push(item.id);
       }
-      if (!!orderFormData.value[item.id] && invalidInputs.value.includes(item.id)) {
+      if (!!orderFormData.value[index].id && invalidInputs.value.includes(item.id)) {
         invalidInputs.value.splice(invalidInputs.value.indexOf(item.id), 1);
       }
 
-        
+
     });
 
     if (!!invalidInputs.value.length) return false;
@@ -160,49 +160,58 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
 
     if (orderType.value === 'direct') {
-      
+
       if (!orderSelectedProvider.value) return;
-      
+
       fd.append("provider_id", orderSelectedProvider.value.id.toString());
     }
 
     if (orderType.value === 'target-price') {
-      
+
       if (!targetPrice.value) return;
-      
+
       fd.append("target_price", targetPrice.value);
     }
-    
+
     fd.append("service_id", selectedChildService.value.id.toString());
 
     // const ids = Object.keys(orderFormData.value);
     // const values = Object.values(orderFormData.value);
 
-    for (const i in orderFormData.value) {
-      if (orderFormData.value[i].native_value) {
-        fd.append(`service_options[${i}][option_id]`, orderFormData.value[i].id.toString());
+    orderFormData.value.forEach((data, i) => {
 
-        if (Array.isArray(orderFormData.value[i].native_value)) {
-          orderFormData.value[i].native_value.forEach((item, index) => {
-            console.log(item.id);
+      if (data.native_value) {
+        fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-            fd.append(
-              `service_options[${i}][option_values][${index}][option_value_id]`,
-              item.id
-            );
+        if (Array.isArray(data.native_value)) {
+
+
+          data.native_value.forEach((item, index) => {
+            console.log(item);
+            console.log(handleFileUpload(data.native_value));
+
+            fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
+
+
+
+
           });
+
+
         } else {
-          if (typeof orderFormData.value[i].native_value === "object") {
+          if (typeof data.native_value === "object") {
             fd.append(
               `service_options[${i}][native_value]`,
-              JSON.stringify(orderFormData.value[i].native_value)
+              JSON.stringify(data.native_value)
             );
           } else {
-            fd.append(`service_options[${i}][native_value]`, orderFormData.value[i].native_value);
+            fd.append(`service_options[${i}][native_value]`, data.native_value);
           }
         }
       }
-    }
+
+    })
+
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
@@ -214,7 +223,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
         if (orderType.value === 'direct') {
 
-          if (isDirectOrderRejected) return;
+          if (isDirectOrderRejected.value) return;
           resetMakeOrderFormData();
         }
         if (orderType.value === 'bid') {
@@ -232,6 +241,26 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         submitLoading.value = false;
       });
   };
+  // Function to convert a file to Base64 string using a Promise
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      // Load file content on FileReader load event
+      reader.onload = function (event) {
+        // Resolve with the Base64 string
+        resolve(event.target.result.split(',')[1]);
+      };
+
+      // Handle errors
+      reader.onerror = function (error) {
+        reject(error);
+      };
+
+      // Read file as DataURL (Base64 encoding)
+      reader.readAsDataURL(file);
+    });
+  }
   return {
     orderFormData,
     selectedChildService,

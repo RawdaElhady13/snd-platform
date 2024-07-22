@@ -5,7 +5,7 @@ import type {
   ResponseData,
   ResponseWithValue,
 } from "~/interfaces/response/response.interface";
-import type { UserOrder } from "~/interfaces/user/orders/order.interface";
+import type { MakeOrderFormDataItem, UserOrder } from "~/interfaces/user/orders/order.interface";
 import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import type { OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
 import type {
@@ -19,7 +19,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const router = useRouter();
   const sharedStore = useSharedStore();
   /*##########[ STATE ]##########*/
-  const orderFormData = ref<{ [key: string]: any }>({});
+  const orderFormData = ref< MakeOrderFormDataItem[]>([]);
   const orderType = ref('')
   const selectedParentService = ref<Parent | null>(null);
   const selectedChildService = ref<UserServicesList | null>(null);
@@ -63,7 +63,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   };
 
   const resetMakeOrderFormData = () => {
-    orderFormData.value = {};
+    orderFormData.value = [];
     orderSelectedProvider.value = null;
     targetPrice.value = null;
     latestSubmitOrder.value = null;
@@ -77,10 +77,14 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       .eventGetOrderOptions(selectedChildService.value.id.toString())
       .then((response) => {
         orderOptions.value = response;
-        orderFormData.value = {};
+        orderFormData.value = [];
         orderOptions.value.data.forEach((item) => {
-          console.log(item.id)
-          orderFormData.value[item.id] = null;
+          const x: MakeOrderFormDataItem = {
+            id: item.id,
+            native_value: null,
+            type: item.type
+          }
+          orderFormData.value.push(x);
         });
       })
       .catch((error) => {
@@ -171,15 +175,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     
     fd.append("service_id", selectedChildService.value.id.toString());
 
-    const ids = Object.keys(orderFormData.value);
-    const values = Object.values(orderFormData.value);
+    // const ids = Object.keys(orderFormData.value);
+    // const values = Object.values(orderFormData.value);
 
-    for (const i in ids) {
-      if (values[i]) {
-        fd.append(`service_options[${i}][option_id]`, ids[i]);
+    for (const i in orderFormData.value) {
+      if (orderFormData.value[i].native_value) {
+        fd.append(`service_options[${i}][option_id]`, orderFormData.value[i].id.toString());
 
-        if (Array.isArray(values[i])) {
-          values[i].forEach((item, index) => {
+        if (Array.isArray(orderFormData.value[i].native_value)) {
+          orderFormData.value[i].native_value.forEach((item, index) => {
             console.log(item.id);
 
             fd.append(
@@ -188,13 +192,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
             );
           });
         } else {
-          if (typeof values[i] === "object") {
+          if (typeof orderFormData.value[i].native_value === "object") {
             fd.append(
               `service_options[${i}][native_value]`,
-              JSON.stringify(values[i])
+              JSON.stringify(orderFormData.value[i].native_value)
             );
           } else {
-            fd.append(`service_options[${i}][native_value]`, values[i]);
+            fd.append(`service_options[${i}][native_value]`, orderFormData.value[i].native_value);
           }
         }
       }

@@ -36,17 +36,36 @@ const route = useRoute();
 // const { params } = useRoute();
 
 
-const fetchOrderOffer = () => {
-  useAppFetch<ResponseWithValue<UserOffer>>()
+// const fetchOrderOffer = () => {
+//   useAppFetch<ResponseWithValue<UserOffer>>()
+//     .eventGetUserOrder(route.params.id.toString())
+//     .then((response) => {
+//       orderDetails.value = response.data;
+//     });
+// };
+
+const fetchOrderDetails = () => {
+  useAppFetch<ResponseWithValue<UserOrder>>()
     .eventGetUserOrder(route.params.id.toString())
     .then((response) => {
-      orderDetails.value = response.data;
-    });
+      console.log(response)
+       response.data.options.forEach((item)=>{
+          const details:MakeOrderFormDataItem={
+            id:item.id,
+            native_value:item.native_value,
+            type:item.type
+          }
+          orderFormData.value.push(details)
+
+          
+        })
+       })
+    
 };
 
-
 onMounted(()=>{
-  fetchOrderOffer()
+  // fetchOrderOffer()
+  fetchOrderDetails()
 })
 
 

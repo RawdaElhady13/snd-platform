@@ -1,10 +1,8 @@
-<script setup lang="ts">
-import VueDatePicker from "@vuepic/vue-datepicker";
-import moment from "moment";
+<script setup>
+import VueTimepicker from "vue3-timepicker";
 
 const makeOrderStore = useMakeOrderStore();
-const { invalidInputs } = storeToRefs(makeOrderStore)
-import { arEG } from 'date-fns/locale';
+const { invalidInputs } = storeToRefs(makeOrderStore);
 const props = defineProps([
   "modelValue",
   "required",
@@ -12,48 +10,43 @@ const props = defineProps([
   "placeholder",
   "isMultiple",
   "items",
-  'disabled',
-  'orderOptionValue'
+  "disabled",
+  "orderOptionValue",
 ]);
+
 const emit = defineEmits(["update:modelValue"]);
 
-const date = computed({
+const time = computed({
   get() {
+    if (props.modelValue == null) {
+      return "";
+    }
     return props.modelValue;
   },
   set(value) {
     emit("update:modelValue", value);
-    return;
-    const d = moment(value).format("LT");
-    if (d === "Invalid date") {
-      emit("update:modelValue", '');
-      // date.value = "";
-      return ""
-    } else {
-      emit("update:modelValue", d);
-    }
-
-    
   },
 });
-
-const format = (dateValue: Date) => {
-  const day = dateValue.getDate();
-  const month = dateValue.getMonth() + 1;
-  const year = dateValue.getFullYear();
-
-  return (date.value = `${year}-${month}-${day}`);
-};
-
 </script>
 <template>
-  <label class="text-h6 font-weight-medium">{{ props.label }}</label>
-  <vue-date-picker v-model="date" text-input time-picker :is-24="false" :format-locale="arEG" format="h:mm a" :placeholder="props.placeholder" class="mt-1"
-    :disabled='disabled'>
-    <template #input-icon>
-      <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
-    </template>
-  </vue-date-picker>
+  <div class="d-flex flex-column" width="100%" height="100%">
+    <label class="text-h6 font-weight-medium mb-1">{{ props.label }}</label>
+
+    <div class="time-picker-wrap" :class="{ grayTime: disabled }">
+      <div class="icon-box">
+        <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
+      </div>
+
+      <vue-timepicker
+        v-model="time"
+        format="h:mm A"
+        :placeholder="props.placeholder"
+        :disabled="disabled"
+        class="mt-1"
+      >
+      </vue-timepicker>
+    </div>
+  </div>
   <div class="error-msg">
     <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
       requird
@@ -62,44 +55,43 @@ const format = (dateValue: Date) => {
 </template>
 
 <style lang="scss">
-.dp__main {
+.time-picker-wrap {
   width: 100%;
+  height: 56px;
+  box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
+  border-radius: 8px;
   background-color: #f6f6f6;
-
+  display: flex;
+  align-items: center;
   &.grayTime {
     filter: opacity(40%);
   }
-}
+  .icon-box {
+    width: 13%;
+    text-align: center;
+  }
 
-.dp__input_icon {
-  left: 12px;
-}
+  .vue__time-picker {
+    width: 100%;
+    input.vue__time-picker-input {
+      width: 85%;
+      height: 100%;
+      padding: 0 0;
+      font-size: 1em;
+      outline: none;
+      border: none;
+      color: #6a6a6a;
+      background: transparent;
+    }
+    .controls {
+      display: none;
+    }
 
-.dp__clear_icon {
-  display: none;
-}
-
-.dp__input {
-  height: 56px;
-  border: none;
-  outline: none;
-  box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
-  background: transparent;
-  border-radius: 8px;
-  color: #6a6a6a;
-}
-
-.dp__input_icon_pad {
-  padding-inline-start: 50px;
-}
-
-.v-locale--is-rtl {
-  .dp__input_icon {
-    left: unset;
-    right: 12px;
+    :focus-visible {
+      outline: none;
+    }
   }
 }
-
 .error-msg {
   padding-inline: 16px;
   align-items: flex-end;
@@ -113,7 +105,6 @@ const format = (dateValue: Date) => {
   padding-top: 6px;
   overflow: hidden;
   justify-content: space-between;
-
   .msg {
     line-height: 12px;
     word-break: break-word;
@@ -123,4 +114,6 @@ const format = (dateValue: Date) => {
     color: rgb(var(--v-theme-error));
   }
 }
+
+
 </style>

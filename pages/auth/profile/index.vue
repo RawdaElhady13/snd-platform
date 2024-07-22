@@ -8,6 +8,7 @@ const profileLinks = {
     2: { name: ' Edit', type: 'edit' },
     3: { name: 'Change Password', type: 'change-password' },
 }
+
 const LocalePath = useLocalePath();
 const selectedType = ref('data');
 const authStore = useAuthStore();
@@ -29,10 +30,14 @@ definePageMeta({ middleware: 'auth' })
                     class="cursor-pointer font-weight-bold profile-tab-item   ">
                     {{ item.name }}
                 </span>
+
                 <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.orders)">
                     My Orders
                 </NuxtLink>
+
+                <span @click="handleChangeType('account-verification')" class="cursor-pointer font-weight-bold profile-tab-item "
+                    :class="{ 'text-primary': selectedType == 'account-verification' }">Account Verification</span>
             </div>
 
             <div class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
@@ -45,6 +50,7 @@ definePageMeta({ middleware: 'auth' })
             <AuthUserProfileDetailsCard v-if="selectedType == 'data'" />
             <AuthUserEditProfileCard v-if="selectedType == 'edit'" />
             <AuthUserProfileChangePassword v-if="selectedType == 'change-password'" />
+            <AuthUserVerificationAccount v-if="selectedType == 'account-verification'" />
         </v-container>
 
     </v-sheet>

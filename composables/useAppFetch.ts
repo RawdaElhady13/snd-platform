@@ -76,6 +76,7 @@ export const useAppFetch = <T>() => {
         eventGetUserServiceProviders: (id: string) => apiCall.get(`/providers?service_id=${id}`),
         eventGetUserNotifications: (page: number) => apiCall.get(`/notifications?page=${page}`),
         eventMarkOneNotificationAsRead: (id: string) => apiCall.post(`/notifications/mark-as-read/${id}`),
-        eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`)
+        eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`),
+        eventUserVerificationAccount:(formData:FormData)=> apiCall.post(`/auth/add-card`,formData)
     };
 };

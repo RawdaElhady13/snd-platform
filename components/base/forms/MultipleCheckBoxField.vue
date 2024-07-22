@@ -33,20 +33,20 @@ return [(v: any) => !!v || 'required']
   <label  class="text-h6 font-weight-medium">{{
     props.label
   }}</label>
-  <v-combobox
+  <v-select
     v-model="checkValue"
-    :items="items"
     variant="solo-filled"
+    multiple
+    :items="items"
     item-title="name"
     item-value="id"
     :placeholder="props.placeholder"
      menu-icon="mdi-chevron-down"
      color=primary
      :rules="requiredRule()"
-     multiple
       class="mt-1"
       :readonly="disabled"
-  ></v-combobox>
+  ></v-select>
 </template>
 
 <style scoped></style>

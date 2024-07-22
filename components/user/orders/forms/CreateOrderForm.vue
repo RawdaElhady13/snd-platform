@@ -70,6 +70,7 @@ const submitSave = async () => {
 };
 
 const submitHandler = async (type: string) => {
+  console.log('in')
   //@ts-ignore
   const { valid } = await createOrderForm.value.validate();
   if (!orderValidate() || !valid) return;

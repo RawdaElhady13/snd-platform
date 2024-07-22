@@ -186,16 +186,12 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         if (Array.isArray(data.native_value)) {
 
 
-          data.native_value.forEach((item, index) => {
-            console.log(item);
-            console.log(handleFileUpload(data.native_value));
+          data.native_value.map((item, index) => {
 
             fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
-
-
-
-
-          });
+            
+            
+          })
 
 
         } else {
@@ -241,26 +237,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         submitLoading.value = false;
       });
   };
-  // Function to convert a file to Base64 string using a Promise
-  function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
+  
 
-      // Load file content on FileReader load event
-      reader.onload = function (event) {
-        // Resolve with the Base64 string
-        resolve(event.target.result.split(',')[1]);
-      };
 
-      // Handle errors
-      reader.onerror = function (error) {
-        reject(error);
-      };
-
-      // Read file as DataURL (Base64 encoding)
-      reader.readAsDataURL(file);
-    });
-  }
   return {
     orderFormData,
     selectedChildService,

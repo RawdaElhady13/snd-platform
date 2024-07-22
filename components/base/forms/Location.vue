@@ -18,7 +18,7 @@ const emit = defineEmits(["update:modelValue", "set-location"]);
 const inputValue = ref(null);
 const center = ref({ lat: 0, lng: 0 });
 const map = ref(null);
-const dialog  = ref(false);
+const dialog = ref(false);
 const markersData = [
   { position: { lat: 40.7128, lng: -74.006 }, icon: icons.iconMarkerPrimary }, // New York
   { position: { lat: 34.0522, lng: -118.2437 }, icon: icons.iconMarkerPrimary }, // Los Angeles
@@ -29,7 +29,7 @@ const geocoder = ref(null);
 const fullAddress = ref({});
 
 const openDialog = () => {
-  
+
   if (props.disabled) return;
   // console.log("open");
   dialog.value = true;
@@ -44,13 +44,31 @@ const showListingsOnMap = async () => {
     libraries: ["drawing", "geometry", "places", "visualization"],
     language: "ar",
     region: "EG",
+
   });
+
+  // Define the allowed region bounds
+  const allowedBounds = {
+    north: 50.0,
+    south: 20.0,
+    east: -60.0,
+    west: -130.0
+  };
+
+  const isWithinBounds = (position, bounds) => {
+    return position.lat() <= bounds.north &&
+      position.lat() >= bounds.south &&
+      position.lng() <= bounds.east &&
+      position.lng() >= bounds.west;
+  }
   // Initialize the geocoder
 
   loader.load().then(() => {
     console.log("Map Loaded");
     /*==| INITIAL MAP ELEMENT |==*/
     const mapEl = document.querySelector("#get-location-map");
+
+
 
     /*==| SET MAP OPTIONS |==*/
     const mapOptions = {
@@ -149,7 +167,7 @@ const setLocation = () => {
 
 onMounted(() => {
   getLocation();
-  
+
   if (props.modelValue) {
     fullAddress.value = props.modelValue;
     inputValue.value = fullAddress.value.title;
@@ -166,17 +184,9 @@ const requiredRule = () => {
   <label class="text-h6 font-weight-medium">
     {{ label }}
   </label>
-  <v-text-field
-    @click="openDialog"
-    :readonly="true"
-    variant="solo-filled"
-    height="55"
-    color="primary"
-    :placeholder="!!fullAddress.title ? fullAddress.title : placeholder"
-    :rules="requiredRule()"
-    v-model="inputValue"
-    class="mt-1"
-  >
+  <v-text-field @click="openDialog" :readonly="true" variant="solo-filled" height="55" color="primary"
+    :placeholder="!!fullAddress.title ? fullAddress.title : placeholder" :rules="requiredRule()" v-model="inputValue"
+    class="mt-1">
     <template v-slot:prepend-inner>
       <v-icon color="primary">mdi-map-marker-outline</v-icon>
     </template>

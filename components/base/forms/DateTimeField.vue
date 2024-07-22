@@ -57,7 +57,7 @@ const format = (dateValue: Date) => {
     </template>
   </vue-date-picker>
   <div class="error-msg">
-    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
+    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id) && !date">
       requird
     </p>
   </div>

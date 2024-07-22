@@ -38,7 +38,7 @@ const requiredRule = () => {
 <template>
   <label class="text-h6 font-weight-medium">{{ label }}</label>
   <v-file-input accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
-    :label="placeholder" v-model="uploadPhoto" :multiple="isMultiple" :disabled="disabled" :rules="requiredRule()">
+    :label="placeholder" v-model="uploadPhoto" :multiple="isMultiple" :disabled="disabled" :error-messages="invalidInputs.includes(orderOptionValue.id) && !uploadPhoto ? 'required' : '' ">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>

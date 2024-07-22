@@ -48,7 +48,7 @@ const time = computed({
     </div>
   </div>
   <div class="error-msg">
-    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
+    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id) && !time">
       requird
     </p>
   </div>
@@ -114,6 +114,4 @@ const time = computed({
     color: rgb(var(--v-theme-error));
   }
 }
-
-
 </style>

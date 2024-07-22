@@ -1,5 +1,7 @@
 
 
+export type OrderType = 'bidding' | 'all';
+
 export interface Country {
     id: number
     name: string

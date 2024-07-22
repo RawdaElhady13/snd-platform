@@ -9,7 +9,8 @@ import type {
 
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
-const { selectedChildService, selectedParentService } = storeToRefs(makeOrderStore)
+const { selectedChildService, selectedParentService } =
+  storeToRefs(makeOrderStore);
 const localePath = useLocalePath();
 const heroHeight = ref("450px");
 const loading = ref(true);
@@ -22,16 +23,18 @@ const subServiceList = ref<UserServicesList[]>([]);
 
 const isOdd = (num: number) => num % 2;
 const changeService = (service: Parent) => {
-  if (selectedParentService.value && selectedParentService.value.id == service.id) return;
+  if (
+    selectedParentService.value &&
+    selectedParentService.value.id == service.id
+  )
+    return;
   selectedParentService.value = service;
   fetchUserSubService();
 
   if (childServicesSection.value) {
-
-    childServicesSection.value.scrollIntoView({ behavior: 'smooth' })
+    childServicesSection.value.scrollIntoView({ behavior: "smooth" });
   }
-
-}
+};
 
 const fetchUserServices = () => {
   loading.value = true;
@@ -40,24 +43,32 @@ const fetchUserServices = () => {
     .eventGetUserServices()
     .then((response) => {
       response.data.forEach((item) => {
-
         const ar = serviceList.value.filter(
           (storedItem) => storedItem.id == item.parent.id
         );
 
         if (!ar.length) {
           serviceList.value.push(item.parent);
-
         }
-
       });
+
+      if (selectedParentService.value) {
+        fetchUserSubService();
+        return;
+      }
 
       if (!!response.data.length) {
         selectedParentService.value = response.data[0].parent;
         try {
-          window.localStorage.setItem('selectedParentService', JSON.stringify(selectedParentService.value))
+          window.localStorage.setItem(
+            "selectedParentService",
+            JSON.stringify(selectedParentService.value)
+          );
         } catch (error) {
-          console.log('save selectedParentService To Localestorage error ', error)
+          console.log(
+            "save selectedParentService To Localestorage error ",
+            error
+          );
         }
         fetchUserSubService();
       }
@@ -70,7 +81,6 @@ const fetchUserServices = () => {
     });
 };
 const fetchUserSubService = () => {
-
   if (!selectedParentService.value) return;
 
   subServiceLoading.value = true;
@@ -90,12 +100,15 @@ const fetchUserSubService = () => {
 const selectChild = (childService: UserServicesList) => {
   selectedChildService.value = childService;
   try {
-    window.localStorage.setItem('selectedChildService', JSON.stringify(childService))
+    window.localStorage.setItem(
+      "selectedChildService",
+      JSON.stringify(childService)
+    );
   } catch (error) {
-    console.log('save selectedChildService To Localestorage error ', error)
+    console.log("save selectedChildService To Localestorage error ", error);
   }
-  goTo(RoutesManager.createOrder)
-}
+  goTo(RoutesManager.createOrder);
+};
 onMounted(() => {
   fetchUserServices();
 });
@@ -104,109 +117,172 @@ onMounted(() => {
 <template>
   <v-sheet color="transparent" class="py-16">
     <v-container>
-
-      <v-card theme="dark" width="100%" min-height="70vh" :image="bg.bg_4" class=" d-flex align-end">
+      <v-card
+        theme="dark"
+        width="100%"
+        min-height="70vh"
+        :image="bg.bg_4"
+        class="d-flex align-end"
+      >
         <div class="content-wrap">
-          <h1 class="text-h5 text-md-h4  text-md-h3 mb-4 shadow">
+          <h1 class="text-h5 text-md-h4 text-md-h3 mb-4 shadow">
             الخدمات الرئيسيه
           </h1>
           <p class="truncate line-3">
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit reiciendis consequatur blanditiis
-            voluptatibus
-            nulla quaerat! Modi iure fuga explicabo nobis tenetur
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+            reiciendis consequatur blanditiis voluptatibus nulla quaerat! Modi
+            iure fuga explicabo nobis tenetur
           </p>
         </div>
       </v-card>
 
-      <v-card color="primary text-white my-10 py-5 px-7" elevation="0" rounded="lg">
-        <h1 class="text-h5 text-md-h4  text-md-h3 font-weight-medium">
+      <v-card
+        color="primary text-white my-10 py-5 px-7"
+        elevation="0"
+        rounded="lg"
+      >
+        <h1 class="text-h5 text-md-h4 text-md-h3 font-weight-medium">
           تعرف علي خدماتنا الرئيسية
         </h1>
       </v-card>
-
     </v-container>
 
     <v-container class="mt-0 mb-16">
       <div class="services-tabs-wrap">
-        <v-btn v-for="(item, index) in serviceList" :key="item.id" @click="changeService(item)" class="font-weight-bold"
-          height="50" rounded="lg"
-          :color="selectedParentService && selectedParentService.id == item.id ? 'primary' : 'grey-darken-1'"
-          :class="selectedParentService && selectedParentService.id == item.id ? 'text-white' : ''"> {{ item.name }}
+        <v-btn
+          v-for="(item, index) in serviceList"
+          :key="item.id"
+          @click="changeService(item)"
+          class="font-weight-bold"
+          height="50"
+          rounded="lg"
+          :color="
+            selectedParentService && selectedParentService.id == item.id
+              ? 'primary'
+              : 'grey-darken-1'
+          "
+          :class="
+            selectedParentService && selectedParentService.id == item.id
+              ? 'text-white'
+              : ''
+          "
+        >
+          {{ item.name }}
         </v-btn>
       </div>
     </v-container>
 
-
     <div v-if="loading" class="d-flex justify-center align-center my-16">
-      <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
+      <v-progress-circular
+        :size="50"
+        color="primary"
+        indeterminate
+      ></v-progress-circular>
     </div>
 
-    <v-sheet v-if="selectedParentService" color="grey-lighten-3" class="service-info-card py-16">
+    <v-sheet
+      v-if="selectedParentService"
+      color="grey-lighten-3"
+      class="service-info-card py-16"
+    >
       <div class="service-info mb-10 mb-sm-0">
-        <h1 class="text-h5 text-md-h4 text-md-h3 mb-3 text-primary font-weight-bold">
+        <h1
+          class="text-h5 text-md-h4 text-md-h3 mb-3 text-primary font-weight-bold"
+        >
           {{ selectedParentService?.name }}
         </h1>
         <div class="divider mb-7"></div>
-        <p class="truncate line-4 font-weight-medium text-brand-color-text-default">
+        <p
+          class="truncate line-4 font-weight-medium text-brand-color-text-default"
+        >
           {{ selectedParentService?.description }}
         </p>
       </div>
       <div class="px-5 hero-wrapper">
-        <v-card color="transparent" elevation="0" rounded="lg" width="100%" height="300px">
+        <v-card
+          color="transparent"
+          elevation="0"
+          rounded="lg"
+          width="100%"
+          height="300px"
+        >
           <template v-slot:image>
-            <v-img width="100%" height="100%" :src="selectedParentService?.icon_path"></v-img>
+            <v-img
+              width="100%"
+              height="100%"
+              :src="selectedParentService?.icon_path"
+            ></v-img>
           </template>
         </v-card>
       </div>
     </v-sheet>
 
-
-
     <div ref="childServicesSection" class="child-services-section py-16">
       <v-container>
-
-
         <v-row v-if="subServiceLoading">
           <template v-for="i in 8">
             <v-col cols="12" sm="6" md="4" lg="3">
-              <v-skeleton-loader class="border" type="image, article"></v-skeleton-loader>
+              <v-skeleton-loader
+                class="border"
+                type="image, article"
+              ></v-skeleton-loader>
             </v-col>
           </template>
         </v-row>
-
 
         <v-row>
           <template v-for="item in subServiceList">
             <v-col cols="12" sm="6" md="4" lg="3">
-              <v-card class="sub-service-card pa-4" rounded="lg" color="primary" variant="outlined">
-                <v-card color="transparent" elevation="0" rounded="lg" width="100%" height="200px">
+              <v-card
+                class="sub-service-card pa-4"
+                rounded="lg"
+                color="primary"
+                variant="outlined"
+              >
+                <v-card
+                  color="transparent"
+                  elevation="0"
+                  rounded="lg"
+                  width="100%"
+                  height="200px"
+                >
                   <template v-slot:image>
-                    <v-img width="100%" height="100%" :src="item.icon_path"></v-img>
+                    <v-img
+                      width="100%"
+                      height="100%"
+                      :src="item.icon_path"
+                    ></v-img>
                   </template>
                 </v-card>
-                <h5 class="text-h6 mb-1 mt-5 text-brand-color-text-default font-weight-bold">
+                <h5
+                  class="text-h6 mb-1 mt-5 text-brand-color-text-default font-weight-bold"
+                >
                   {{ item.name }}
                 </h5>
                 <div class="divider mb-4"></div>
-                <p class="description truncate line-2 font-weight-medium text-brand-color-text-default">
+                <p
+                  class="description truncate line-2 font-weight-medium text-brand-color-text-default"
+                >
                   {{ item.description }}
                 </p>
                 <div class="divider-dots mt-7 mb-5"></div>
 
-                <v-btn @click="selectChild(item)" block rounded="lg" height="45" color="primary"
-                  class="mt-5 text-white">التفاصيل</v-btn>
+                <v-btn
+                  @click="selectChild(item)"
+                  block
+                  rounded="lg"
+                  height="45"
+                  color="primary"
+                  class="mt-5 text-white"
+                  >التفاصيل</v-btn
+                >
               </v-card>
             </v-col>
-
           </template>
         </v-row>
       </v-container>
     </div>
-
-
   </v-sheet>
-
-
 </template>
 
 <style lang="scss" scoped>
@@ -237,7 +313,6 @@ onMounted(() => {
   @include media-breakpoint-up(xl) {
     width: 45%;
   }
-
 }
 
 .services-tabs-wrap {
@@ -285,13 +360,11 @@ onMounted(() => {
       height: 3.5px;
       background-color: rgb(var(--v-theme-primary));
     }
-
   }
 
   .hero-wrapper {
     width: 100%;
   }
-
 
   @include media-breakpoint-up(sm) {
     // width: 65%;
@@ -330,7 +403,6 @@ onMounted(() => {
       width: 40%;
     }
   }
-
 }
 
 .sub-service-card {
@@ -352,15 +424,12 @@ onMounted(() => {
 }
 
 .v-locale--is-rtl {
-
   .service-info {
-
     border-radius: 0.75em 0 0 0.75em;
     padding: 50px 25px 50px 15px;
   }
 
   .content-wrap {
-
     border-radius: 0.75em 0 0 0.75em;
     padding: 25px 25px 25px 15px;
   }

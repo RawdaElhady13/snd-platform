@@ -173,7 +173,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     const ids = Object.keys(orderFormData.value);
     const values = Object.values(orderFormData.value);
 
-    for (const i in values) {
+    for (const i in ids) {
       if (values[i]) {
         fd.append(`service_options[${i}][option_id]`, ids[i]);
 

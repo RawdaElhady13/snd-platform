@@ -21,6 +21,8 @@ const register = '/auth/register'
 const notifications = '/notifications'
 const notificationsOrder = '/notifications/order'
 const profile='/auth/profile'
+const tickets='/tickets'
+const addTicket='/tickets/add'
 
 
 const editOrderForm='/user/orders/__order_id__/details/edit'
@@ -49,7 +51,9 @@ export default {
     userOrderDetails,
     notificationsOrder,
     profile,
-    editOrderForm
+    editOrderForm,
+    tickets,
+    addTicket
     // mainCategories,
     // subCategories,
 }

@@ -47,10 +47,10 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
       if (!item.is_required) return;
 
-      if (!!!orderFormData.value[index].native_value && !invalidInputs.value.includes(item.id)) {
+      if (!!!orderFormData.value[index].value && !invalidInputs.value.includes(item.id)) {
         invalidInputs.value.push(item.id);
       }
-      if (!!orderFormData.value[index].native_value && invalidInputs.value.includes(item.id)) {
+      if (!!orderFormData.value[index].value && invalidInputs.value.includes(item.id)) {
         invalidInputs.value.splice(invalidInputs.value.indexOf(item.id), 1);
       }
 
@@ -99,49 +99,41 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     submitLoading.value = true;
     const fd = new FormData();
-    
+
 
     fd.append("service_id", selectedChildService.value.id.toString());
 
 
-    orderFormData.value.forEach((data, i) => {
 
-      if (!data.value) return;
 
+    for (const [i, data] of orderFormData.value.entries()) {
+
+      // if (!data.value) return;
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-
-
       if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
-        data.value.map((item, index) => {
-
+        data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
-
-        })
-
-        return;
+        });
+        continue;
       }
 
       if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
-        data.value.map((item, index) => {
-
+        const ar = await filesToBase64([...data.value]);
+        ar.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
-
-        })
-
-        return;
+        });
+        continue;
       }
 
       if (data.type === "location") {
         fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
-
-        return;
+        continue;
       }
 
       fd.append(`service_options[${i}][native_value]`, data.value);
-
-    })
+    }
 
 
     isOrderCompletedSuccessfully.value = false;
@@ -195,44 +187,34 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     fd.append("service_id", selectedChildService.value.id.toString());
 
 
-    orderFormData.value.forEach((data, i) => {
+    for (const [i, data] of orderFormData.value.entries()) {
 
-      if (!data.value) return;
-
+      // if (!data.value) return;
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-
-
       if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
-        data.value.map((item, index) => {
-
+        data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
-
-        })
-
-        return;
+        });
+        continue;
       }
 
       if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
-        data.value.map((item, index) => {
-
+        const ar = await filesToBase64([...data.value]);
+        ar.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
-
-        })
-
-        return;
+        });
+        continue;
       }
 
       if (data.type === "location") {
         fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
-
-        return;
+        continue;
       }
 
       fd.append(`service_options[${i}][native_value]`, data.value);
-
-    })
+    }
 
 
     isOrderCompletedSuccessfully.value = false;

@@ -94,3 +94,6 @@ export const fileToBase64 = (file: File): Promise<string> => {
     reader.readAsDataURL(file);
   });
 }
+export const filesToBase64 = (files: File[]): Promise<string[]> => {
+  return Promise.all(files.map(file => fileToBase64(file)));
+};

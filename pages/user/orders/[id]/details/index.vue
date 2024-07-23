@@ -50,26 +50,28 @@ onMounted(() => {
       />
       <v-row>
         <template v-for="orderDetail in orderDetails?.options">
-          <v-col cols="12" sm="6" v-if="orderDetail.type === 'image'">
-            <label class="text-h6 font-weight-medium">{{
-              orderDetail.name
-            }}</label>
-            <v-img
-              width="150"
-              height="150"
-              :src="orderDetail.native_value"
-              class="image-box"
-            ></v-img>
-          </v-col>
-          <v-col cols="12" sm="6" v-else>
-            <component
-              :is="dynamicTextFieldComponent(orderDetail)"
-              :label="orderDetail.name"
-              v-model="orderDetail.native_value"
-              :disabled="true"
-              :orderOptionValue="orderDetail.id"
-            ></component>
-          </v-col>
+          <template v-if="orderDetail.native_value">
+            <v-col cols="12" sm="6" v-if="orderDetail.type === 'image'">
+              <label class="text-h6 font-weight-medium">{{
+                orderDetail.name
+              }}</label>
+              <v-img
+                width="150"
+                height="150"
+                :src="orderDetail.native_value"
+                class="image-box"
+              ></v-img>
+            </v-col>
+            <v-col cols="12" sm="6" v-else>
+              <component
+                :is="dynamicTextFieldComponent(orderDetail)"
+                :label="orderDetail.name"
+                v-model="orderDetail.native_value"
+                :disabled="true"
+                :orderOptionValue="orderDetail.id"
+              ></component>
+            </v-col>
+          </template>
         </template>
       </v-row>
       <v-row>

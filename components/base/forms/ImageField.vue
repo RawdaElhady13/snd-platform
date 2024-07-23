@@ -20,21 +20,28 @@ const uploadPhoto = computed({
     return props.modelValue;
   },
   async set(value) {
+    if (!Array.isArray(value)) {
+
+      emit("update:modelValue", [value]);
+      return;
+    }
+    emit("update:modelValue", [...value]);
+    return;
     const ar = [];
 
-    // if (!props.isMultiple) {
+    if (!Array.isArray(value)) {
 
-    //   ar.push(await fileToBase64(item))
-    //   emit("update:modelValue", ar);
-    //   return;
-    // }
+      ar.push(await fileToBase64(value))
+      emit("update:modelValue", ar);
+      return;
+    }
 
 
-    await value.forEach( async item => {
+    value.forEach(async item => {
       ar.push(await fileToBase64(item))
     });
-    
-    
+
+
     emit("update:modelValue", ar);
   },
 });
@@ -47,21 +54,11 @@ const requiredRule = () => {
 
 <template>
   <label class="text-h6 font-weight-medium">{{ label }}</label>
-  <v-file-input
-    accept="image/png, image/jpeg, image/jpg"
-    class="mt-1"
-    variant="solo-filled"
-    prepend-icon=""
-    :label="placeholder"
-    v-model="uploadPhoto"
-    :multiple="isMultiple"
-    :readonly="disabled"
-    :error-messages="
-      invalidInputs.includes(orderOptionValue.id) && !uploadPhoto
+  <v-file-input accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
+    :label="placeholder" v-model="uploadPhoto" :multiple="isMultiple" :readonly="disabled" :error-messages="invalidInputs.includes(orderOptionValue.id) && !uploadPhoto
         ? 'required'
         : ''
-    "
-  >
+      ">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
@@ -95,5 +92,4 @@ const requiredRule = () => {
 //     transition-duration: 150ms;
 //     color: rgb(var(--v-theme-error));
 //   }
-// }
-</style>
+// }</style>

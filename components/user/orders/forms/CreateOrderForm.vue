@@ -83,6 +83,7 @@ const submitHandler = async (type: string) => {
   }
   if (type === "save") {
     submitSave();
+    return;
   }
   if (type === "bid") {
     orderType.value = 'bid';
@@ -118,20 +119,21 @@ const formDate = ref({
 <template>
   <div>
     <div v-if="selectedParentService && selectedChildService && orderOptions && !!orderOptions.data.length"
-      class="d-flex align-center justify-space-between">
-      <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
+      class="d-flex align-start align-sm-end justify-space-between flex-column flex-sm-row mb-10 ga-5">
+      <div class="routes font-weight-bold mt-5 d-flex align-center ga-1">
         <NuxtLink class="text-brand-color-text-default" :to="localePath(RoutesManager.categories)">
           {{ selectedParentService.name }}
         </NuxtLink>
-        <v-icon>mdi-chevron-right</v-icon>
+        <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
+        <v-icon v-else>mdi-chevron-right</v-icon>
         <NuxtLink class="text-primary">
           {{ selectedChildService.name }}
         </NuxtLink>
       </div>
-      <BaseGradientBtn @click="submitHandler('save')" :disabled="submitLoading"
+      <v-btn color="primary" size="small" prepend-icon="mdi-clipboard-check-outline" class="font-size-small font-weight-bold text-white" @click="submitHandler('save')" :disabled="submitLoading"
         :loading="submitLoading && loadingType === 'save'">
         حفظ الطلب
-      </BaseGradientBtn>
+      </v-btn>
     </div>
 
     <v-form ref="createOrderForm" @submit.prevent="submit">
@@ -140,7 +142,7 @@ const formDate = ref({
           <v-col cols="12" sm="6">
             <component :is="dynamicTextFieldComponent(orderOption)" :label="orderOption.name"
               :placeholder="orderOption.placeholder" :items="getItemValues(orderOption)"
-              :required="orderOption.is_required" v-model="orderFormData[index].native_value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
+              :required="orderOption.is_required" v-model="orderFormData[index].value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
                 " :orderOptionValue="orderOption"></component>
           </v-col>
         </template>

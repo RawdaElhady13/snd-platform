@@ -96,6 +96,10 @@ export const fileToBase64 = (file: File): Promise<string> => {
   });
 }
 
+export const filesToBase64 = (files: File[]): Promise<string[]> => {
+  return Promise.all(files.map(file => fileToBase64(file)));
+};
+
 
 export const notifyAlert = (type: 'success' | 'error' | 'warn', title: string | undefined, text?: string | undefined) =>  {
 

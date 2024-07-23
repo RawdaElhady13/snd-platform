@@ -81,7 +81,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         orderOptions.value.data.forEach((item) => {
           const x: MakeOrderFormDataItem = {
             id: item.id,
-            native_value: null,
+            value: null,
             type: item.type
           }
           orderFormData.value.push(x);
@@ -106,15 +106,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     orderFormData.value.forEach((data, i) => {
 
-      if (!data.native_value) return;
+      if (!data.value) return;
 
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
 
 
-      if (Array.isArray(data.native_value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
-        data.native_value.map((item, index) => {
+      if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+        data.value.map((item, index) => {
 
           fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
 
@@ -123,8 +123,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         return;
       }
 
-      if (Array.isArray(data.native_value) && (data.type === 'multi_image' || data.type === 'image')) {
-        data.native_value.map((item, index) => {
+      if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
+        data.value.map((item, index) => {
 
           fd.append(`service_options[${i}][native_value][${index}]`, item);
 
@@ -134,12 +134,12 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (data.type === "location") {
-        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.native_value));
+        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
 
         return;
       }
 
-      fd.append(`service_options[${i}][native_value]`, data.native_value);
+      fd.append(`service_options[${i}][native_value]`, data.value);
 
     })
 
@@ -197,15 +197,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     orderFormData.value.forEach((data, i) => {
 
-      if (!data.native_value) return;
+      if (!data.value) return;
 
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
 
 
-      if (Array.isArray(data.native_value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
-        data.native_value.map((item, index) => {
+      if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+        data.value.map((item, index) => {
 
           fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
 
@@ -214,8 +214,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         return;
       }
 
-      if (Array.isArray(data.native_value) && (data.type === 'multi_image' || data.type === 'image')) {
-        data.native_value.map((item, index) => {
+      if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
+        data.value.map((item, index) => {
 
           fd.append(`service_options[${i}][native_value][${index}]`, item);
 
@@ -225,12 +225,12 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (data.type === "location") {
-        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.native_value));
+        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
 
         return;
       }
 
-      fd.append(`service_options[${i}][native_value]`, data.native_value);
+      fd.append(`service_options[${i}][native_value]`, data.value);
 
     })
 

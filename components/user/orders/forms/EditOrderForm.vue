@@ -8,7 +8,7 @@ import { heros } from "~/core/manager/AssetsManager";
 import RoutesManager from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
-import type { UserOffer } from "~/interfaces/user/orders/order.interface";
+import type { UserOffer, UserOrder } from "~/interfaces/user/orders/order.interface";
 
 const { notify } = useNotification();
 const localePath = useLocalePath();
@@ -52,7 +52,7 @@ const fetchOrderDetails = () => {
        response.data.options.forEach((item)=>{
           const details:MakeOrderFormDataItem={
             id:item.id,
-            native_value:item.native_value,
+            value:item.native_value,
             type:item.type
           }
           orderFormData.value.push(details)

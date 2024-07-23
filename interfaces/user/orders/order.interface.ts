@@ -4,7 +4,7 @@ import type { City, Truck } from "~/interfaces/shared/shared.interface"
 export interface MakeOrderFormDataItem {
     id: number;
     type: string;
-    native_value: any;
+    value: any;
 }
 
 export interface UserOrder {

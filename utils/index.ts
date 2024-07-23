@@ -27,6 +27,26 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => 
   // datetime
   // multiselect
 
+
+
+  // "location" => Location;
+  // "number" => NumberField;
+  // "select" => SelectField;
+  // "text" => TextField;
+  // "multicheckbox" => MultipleCheckBoxField;
+  // "multiselect" => MultipleCheckBoxField;
+  // "date" => DateField;
+  // "date_from" => DateField;
+  // "date_to" => DateField;
+  // "datetime" => DateTimeField;
+  // "time" => TimeField;
+  // "number" => PhoneField;
+  // "image" => ImageField;
+  // "multi_image" => ImageField;
+  // "file" => FileField;
+
+
+
   if (orderOption.type === "location") return Location;
   if (orderOption.type === "number") return NumberField;
   if (orderOption.type === "select") return SelectField;

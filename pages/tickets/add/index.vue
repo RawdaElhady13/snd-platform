@@ -86,7 +86,7 @@ onMounted(() => {
 <template>
     <v-sheet color="transparent" width="100%" min-height="100vh" class="py-16">
         <v-container>
-
+         
             <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
                 <NuxtLink class="text-brand-color-text-default">
                     الدعم الفني

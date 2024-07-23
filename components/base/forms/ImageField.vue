@@ -27,6 +27,8 @@ const uploadPhoto = computed({
     }
     emit("update:modelValue", [...value]);
     return;
+
+    
     const ar = [];
 
     if (!Array.isArray(value)) {

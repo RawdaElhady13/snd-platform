@@ -69,7 +69,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     latestSubmitOrder.value = null;
     invalidInputs.value = [];
   };
-
   const fetchOrderOptions = async () => {
     if (!selectedChildService.value) return;
     optionsLoading.value = true;

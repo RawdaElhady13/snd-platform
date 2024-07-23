@@ -2,7 +2,7 @@
     <v-sheet color="transparent" width="100%" min-height="100vh" class="py-16">
         <v-container>
             <h4 class="text-primary mb-16">الدعم الفني</h4>
-            <div>
+            <div v-if="!tickets">
                 
             </div>
             <v-row>

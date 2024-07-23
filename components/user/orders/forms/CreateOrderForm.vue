@@ -140,10 +140,16 @@ const formDate = ref({
       <v-row>
         <template v-for="(orderOption, index) in orderOptions?.data">
           <v-col cols="12" sm="6">
-            <component :is="dynamicTextFieldComponent(orderOption)" :label="orderOption.name"
-              :placeholder="orderOption.placeholder" :items="getItemValues(orderOption)"
-              :required="orderOption.is_required" v-model="orderFormData[index].value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
-                " :orderOptionValue="orderOption"></component>
+            <component 
+                :is="dynamicTextFieldComponent(orderOption)" 
+                :label="orderOption.name"
+                :placeholder="orderOption.placeholder" 
+                :items="getItemValues(orderOption)"
+                :required="orderOption.is_required" 
+                v-model="orderFormData[index].value" 
+                :isMultiple="orderOption.type === 'multi_image' ? true : undefined" 
+                :orderOptionValue="orderOption"
+            ></component>
           </v-col>
         </template>
       </v-row>

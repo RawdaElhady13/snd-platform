@@ -47,10 +47,10 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
       if (!item.is_required) return;
 
-      if (!!!orderFormData.value[index].id && !invalidInputs.value.includes(item.id)) {
+      if (!!!orderFormData.value[index].native_value && !invalidInputs.value.includes(item.id)) {
         invalidInputs.value.push(item.id);
       }
-      if (!!orderFormData.value[index].id && invalidInputs.value.includes(item.id)) {
+      if (!!orderFormData.value[index].native_value && invalidInputs.value.includes(item.id)) {
         invalidInputs.value.splice(invalidInputs.value.indexOf(item.id), 1);
       }
 
@@ -94,54 +94,74 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         optionsLoading.value = false;
       });
   };
-
   const saveOrder = async () => {
     if (!selectedChildService.value) return;
+
     submitLoading.value = true;
     const fd = new FormData();
+    
 
-    if (orderSelectedProvider.value) {
-      fd.append("provider_id", orderSelectedProvider.value.id.toString());
-    }
-    if (targetPrice.value) {
-      fd.append("target_price", targetPrice.value);
-    }
     fd.append("service_id", selectedChildService.value.id.toString());
 
-    const ids = Object.keys(orderFormData.value);
-    const values = Object.values(orderFormData.value);
 
-    for (const i in values) {
-      if (values[i]) {
-        fd.append(`service_options[${i}][option_id]`, ids[i]);
+    orderFormData.value.forEach((data, i) => {
 
-        if (Array.isArray(values[i])) {
-          values[i].forEach((item, index) => {
-            console.log(item.id);
+      if (!data.native_value) return;
 
-            fd.append(
-              `service_options[${i}][option_values][${index}][option_value_id]`,
-              item.id
-            );
-          });
-        } else {
-          if (typeof values[i] === "object") {
-            fd.append(
-              `service_options[${i}][native_value]`,
-              JSON.stringify(values[i])
-            );
-          } else {
-            fd.append(`service_options[${i}][native_value]`, values[i]);
-          }
-        }
+
+      fd.append(`service_options[${i}][option_id]`, data.id.toString());
+
+
+
+      if (Array.isArray(data.native_value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+        data.native_value.map((item, index) => {
+
+          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
+
+        })
+
+        return;
       }
-    }
 
+      if (Array.isArray(data.native_value) && (data.type === 'multi_image' || data.type === 'image')) {
+        data.native_value.map((item, index) => {
+
+          fd.append(`service_options[${i}][native_value][${index}]`, item);
+
+        })
+
+        return;
+      }
+
+      if (data.type === "location") {
+        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.native_value));
+
+        return;
+      }
+
+      fd.append(`service_options[${i}][native_value]`, data.native_value);
+
+    })
+
+
+    isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
       .eventSaveOrder(fd)
       .then((response) => {
         isOrderCompletedSuccessfully.value = true;
         latestSubmitOrder.value = response.data;
+
+
+        if (orderType.value === 'direct') {
+
+          // resetMakeOrderFormData();
+        }
+        if (orderType.value === 'bid') {
+          // resetMakeOrderFormData();
+        }
+        if (orderType.value === 'target-price') {
+          // resetMakeOrderFormData();
+        }
       })
       .catch((error) => {
         isOrderCompletedSuccessfully.value = false;
@@ -151,7 +171,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         submitLoading.value = false;
       });
   };
-
   const submitMakeOrder = async () => {
     if (!selectedChildService.value) return;
 
@@ -226,7 +245,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
         if (orderType.value === 'direct') {
 
-          if (isDirectOrderRejected.value) return;
           // resetMakeOrderFormData();
         }
         if (orderType.value === 'bid') {
@@ -235,6 +253,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         if (orderType.value === 'target-price') {
           // resetMakeOrderFormData();
         }
+
       })
       .catch((error) => {
         isOrderCompletedSuccessfully.value = false;

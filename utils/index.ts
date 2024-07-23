@@ -11,6 +11,7 @@ import MultipleCheckBoxField from "~/components/base/forms/MultipleCheckBoxField
 import FileField from "~/components/base/forms/FileField.vue";
 import DateTimeField from "~/components/base/forms/DateTimeField.vue";
 import type { Option } from "~/interfaces/user/orders/order.interface";
+import { useNotification } from "@kyvg/vue3-notification";
 
 export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => {
   // location
@@ -93,4 +94,19 @@ export const fileToBase64 = (file: File): Promise<string> => {
 
     reader.readAsDataURL(file);
   });
+}
+
+
+export const notifyAlert = (type: 'success' | 'error' | 'warn', title: string | undefined, text?: string | undefined) =>  {
+
+  const {notify}=useNotification();
+
+
+  notify({
+    type: type,
+    title: title,
+    text: text
+  })
+
+
 }

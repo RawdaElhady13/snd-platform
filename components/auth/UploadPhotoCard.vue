@@ -3,21 +3,23 @@
         <p class="font-weight-bold mb-1 ">{{ label }}</p>
         <v-card class="mb-5 d-flex align-center justify-center position-relative" variant="outlined" height="200"
             color="primary" rounded="lg">
-            <img v-if="imageUrl" class="identity-image" width="100" height="100" :src=imageUrl alt="">
             <v-icon v-if="showIcon" class="" size="40"  color="grey">mdi-card-account-details</v-icon>
-            <input class="file" type="file" name="" id="" @change="handleFileUpload" >
-
+            <img v-if="imageUrl" class="identity-image" width="100" height="100" :src=imageUrl alt="">
+            <input :disabled="props.disabled" class="file" type="file" name="" id="" @change="handleFileUpload" >
         </v-card>
     </div>
 </template>
 
 <script setup lang="ts">
 
-const props  = defineProps(['label'])
+const props  = defineProps(['label','image','disabled'])
 const emit = defineEmits(['sendFile'])
-const imageUrl=ref('')
+const imageUrl=ref('') 
 const showIcon=ref(true);
 const file=ref<File | null> (null)
+
+
+
 
 const handleFileUpload=(event:Event)=>{
     const target = event.target as HTMLInputElement;
@@ -32,10 +34,15 @@ const handleFileUpload=(event:Event)=>{
       }
     };
     reader.readAsDataURL(file.value);
-    emit('sendFile',imageUrl.value)
+    emit('sendFile',file.value)
   }
 
 }
+
+
+onMounted(()=>{
+  imageUrl.value=props.image
+})
 
 </script>
 

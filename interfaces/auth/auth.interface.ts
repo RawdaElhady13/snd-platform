@@ -13,8 +13,13 @@ export interface User {
     is_active: boolean
     complete_data: boolean
     avatar_path: string | null;
-    city: City  | null;
-    verification_cards: string[] | null;
+    city: City | null;
+    verification_cards: UserVerficationCards | null;
+}
+export interface UserVerficationCards {
+    card_id_front: string
+    card_id_back: string
+    status: string
 }
 
 export interface City {

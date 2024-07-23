@@ -67,11 +67,11 @@ export const useAppFetch = <T>() => {
         eventGetUserOrderBids: (id: string) => apiCall.get(`/service-order-bids?service_order_id=${id}`),
         eventOrderBidsAccept: (id: string) => apiCall.post(`/service-order-bids/${id}/accept`),
         eventOrderBidsReject: (id: string) => apiCall.post(`/service-order-bids/${id}/reject`),
-
-
+        eventAddComplaints: (formData: FormData) => apiCall.post(`/tickets/store`, formData),
+        eventGetUserTickets: () => apiCall.get(`/tickets`),
         eventGetUserOrders: (status: string, type: OrderType, page: number) => apiCall.get(`/service-orders?status=${status}&type=${type}&page=${page}`),
-       
-       
+
+
         eventGetOrderOptions: (service_id: string) => apiCall.get(`/service-options?service_id=${service_id}`),
         eventGetUserBanners: () => apiCall.get(`/banners`),
         eventGetUserServices: () => apiCall.get(`/services`),
@@ -82,6 +82,6 @@ export const useAppFetch = <T>() => {
         eventGetUserNotifications: (page: number) => apiCall.get(`/notifications?page=${page}`),
         eventMarkOneNotificationAsRead: (id: string) => apiCall.post(`/notifications/mark-as-read/${id}`),
         eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`),
-        eventUserVerificationAccount:(formData:FormData)=> apiCall.post(`/auth/add-card`,formData)
+        eventUserVerificationAccount: (formData: FormData) => apiCall.post(`/auth/add-card`, formData)
     };
 };

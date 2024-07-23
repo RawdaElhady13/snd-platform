@@ -31,6 +31,9 @@ export interface ResponseData<T> {
 export interface ResponseWithValue<T> {
     data: T
     success: boolean
+    meta: {
+        message: string;
+    }
 }
 
 

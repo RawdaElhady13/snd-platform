@@ -55,7 +55,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label class="text-h6 font-weight-medium">{{ label }}</label>
+<label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
   <v-file-input accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
     :label="placeholder" v-model="uploadPhoto" :multiple="isMultiple" :readonly="disabled" :error-messages="invalidInputs.includes(orderOptionValue.id) && !uploadPhoto
         ? 'required'

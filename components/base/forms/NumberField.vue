@@ -21,9 +21,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label  class="text-h6 font-weight-medium">{{
-    props.label
-  }}</label>
+<label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
   <v-text-field
     v-model="textInput"
     class="mt-1"

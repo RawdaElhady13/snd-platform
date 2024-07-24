@@ -30,7 +30,7 @@ const time = computed({
 </script>
 <template>
   <div class="d-flex flex-column" width="100%" height="100%">
-    <label class="text-h6 font-weight-medium mb-1">{{ props.label }}</label>
+    <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
 
     <div class="time-picker-wrap">
       <div class="icon-box">

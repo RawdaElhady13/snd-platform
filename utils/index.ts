@@ -95,7 +95,7 @@ export const distanceInKm = (lat1: number, lon1: number, lat2: number, lon2: num
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   const distance = R * c; // Distance in kilometers
 
-  return distance.toFixed(2) + 'km';
+  return distance.toFixed(2);
 }
 
 

@@ -14,7 +14,7 @@ const { notify } = useNotification();
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
-const { submitMakeOrder, orderValidate, saveOrder } = useMakeOrderStore();
+const { submitMakeOrder, orderValidate, saveOrder,fetchDistance } = useMakeOrderStore();
 const {
   orderFormData,
   orderOptions,
@@ -25,6 +25,9 @@ const {
   selectedChildService,
   selectedParentService,
   orderType,
+  indexFrom,
+  indexTo,
+  
 } = storeToRefs(makeOrderStore);
 
 const loading = ref(false);
@@ -35,6 +38,13 @@ const route = useRoute();
 // const { params } = useRoute();
 const currencies = ref<currency[]>([]);
 const selectedCurrency = ref<currency | null>(null);
+
+const showDistance=ref(false)
+
+
+
+
+
 
 const submit = async () => {
   //   if (!resetForm.value) return;
@@ -94,7 +104,6 @@ const submitHandler = async (type: string) => {
   }
   if (type === "targetPrice") {
     orderType.value = "target-price";
-    return;
   }
 
   submit();
@@ -111,47 +120,41 @@ const getItemValues = (orderOption: OrderOption) => {
 
   return undefined;
 };
-
 const formDate = ref({
   name: null,
   email: null,
 });
 
 const fetchCurrencies = () => {
-   useAppFetch<ResponseData<currency>>()
+  useAppFetch<ResponseData<currency>>()
     .eventGetCurrencies()
     .then((response) => {
       currencies.value = response.data;
       if (currencies.value.length) {
         selectedCurrency.value = response.data[0];
+        currencyId.value = response.data[0].id
       }
     });
 };
 const selectedCurrencyHandling = (currency: currency) => {
   selectedCurrency.value = currency;
-  currencyId.value=currency.id
+  currencyId.value = currency.id
 };
 onMounted(() => {
-  fetchCurrencies();
+  fetchCurrencies()
 });
 </script>
 
 <template>
   <div>
-    <div
-      v-if="
-        selectedParentService &&
-        selectedChildService &&
-        orderOptions &&
-        !!orderOptions.data.length
-      "
-      class="d-flex align-start align-sm-end justify-space-between flex-column flex-sm-row mb-10 ga-5"
-    >
+    <div v-if="
+      selectedParentService &&
+      selectedChildService &&
+      orderOptions &&
+      !!orderOptions.data.length
+    " class="d-flex align-start align-sm-end justify-space-between flex-column flex-sm-row ga-5">
       <div class="routes font-weight-bold mt-5 d-flex align-center ga-1">
-        <NuxtLink
-          class="text-brand-color-text-default"
-          :to="localePath(RoutesManager.categories)"
-        >
+        <NuxtLink class="text-brand-color-text-default" :to="localePath(RoutesManager.categories)">
           {{ selectedParentService.name }}
         </NuxtLink>
         <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
@@ -160,86 +163,62 @@ onMounted(() => {
           {{ selectedChildService.name }}
         </NuxtLink>
       </div>
-      <v-btn
-        color="primary"
-        size="small"
-        prepend-icon="mdi-clipboard-check-outline"
-        class="font-size-small font-weight-bold text-white"
-        @click="submitHandler('save')"
-        :disabled="submitLoading"
-        :loading="submitLoading && loadingType === 'save'"
-      >
+
+
+      <v-btn color="primary" size="small" prepend-icon="mdi-clipboard-check-outline"
+        class="font-size-small font-weight-bold text-white" @click="submitHandler('save')" :disabled="submitLoading"
+        :loading="submitLoading && loadingType === 'save'">
         حفظ الطلب
       </v-btn>
     </div>
+    <div v-if="!!orderFormData[indexFrom] && orderFormData[indexFrom].value && !!orderFormData[indexTo] && orderFormData[indexTo].value">
+      <div class="routes font-weight-bold mt-3 mb-5 d-flex align-center ga-1">
+        <span class="text-primary" >المسافه : </span>
+        <span  class="">
+          {{ distanceInKm(parseFloat(orderFormData[indexFrom].value.lat), parseFloat(orderFormData[indexFrom].value.lng), parseFloat(orderFormData[indexTo].value.lat), parseFloat(orderFormData[indexTo].value.lng)) }}
+        </span>
+        <span  class="">
+          km
+        </span>
+      </div>
 
-    <v-form ref="createOrderForm" @submit.prevent="submit">
+    </div>
+
+    <v-form ref="createOrderForm" @submit.prevent="submit" class="mt-10">
       <v-row>
         <template v-for="(orderOption, index) in orderOptions?.data">
           <v-col cols="12" sm="6">
-            <component
-              :is="dynamicTextFieldComponent(orderOption)"
-              :label="orderOption.name"
-              :placeholder="orderOption.placeholder"
-              :items="getItemValues(orderOption)"
-              :required="orderOption.is_required"
-              v-model="orderFormData[index].value"
-              :isMultiple="
-                orderOption.type === 'multi_image' ? true : undefined
-              "
-              :orderOptionValue="orderOption"
-            ></component>
+            <component :is="dynamicTextFieldComponent(orderOption)" :label="orderOption.name"
+              :placeholder="orderOption.placeholder" :items="getItemValues(orderOption)"
+              :required="orderOption.is_required" v-model="orderFormData[index].value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
+                " :orderOptionValue="orderOption"></component>
           </v-col>
         </template>
       </v-row>
 
-      <template
-        v-if="orderOptions && orderOptions.data.length && selectedChildService"
-      >
+      <template v-if="orderOptions && orderOptions.data.length && selectedChildService">
         <div class="d-flex align-center justify-center flex-column mt-10">
-          <base-gradient-btn
-            @click="submitHandler('direct')"
-            :disabled="submitLoading"
-            :loading="submitLoading && loadingType === 'direct'"
-            class="mb-5"
-            width="400"
-            v-if="
+          <base-gradient-btn @click="submitHandler('direct')" :disabled="submitLoading"
+            :loading="submitLoading && loadingType === 'direct'" class="mb-5" width="400" v-if="
               selectedChildService.type === 'all' ||
               selectedChildService.type === 'direct'
-            "
-          >
+            ">
             طلب مباشر
           </base-gradient-btn>
 
-          <base-gradient-btn
-            @click="submitHandler('bid')"
-            type="submit"
-            :disabled="submitLoading"
-            :loading="submitLoading && loadingType === 'bid'"
-            class="mb-5"
-            width="400"
-            v-if="
+          <base-gradient-btn @click="submitHandler('bid')" type="submit" :disabled="submitLoading"
+            :loading="submitLoading && loadingType === 'bid'" class="mb-5" width="400" v-if="
               selectedChildService.type === 'all' ||
               selectedChildService.type === 'bid'
-            "
-          >
+            ">
             طلب عطاء
           </base-gradient-btn>
 
           <v-dialog v-if="selectedChildService.is_target_price" max-width="500">
             <template v-slot:activator="{ props: activatorProps }">
-              <v-btn
-                v-bind="activatorProps"
-                :disabled="submitLoading"
-                :loading="submitLoading && loadingType === 'targetPrice'"
-                width="400"
-                color="primary"
-                variant="outlined"
-                height="48"
-                class="font-weight-bold"
-                rounded="lg"
-                @click="submitHandler('targetPrice')"
-              >
+              <v-btn v-bind="activatorProps" :disabled="submitLoading"
+                :loading="submitLoading && loadingType === 'targetPrice'" width="400" color="primary" variant="outlined"
+                height="48" class="font-weight-bold" rounded="lg">
                 تحديد سعر
                 <template v-slot:prepend>
                   <v-icon color="primary">mdi-plus-circle</v-icon>
@@ -250,23 +229,12 @@ onMounted(() => {
             <template v-slot:default="{ isActive }">
               <v-card title="تحديد سعر">
                 <v-card-text>
-                  <v-text-field
-                    type="number"
-                    v-model="targetPrice"
-                    :rules="[(v) => !!v || 'Required!']"
-                    variant="solo-filled"
-                    placeholder="Enter your target price"
-                  >
+                  <v-text-field type="number" v-model="targetPrice" :rules="[(v) => !!v || 'Required!']"
+                    variant="solo-filled" placeholder="Enter your target price">
                     <template v-slot:prepend-inner>
                       <v-menu>
                         <template v-slot:activator="{ props, isActive }">
-                          <v-btn
-                            size="small"
-                            color="transpernt"
-                            variant="plain"
-                            :ripple="false"
-                            v-bind="props"
-                          >
+                          <v-btn size="small" color="transpernt" variant="plain" :ripple="false" v-bind="props">
                             {{ selectedCurrency?.slug }}
                             <template v-slot:append>
                               <v-icon v-if="isActive">mdi-chevron-up</v-icon>
@@ -275,11 +243,7 @@ onMounted(() => {
                           </v-btn>
                         </template>
                         <v-list>
-                          <v-list-item
-                            v-for="(item, i) in currencies"
-                            :key="i"
-                            @click="selectedCurrencyHandling(item)"
-                          >
+                          <v-list-item v-for="(item, i) in currencies" :key="i" @click="selectedCurrencyHandling(item)">
                             <v-list-item-title>
                               {{ item.slug }}
                             </v-list-item-title>
@@ -293,17 +257,9 @@ onMounted(() => {
                 <v-card-actions>
                   <v-spacer></v-spacer>
 
-                  <v-btn
-                    text="Send"
-                    type="submit"
-                    :disabled="!!!targetPrice"
-                    variant="elevated"
-                    rounded="lg"
-                    width="125"
-                    class="text-white"
-                    color="primary"
-                    :loading="submitLoading && loadingType === 'targetPrice'"
-                  ></v-btn>
+                  <v-btn text="Send" @click="submitHandler('targetPrice')" :disabled="!!!targetPrice" variant="elevated" rounded="lg"
+                    width="125" class="text-white" color="primary"
+                    :loading="submitLoading && loadingType === 'targetPrice'"></v-btn>
                 </v-card-actions>
               </v-card>
             </template>

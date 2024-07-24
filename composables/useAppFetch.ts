@@ -57,6 +57,7 @@ export const useAppFetch = <T>() => {
 
         //shared
         eventGetCountries: () => apiCall.get(`/countries`),
+        eventGetCurrencies: () => apiCall.get(`/currencies`),
         eventGetStatistics: () => apiCall.get(`/statistics`),
 
         // user 

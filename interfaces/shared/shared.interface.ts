@@ -9,6 +9,12 @@ export interface Country {
     country_code: string
     cities: City[]
 }
+export interface currency {
+    id: number
+    name: string
+    slug: string
+}
+
 
 export interface City {
     id: number

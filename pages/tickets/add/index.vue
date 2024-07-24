@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import RoutesManager from '~/core/manager/RoutesManager';
 import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { Ticket } from '~/interfaces/tickets/tickets.interface';
 import type { Parent, UserServicesList } from '~/interfaces/user/services-list/servicesList.interface';
+
+
 
 const listItem = [
     { name: 'دعم فني', type: 'technical_support' },
@@ -81,6 +84,10 @@ const sendComplaints = async () => {
 onMounted(() => {
     fetchServices()
 })
+
+
+definePageMeta({middleware:'auth'})
+
 </script>
 
 <template>
@@ -88,10 +95,10 @@ onMounted(() => {
         <v-container>
          
             <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-                <NuxtLink class="text-brand-color-text-default">
+                <NuxtLink class="text-brand-color-text-default" :to="RoutesManager.tickets">
                     الدعم الفني
                 </NuxtLink>
-                <v-icon>mdi-chevron-right</v-icon>
+                <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>
                 <p class="text-primary">اضافه شكوي جديده</p>
             </div>
             <v-form ref="formRef" @submit.prevent="sendComplaints">

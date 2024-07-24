@@ -31,7 +31,7 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label class="text-h6 font-weight-medium">{{ label }}</label>
+<label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
   <v-file-input
     class="mt-1"
     variant="solo-filled"

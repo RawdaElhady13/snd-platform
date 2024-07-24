@@ -27,6 +27,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const orderSelectedProvider = ref<Provider | null>(null);
   const isOrderCompletedSuccessfully = ref(false);
   const targetPrice = ref(null);
+  const currencyId=ref<number | null>(null);
   const submitLoading = ref(false);
   const optionsLoading = ref(false);
   const latestSubmitOrder = ref<UserOrder | null>(null);
@@ -179,8 +180,10 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (orderType.value === 'target-price') {
 
       if (!targetPrice.value) return;
+      if(!currencyId.value) return;
 
       fd.append("target_price", targetPrice.value);
+      fd.append("currency_id",currencyId.value.toString());
     }
 
     fd.append("service_id", selectedChildService.value.id.toString());
@@ -258,6 +261,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     isDirectOrderAccepted,
     isDirectOrderRejected,
     targetPrice,
+    currencyId,
     submitLoading,
     invalidInputs,
     latestSubmitOrder,

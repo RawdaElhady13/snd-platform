@@ -171,13 +171,11 @@ onMounted(() => {
         حفظ الطلب
       </v-btn>
     </div>
-    <div v-if="!!orderFormData[indexFrom] && orderFormData[indexFrom].value && !!orderFormData[indexTo] && orderFormData[indexTo].value">
-      <div class="routes font-weight-bold mt-3 mb-5 d-flex align-center ga-1">
-        <span class="text-primary" >المسافه : </span>
+    <div v-if="!!orderFormData[indexFrom] && orderFormData[indexFrom].value && !!orderFormData[indexTo] && orderFormData[indexTo].value" class="w-100">
+      <div class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
+        <span class="text-primary" >المسافه </span>
         <span  class="">
           {{ distanceInKm(parseFloat(orderFormData[indexFrom].value.lat), parseFloat(orderFormData[indexFrom].value.lng), parseFloat(orderFormData[indexTo].value.lat), parseFloat(orderFormData[indexTo].value.lng)) }}
-        </span>
-        <span  class="">
           km
         </span>
       </div>

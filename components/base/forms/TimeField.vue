@@ -72,9 +72,10 @@ const time = computed({
   }
 
   .vue__time-picker {
-    width: 100%;
+    width: 87%;
+    height: 100%;
     input.vue__time-picker-input {
-      width: 85%;
+      width: 100%;
       height: 100%;
       padding: 0 0;
       font-size: 1em;

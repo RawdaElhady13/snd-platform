@@ -172,7 +172,7 @@ onMounted(() => {
     fullAddress.value = props.modelValue;
     inputValue.value = fullAddress.value.title;
   } else {
-    
+    fullAddress.value = {};
     inputValue.value = null;
   }
 });

@@ -27,13 +27,18 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const orderSelectedProvider = ref<Provider | null>(null);
   const isOrderCompletedSuccessfully = ref(false);
   const targetPrice = ref(null);
-  const currencyId=ref<number | null>(null);
+  const currencyId = ref<number | null>(null);
   const submitLoading = ref(false);
   const optionsLoading = ref(false);
   const latestSubmitOrder = ref<UserOrder | null>(null);
   const invalidInputs = ref<number[]>([]);
   const isDirectOrderAccepted = ref(false);
   const isDirectOrderRejected = ref(false);
+  const indexFrom = ref(0);
+  const indexTo = ref(0);
+  const isIndexFromSet = ref(false);
+  const isIndexToSet = ref(false);
+  // const locationFrom=ref<number[]>([])
   /*##########[ COMPUTED ]##########*/
   /*##########[ ACTIONS ]##########*/
 
@@ -62,6 +67,19 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     return true;
   };
+  const fetchDistance = () => {
+
+    orderFormData.value?.forEach((item) => {
+      if(item.value=='location'){
+       
+      }
+
+    })
+
+  }
+
+
+
 
   const resetMakeOrderFormData = () => {
     orderFormData.value = [];
@@ -78,13 +96,26 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       .then((response) => {
         orderOptions.value = response;
         orderFormData.value = [];
-        orderOptions.value.data.forEach((item) => {
+        orderOptions.value.data.forEach((item, index) => {
           const x: MakeOrderFormDataItem = {
             id: item.id,
             value: null,
             type: item.type
           }
           orderFormData.value.push(x);
+
+          if (item.type === 'location') {
+
+            if (!isIndexFromSet.value) {
+              isIndexFromSet.value = true;
+              indexFrom.value = index;
+              return;
+            }
+            if (!isIndexToSet.value) {
+              isIndexToSet.value = true;
+              indexTo.value = index;
+            }
+          }
         });
       })
       .catch((error) => {
@@ -180,13 +211,18 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (orderType.value === 'target-price') {
 
       if (!targetPrice.value) return;
-      if(!currencyId.value) return;
+      if (!!!currencyId.value) return;
 
       fd.append("target_price", targetPrice.value);
-      fd.append("currency_id",currencyId.value.toString());
+      fd.append("currency_id", currencyId.value.toString());
     }
 
     fd.append("service_id", selectedChildService.value.id.toString());
+
+    if (orderFormData.value[indexFrom.value].value && orderFormData.value[indexTo.value].value) {
+      const distance = distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
+        fd.append(`distance_from_to`, distance);
+    }
 
 
     for (const [i, data] of orderFormData.value.entries()) {
@@ -266,6 +302,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     invalidInputs,
     latestSubmitOrder,
     optionsLoading,
+    indexFrom,
+    indexTo,
+    fetchDistance,
     fetchOrderOptions,
     submitMakeOrder,
     saveOrder,

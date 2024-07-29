@@ -1,34 +1,76 @@
 <script setup lang="ts">
-import { heros } from '~/core/manager/AssetsManager';
+import { heros } from "~/core/manager/AssetsManager";
 import RoutesManager from "~/core/manager/RoutesManager";
+import type { ResponseWithValue } from "~/interfaces/response/response.interface";
+import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 const makeOrderStore = useMakeOrderStore();
 
-// const { fetchOrderOptions } = useMakeOrderStore();
+ const { fetchOrderOptions } = useMakeOrderStore();
+ const {orderFormData}=storeToRefs(makeOrderStore);
 
-definePageMeta({ middleware: ['auth', 'make-order'] })
+definePageMeta({ middleware: ["auth", "make-order"] });
+
+const route = useRoute();
+const fetchOrderDetails =async() => {
+ await useAppFetch<ResponseWithValue<UserOrder>>()
+    .eventGetUserOrder(route.params.id.toString())
+    .then((response) => {
+
+       response.data.options.forEach((item,index)=>{
+        orderFormData.value[index].value=item.native_value
+       })
+    });
+};
 onMounted(() => {
-    // fetchOrderOptions()
+    fetchOrderOptions().then(()=>{
+
+        fetchOrderDetails().then(()=>{
+              
+        })
+    })
 });
 </script>
 
 <template>
-    <v-sheet class="py-16">
-        <v-container>
-            <div v-if="makeOrderStore.optionsLoading" class="d-flex justify-center align-center my-16">
-                <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
-            </div>
-            <div v-if="!makeOrderStore.optionsLoading && makeOrderStore.orderOptions && !!!makeOrderStore.orderOptions.data.length"
-                class="d-flex align-center justify-center flex-column">
-                <v-sheet color="transparent" width="100%" max-width="600"
-                    :height="$vuetify.display.smAndDown ? '400' : '600'">
-                    <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
-                </v-sheet>
-                <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false"> الخدمه غير متاحه
-                </BaseGradientBtn>
-            </div>
-            <UserOrdersFormsEditOrderForm />
-        </v-container>
-    </v-sheet>
+  <v-sheet class="py-16">
+    <v-container>
+      <div
+        v-if="makeOrderStore.optionsLoading"
+        class="d-flex justify-center align-center my-16"
+      >
+        <v-progress-circular
+          :size="50"
+          color="primary"
+          indeterminate
+        ></v-progress-circular>
+      </div>
+      <div
+        v-if="
+          !makeOrderStore.optionsLoading &&
+          makeOrderStore.orderOptions &&
+          !!!makeOrderStore.orderOptions.data.length
+        "
+        class="d-flex align-center justify-center flex-column"
+      >
+        <v-sheet
+          color="transparent"
+          width="100%"
+          max-width="600"
+          :height="$vuetify.display.smAndDown ? '400' : '600'"
+        >
+          <v-img :src="heros.hero_11" width="100%" height="100%" contain>
+          </v-img>
+        </v-sheet>
+        <BaseGradientBtn
+          @click="goTo(RoutesManager.categories)"
+          :ripple="false"
+        >
+          الخدمه غير متاحه
+        </BaseGradientBtn>
+      </div>
+      <UserOrdersFormsEditOrderForm />
+    </v-container>
+  </v-sheet>
 </template>
 
 <style scoped></style>

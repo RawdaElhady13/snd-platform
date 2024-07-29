@@ -165,6 +165,16 @@ const setLocation = () => {
 };
 
 
+watch(props, (newValue, oldValue) => {
+  if (newValue.modelValue) {
+    fullAddress.value = props.modelValue;
+    inputValue.value = fullAddress.value.title;
+  } else {
+    fullAddress.value = {};
+    inputValue.value = null;
+  }
+}, {deep: true})
+
 onMounted(() => {
   getLocation();
 
@@ -184,7 +194,8 @@ const requiredRule = () => {
 </script>
 
 <template>
-<label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
+  <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
+      v-if="required">mdi-asterisk</v-icon></label>
   <v-text-field @click="openDialog" :readonly="true" variant="solo-filled" height="55" color="primary"
     :placeholder="!!fullAddress.title ? fullAddress.title : placeholder" :rules="requiredRule()" v-model="inputValue"
     class="mt-1">

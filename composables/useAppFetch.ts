@@ -59,6 +59,7 @@ export const useAppFetch = <T>() => {
         eventGetCountries: () => apiCall.get(`/countries`),
         eventGetCurrencies: () => apiCall.get(`/currencies`),
         eventGetStatistics: () => apiCall.get(`/statistics`),
+        eventAddCity:(fd: FormData)=>apiCall.post(`/cities/add`, fd),
 
         // user 
         eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),

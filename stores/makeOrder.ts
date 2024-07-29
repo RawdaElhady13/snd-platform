@@ -97,12 +97,12 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         orderOptions.value = response;
         orderFormData.value = [];
         orderOptions.value.data.forEach((item, index) => {
-          const x: MakeOrderFormDataItem = {
+          
+          orderFormData.value.push({
             id: item.id,
             value: null,
             type: item.type
-          }
-          orderFormData.value.push(x);
+          });
 
           if (item.type === 'location') {
 
@@ -204,7 +204,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (orderType.value === 'direct') {
 
       if (!orderSelectedProvider.value) return;
-
+            ///######################## orderselectedprovider ??? ##############################
       fd.append("provider_id", orderSelectedProvider.value.id.toString());
     }
 
@@ -260,6 +260,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       .eventMakeOrder(fd)
       .then((response) => {
         isOrderCompletedSuccessfully.value = true;
+        // to cancel order
         latestSubmitOrder.value = response.data;
 
 

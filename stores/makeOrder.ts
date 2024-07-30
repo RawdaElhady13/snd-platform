@@ -284,6 +284,97 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         submitLoading.value = false;
       });
   };
+  const submitRelistOrder = async () => {
+    if (!selectedChildService.value) return;
+    if (!latestSubmitOrder.value) return;
+
+    submitLoading.value = true;
+    const fd = new FormData();
+
+
+    if (orderType.value === 'direct') {
+
+      if (!orderSelectedProvider.value) return;
+            ///######################## orderselectedprovider ??? ##############################
+      fd.append("provider_id", orderSelectedProvider.value.id.toString());
+    }
+
+    if (orderType.value === 'target-price') {
+
+      if (!targetPrice.value) return;
+      if (!!!currencyId.value) return;
+
+      fd.append("target_price", targetPrice.value);
+      fd.append("currency_id", currencyId.value.toString());
+    }
+
+    fd.append("service_id", selectedChildService.value.id.toString());
+
+    if (orderFormData.value[indexFrom.value].value && orderFormData.value[indexTo.value].value) {
+      const distance = distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
+        fd.append(`distance_from_to`, distance);
+    }
+
+
+    for (const [i, data] of orderFormData.value.entries()) {
+
+      // if (!data.value) return;
+
+      fd.append(`service_options[${i}][option_id]`, data.id.toString());
+
+      if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+        data.value.forEach((item, index) => {
+          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
+        });
+        continue;
+      }
+
+      if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
+        const ar = await filesToBase64([...data.value]);
+        ar.forEach((item, index) => {
+          fd.append(`service_options[${i}][native_value][${index}]`, item);
+        });
+        continue;
+      }
+
+      if (data.type === "location") {
+        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
+        continue;
+      }
+
+      fd.append(`service_options[${i}][native_value]`, data.value);
+    }
+
+
+    isOrderCompletedSuccessfully.value = false;
+    await useAppFetch<ResponseWithValue<UserOrder>>()
+      .eventRelistOrder(latestSubmitOrder.value.id.toString(),fd)
+      .then((response) => {
+        isOrderCompletedSuccessfully.value = true;
+        // to cancel order
+        latestSubmitOrder.value = response.data;
+
+
+        if (orderType.value === 'direct') {
+
+          // resetMakeOrderFormData();
+        }
+        if (orderType.value === 'bid') {
+          // resetMakeOrderFormData();
+        }
+        if (orderType.value === 'target-price') {
+          // resetMakeOrderFormData();
+        }
+
+      })
+      .catch((error) => {
+        isOrderCompletedSuccessfully.value = false;
+        sharedStore.SET_ERROR(error);
+      })
+      .finally(() => {
+        submitLoading.value = false;
+      });
+  };
 
 
 
@@ -311,5 +402,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     saveOrder,
     orderValidate,
     resetMakeOrderFormData,
+    submitRelistOrder
   };
 });

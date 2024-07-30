@@ -6,9 +6,9 @@ import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 const makeOrderStore = useMakeOrderStore();
 
  const { fetchOrderOptions } = useMakeOrderStore();
- const {orderFormData,selectedChildService}=storeToRefs(makeOrderStore);
+ const {orderFormData,selectedChildService,latestSubmitOrder}=storeToRefs(makeOrderStore);
 
-definePageMeta({ middleware: ["auth", "make-order"] });
+definePageMeta({ middleware: ["auth", "reorder"] });
 
 const route = useRoute();
 const fetchOrderDetails =async() => {
@@ -16,6 +16,7 @@ const fetchOrderDetails =async() => {
     .eventGetUserOrder(route.params.id.toString())
     .then((response) => {
         console.log(response.data.options);
+        latestSubmitOrder.value=response.data
         if(!selectedChildService.value)return
         //@ts-ignore
         selectedChildService.value= response.data.service

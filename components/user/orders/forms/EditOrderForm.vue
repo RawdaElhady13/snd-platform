@@ -14,7 +14,7 @@ const { notify } = useNotification();
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
-const { submitMakeOrder, orderValidate, saveOrder,fetchDistance } = useMakeOrderStore();
+const { submitMakeOrder, orderValidate, saveOrder,fetchDistance ,submitRelistOrder} = useMakeOrderStore();
 const {
   orderFormData,
   orderOptions,
@@ -53,7 +53,7 @@ const submit = async () => {
   if (!orderValidate() || !valid) return;
   console.log(valid);
 
-  submitMakeOrder().finally(() => {
+  submitRelistOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
       notify({
         type: "success",
@@ -165,11 +165,6 @@ onMounted(() => {
       </div>
 
 
-      <v-btn color="primary" size="small" prepend-icon="mdi-clipboard-check-outline"
-        class="font-size-small font-weight-bold text-white" @click="submitHandler('save')" :disabled="submitLoading"
-        :loading="submitLoading && loadingType === 'save'">
-        حفظ الطلب
-      </v-btn>
     </div>
     <div v-if="!!orderFormData[indexFrom] && orderFormData[indexFrom].value && !!orderFormData[indexTo] && orderFormData[indexTo].value" class="w-100">
       <div class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">

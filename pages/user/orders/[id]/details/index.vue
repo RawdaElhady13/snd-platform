@@ -44,10 +44,8 @@ const fetchOrderOffer = () => {
 };
 
 
-const markOrderAsPending = () => {
-  useAppFetch().markOrderAsPending(route.params.id.toString()).then(() => {
-    goTo(RoutesManager.editOrderForm.replace('__order_id__', route.params.id.toString()))
-  })
+const reorder = () => {
+  goTo(RoutesManager.editOrderForm.replace('__order_id__', route.params.id.toString()))
 }
 
 definePageMeta({ middleware: 'auth' })
@@ -95,7 +93,7 @@ onMounted(() => {
       </v-row>
       <v-row>
         <v-col cols="12" md="6" class="mx-auto">
-          <v-btn v-if="orderDetails?.status == 'saved'" height="45" @click="markOrderAsPending" block color="primary"
+          <v-btn v-if="orderDetails?.status == 'saved'" height="45" @click="reorder" block color="primary"
             class="text-surface">Reorder</v-btn>
         </v-col>
       </v-row>

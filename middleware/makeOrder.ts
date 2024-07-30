@@ -17,7 +17,7 @@ export default defineNuxtRouteMiddleware(async (from, to) => {
 
     try {
       const child = window.localStorage.getItem('selectedChildService')
-      const parent = window.localStorage.getItem('selectedChildService')
+      const parent = window.localStorage.getItem('selectedParentService')
       
       if (child && parent) {
         selectedChildService.value = JSON.parse(child);

@@ -65,6 +65,6 @@ const handleOpenCardDetails = () => {
 
 <style lang="scss" scoped>
 .order-card {
-
+  box-shadow: 0 0 0 1px rgb(var(--v-theme-primary)) !important;
 }
 </style>

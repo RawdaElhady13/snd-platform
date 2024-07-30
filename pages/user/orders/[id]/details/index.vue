@@ -13,7 +13,7 @@ const mulitImage = computed(() => {
 
   if (!orderDetails.value) return;[];
 
-  return orderDetails.value.options.filter((item, index) => item.type === 'multi_image')
+  return orderDetails.value.options.filter((item, index) => item.type === 'multi_image' || item.type === 'image')
 
 })
 
@@ -70,13 +70,13 @@ onMounted(() => {
       <v-row>
         <template v-for="orderDetail in unRepeatedOptions">
           <template v-if="orderDetail.native_value">
-            <v-col cols="12" sm="6" v-if="orderDetail.type === 'image'">
+            <!-- <v-col cols="12" sm="6" v-if="orderDetail.type === 'image'">
               <label class="text-h6 font-weight-medium">{{
                 orderDetail.name
               }}</label>
               <v-img width="150" height="150" :src="orderDetail.native_value" class="image-box"></v-img>
-            </v-col>
-            <v-col cols="12" sm="6" v-if="orderDetail.type === 'multi_image'">
+            </v-col> -->
+            <v-col cols="12" sm="6" v-if="orderDetail.type === 'multi_image' || orderDetail.type === 'image'">
               <label class="text-h6 font-weight-medium">{{
                 orderDetail.name
               }}</label>

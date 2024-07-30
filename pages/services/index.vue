@@ -53,6 +53,7 @@ const fetchUserServices = () => {
       });
 
       if (selectedParentService.value) {
+        console.log('here')
         fetchUserSubService();
         return;
       }

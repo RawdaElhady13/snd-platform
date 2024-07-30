@@ -36,8 +36,15 @@ definePageMeta({ middleware: 'auth' })
                     My Orders
                 </NuxtLink>
 
-                <span @click="handleChangeType('account-verification')" class="cursor-pointer font-weight-bold profile-tab-item "
+                <span @click="handleChangeType('account-verification')"
+                    class="cursor-pointer font-weight-bold profile-tab-item "
                     :class="{ 'text-primary': selectedType == 'account-verification' }">Account Verification</span>
+                <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
+                    :to="LocalePath(RoutesManager.addcity)">
+                    Add Address
+
+                </NuxtLink>
+
             </div>
 
             <div class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
@@ -51,6 +58,7 @@ definePageMeta({ middleware: 'auth' })
             <AuthUserEditProfileCard v-if="selectedType == 'edit'" />
             <AuthUserProfileChangePassword v-if="selectedType == 'change-password'" />
             <AuthUserVerificationAccount v-if="selectedType == 'account-verification'" />
+
         </v-container>
 
     </v-sheet>

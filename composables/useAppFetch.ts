@@ -53,13 +53,16 @@ export const useAppFetch = <T>() => {
         updateEvent: (formData: FormData) => apiCall.post(`/auth/update`, formData),
         changePassword: (FormData: FormData) => apiCall.post(`/auth/change-password`, FormData),
         loginEvent: (formData: FormData) => apiCall.post(`/auth/login`, formData),
-        markOrderAsPending: (id: string) => apiCall.post(`/service-orders/${id}/mark-as-pending`),
+        eventRelistOrder: (id: string,formData:FormData) => apiCall.post(`/service-orders/${id}/edit`,formData),
 
         //shared
         eventGetCountries: () => apiCall.get(`/countries`),
         eventGetCurrencies: () => apiCall.get(`/currencies`),
         eventGetStatistics: () => apiCall.get(`/statistics`),
         eventAddCity:(fd: FormData)=>apiCall.post(`/cities/add`, fd),
+        eventGetCity:()=>apiCall.get(`/cities`),
+        eventActivateCity:(formData:FormData)=>apiCall.post(`/cities/update`,formData),
+        eventdDeleteCity:(formdata:FormData)=>apiCall.post(`/cities/remove`,formdata),
 
         // user 
         eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),

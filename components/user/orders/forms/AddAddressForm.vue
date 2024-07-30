@@ -1,55 +1,3 @@
-<template>
-    <v-dialog max-width="900" v-model="dialog">
-
-
-        <template v-slot:activator="{ props: activatorProps }">
-            <slot v-bind="activatorProps"></slot>
-        </template>
-        <template v-slot:default="{ isActive }">
-
-            <v-card class="pa-10" rounded="lg">
-                <v-form ref="formRef" @submit.prevent="onsubmit()">
-                    <v-row>
-                        <v-col cols="12" sm="6">
-                            <label for="">الدوله *</label>
-                            <v-select v-model="selectedCountry" :rules="[validationRules.required]" placeholder="select country"
-                                @update:model-value="handleSelectedCountry" class="mt-2" variant="solo-filled"
-                                menu-icon="mdi-chevron-down" color="primary" :items="countries" item-value="id"
-                                item-title="name">
-
-                            </v-select>
-
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <label for="">المدينه *</label>
-                            <v-select v-model="selectedCity" :rules="[validationRules.required]"
-                                placeholder="select city" class="mt-2" variant="solo-filled"
-                                menu-icon="mdi-chevron-down" :items="selectedCountry ? selectedCountry.cities : []"
-                                item-title="name" item-value="id">
-
-
-                            </v-select>
-
-
-                        </v-col>
-                        <v-col cols="12" sm="6" class="mx-auto">
-                            <v-btn type="submit" height="45" rounded="lg" width="100%" color="primary"
-                                class="text-surface">
-                                save</v-btn>
-
-                        </v-col>
-                    </v-row>
-
-
-                </v-form>
-            </v-card>
-        </template>
-    </v-dialog>
-
-
-
-</template>
-
 <script setup lang="ts">
 import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { City, Country } from '~/interfaces/shared/shared.interface';
@@ -59,11 +7,13 @@ const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>()
 const formRef = ref(null)
 
-const selectedCity = ref<City | null>(null);
+const selectedCity = ref<number | null>(null);
 const dialog = ref(false)
-const props = defineProps(['city'])
+const props = defineProps(['city', 'type', 'readonly'])
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore);
+const emit = defineEmits(['update-cities'])
+const isActivated = ref(false);
 
 
 //#################### METHODS ############
@@ -94,11 +44,6 @@ const validationRules = {
     required: (v: any) => !!v || 'required'
 }
 
-// watch(user, (newValue) => {
-//     if (newValue) {
-
-//     }
-// })
 const onsubmit = async () => {
     if (!formRef.value) return
     //@ts-ignore
@@ -108,24 +53,112 @@ const onsubmit = async () => {
     if (!selectedCity.value) return
     console.log('in')
     fd.append('city_id', selectedCity.value.toString())
-    useAppFetch<ResponseWithValue<City>>().eventAddCity(fd).then((response) => {
-        notifyAlert('success', response.meta.message)
 
-        dialog.value = false
-    }).catch((error) => {
-        SET_ERROR(error)
-    })
+
+    if (props.type == 'add') {
+        useAppFetch<ResponseWithValue<City>>().eventAddCity(fd).then((response) => {
+            notifyAlert('success', response.meta.message)
+            emit('update-cities', response.data);
+            dialog.value = false
+        }).catch((error) => {
+            SET_ERROR(error)
+        })
+    }
+    if (props.type == 'update') {
+        console.log(selectedCity.value)
+        useAppFetch<ResponseWithValue<City>>().eventActivateCity(fd).then((response) => {
+
+            props.city.is_active_user = !props.city.is_active_user;
+            notifyAlert('success', response.meta.message)
+            emit('update-cities');
+            dialog.value = false;
+        }).catch((error) => {
+            SET_ERROR(error)
+        }).finally(() => {
+            
+        })
+    }
 }
+
 
 onMounted(() => {
     console.log("User", user.value)
     fetchCountries()
     if (props.city) {
-        selectedCity.value = props.city
+        selectedCity.value = props.city.id
     }
 })
 
 
 </script>
+
+<template>
+    <v-dialog max-width="900" v-model="dialog">
+
+
+        <template v-slot:activator="{ props: activatorProps }">
+            <slot v-bind="activatorProps"></slot>
+        </template>
+
+
+
+
+        <template v-slot:default="{ isActive }">
+
+            <v-card class="pa-10" rounded="lg">
+                <v-form ref="formRef" @submit.prevent="onsubmit()">
+                    <v-row>
+                        <v-col cols="12" sm="6">
+                            <label for="">الدوله *</label>
+                            <v-select :readonly="readonly" v-model="selectedCountry" :rules="[validationRules.required]"
+                                placeholder="select country" @update:model-value="handleSelectedCountry" class="mt-2"
+                                variant="solo-filled" menu-icon="mdi-chevron-down" color="primary" :items="countries"
+                                item-value="id" item-title="name">
+                            </v-select>
+
+                        </v-col>
+                        <v-col cols="12" sm="6">
+                            <label for="">المدينه *</label>
+                            <v-select v-model="selectedCity" :readonly="readonly" :rules="[validationRules.required]"
+                                placeholder="select city" class="mt-2" variant="solo-filled"
+                                menu-icon="mdi-chevron-down" :items="selectedCountry ? selectedCountry.cities : []"
+                                item-title="name" item-value="id">
+
+
+                            </v-select>
+
+
+                        </v-col>
+                        <v-col v-if="props.type == 'add'" cols="12" sm="6" class="mx-auto">
+                            <v-btn type="submit" height="45" rounded="lg" width="100%" color="primary"
+                                class="text-surface">
+                                Add
+                            </v-btn>
+
+                        </v-col>
+                        <v-col v-if="props.type == 'update'" cols="12" sm="6" class="mx-auto">
+                            <v-btn v-if="city.is_active_user" type="submit" height="45" rounded="lg" width="100%"
+                                color="primary" variant="outlined" class="text-surface">
+                                Deactivate
+                            </v-btn>
+                            <v-btn v-else type="submit" height="45" rounded="lg" width="100%" color="primary"
+                                class="text-surface">
+                                Activate
+                            </v-btn>
+
+                        </v-col>
+                    </v-row>
+
+
+                </v-form>
+            </v-card>
+        </template>
+    </v-dialog>
+
+
+
+</template>
+
+
 
 <style scoped></style>

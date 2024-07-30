@@ -6,7 +6,7 @@ import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 const makeOrderStore = useMakeOrderStore();
 
  const { fetchOrderOptions } = useMakeOrderStore();
- const {orderFormData}=storeToRefs(makeOrderStore);
+ const {orderFormData,selectedChildService}=storeToRefs(makeOrderStore);
 
 definePageMeta({ middleware: ["auth", "make-order"] });
 
@@ -15,18 +15,22 @@ const fetchOrderDetails =async() => {
  await useAppFetch<ResponseWithValue<UserOrder>>()
     .eventGetUserOrder(route.params.id.toString())
     .then((response) => {
+        console.log(response.data.options);
+        if(!selectedChildService.value)return
+        //@ts-ignore
+        selectedChildService.value= response.data.service
+        fetchOrderOptions().then(()=>{
 
-       response.data.options.forEach((item,index)=>{
-        orderFormData.value[index].value=item.native_value
-       })
+            response.data.options.forEach((item,index)=>{
+             orderFormData.value[index].value=item.native_value
+            })
+        })
+       
     });
 };
 onMounted(() => {
-    fetchOrderOptions().then(()=>{
-
-        fetchOrderDetails().then(()=>{
-              
-        })
+    fetchOrderDetails().then(()=>{
+        
     })
 });
 </script>

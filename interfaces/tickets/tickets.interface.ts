@@ -9,5 +9,12 @@ export interface Ticket {
     date: string
     status: string
     type: string
-    messages: any[]
+    messages: TicketMessage[]
+}
+
+
+export interface TicketMessage {
+    id: number
+    owner: string
+    message: string
 }

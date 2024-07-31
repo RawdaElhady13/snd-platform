@@ -11,18 +11,19 @@
                         <p class="text-surface">اضافه شكوي جديده</p>
                     </v-card>
                 </v-col>
-                <v-col cols="12" md="4" sm="6" v-for="(item , index) in tickets">
-                    <v-card rounded="lg" variant="outlined" color="primary" class="pa-1">
+                <v-col cols="12" md="4" sm="6" v-for="(item, index) in tickets">
+                    <v-card @click="goTo(RoutesManager.ticketDetails.replace('__ticket_id__',item.id.toString()))" rounded="lg" variant="outlined" color="primary"
+                        class="pa-1">
 
                         <div class="font-weight-medium text-brand-color-text-default text-start pa-2 ">
                             <div class=" d-flex align-center justify-space-between ">
                                 <p class="">رقم التذكره: {{ item.id }}</p>
-                                <v-icon @click="deleteTicket(item.id.toString(),index)" class="cursor-pointer" color="primary"
-                                    size="25"> mdi-trash-can-outline</v-icon>
+                                <v-icon @click="deleteTicket(item.id.toString(), index)" class="cursor-pointer"
+                                    color="primary" size="25"> mdi-trash-can-outline</v-icon>
                             </div>
 
-                            <p class="font-weight-bold truncate">{{ item.title }}</p>
-                            <p class="truncate">{{ item.body }}</p>
+                            <p class="font-weight-bold truncate pe-7">{{ item.title }}</p>
+                            <p class="truncate pe-7">{{ item.body }}</p>
                             <div class="d-flex align-center justify-space-between">
                                 <p class="text-green text-end my-4 ">حاله الشكوي {{ item.status }}</p>
                                 <div class="d-flex ga-2 align-center">
@@ -67,16 +68,16 @@ const fetchTickets = () => {
             loading.value = false
         })
 }
-definePageMeta({middleware:'auth'})
+definePageMeta({ middleware: 'auth' })
 
 
-const deleteTicket = (id: string,index:number) => {
+const deleteTicket = (id: string, index: number) => {
     useAppFetch<ResponseWithValue<Ticket>>().eventDeleteUserTicket(id).then((response) => {
         console.log(response)
         notifyAlert('success', response.meta.message)
-        tickets.value.splice(index,1)
+        tickets.value.splice(index, 1)
 
-        
+
 
     })
 

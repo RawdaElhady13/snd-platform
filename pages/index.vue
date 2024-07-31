@@ -57,8 +57,19 @@ const values = [
     <StaticOurServicesGallary />
 
 
-
     
+      <div>
+        <v-date-input label="Date input" variant="solo-filled"></v-date-input>
+      </div>
+  
+
+   
+
+
+
+
+
+
 
     <!-- <v-dialog max-width="500">
       <template v-slot:activator="{ props: activatorProps }">

@@ -1,39 +1,9 @@
 <script setup lang="ts">
 import { heros } from "~/core/manager/AssetsManager";
 import RoutesManager from "~/core/manager/RoutesManager";
-import type { ResponseWithValue } from "~/interfaces/response/response.interface";
-import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 const makeOrderStore = useMakeOrderStore();
 
- const { fetchOrderOptions } = useMakeOrderStore();
- const {orderFormData,selectedChildService,latestSubmitOrder}=storeToRefs(makeOrderStore);
-
 definePageMeta({ middleware: ["auth", "reorder"] });
-
-const route = useRoute();
-const fetchOrderDetails =async() => {
- await useAppFetch<ResponseWithValue<UserOrder>>()
-    .eventGetUserOrder(route.params.id.toString())
-    .then((response) => {
-        console.log(response.data.options);
-        latestSubmitOrder.value=response.data
-        if(!selectedChildService.value)return
-        //@ts-ignore
-        selectedChildService.value= response.data.service
-        fetchOrderOptions().then(()=>{
-
-            response.data.options.forEach((item,index)=>{
-             orderFormData.value[index].value=item.native_value
-            })
-        })
-       
-    });
-};
-onMounted(() => {
-    fetchOrderDetails().then(()=>{
-        
-    })
-});
 </script>
 
 <template>

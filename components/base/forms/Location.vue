@@ -28,6 +28,20 @@ const markers = ref([]);
 const geocoder = ref(null);
 const fullAddress = ref({});
 
+// Define the allowed region bounds
+const allowedBounds = ref({
+  north: 50.0,
+  south: 20.0,
+  east: -60.0,
+  west: -130.0
+})
+const isWithinBounds = (position) => {
+  return position.lat() <= allowedBounds.value.north &&
+    position.lat() >= allowedBounds.value.south &&
+    position.lng() <= allowedBounds.value.east &&
+    position.lng() >= allowedBounds.value.west;
+}
+
 const openDialog = () => {
 
   if (props.disabled) return;
@@ -47,23 +61,12 @@ const showListingsOnMap = async () => {
 
   });
 
-  // Define the allowed region bounds
-  const allowedBounds = {
-    north: 50.0,
-    south: 20.0,
-    east: -60.0,
-    west: -130.0
-  };
 
-  const isWithinBounds = (position, bounds) => {
-    return position.lat() <= bounds.north &&
-      position.lat() >= bounds.south &&
-      position.lng() <= bounds.east &&
-      position.lng() >= bounds.west;
-  }
+
+
   // Initialize the geocoder
 
-  loader.load().then(() => {
+  loader.load().then(async () => {
     console.log("Map Loaded");
     /*==| INITIAL MAP ELEMENT |==*/
     const mapEl = document.querySelector("#get-location-map");
@@ -86,6 +89,8 @@ const showListingsOnMap = async () => {
     map.value = new google.maps.Map(mapEl, mapOptions);
     geocoder.value = new google.maps.Geocoder();
 
+    await geocodeCountryFromMyLocation(center.value)
+
     const marker = new google.maps.Marker({
       position: new google.maps.LatLng(center.value),
       map: map.value,
@@ -102,6 +107,15 @@ const showListingsOnMap = async () => {
     //     });
     // });
     marker.addListener("dragend", async () => {
+
+      if (!isWithinBounds(marker.getPosition())) {
+
+        map.value.setCenter(center.value);
+        marker.setPosition(center.value)
+
+        return 
+      }
+
       map.value.setCenter(marker.getPosition());
       // console.log(map.value.get)
       await geocodeLatLng(marker.getPosition());
@@ -122,7 +136,6 @@ const showListingsOnMap = async () => {
       console.log(fullAddress.value);
     });
     // map.value.addListener("idle", () => {
-
     //     marker.setPosition(map.value.getCenter());
     // });
     // marker.addListener("click", () => {
@@ -135,6 +148,7 @@ const geocodeLatLng = async (position) => {
   await geocoder.value.geocode({ location: position }, (results, status) => {
     if (status === "OK") {
       if (results[0]) {
+        console.log("Address: ", results);
         console.log("Address: " + results[0].formatted_address);
         console.log("lat: " + results[0].geometry);
         fullAddress.value.title = results[0].formatted_address;
@@ -144,6 +158,39 @@ const geocodeLatLng = async (position) => {
     } else {
       console.log("Geocoder failed due to: " + status);
     }
+  });
+};
+const geocodeCountryFromMyLocation = async (position) => {
+  await geocoder.value.geocode({ location: position }, (results, status) => {
+    if (status === "OK") {
+      results.forEach(item => {
+        if (item.types.includes('country')) {
+          console.log(item)
+          console.log(item.formatted_address)
+          geocodeCountryBoundsFromMyLocation(item.formatted_address)
+        }
+      });
+    } else {
+      console.log("Geocoder failed due to: " + status);
+    }
+  });
+};
+const geocodeCountryBoundsFromMyLocation = async (countryName) => {
+  return new Promise((resolve, reject) => {
+    geocoder.value.geocode({ address: countryName }, (results, status) => {
+      if (status === "OK" && results[0]) {
+        const countryBounds = results[0].geometry.bounds;
+        allowedBounds.value.north = countryBounds.getNorthEast().lat();
+        allowedBounds.value.south = countryBounds.getSouthWest().lat();
+        allowedBounds.value.east = countryBounds.getNorthEast().lng();
+        allowedBounds.value.west = countryBounds.getSouthWest().lng();
+        console.log('bounds', countryBounds)
+        console.log('bounds', allowedBounds.value)
+        resolve(countryBounds);
+      } else {
+        reject("Geocoder failed due to: " + status);
+      }
+    });
   });
 };
 const getLocation = () => {
@@ -173,7 +220,7 @@ watch(props, (newValue, oldValue) => {
     fullAddress.value = {};
     inputValue.value = null;
   }
-}, {deep: true})
+}, { deep: true })
 
 onMounted(() => {
   getLocation();

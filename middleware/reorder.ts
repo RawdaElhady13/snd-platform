@@ -1,4 +1,6 @@
 import RoutesManager from "~/core/manager/RoutesManager";
+import type { ResponseWithValue } from "~/interfaces/response/response.interface";
+import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import { useAuthStore } from "~/stores/auth";
 
 
@@ -11,9 +13,39 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     if (process.server) return;
     // skip middleware on client side entirely
     // if (process.client) return
+
     const localePath = useLocalePath();
-    const makeOrderStore=useMakeOrderStore();
-    const {latestSubmitOrder}=storeToRefs(makeOrderStore)
-    if(latestSubmitOrder.value?.status!='saved') return navigateTo(localePath(RoutesManager.orders));
+    const makeOrderStore = useMakeOrderStore();
+    const { latestSubmitOrder, selectedChildService, orderFormData } = storeToRefs(makeOrderStore)
+    const { fetchOrderOptions } = useMakeOrderStore()
+
+    const route = useRoute()
+
+
+    const fetchOrderDetails = async () => {
+        await useAppFetch<ResponseWithValue<UserOrder>>()
+            .eventGetUserOrder(from.params.id.toString())
+            .then((response) => {
+                console.log(response.data.options);
+                latestSubmitOrder.value = response.data
+                //@ts-ignore
+                selectedChildService.value = response.data.service
+                fetchOrderOptions().then(() => {
+
+                    response.data.options.forEach((item, index) => {
+                        orderFormData.value[index].value = item.native_value
+                    })
+                })
+
+            });
+    };
+
+    await fetchOrderDetails()
+
+
+
+    if (!latestSubmitOrder.value) return
+
+    if (latestSubmitOrder.value?.status != 'saved') return navigateTo(localePath(RoutesManager.orders));
 
 });

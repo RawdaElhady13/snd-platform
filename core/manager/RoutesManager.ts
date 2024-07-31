@@ -23,6 +23,7 @@ const notificationsOrder = '/notifications/order'
 const profile='/auth/profile'
 const tickets='/tickets'
 const addTicket='/tickets/add'
+const ticketDetails='/tickets/__ticket_id__'
 const addcity='/auth/profile/address'
 
 
@@ -55,6 +56,7 @@ export default {
     editOrderForm,
     tickets,
     addTicket,
+    ticketDetails,
     addcity
     // mainCategories,
     // subCategories,

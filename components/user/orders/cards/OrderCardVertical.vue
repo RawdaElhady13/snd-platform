@@ -37,6 +37,7 @@
       height="125px"
       contain
     ></v-img>
+   
   </v-card>
 </template>
 

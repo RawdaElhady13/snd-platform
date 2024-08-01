@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { City } from '~/interfaces/shared/shared.interface';
-
+const loading = ref(true);
 const cities = ref<City[]>([])
 const dialog = ref(false)
 const fetchCities = () => {
+  loading.value=true;
   useAppFetch<ResponseData<City>>().eventGetCity().then((response) => {
     cities.value = response.data
     console.log(cities)
+  }).finally(() => {
+    loading.value=false;
   })
 
 }
@@ -67,7 +70,7 @@ onMounted(() => {
       </div>
       <div class="custom-table-body">
         <div class="custom-table-row" v-for="(item, index) in cities">
-          <span>{{ item.name }}</span>
+          <span>{{ item.country }}</span>
           <span>{{ item.name }}</span>
           <span v-if="item.is_active_user"> نشط</span>
           <span v-if="!item.is_active_user"> غير نشط</span>
@@ -119,6 +122,14 @@ onMounted(() => {
           </div>
         </div>
       </div>
+      <div class="custom-table-body" v-if="loading">
+        <div class="custom-table-row py-1" v-for="(i) in 8" >
+          <v-skeleton-loader width="100%" color="transparent" type="subtitle"></v-skeleton-loader>
+          <v-skeleton-loader width="100%" color="transparent" type="subtitle"></v-skeleton-loader>
+          <v-skeleton-loader width="100%" color="transparent" type="subtitle"></v-skeleton-loader>
+          <v-skeleton-loader width="100%" color="transparent" type="subtitle"></v-skeleton-loader>
+        </div>
+      </div>
     </v-container>
   </v-sheet>
 </template>
@@ -167,6 +178,7 @@ onMounted(() => {
     margin-bottom: 20px;
     padding: 1rem 2rem;
     font-size: 1rem;
+    border-radius: 10px;
 
     .option {
       display: flex;

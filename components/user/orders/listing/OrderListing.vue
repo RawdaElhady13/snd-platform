@@ -3,16 +3,18 @@ import type { ResponseData } from "~/interfaces/response/response.interface";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import { heros } from "~/core/manager/AssetsManager";
 
-const status = ref("canceled");
+const props = defineProps(["status"]);
+
+// const status = ref("canceled");
 const page = ref(1);
 const orders = ref<ResponseData<UserOrder> | null>(null);
 const sharedStore = useSharedStore();
-const loading = ref(false);
+const loading = ref(true);
 
 const fetchOrdersListing = () => {
   loading.value = true;
   useAppFetch<ResponseData<UserOrder>>()
-    .eventGetUserOrders(status.value, "all", page.value)
+    .eventGetUserOrders(props.status, "all", page.value)
     .then((response) => {
       // has list
       if (orders.value) {
@@ -54,6 +56,17 @@ onMounted(() => {
 </script>
 <template>
   <v-sheet color="transparent" class="py-16">
+    <v-row v-if="loading">
+      <template v-for="i in 8">
+        <v-col cols="12" sm="6" md="4" lg="3">
+          <v-skeleton-loader
+            class="border"
+            type="image, article"
+          ></v-skeleton-loader>
+        </v-col>
+      </template>
+    </v-row>
+
     <v-row v-if="orders">
       <v-col
         cols="12"
@@ -63,17 +76,10 @@ onMounted(() => {
         v-for="(order, index) in orders?.data"
         :key="index"
       >
-      <UserOrdersCardsOrderCardVertical :status="status" :userOrder="order" />
+        <UserOrdersCardsOrderCardVertical :status="status" :userOrder="order" />
       </v-col>
     </v-row>
 
-    <div v-if="loading" class="d-flex justify-center align-center my-16">
-      <v-progress-circular
-        :size="50"
-        color="primary"
-        indeterminate
-      ></v-progress-circular>
-    </div>
     <div
       v-if="orders && orders.meta.current_page < orders.meta.last_page"
       class="mt-16 d-flex justify-center"

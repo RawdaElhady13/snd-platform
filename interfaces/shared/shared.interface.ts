@@ -17,6 +17,7 @@ export interface currency {
 
 
 export interface City {
+    country: string
     id: number
     order: number
     name: string

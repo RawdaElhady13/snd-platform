@@ -76,6 +76,7 @@ export const useAppFetch = <T>() => {
         eventGetUserTickets: () => apiCall.get(`/tickets`),
         eventGetUserTicketItem:(id:string)=>apiCall.get(`/tickets/${id}/show`),
         eventDeleteUserTicket:(id:string)=>apiCall.delete(`/tickets/${id}/delete`),
+        eventAddMessage:(formData:FormData)=>apiCall.post(`/tickets/add_message`,formData),
 
         eventGetUserOrders: (status: string, type: OrderType, page: number) => apiCall.get(`/service-orders?status=${status}&type=${type}&page=${page}`),
 

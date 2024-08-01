@@ -1,150 +1,142 @@
 /*##########[ IMPORTS ]##########*/
 import { defineStore } from "pinia";
 import { useNotification } from "@kyvg/vue3-notification";
-import type { Meta, ResponseData } from "~/interfaces/response/response.interface";
+import type {
+  Meta,
+  ResponseData,
+} from "~/interfaces/response/response.interface";
 import type { Notification } from "~/interfaces/user/notifications/notification.interface";
-import { onMessage, } from "firebase/messaging";
+import { onMessage } from "firebase/messaging";
 import type { ComputedRefSymbol } from "@vue/reactivity";
 
+export const useNotificationsStore = defineStore("notifications", () => {
+  /*##########[ DEFINES ]##########*/
+  const { notify } = useNotification();
+  const sharedStore = useSharedStore();
+  const makeOrderStore = useMakeOrderStore();
+  const { isDirectOrderAccepted, isDirectOrderRejected } =
+    storeToRefs(makeOrderStore);
 
-export const useNotificationsStore = defineStore('notifications', () => {
+  /*##########[ STATE ]##########*/
+  const notifications = ref<Notification[]>([]);
+  const meta = ref<Meta | null>(null);
+  const page = ref(1);
+  const notificationType = ref("");
+  const loading = ref(true);
+  const showLoadMoreBtn = ref(false);
+  const isInitialized = ref(false);
 
+  const init = async () => {
+    if (isInitialized.value) return;
+    isInitialized.value = true;
 
-    /*##########[ DEFINES ]##########*/
-    const { notify } = useNotification()
-    const sharedStore = useSharedStore();
-    const makeOrderStore = useMakeOrderStore();
-    const {isDirectOrderAccepted ,isDirectOrderRejected}  = storeToRefs(makeOrderStore)
+    await fetchNotifications();
 
-    /*##########[ STATE ]##########*/
-    const notifications = ref<Notification[]>([]);
-    const meta = ref<Meta | null>(null)
-    const page = ref(1);
-    const notificationType = ref('');
-    const loading = ref(false);
-    const showLoadMoreBtn = ref(false);
-    const isInitialized = ref(false);
-    
+    onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
+      console.log("Message received. ", payload);
+      // ...
 
+      if (payload.data && payload.data.type === "SERVICE_ORDER_IN_PROGRESS") {
+        isDirectOrderAccepted.value = true;
+      }
+      if (payload.data && payload.data.type === "SERVICE_ORDER_REJECTED") {
+        console.log("test");
+        isDirectOrderRejected.value = true;
+      }
 
-    const init = async () => {
+      notify({
+        type: "success",
+        title: payload.notification?.title,
+        text: payload.notification?.body,
+      });
+    });
+  };
 
-        if (isInitialized.value) return;
-        isInitialized.value = true;
+  /*##########[ COMPUTED ]##########*/
+  const orderNotifications = computed(() => {
+    return notifications.value.filter((item) => item.type.includes("ORDER"));
+  });
+  const publicNotifications = computed(() => {
+    return notifications.value.filter((item) => !item.type.includes("ORDER"));
+  });
+  const notReadNotification = computed(() => {
+    return notifications.value.filter((item) => !item.is_read);
+  });
+  const notReadNotificationLength = computed(
+    () => notReadNotification.value.length
+  );
 
-        await fetchNotifications();
+  /*##########[ ACTIONS ]##########*/
+  const fetchNotifications = async () => {
+    loading.value = true;
+    await useAppFetch<ResponseData<Notification>>()
+      .eventGetUserNotifications(page.value)
+      .then((response) => {
+        notifications.value = response.data;
+        meta.value = response.meta;
 
-
-        onMessage(initializeFirebaseMessaging().firebaseMessaging, (payload) => {
-            console.log('Message received. ', payload);
-            // ...
-
-            if (payload.data && payload.data.type === 'SERVICE_ORDER_IN_PROGRESS') {
-
-                isDirectOrderAccepted.value = true;
-            } 
-            if (payload.data && payload.data.type === "SERVICE_ORDER_REJECTED") {
-
-                console.log('test')
-                isDirectOrderRejected.value = true;
-            } 
-
-            notify({
-                type: 'success',
-                title: payload.notification?.title,
-                text: payload.notification?.body
-            })
-        });
-    }
-
-
-
-    /*##########[ COMPUTED ]##########*/
-    const orderNotifications = computed(() => {
-
-        return notifications.value.filter(item => item.type.includes('ORDER'))
-    })
-    const publicNotifications = computed(() => {
-        return notifications.value.filter((item) => !item.type.includes('ORDER'))
-    })
-    const notReadNotification=computed(()=>{
-       return notifications.value.filter((item) => !item.is_read )
-    })
-    const notReadNotificationLength=computed(() => notReadNotification.value.length)
-    
-    /*##########[ ACTIONS ]##########*/
-    const fetchNotifications = async () => {
-        loading.value=true
-        await useAppFetch<ResponseData<Notification>>()
-            .eventGetUserNotifications(page.value).then((response) => {
-                notifications.value = response.data
-                meta.value = response.meta;
-
-                if (meta.value.current_page < meta.value.last_page) {
-                    showLoadMoreBtn.value = true;
-                } else {
-                    showLoadMoreBtn.value = false;
-                }
-
-            })
-            .catch((error) => {
-                // sharedStore.SET_ERROR(error)
-            })
-            .finally(() => {
-                loading.value=false
-            })
-    }
-    const loadMoreHandler = () => {
-        if (!loading.value) return;
-        if (!meta.value) return;
-
-        // increament page value
-        page.value++;
-
-        // check if max page number is >= last_page set last_page value to current page
-        if (meta.value.current_page >= meta.value.last_page) {
-            page.value = meta.value.last_page;
-            return;
+        if (meta.value.current_page < meta.value.last_page) {
+          showLoadMoreBtn.value = true;
+        } else {
+          showLoadMoreBtn.value = false;
         }
+      })
+      .catch((error) => {
+        // sharedStore.SET_ERROR(error)
+      })
+      .finally(() => {
+        loading.value = false;
+      });
+  };
+  const loadMoreHandler = () => {
+    if (!loading.value) return;
+    if (!meta.value) return;
 
-        // fetch data of new page
-        fetchNotifications();
-    };
-    const markAsRead = (id: number, index: number) => {
+    // increament page value
+    page.value++;
 
-
-        useAppFetch()
-            .eventMarkOneNotificationAsRead(id.toString()).then(() => {
-                notifications.value[index].is_read = true;
-            })
-            .catch((error) => {
-                sharedStore.SET_ERROR(error)
-            })
-    }
-    const markAllRead = () => {
-        useAppFetch().eventMarkAllNotificationAsRead().then(() => {
-            notifications.value.forEach((item) => {
-                item.is_read = true;
-            })
-        })
+    // check if max page number is >= last_page set last_page value to current page
+    if (meta.value.current_page >= meta.value.last_page) {
+      page.value = meta.value.last_page;
+      return;
     }
 
+    // fetch data of new page
+    fetchNotifications();
+  };
+  const markAsRead = (id: number, index: number) => {
+    useAppFetch()
+      .eventMarkOneNotificationAsRead(id.toString())
+      .then(() => {
+        notifications.value[index].is_read = true;
+      })
+      .catch((error) => {
+        sharedStore.SET_ERROR(error);
+      });
+  };
+  const markAllRead = () => {
+    useAppFetch()
+      .eventMarkAllNotificationAsRead()
+      .then(() => {
+        notifications.value.forEach((item) => {
+          item.is_read = true;
+        });
+      });
+  };
 
-
-
-    return {
-        notifications,
-        meta,
-        page,
-        notificationType,
-        orderNotifications,
-        publicNotifications,
-        loading,
-        notReadNotification,
-        notReadNotificationLength,
-        init,
-        fetchNotifications,
-        markAsRead,
-        markAllRead
-    }
-})
+  return {
+    notifications,
+    meta,
+    page,
+    notificationType,
+    orderNotifications,
+    publicNotifications,
+    loading,
+    notReadNotification,
+    notReadNotificationLength,
+    init,
+    fetchNotifications,
+    markAsRead,
+    markAllRead,
+  };
+});

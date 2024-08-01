@@ -11,7 +11,7 @@ const tabs = {
   },
   2: {
     name: "مكتمله",
-    slug: "complete",
+    slug: "completed",
   },
   3: {
     name: "ملغاه",
@@ -46,50 +46,56 @@ definePageMeta({
             rounded="pill"
             class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-between ga-2 pa-2"
           >
-
-          <template v-for="tab in tabs">
-            <v-btn
-              :width="$vuetify.display.mobile ? '' : '125px'"
-              :size="$vuetify.display.mobile ? 'small' : 'x-large'"
-              rounded="pill"
-              :class="
-                type === `${tab.slug}`
-                  ? 'text-md-h6 text-white pb-1'
-                  : 'text-sm-h6'
-              "
-              :color="type === `${tab.slug}` ? 'primary' : 'transparent'"
-              @click="changeOrderType(`${tab.slug}`)"
-            >
-              {{ tab.name }}
-            </v-btn>
-          </template>
+            <template v-for="tab in tabs">
+              <v-btn
+                class="tabs-btn-width"  
+                rounded="pill"
+                :class="
+                  type === `${tab.slug}`
+                    ? 'text-md-h6 text-white pb-1'
+                    : 'text-sm-h6'
+                "
+                :color="type === `${tab.slug}` ? 'primary' : 'transparent'"
+                @click="changeOrderType(`${tab.slug}`)"
+              >
+                {{ tab.name }}
+              </v-btn>
+            </template>
           </v-card>
         </v-col>
       </v-row>
 
-      <user-orders-listing-in-progress-live-order-listing
+      <UserOrdersListingOrderListing
         class="mt-16"
         v-if="type === 'in_progress_live'"
+        :status="type"
       />
-      <user-orders-listing-complete-order-listing
+      <UserOrdersListingOrderListing
         class="mt-16"
-        v-if="type === 'complete'"
+        v-if="type === 'completed'"
+        :status="type"
       />
-      <user-orders-listing-canceled-order-listing
+      <UserOrdersListingOrderListing
         class="mt-16"
         v-if="type === 'canceled'"
+        :status="type"
       />
-      <UserOrdersListingSavedOrderListing
+
+      <UserOrdersListingOrderListing
         class="mt-16"
         v-if="type === 'saved'"
+        :status="type"
       />
-      <UserOrdersListingInProgressOrderListing
+      <UserOrdersListingOrderListing
         class="mt-16"
         v-if="type === 'in_progress'"
+        :status="type"
       />
-      <UserOrdersListingPendingOrderListing
+     
+      <UserOrdersListingOrderListing
         class="mt-16"
         v-if="type === 'pending'"
+        :status="type"
       />
     </v-container>
   </v-sheet>
@@ -98,5 +104,28 @@ definePageMeta({
 <style lang="scss" scoped>
 .custom-elevation {
   box-shadow: 0 2px 5px #00000021 !important;
+
+.tabs-btn-width{
+  width: 125px;
+  height: 52px;
+
+  @include media-breakpoint-up(xs){
+    width: 80px;
+    height: 30px;
+  }
+  @include media-breakpoint-up(sm){
+    width: 90px;
+    height: 30px;
+  }
+  @include media-breakpoint-up(md){
+    width: 100px;
+    height: 52px;
+  }
+  @include media-breakpoint-up(lg){
+    width: 125px;
+    height: 52px;
+  }
+}
+
 }
 </style>

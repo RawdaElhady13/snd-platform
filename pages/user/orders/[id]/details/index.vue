@@ -13,7 +13,16 @@ const mulitImage = computed(() => {
 
   if (!orderDetails.value) return;[];
 
-  return orderDetails.value.options.filter((item, index) => item.type === 'multi_image' || item.type === 'image')
+  const ar: string[] = [];
+
+  orderDetails.value.options.forEach((item, index) => {
+    if (item.type === 'multi_image' || item.type === 'image') {
+      // item.native_value
+      ar.push(item.native_value)
+    }
+  })
+
+  return [...ar]
 
 })
 
@@ -78,11 +87,10 @@ onMounted(() => {
               <label class="text-h6 font-weight-medium">{{
                 orderDetail.name
               }}</label>
-              <div class="d-flex flex-wrap ga-5">
-                <template v-for="item in mulitImage">
+              <!-- <template v-for="item in mulitImage">
                     <v-img width="150" height="150" :src="item.native_value" class="image-box"></v-img>
-                </template>
-              </div>
+                </template> -->
+              <BaseFormsSelectImage :disabled="true" :display-images="mulitImage" />
             </v-col>
             <v-col cols="12" sm="6" v-else>
               <component :is="dynamicTextFieldComponent(orderDetail)" :label="orderDetail.name"

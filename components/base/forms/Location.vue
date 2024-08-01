@@ -51,6 +51,8 @@ const openDialog = () => {
     showListingsOnMap();
   }, 300);
 };
+
+
 const showListingsOnMap = async () => {
   const loader = new Loader({
     apiKey: config.public.googleMapsApiKey,
@@ -58,7 +60,6 @@ const showListingsOnMap = async () => {
     libraries: ["drawing", "geometry", "places", "visualization"],
     language: "ar",
     region: "EG",
-
   });
 
 

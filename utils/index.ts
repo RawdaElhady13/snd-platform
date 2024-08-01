@@ -2,6 +2,7 @@ import type { OrderOption } from "~/interfaces/user/orders/orderOptions.interfac
 import NumberField from "~/components/base/forms/NumberField.vue";
 import Location from "~/components/base/forms/Location.vue";
 import DateField from "~/components/base/forms/DateField.vue";
+import SelectImage from "~/components/base/forms/SelectImage.vue";
 import PhoneField from "~/components/base/forms/PhoneField.vue";
 import SelectField from "~/components/base/forms/SelectField.vue";
 import TextField from "~/components/base/forms/TextField.vue";
@@ -59,8 +60,8 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => 
   if (orderOption.type === "datetime") return DateTimeField;
   if (orderOption.type === "time") return TimeField;
   if (orderOption.type === "number") return PhoneField;
-  if (orderOption.type === "image") return ImageField;
-  if (orderOption.type === "multi_image") return ImageField;
+  if (orderOption.type === "image") return SelectImage;
+  if (orderOption.type === "multi_image") return SelectImage;
   if (orderOption.type === "file") return FileField;
 
   return NumberField;
@@ -99,6 +100,22 @@ export const distanceInKm = (lat1: number, lon1: number, lat2: number, lon2: num
 }
 
 
+export const fileToBase64Image = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const result = reader.result as string;
+      resolve(result); // Split to get the base64 part
+    };
+
+    reader.onerror = (error) => {
+      reject(error);
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
 export const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -118,6 +135,9 @@ export const fileToBase64 = (file: File): Promise<string> => {
 
 export const filesToBase64 = (files: File[]): Promise<string[]> => {
   return Promise.all(files.map(file => fileToBase64(file)));
+};
+export const filesToBase64Images = (files: File[]): Promise<string[]> => {
+  return Promise.all(files.map(file => fileToBase64Image(file)));
 };
 
 

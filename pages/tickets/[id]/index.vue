@@ -16,6 +16,12 @@ const messages = ref<CustomMessages[]>([])
 let intervalId: NodeJS.Timeout;
 const messageInput = ref(null)
 const messageData = ref<string | null>(null)
+const isLoading = ref(false);
+const ticketTypes: {[key: string]: string} = {
+    technical_support: 'دعم فني',
+    customer_service: 'خدمه عملاء',
+    complaints: 'شكاوي',
+}
 
 const fetchTicketItem = () => {
     useAppFetch<ResponseWithValue<Ticket>>().eventGetUserTicketItem(route.params.id.toString()).then((response) => {
@@ -57,20 +63,24 @@ const send = async () => {
     // await messageInput.value.validate()
 
     const fd = new FormData();
-    if(!messageData.value)return
+    if (!messageData.value) return
 
     console.log('valid')
-    
+
 
     fd.append('message', messageData.value.toString())
     fd.append('ticket_id', route.params.id.toString())
+    isLoading.value = true;
     useAppFetch<ResponseWithValue<TicketMessage>>().eventAddMessage(fd).then((response) => {
         // notifyAlert('success', response.meta.message)
+        isLoading.value = false;
 
         messageData.value = null;
         fetchTicketItem()
     }).catch((error) => {
         SET_ERROR(error)
+    }).finally(() => {
+        isLoading.value = false
     })
 }
 
@@ -91,17 +101,42 @@ const validationRules = {
 <template>
     <v-sheet width="100%" class="py-16">
         <v-container>
-            <v-card variant="outlined" class="ticket-datails-card" rounded="lg" height="90vh">
+            <v-card variant="outlined" class="ticket-datails-card" rounded="lg">
                 <div
-                    class="card-title font-weight-bold text-center text-h4 text-md-h5 d-flex align-center justify-center">
+                    class="card-title font-weight-bold text-center text-h6 text-md-h5 d-flex align-center justify-center">
                     {{ ticketItem?.title }}
                 </div>
                 <v-divider></v-divider>
-                <div class="wrap d-flex">
-                    <div class="ticket-wrap pa-10 d-flex flex-column ga-7">
+
+                <v-expansion-panels class="d-block d-md-none  my-5 px-3 " elevation="0">
+                    <v-expansion-panel title="تفاصيل الشكوي" class="expansion-details font-weight-bold" rounded="lg"
+                        height="">
+                        <v-expansion-panel-text>
+                            <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded-lg text-center">{{
+                                ticketItem?.id }}
+                            </p>
+                            <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{
+                                ticketItem ? ticketTypes[ticketItem.type] : ''
+                            }}
+                            </p>
+                            <p class=" mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{
+                                ticketItem?.status
+                            }}
+                            </p>
+                            <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center ">{{
+                                ticketItem?.body }}
+                            </p>
+                        </v-expansion-panel-text>
+
+                    </v-expansion-panel>
+                </v-expansion-panels>
+
+                <v-divider class="d-block d-md-none"></v-divider>
+                <div class="wrap d-flex" :class="$vuetify.display.mobile ? 'wrap-mobile' : 'wrap'">
+                    <div class="d-md-flex flex-column ga-7 d-none  ticket-wrap pa-10  ">
                         <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded-lg text-center">{{ ticketItem?.id }}
                         </p>
-                        <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{ ticketItem?.type }}
+                        <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{ ticketItem ? ticketTypes[ticketItem.type] : '' }}
                         </p>
                         <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{ ticketItem?.status
                             }}
@@ -109,10 +144,9 @@ const validationRules = {
                         <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center ">{{ ticketItem?.body }}
                         </p>
                     </div>
-                    <v-divider vertical></v-divider>
-
-                    <div class="messeges-wrap">
-                        <div class="msgs pa-6 ">
+                    <v-divider class="d-none d-block" vertical></v-divider>
+                    <div class="messages-wrap">
+                        <div class="msgs pa-8 ">
                             <template v-for="(item, index) in messages">
                                 <div v-if="item.type === 'admin'" class="w-100  d-flex ga-3 mb-5">
                                     <v-avatar>
@@ -135,29 +169,30 @@ const validationRules = {
                                 </div>
                             </template>
 
+
                         </div>
                         <v-divider></v-divider>
                         <div class="text-input d-flex align-end justify-center px-5">
-                            <v-text-field ref="messageInput" v-model="messageData"
-                                variant="outlined" color="primary" placeholder="type a message" height="">
+                            <v-text-field ref="messageInput" v-model="messageData" variant="solo-filled" color="primary"
+                                placeholder="type a message">
                                 <template v-slot:append-inner>
-                                    <v-icon @click="send" class="pa-5" color="primary">mdi mdi-send </v-icon>
+                                    <v-btn @click="send" size="x-small" :loading="isLoading" class="" variant="plain"
+                                        icon :ripple="isLoading">
+                                        <v-icon color="primary">mdi mdi-send</v-icon>
+                                    </v-btn>
                                 </template>
                             </v-text-field>
 
                         </div>
                     </div>
+
                 </div>
             </v-card>
 
 
 
 
-            <!-- <v-select  placeholder="تفاصيل الشكوي" color="grey-lighten-5" variant="outlined" menu-icon="" >
-           <template v-slot:append-inner>
-            <v-icon color="primray"  size="30">mdi-chevron-down</v-icon>
-           </template>
-            </v-select> -->
+
 
 
         </v-container>
@@ -167,70 +202,83 @@ const validationRules = {
 
 <style scoped lang="scss">
 .ticket-datails-card {
+    height: auto;
     border: 1px solid #00000010;
-}
 
-.card-title {
-    height: 70px;
-}
-
-.wrap {
-    height: calc(100% - 71px);
-
-    .ticket-wrap {
-        width: 375px;
-        height: 100%;
-        overflow: auto;
+    @include media-breakpoint-up(md) {
+        height: 80vh;
     }
 
-    .messeges-wrap {
-        width: calc(100% - 375px);
-        height: 100%;
-        display: flex;
-        flex-direction: column;
+    .card-title {
+        height: 70px;
+    }
 
-        .msgs {
-            height: calc(100% - 100px);
-            overflow-y:auto;
+    .expansion-details {
+        border: 1px solid #00000010;
+    }
+
+
+    .wrap {
+        width: 100%;
+        height: calc(100% - 71px);
+
+        .ticket-wrap {
+            width: 375px;
+            height: 100%;
+            overflow: auto;
+        }
+
+        .messages-wrap {
+            width: 100%;
+            height: 600px;
             display: flex;
-            flex-direction: column-reverse;
+            flex-direction: column;
+
+            @include media-breakpoint-up(lg) {
+                width: calc(100% - 375px);
+                height: 100%;
+            }
+
+            .msgs {
+                height: calc(100% - 100px);
+                overflow-y: auto;
+                display: flex;
+                flex-direction: column-reverse;
+
+            }
+
+            .msgs::-webkit-scrollbar {
+                width: 10px;
+            }
+
+            .msgs::-webkit-scrollbar-track {
+                background: #f1f1f1;
+                border-radius: 10px;
+
+
+            }
+
+            .msgs::-webkit-scrollbar-thumb {
+                background: #FFB200;
+                border-radius: 10px;
+
+
+            }
+
+            .text-input {
+                height: 100px;
+
+            }
+
 
         }
-
-        .msgs::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        .msgs::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-
-           
-        }
-
-        .msgs::-webkit-scrollbar-thumb {
-            background: #FFB200;
-            border-radius: 10px;
-            
-
-        }
-
-        .text-input {
-            height: 100px;
-            // margin-top: -30px;
-
-
-        }
+        
     }
-}
 
 
-.text-msg {
-    height: 40px;
-    &:last-child{
-        margin-top: 0;
+    .text-msg {
+        height: 40px;
+
     }
-   
-
 }
 </style>

@@ -18,6 +18,7 @@ const emit = defineEmits(["update:modelValue"]);
 const data = ref(null)
 const images = ref([])
 const base64 = ref([])
+const isDataSet = ref(false);
 
 const uploadPhoto = computed({
     get() {
@@ -52,11 +53,11 @@ const uploadPhoto = computed({
     },
 });
 const uploadImage = async (value) => {
-    
+
     if (!Array.isArray(value)) {
         images.value = await filesToBase64Images([value])
         base64.value = await filesToBase64([value])
-        
+
         sendImagesToFormData();
         return;
     }
@@ -75,13 +76,14 @@ const sendImagesToFormData = () => {
 
     emit("update:modelValue", [...base64.value]);
 }
-
 onMounted(() => {
     if (props.displayImages) {
         images.value = [...props.displayImages];
+        // base64.value = [...props.displayImages];
+        // images.value = [...props.displayImages];
     }
     if (props.modelValue) {
-        // data.value = [...props.modelValue];
+        data.value = [...props.modelValue];
         base64.value = [...props.modelValue];
         images.value = [...props.modelValue];
     }
@@ -92,11 +94,9 @@ onMounted(() => {
 <template>
     <label class="text-h6 font-weight-medium">{{ label }} <v-icon color="error" size="10"
             v-if="required">mdi-asterisk</v-icon></label>
-    <v-file-input v-if="!disabled" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
-        :label="placeholder" v-model="data" @update:model-value="uploadImage" :multiple="isMultiple"
-        :readonly="disabled" 
-        :rules="[v=> !!v && v.length || 'required']"
-        >
+    <v-file-input v-if="!disabled" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled"
+        prepend-icon="" :label="placeholder" v-model="data" @update:model-value="uploadImage" :multiple="isMultiple"
+        :readonly="disabled" :rules="[v => !!v && v.length || 'required']">
         <template v-slot:append-inner>
             <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
         </template>
@@ -104,8 +104,8 @@ onMounted(() => {
     <div class="displayed-images">
         <template v-for="(image, index) in images">
             <div class="image-box">
-                <v-btn v-if="!disabled" @click="removeImage(index)" icon="mdi-close" size="xxx-small" color="error" variant="text"
-                    class=" delete-image-btn">
+                <v-btn v-if="!disabled" @click="removeImage(index)" icon="mdi-close" size="xxx-small" color="error"
+                    variant="text" class=" delete-image-btn">
                     <v-icon size="20">mdi-close</v-icon>
                 </v-btn>
                 <v-img width="100%" height="100%" :src="image" class=""></v-img>

@@ -14,7 +14,7 @@ const { notify } = useNotification();
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
-const { submitMakeOrder, orderValidate, saveOrder,fetchDistance ,submitRelistOrder} = useMakeOrderStore();
+const { submitMakeOrder, orderValidate, saveOrder, fetchDistance, submitRelistOrder } = useMakeOrderStore();
 const {
   orderFormData,
   orderOptions,
@@ -27,7 +27,7 @@ const {
   orderType,
   indexFrom,
   indexTo,
-  
+
 } = storeToRefs(makeOrderStore);
 
 const loading = ref(false);
@@ -39,7 +39,7 @@ const route = useRoute();
 const currencies = ref<currency[]>([]);
 const selectedCurrency = ref<currency | null>(null);
 
-const showDistance=ref(false)
+const showDistance = ref(false)
 
 
 
@@ -120,10 +120,17 @@ const getItemValues = (orderOption: OrderOption) => {
 
   return undefined;
 };
-const formDate = ref({
-  name: null,
-  email: null,
-});
+const getItemImages = (orderOption: OrderOption, value: string[]) => {
+  if (
+    orderOption.type === "image" ||
+    orderOption.type === "multi_image"
+  ) {
+    return value;
+  }
+
+  return undefined;
+};
+
 
 const fetchCurrencies = () => {
   useAppFetch<ResponseData<currency>>()
@@ -166,11 +173,15 @@ onMounted(() => {
 
 
     </div>
-    <div v-if="!!orderFormData[indexFrom] && orderFormData[indexFrom].value && !!orderFormData[indexTo] && orderFormData[indexTo].value" class="w-100">
+    <div
+      v-if="!!orderFormData[indexFrom] && orderFormData[indexFrom].value && !!orderFormData[indexTo] && orderFormData[indexTo].value"
+      class="w-100">
       <div class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
-        <span class="text-primary" >المسافه </span>
-        <span  class="">
-          {{ distanceInKm(parseFloat(orderFormData[indexFrom].value.lat), parseFloat(orderFormData[indexFrom].value.lng), parseFloat(orderFormData[indexTo].value.lat), parseFloat(orderFormData[indexTo].value.lng)) }}
+        <span class="text-primary">المسافه </span>
+        <span class="">
+          {{ distanceInKm(parseFloat(orderFormData[indexFrom].value.lat),
+            parseFloat(orderFormData[indexFrom].value.lng), parseFloat(orderFormData[indexTo].value.lat),
+            parseFloat(orderFormData[indexTo].value.lng)) }}
           km
         </span>
       </div>
@@ -182,7 +193,7 @@ onMounted(() => {
         <template v-for="(orderOption, index) in orderOptions?.data">
           <v-col cols="12" sm="6">
             <component :is="dynamicTextFieldComponent(orderOption)" :label="orderOption.name"
-              :placeholder="orderOption.placeholder" :items="getItemValues(orderOption)"
+              :placeholder="orderOption.placeholder" :items="getItemValues(orderOption)" :display-images="getItemImages(orderOption, orderFormData[index].value)"
               :required="orderOption.is_required" v-model="orderFormData[index].value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
                 " :orderOptionValue="orderOption"></component>
           </v-col>
@@ -250,8 +261,8 @@ onMounted(() => {
                 <v-card-actions>
                   <v-spacer></v-spacer>
 
-                  <v-btn text="Send" @click="submitHandler('targetPrice')" :disabled="!!!targetPrice" variant="elevated" rounded="lg"
-                    width="125" class="text-white" color="primary"
+                  <v-btn text="Send" @click="submitHandler('targetPrice')" :disabled="!!!targetPrice" variant="elevated"
+                    rounded="lg" width="125" class="text-white" color="primary"
                     :loading="submitLoading && loadingType === 'targetPrice'"></v-btn>
                 </v-card-actions>
               </v-card>

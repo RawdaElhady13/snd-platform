@@ -73,6 +73,8 @@ const removeImage = (index) => {
 }
 const sendImagesToFormData = () => {
 
+    console.log([...base64.value])
+
     emit("update:modelValue", [...base64.value]);
 }
 

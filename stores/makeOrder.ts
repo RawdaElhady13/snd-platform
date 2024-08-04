@@ -151,8 +151,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
-        const ar = await filesToBase64([...data.value]);
-        ar.forEach((item, index) => {
+        data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
         continue;
@@ -239,8 +238,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
-        const ar = await filesToBase64([...data.value]);
-        ar.forEach((item, index) => {
+        data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
         continue;
@@ -330,8 +328,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
-        const ar = await filesToBase64([...data.value]);
-        ar.forEach((item, index) => {
+        data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
         continue;

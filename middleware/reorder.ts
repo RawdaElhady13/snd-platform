@@ -30,11 +30,31 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
                 latestSubmitOrder.value = response.data
                 //@ts-ignore
                 selectedChildService.value = response.data.service
-                fetchOrderOptions().then(() => {
+                fetchOrderOptions()
+                .then(() => {
 
+                    const ar: string[] = []
+                    let storedIndex = 0;
+                    let isIndexSet = false;
                     response.data.options.forEach((item, index) => {
-                        orderFormData.value[index].value = item.native_value
+
+                        if (item.type === 'image' || item.type === 'multi_image') {
+
+                            if (!isIndexSet) {
+                                isIndexSet = true;
+                                storedIndex = index;
+                            }
+
+                            ar.push(item.native_value);
+
+                            orderFormData.value[storedIndex].value = [...ar]
+                            
+                        } else {
+                            
+                            orderFormData.value[index].value = item.native_value
+                        }
                     })
+
                 })
 
             });
@@ -46,6 +66,6 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
     if (!latestSubmitOrder.value) return
 
-    if (latestSubmitOrder.value?.status != 'saved') return navigateTo(localePath(RoutesManager.orders));
+    if (latestSubmitOrder.value.status != 'saved') return navigateTo(localePath(RoutesManager.orders));
 
 });

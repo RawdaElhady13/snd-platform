@@ -115,9 +115,10 @@ const validationRules = {
                             <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded-lg text-center">{{
                                 ticketItem?.id }}
                             </p>
-                            <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{
+                            <p  class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{
                                 ticketItem ? ticketTypes[ticketItem.type] : ''
                             }}
+                            
                             </p>
                             <p class=" mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{
                                 ticketItem?.status

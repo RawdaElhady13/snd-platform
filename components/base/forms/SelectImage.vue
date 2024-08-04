@@ -51,7 +51,6 @@ const uploadPhoto = computed({
         emit("update:modelValue", ar);
     },
 });
-
 const uploadImage = async (value) => {
     
     if (!Array.isArray(value)) {
@@ -61,8 +60,8 @@ const uploadImage = async (value) => {
         sendImagesToFormData();
         return;
     }
-    images.value = await filesToBase64Images(value)
-    base64.value = await filesToBase64(value)
+    images.value = [...images.value, ...await filesToBase64Images(value)]
+    base64.value = [...base64.value, ...await filesToBase64(value)]
     sendImagesToFormData();
 }
 const removeImage = (index) => {
@@ -73,7 +72,6 @@ const removeImage = (index) => {
 }
 const sendImagesToFormData = () => {
 
-    console.log([...base64.value])
 
     emit("update:modelValue", [...base64.value]);
 }
@@ -82,12 +80,17 @@ onMounted(() => {
     if (props.displayImages) {
         images.value = [...props.displayImages];
     }
+    if (props.modelValue) {
+        // data.value = [...props.modelValue];
+        base64.value = [...props.modelValue];
+        images.value = [...props.modelValue];
+    }
 })
 
 </script>
 
 <template>
-    <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
+    <label class="text-h6 font-weight-medium">{{ label }} <v-icon color="error" size="10"
             v-if="required">mdi-asterisk</v-icon></label>
     <v-file-input v-if="!disabled" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
         :label="placeholder" v-model="data" @update:model-value="uploadImage" :multiple="isMultiple"

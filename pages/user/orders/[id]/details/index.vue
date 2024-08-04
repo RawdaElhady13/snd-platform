@@ -87,9 +87,6 @@ onMounted(() => {
               <label class="text-h6 font-weight-medium">{{
                 orderDetail.name
               }}</label>
-              <!-- <template v-for="item in mulitImage">
-                    <v-img width="150" height="150" :src="item.native_value" class="image-box"></v-img>
-                </template> -->
               <BaseFormsSelectImage :disabled="true" :display-images="mulitImage" />
             </v-col>
             <v-col cols="12" sm="6" v-else>

@@ -10,7 +10,7 @@ const userOrderDetails= '/user/orders/__order_id__/details'
 
 const categories = '/services'
 const category = '/services/'
-const createOrder = '/services/create'
+const createOrder = '/user/orders/create'
 const DirectRequest = '/services/providers'
 const introLogin = '/auth/intro'
 const login = '/auth/login'

@@ -77,7 +77,9 @@ const sendImagesToFormData = () => {
 }
 
 onMounted(() => {
-    images.value = [...props.displayImages];
+    if (props.displayImages) {
+        images.value = [...props.displayImages];
+    }
 })
 
 </script>

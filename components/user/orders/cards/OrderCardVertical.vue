@@ -2,7 +2,6 @@
   <v-card
     @click="handleOpenCardDetails"
     class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3"
-    max-width="280"
     variant="elevated"
     rounded="lg"
   >

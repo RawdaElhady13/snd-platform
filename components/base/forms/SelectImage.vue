@@ -57,12 +57,12 @@ const uploadImage = async (value) => {
     if (!Array.isArray(value)) {
         images.value = await filesToBase64Images([value])
         base64.value = await filesToBase64([value])
-
+        
         sendImagesToFormData();
         return;
     }
-    images.value = [...images.value, ...await filesToBase64Images(value)]
-    base64.value = [...base64.value, ...await filesToBase64(value)]
+    images.value = [...await filesToBase64Images(value), ...images.value]
+    base64.value = [...await filesToBase64(value), ...base64.value]
     sendImagesToFormData();
 }
 const removeImage = (index) => {
@@ -76,16 +76,18 @@ const sendImagesToFormData = () => {
 
     emit("update:modelValue", [...base64.value]);
 }
+
+watch(props, (newValue) => {
+    if (props.displayImages && !isDataSet.value) {
+        isDataSet.value = true
+        images.value = [...props.displayImages];
+        base64.value = [...props.displayImages];
+    }
+})
 onMounted(() => {
     if (props.displayImages) {
         images.value = [...props.displayImages];
-        // base64.value = [...props.displayImages];
-        // images.value = [...props.displayImages];
-    }
-    if (props.modelValue) {
-        data.value = [...props.modelValue];
-        base64.value = [...props.modelValue];
-        images.value = [...props.modelValue];
+        base64.value = [...props.displayImages];
     }
 })
 
@@ -96,7 +98,7 @@ onMounted(() => {
             v-if="required">mdi-asterisk</v-icon></label>
     <v-file-input v-if="!disabled" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled"
         prepend-icon="" :label="placeholder" v-model="data" @update:model-value="uploadImage" :multiple="isMultiple"
-        :readonly="disabled" :rules="[v => !!v && v.length || 'required']">
+        :readonly="disabled" :rules="[v => !!v && v.length || base64.length || 'required']">
         <template v-slot:append-inner>
             <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
         </template>

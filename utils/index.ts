@@ -10,6 +10,7 @@ import TimeField from "~/components/base/forms/TimeField.vue";
 import ImageField from "~/components/base/forms/ImageField.vue";
 import MultipleCheckBoxField from "~/components/base/forms/MultipleCheckBoxField.vue";
 import FileField from "~/components/base/forms/FileField.vue";
+import SelectFile from "~/components/base/forms/SelectFile.vue";
 import DateTimeField from "~/components/base/forms/DateTimeField.vue";
 import type { Option } from "~/interfaces/user/orders/order.interface";
 import { useNotification } from "@kyvg/vue3-notification";
@@ -62,7 +63,7 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => 
   if (orderOption.type === "number") return PhoneField;
   if (orderOption.type === "image") return SelectImage;
   if (orderOption.type === "multi_image") return SelectImage;
-  if (orderOption.type === "file") return FileField;
+  if (orderOption.type === "file") return SelectFile;
 
   return NumberField;
 };

@@ -249,6 +249,12 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         continue;
       }
 
+      if (data.type === "file") {
+        fd.append(`service_options[${i}][native_value]`, data.value);
+        fd.append(`service_options[${i}][type]`, data.type);
+        continue;
+      }
+
       fd.append(`service_options[${i}][native_value]`, data.value);
     }
 

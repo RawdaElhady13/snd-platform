@@ -111,28 +111,25 @@ onMounted(() => {
               }}</label>
               <v-img width="150" height="150" :src="orderDetail.native_value" class="image-box"></v-img>
             </v-col> -->
-            <v-col
-              cols="12"
-              sm="6"
+            <v-col cols="12" sm="6"
               v-if="
                 orderDetail.type === 'multi_image' ||
                 orderDetail.type === 'image'
               "
             >
-              <label class="text-h6 font-weight-medium">{{
-                orderDetail.name
-              }}</label>
+              <label class="text-h6 font-weight-medium">
+                {{ orderDetail.name}}
+              </label>
               <BaseFormsSelectImage
                 :disabled="true"
                 :display-images="mulitImage"
               />
             </v-col>
             <v-col cols="12" sm="6" v-if="orderDetail.type === 'file'">
-              <label class="text-h6 font-weight-medium">{{
-                orderDetail.name
-              }}</label>
-
-              <BaseFormsSelectFile :disabled="true" :display-file="mulitFile" />
+              <label class="text-h6 font-weight-medium">
+                {{ orderDetail.name }}
+              </label>
+              <BaseFormsSelectFile :disabled="true" :display-images="mulitFile" />
             </v-col>
             <!-- <v-col cols="12" sm="6" v-if="orderDetail.type= 'multiselect' ||'multicheckbox' ">
               <component

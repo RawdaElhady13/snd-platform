@@ -156,6 +156,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         });
         continue;
       }
+      if (Array.isArray(data.value) && (data.type === 'file')) {
+        data.value.forEach((item, index) => {
+          fd.append(`service_options[${i}][native_value][${index}]`, item);
+        });
+        fd.append(`service_options[${i}][type]`, data.type);
+        continue;
+      }
 
       if (data.type === "location") {
         fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
@@ -243,17 +250,19 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         });
         continue;
       }
+      if (Array.isArray(data.value) && (data.type === 'file')) {
+        data.value.forEach((item, index) => {
+          fd.append(`service_options[${i}][native_value][${index}]`, item);
+        });
+        fd.append(`service_options[${i}][type]`, data.type);
+        continue;
+      }
 
       if (data.type === "location") {
         fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
         continue;
       }
-
-      if (data.type === "file") {
-        fd.append(`service_options[${i}][native_value]`, data.value);
-        fd.append(`service_options[${i}][type]`, data.type);
-        continue;
-      }
+      
 
       fd.append(`service_options[${i}][native_value]`, data.value);
     }
@@ -337,6 +346,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
+        continue;
+      }
+      if (Array.isArray(data.value) && (data.type === 'file')) {
+        data.value.forEach((item, index) => {
+          fd.append(`service_options[${i}][native_value][${index}]`, item);
+        });
+        fd.append(`service_options[${i}][type]`, data.type);
         continue;
       }
 

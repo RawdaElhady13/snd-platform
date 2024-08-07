@@ -1,9 +1,9 @@
 /*##########[ ICONS ]##########*/
-import icon_1 from "@/assets/img/icons/icon-trio-info-1.png";
-import icon_2 from "@/assets/img/icons/icon-trio-info-2.png";
-import icon_3 from "@/assets/img/icons/icon-trio-info-3.png";
-import icon_4 from "@/assets/img/icons/icon-trio-info-4.png";
-import icon_5 from "@/assets/img/icons/icon-trio-info-5.png";
+import icon_1 from "@/assets/img/icons/icon-trio-info-2.png";
+import icon_2 from "@/assets/img/icons/icon-trio-info-3.png";
+import icon_3 from "@/assets/img/icons/icon-trio-info-5.png";
+import icon_4 from "@/assets/img/icons/icon-trio-info-1.png";
+import icon_5 from "@/assets/img/icons/icon-trio-info-4.png";
 import icon_6 from "@/assets/img/icons/icon-trio-info-6.png";
 import icon_7 from "@/assets/img/icons/icon-right-double-arrow-gradient.png";
 import icon_8 from "@/assets/img/icons/google-logo.png";

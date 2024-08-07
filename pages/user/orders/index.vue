@@ -1,7 +1,15 @@
 <script setup>
-const type = ref("pending");
+const router = useRouter();
+const route = useRoute();
+
+const type = ref("");
+
 const changeOrderType = (ordertype) => {
   type.value = ordertype;
+  router.push({
+    path: "/user/orders",
+    query: { type: ordertype },
+  });
 };
 
 const tabs = {
@@ -34,6 +42,10 @@ const tabs = {
 definePageMeta({
   middleware: "auth",
 });
+
+onMounted(() => {
+  type.value = route.query.type ? route.query.type : 'pending';
+});
 </script>
 
 <template>
@@ -48,14 +60,18 @@ definePageMeta({
           >
             <template v-for="tab in tabs">
               <v-btn
-                class="tabs-btn-width"  
+                class="tabs-btn-width"
                 rounded="pill"
                 :class="
                   type === `${tab.slug}`
                     ? 'text-md-h6 text-white pb-1'
                     : 'text-sm-h6'
                 "
-                :color="type === `${tab.slug}` ? 'primary' : 'transparent'"
+                :color="
+                  type === `${tab.slug}`
+                    ? 'primary'
+                    : 'transparent'
+                "
                 @click="changeOrderType(`${tab.slug}`)"
               >
                 {{ tab.name }}
@@ -91,7 +107,7 @@ definePageMeta({
         v-if="type === 'in_progress'"
         :status="type"
       />
-     
+
       <UserOrdersListingOrderListing
         class="mt-16"
         v-if="type === 'pending'"
@@ -105,27 +121,26 @@ definePageMeta({
 .custom-elevation {
   box-shadow: 0 2px 5px #00000021 !important;
 
-.tabs-btn-width{
-  width: 125px;
-  height: 52px;
-
-  @include media-breakpoint-up(xs){
-    width: 80px;
-    height: 30px;
-  }
-  @include media-breakpoint-up(sm){
-    width: 90px;
-    height: 30px;
-  }
-  @include media-breakpoint-up(md){
-    width: 100px;
-    height: 52px;
-  }
-  @include media-breakpoint-up(lg){
+  .tabs-btn-width {
     width: 125px;
     height: 52px;
-  }
-}
 
+    @include media-breakpoint-up(xs) {
+      width: 80px;
+      height: 30px;
+    }
+    @include media-breakpoint-up(sm) {
+      width: 90px;
+      height: 30px;
+    }
+    @include media-breakpoint-up(md) {
+      width: 100px;
+      height: 52px;
+    }
+    @include media-breakpoint-up(lg) {
+      width: 125px;
+      height: 52px;
+    }
+  }
 }
 </style>

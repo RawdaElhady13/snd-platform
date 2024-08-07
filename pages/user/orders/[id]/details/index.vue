@@ -105,24 +105,27 @@ onMounted(() => {
       <v-row>
         <template v-for="orderDetail in unRepeatedOptions">
           <template v-if="orderDetail.native_value">
-            <v-col
-              cols="12"
-              sm="6"
-              v-if=" orderDetail.type === 'multi_image' || orderDetail.type === 'image' " >
-              <label class="text-h6 font-weight-medium">{{
-                orderDetail.name
-              }}</label>
+
+            <v-col cols="12" sm="6"
+              v-if="
+                orderDetail.type === 'multi_image' ||
+                orderDetail.type === 'image'
+              "
+            >
+              <label class="text-h6 font-weight-medium">
+                {{ orderDetail.name}}
+              </label>
               <BaseFormsSelectImage
                 :disabled="true"
                 :display-images="mulitImage"
               />
             </v-col>
-            <v-col cols="12" sm="6" v-else-if="orderDetail.type === 'file'">
-              <label class="text-h6 font-weight-medium">{{
-                orderDetail.name
-              }}</label>
-
-              <BaseFormsSelectFile :disabled="true" :display-file="mulitFile" />
+            
+            <v-col cols="12" sm="6" v-if="orderDetail.type === 'file'">
+              <label class="text-h6 font-weight-medium">
+                {{ orderDetail.name }}
+              </label>
+              <BaseFormsSelectFile :disabled="true" :display-images="mulitFile" />
             </v-col>
             <v-col cols="12" sm="6" v-else>
               <component

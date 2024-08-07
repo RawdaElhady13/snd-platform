@@ -8,15 +8,15 @@ const props = defineProps([
   "items",
   "disabled",
   "orderOptionValue",
-  "displayFile",
+  "displayImages",
 ]);
 
 const makeOrderStore = useMakeOrderStore();
 const { invalidInputs } = storeToRefs(makeOrderStore);
 
 const emit = defineEmits(["update:modelValue"]);
-const data = ref([]);
-const files = ref([]);
+const data = ref(null);
+const images = ref([]);
 const base64 = ref([]);
 const isDataSet = ref(false);
 
@@ -49,118 +49,94 @@ const uploadPhoto = computed({
 });
 const uploadImage = async (value) => {
   if (!Array.isArray(value)) {
-    files.value = await filesToBase64Images([value]);
+    images.value = await filesToBase64Images([value]);
     base64.value = await filesToBase64([value]);
 
     sendImagesToFormData();
     return;
   }
-  files.value = [...(await filesToBase64Images(value)), ...files.value];
+  images.value = [...(await filesToBase64Images(value)), ...images.value];
   base64.value = [...(await filesToBase64(value)), ...base64.value];
   sendImagesToFormData();
 };
 const removeImage = (index) => {
-  files.value.splice(index, 1);
-  data.value.splice(index, 1);
+  images.value.splice(index, 1);
   base64.value.splice(index, 1);
-  sendImagesToFormData();
+  if (Array.isArray(data.value)) {
+    data.value.splice(index, 1);
+
+    if (!data.value.length) {
+      data.value = null;
+    }
+
+  } else {
+    data.value = null;
+  }
+  // sendImagesToFormData();
 };
 const sendImagesToFormData = () => {
   emit("update:modelValue", [...base64.value]);
 };
 
 watch(props, (newValue) => {
-  if (props.displayFile && !isDataSet.value) {
+  if (props.displayImages && !isDataSet.value) {
     isDataSet.value = true;
-    files.value = [...props.displayFile];
-    base64.value = [...props.displayFile];
+    images.value = [...props.displayImages];
+    base64.value = [...props.displayImages];
   }
 });
 onMounted(() => {
-  if (props.displayFile) {
-    files.value = [...props.displayFile];
-    base64.value = [...props.displayFile];
+  if (props.displayImages) {
+    images.value = [...props.displayImages];
+    base64.value = [...props.displayImages];
   }
 });
 </script>
 
 <template>
-  <label class="text-h6 font-weight-medium"
-    >{{ label }}
-    <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label
-  >
-  <v-file-input
-    v-if="!disabled"
-    class="mt-1"
-    variant="solo-filled"
-    prepend-icon=""
-    :label="placeholder"
-    v-model="data"
-    @update:model-value="uploadImage"
-    :multiple="isMultiple"
-    :readonly="disabled"
-    :rules="[(v) => (!!v && v.length) || base64.length || 'required']"
-  >
+  <label class="text-h6 font-weight-medium">{{ label }}
+    <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
+  <v-file-input v-if="!disabled" class="mt-1" variant="solo-filled" accept="application/pdf" prepend-icon="" :label="placeholder" v-model="data"
+    @update:model-value="uploadImage" :clearable="false" :multiple="isMultiple" :readonly="disabled"
+    :rules="[(v) => (!!v && v.length) || base64.length || 'required']">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
   </v-file-input>
-
-  <template v-for="(file, index) in files">
-    <div class="file-box" v-if="!/jpg|gif|bmp|png|whatever/.test(file)">
-      <v-chip
-        size="x-large"
-        closable
-        @click:close="removeImage(index)"
-        v-if="!disabled"
-        color="primary"
-      >
-        <a :href="file" class="text-black" target="_blank">File</a></v-chip
-      >
-    </div>
-    <div class="displayed-images" v-else>
-      <div class="image-box">
-        <v-btn
-          v-if="!disabled"
-          @click="removeImage(index)"
-          icon="mdi-close"
-          size="xxx-small"
-          color="error"
-          variant="text"
-          class="delete-image-btn"
-        >
-          <v-icon size="20">mdi-close</v-icon>
+  <div class="displayed-images">
+    <template v-for="(image, index) in images">
+      <div class="file-box">
+        <v-btn v-if="!disabled" min-width="25" max-width="25" min-height="25" max-height="25" @click="removeImage(index)" icon="mdi-close" size="xxx-small" color="error" variant="text"
+          class="delete-image-btn">
+          <v-icon size="15">mdi-close</v-icon>
         </v-btn>
-        <v-img width="100%" height="100%" :src="file" class=""></v-img>
+        <v-btn :href="image" target="_blank" prepend-icon="mdi-download" color="primary" width="100" variant="tonal" rounded="pill">File</v-btn>
       </div>
-    </div>
-  </template>
+    </template>
+  </div>
+  <!-- <div class="error-msg">
+    <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
+      requird
+    </p>
+  </div> -->
 </template>
 
-<style lang="scss">
-.file-box {
-  overflow: hidden;
-  position: relative;
-}
-
+<style scoped lang="scss">
 .displayed-images {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 100px;
-  gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  
+  .file-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 
-  .image-box {
-    box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
+    .delete-image-btn {
+      flex-shrink: 0;
+      flex-grow: 0;
+    }
   }
 
-  .delete-image-btn {
-    position: absolute;
-    top: 1%;
-    left: 1%;
-    z-index: 2;
-  }
 }
 </style>

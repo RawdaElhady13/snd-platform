@@ -7,10 +7,10 @@ import { useNotification } from "@kyvg/vue3-notification";
 
 const makeOrderStore = useMakeOrderStore();
 const notificationsStore = useNotificationsStore();
-const {notifications} = storeToRefs(notificationsStore);
-const {fetchNotifications} =useNotificationsStore();
+const { notifications } = storeToRefs(notificationsStore);
+const { fetchNotifications } = useNotificationsStore();
 const { submitMakeOrder, resetMakeOrderFormData } = useMakeOrderStore();
-const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder, isDirectOrderAccepted ,isDirectOrderRejected} = storeToRefs(makeOrderStore);
+const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder, isDirectOrderAccepted, isDirectOrderRejected } = storeToRefs(makeOrderStore);
 
 const props = defineProps<{
     availableProvider: Provider
@@ -22,6 +22,7 @@ const sharedStore = useSharedStore();
 const timer = ref(60);
 const timerDialog = ref(false);
 const loading = ref(false);
+const router = useRouter();
 
 
 let intervalId: NodeJS.Timeout;
@@ -52,11 +53,11 @@ const handleProviderRequest = () => {
 
                 intervalId = setInterval(() => {
                     timer.value--;
-                   
+
                     if (timer.value <= 0) {
 
                         clearInterval(intervalId)
-                        timerDialog.value=false
+                        timerDialog.value = false
                     }
                 }, 1000)
             }
@@ -73,7 +74,9 @@ const cancelOrder = async () => {
                 type: 'success',
                 title: 'Your Order has been successfuly Canceled'
             })
-            replaceTo(RoutesManager.orders)
+            clearInterval(intervalId)
+            timerDialog.value = false
+            // replaceTo(RoutesManager.orders)
         })
         .catch(error => {
             sharedStore.SET_ERROR(error)
@@ -85,35 +88,34 @@ const cancelOrder = async () => {
 }
 
 watch(isDirectOrderAccepted, (newValue) => {
-    
+
 
     if (newValue) {
         clearInterval(intervalId);
-        replaceTo(RoutesManager.orders);
-        resetMakeOrderFormData()
-        restTimeout = setTimeout(() => {
-            isDirectOrderAccepted.value=false;
-            clearTimeout(restTimeout)            
-        }, 300);
-        
+        // replaceTo(RoutesManager.orders);
+        router.push({
+            path: RoutesManager.orders,
+            query: { type: 'in_progress' }
+        })
+
     }
 })
 watch(isDirectOrderRejected, (newValue) => {
-    
+
 
     if (newValue) {
         clearInterval(intervalId);
-        timerDialog.value=false;
+        timerDialog.value = false;
         restTimeout = setTimeout(() => {
-            isDirectOrderRejected.value=false;
-            clearTimeout(restTimeout)            
+            isDirectOrderRejected.value = false;
+            clearTimeout(restTimeout)
         }, 300);
-        
     }
 })
 onBeforeUnmount(() => {
     clearInterval(intervalId)
-    clearTimeout(restTimeout)            
+    clearTimeout(restTimeout)
+    resetMakeOrderFormData();
 })
 
 </script>
@@ -160,8 +162,9 @@ onBeforeUnmount(() => {
                     <p class="font-weight-bold text-brand-text-color-default">
                         في انتظار تأكيد مقدم الخدمه
                     </p>
-                    <v-btn @click="cancelOrder" :disabled="loading" :loading="loading" height="45" rounded="lg" block color="primary" class="mt-5 text-white"
-                        append-icon="mdi-close-circle-outline"> الغاء الطلب </v-btn>
+                    <v-btn @click="cancelOrder" :disabled="loading" :loading="loading" height="45" rounded="lg" block
+                        color="primary" class="mt-5 text-white" append-icon="mdi-close-circle-outline"> الغاء الطلب
+                    </v-btn>
                 </v-card-text>
             </v-card>
         </v-dialog>
@@ -172,8 +175,7 @@ onBeforeUnmount(() => {
 
 
 <style lang="scss">
-.direct-request-border{
+.direct-request-border {
     box-shadow: 0 0 0 1px #91919150 !important;
 }
-
 </style>

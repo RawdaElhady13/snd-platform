@@ -46,6 +46,8 @@ const format = (dateValue: Date) => {
     :placeholder="props.placeholder"
     class="mt-1"
     :readonly="disabled"
+    :enable-time-picker="false"
+    :min-date="new Date()"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>

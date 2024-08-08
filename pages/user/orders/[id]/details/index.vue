@@ -143,11 +143,12 @@ onMounted(() => {
         <v-col cols="12" md="6" class="mx-auto">
           <v-btn
             v-if="orderDetails?.status == 'saved'"
-            height="45"
+            height="50"
             @click="reorder"
             block
             color="primary"
             class="text-surface"
+            rounded="lg"
             >Reorder</v-btn
           >
         </v-col>

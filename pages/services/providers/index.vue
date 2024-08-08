@@ -32,7 +32,7 @@ const fetchProviders = () => {
         });
 };
 
-definePageMeta({middleware:'auth'})
+definePageMeta({middleware:['service-providers', 'auth']})
 
 
 onMounted(() => {

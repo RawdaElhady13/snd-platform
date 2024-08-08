@@ -87,6 +87,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     targetPrice.value = null;
     latestSubmitOrder.value = null;
     invalidInputs.value = [];
+    isDirectOrderAccepted.value = false;
+    isDirectOrderRejected.value = false;
   };
   const fetchOrderOptions = async () => {
     if (!selectedChildService.value) return;

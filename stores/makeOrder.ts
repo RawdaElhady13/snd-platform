@@ -141,7 +141,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     for (const [i, data] of orderFormData.value.entries()) {
 
-      // if (!data.value) return;
+      if (!data.value) continue;
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
@@ -234,6 +234,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
 
     for (const [i, data] of orderFormData.value.entries()) {
+
+      if (!data.value) continue;
 
       // if (!data.value) return;
 
@@ -333,7 +335,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     for (const [i, data] of orderFormData.value.entries()) {
 
-      // if (!data.value) return;
+      if (!data.value) continue;
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 

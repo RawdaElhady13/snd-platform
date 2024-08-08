@@ -9,7 +9,7 @@ const makeOrderStore = useMakeOrderStore();
 const notificationsStore = useNotificationsStore();
 const { notifications } = storeToRefs(notificationsStore);
 const { fetchNotifications } = useNotificationsStore();
-const { submitMakeOrder, resetMakeOrderFormData } = useMakeOrderStore();
+const { submitMakeOrder } = useMakeOrderStore();
 const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder, isDirectOrderAccepted, isDirectOrderRejected } = storeToRefs(makeOrderStore);
 
 const props = defineProps<{
@@ -115,7 +115,6 @@ watch(isDirectOrderRejected, (newValue) => {
 onBeforeUnmount(() => {
     clearInterval(intervalId)
     clearTimeout(restTimeout)
-    resetMakeOrderFormData();
 })
 
 </script>

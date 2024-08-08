@@ -12,7 +12,7 @@ const providers = ref<Provider[]>([])
 const route = useRoute();
 
 const makeOrderStore = useMakeOrderStore();
-const {selectedChildService}=storeToRefs(makeOrderStore)
+const {selectedChildService, isDirectOrderRejected, isDirectOrderAccepted, orderSelectedProvider}=storeToRefs(makeOrderStore)
 
 
 const fetchProviders = () => {
@@ -37,6 +37,11 @@ definePageMeta({middleware:['service-providers', 'auth']})
 
 onMounted(() => {
     fetchProviders();
+})
+onUnmounted(() => {
+    isDirectOrderAccepted.value = false;
+    isDirectOrderRejected.value = false;
+    orderSelectedProvider.value = null;
 })
 </script>
 

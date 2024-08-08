@@ -98,7 +98,7 @@ onMounted(() => {
     <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
   <v-file-input v-if="!disabled" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled"
     prepend-icon="" :label="placeholder" v-model="data" @update:model-value="uploadImage" :clearable="false":multiple="isMultiple"
-    :readonly="disabled" :rules="[(v) => (!!v && v.length) || base64.length || 'required']">
+    :readonly="disabled" :rules="required ? [(v) =>  (!!v && v.length) || base64.length || 'required' ] : undefined">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>

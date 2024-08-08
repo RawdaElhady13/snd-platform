@@ -98,11 +98,12 @@ onMounted(() => {
     <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
   <v-file-input v-if="!disabled" class="mt-1" variant="solo-filled" accept="application/pdf" prepend-icon="" :label="placeholder" v-model="data"
     @update:model-value="uploadImage" :clearable="false" :multiple="isMultiple" :readonly="disabled"
-    :rules="[(v) => (!!v && v.length) || base64.length || 'required']">
+    :rules="required ? [(v) =>  (!!v && v.length) || base64.length || 'required' ] : undefined">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
   </v-file-input>
+  
   <div class="displayed-images">
     <template v-for="(image, index) in images">
       <div class="file-box">
@@ -114,6 +115,7 @@ onMounted(() => {
       </div>
     </template>
   </div>
+
   <!-- <div class="error-msg">
     <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
       requird

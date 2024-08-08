@@ -2,7 +2,9 @@
   <v-sheet class="py-16">
     <v-container>
       <UserOrdersCardsOrderOfferCardHorizontalWithDetailsBtn v-if="userOffer" :user-offer="userOffer" />
-      <ProviderOrdersCardsAcceptAndRejectOrderCardHorizontal :availableProvider="item"   v-for="(item ,index) in userBids" @remove-item="removeItemFromList(index)" />
+      <template v-for="(item ,index) in userBids">
+        <ProviderOrdersCardsAcceptAndRejectOrderCardHorizontal v-if="item.status !== 'rejected'" :availableProvider="item"    @remove-item="removeItemFromList(index)" />
+      </template>
      
     </v-container>
   </v-sheet>

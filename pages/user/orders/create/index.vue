@@ -3,12 +3,10 @@ import { heros } from '~/core/manager/AssetsManager';
 import RoutesManager from "~/core/manager/RoutesManager";
 const makeOrderStore = useMakeOrderStore();
 
-const { fetchOrderOptions } = useMakeOrderStore();
 
-definePageMeta({middleware: ['auth',  'make-order']})
-onMounted(() => {
-  fetchOrderOptions()
-});
+definePageMeta({ middleware: ['auth', 'make-order'] })
+
+
 </script>
 
 <template>
@@ -25,7 +23,7 @@ onMounted(() => {
         </v-sheet>
         <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false"> الخدمه غير متاحه </BaseGradientBtn>
       </div>
-      <UserOrdersFormsCreateOrderForm />
+      <UserOrdersFormsCreateOrderForm v-if="!makeOrderStore.optionsLoading" />
     </v-container>
   </v-sheet>
 </template>

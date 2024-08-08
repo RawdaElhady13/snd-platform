@@ -170,10 +170,10 @@ const notifications = {
 
           <template v-else>
             <div class="ga-2 d-none d-md-flex">
-              <v-btn color="primary" variant="elevated" height="35px" rounded="lg"
+              <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
                 class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
                 سجل واشحن الان
-              </v-btn>
+              </BaseGradientBtn>
 
               <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
                 class="font-size-small font-weigh-medium" @click="$router.push(`${RoutesManager.introLogin}`)">

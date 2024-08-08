@@ -12,7 +12,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-sheet class="py-16">
+  <v-sheet color="transparent" class="py-16">
     <v-container>
       <div v-if="makeOrderStore.optionsLoading" class="d-flex justify-center align-center my-16">
         <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>

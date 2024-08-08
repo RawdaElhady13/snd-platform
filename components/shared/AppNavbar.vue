@@ -56,7 +56,7 @@ const notifications = {
 // };
 </script>
 <template>
-  <v-app-bar scroll-behavior="elevate" class="px-3">
+  <v-app-bar scroll-behavior="elevate" class="app-navbar px-3">
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10">
       <NuxtLink :to="localePath(RoutesManager.home)">
         <img src="@/assets/img/logo.png" height="30" alt="" />
@@ -212,6 +212,10 @@ const notifications = {
 </template>
 
 <style lang="scss" scoped>
+.app-navbar {
+  border-bottom: 1px solid rgb(var(--v-theme-primary));
+
+}
 .nav-wrap {
   display: flex;
   gap: 1.5rem;

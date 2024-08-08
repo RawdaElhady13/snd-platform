@@ -68,7 +68,7 @@ const removeImage = (index) => {
     if (!data.value.length) {
       data.value = null;
     }
-    
+
   } else {
     data.value = null;
   }
@@ -97,8 +97,9 @@ onMounted(() => {
   <label class="text-h6 font-weight-medium">{{ label }}
     <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
   <v-file-input v-if="!disabled" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled"
-    prepend-icon="" :label="placeholder" v-model="data" @update:model-value="uploadImage" :clearable="false":multiple="isMultiple"
-    :readonly="disabled" :rules="required ? [(v) =>  (!!v && v.length) || base64.length || 'required' ] : undefined">
+    prepend-icon="" :label="placeholder" v-model="data" @update:model-value="uploadImage" :clearable="false"
+    :multiple="isMultiple" :readonly="disabled"
+    :rules="required ? [(v) => (!!v && v.length) || base64.length || 'required'] : undefined">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
@@ -110,7 +111,17 @@ onMounted(() => {
           variant="text" class="delete-image-btn">
           <v-icon size="20">mdi-close</v-icon>
         </v-btn>
-        <v-img width="100%" height="100%" :src="image" class=""></v-img>
+        <v-dialog max-width="500">
+          <template v-slot:activator="{ props: activatorProps }">
+            <v-img v-bind="activatorProps" width="100%" height="100%" :src="image" class=""></v-img>
+          </template>
+
+          <template v-slot:default="{ isActive }">
+            <v-card rounded="0" color="black"class="primary-border" >
+              <v-img width="100%" height="100%" :lazy-src="image" :src="image" class=""></v-img>
+            </v-card>
+          </template>
+        </v-dialog>
       </div>
     </template>
   </div>
@@ -122,6 +133,9 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+.primary-border {
+   border: 2px solid rgb(var(--v-theme-primary)); 
+}
 .displayed-images {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

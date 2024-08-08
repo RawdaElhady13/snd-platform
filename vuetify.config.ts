@@ -6,7 +6,7 @@ const light = {
     dark: false,
     colors: {
         "background": "#FFFFFF",
-        "surface": "#FFFFFF",
+        "surface": "#F8F8F8",
         "on-surface": "#000000",
         "primary": "#FFB200",
         "primary-darken": "#CC5500",

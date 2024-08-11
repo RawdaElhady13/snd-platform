@@ -14,7 +14,7 @@ const { notify } = useNotification();
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
-const { submitMakeOrder, orderValidate, saveOrder, fetchDistance, submitRelistOrder } = useMakeOrderStore();
+const { submitMakeOrder, orderValidate, saveOrder, submitRelistOrder } = useMakeOrderStore();
 const {
   orderFormData,
   orderOptions,
@@ -27,7 +27,7 @@ const {
   orderType,
   indexFrom,
   indexTo,
-
+  distanceBetweenFromTo
 } = storeToRefs(makeOrderStore);
 
 const loading = ref(false);
@@ -174,14 +174,12 @@ onMounted(() => {
 
     </div>
     <div
-      v-if="!!orderFormData[indexFrom] && orderFormData[indexFrom].value && !!orderFormData[indexTo] && orderFormData[indexTo].value"
+      v-if="!!distanceBetweenFromTo"
       class="w-100">
       <div class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
         <span class="text-primary">المسافه </span>
         <span class="">
-          {{ distanceInKm(parseFloat(orderFormData[indexFrom].value.lat),
-            parseFloat(orderFormData[indexFrom].value.lng), parseFloat(orderFormData[indexTo].value.lat),
-            parseFloat(orderFormData[indexTo].value.lng)) }}
+          {{ distanceBetweenFromTo }}
           km
         </span>
       </div>

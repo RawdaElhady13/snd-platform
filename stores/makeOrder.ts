@@ -50,8 +50,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const isIndexFromSet = ref(false);
   const isIndexToSet = ref(false);
   const savedSelectImageComponentsData = ref<SavedSelectImageComponentsData>({})
+
   // const locationFrom=ref<number[]>([])
   /*##########[ COMPUTED ]##########*/
+  const distanceBetweenFromTo = computed(() => {
+    if (!isIndexFromSet.value || !isIndexToSet.value) return '';
+    if (!!!orderFormData.value.length || !orderFormData.value[indexFrom.value].value || !orderFormData.value[indexTo.value].value) return '';
+    
+    return distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
+  })
   /*##########[ ACTIONS ]##########*/
 
   const orderValidate = () => {
@@ -79,16 +86,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     return true;
   };
-  const fetchDistance = () => {
-
-    orderFormData.value?.forEach((item) => {
-      if (item.value == 'location') {
-
-      }
-
-    })
-
-  }
+  
 
 
 
@@ -158,7 +156,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
 
     fd.append("service_id", selectedChildService.value.id.toString());
-
+    if (distanceBetweenFromTo.value) {
+      fd.append(`distance_from_to`, distanceBetweenFromTo.value);
+    }
 
 
 
@@ -250,9 +250,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     fd.append("service_id", selectedChildService.value.id.toString());
 
-    if (orderFormData.value[indexFrom.value].value && orderFormData.value[indexTo.value].value) {
-      const distance = distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
-      fd.append(`distance_from_to`, distance);
+    if (distanceBetweenFromTo.value) {
+      fd.append(`distance_from_to`, distanceBetweenFromTo.value);
     }
 
 
@@ -350,9 +349,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     fd.append("service_id", selectedChildService.value.id.toString());
 
-    if (orderFormData.value[indexFrom.value].value && orderFormData.value[indexTo.value].value) {
-      const distance = distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
-      fd.append(`distance_from_to`, distance);
+    if (distanceBetweenFromTo.value) {
+      fd.append(`distance_from_to`, distanceBetweenFromTo.value);
     }
 
 
@@ -443,7 +441,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     indexFrom,
     indexTo,
     savedSelectImageComponentsData,
-    fetchDistance,
+    distanceBetweenFromTo,
     fetchOrderOptions,
     submitMakeOrder,
     saveOrder,

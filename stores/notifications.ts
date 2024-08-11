@@ -36,12 +36,15 @@ export const useNotificationsStore = defineStore("notifications", () => {
       console.log("Message received. ", payload);
       // ...
 
-      if (payload.data && payload.data.type === "SERVICE_ORDER_IN_PROGRESS") {
-        isDirectOrderAccepted.value = true;
-      }
-      if (payload.data && payload.data.type === "SERVICE_ORDER_REJECTED") {
-        console.log("test");
-        isDirectOrderRejected.value = true;
+      if (payload.data) {
+
+        if (payload.data.type === "SERVICE_ORDER_IN_PROGRESS") {
+          isDirectOrderAccepted.value = true;
+        }
+        if (payload.data.type === "SERVICE_ORDER_REJECTED") {
+          console.log("test");
+          isDirectOrderRejected.value = true;
+        }
       }
 
       notify({

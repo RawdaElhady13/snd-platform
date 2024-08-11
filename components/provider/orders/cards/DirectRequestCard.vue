@@ -38,6 +38,8 @@ const handleProviderRequest = () => {
 
     loading.value = true;
 
+    isDirectOrderAccepted.value = false;
+    isDirectOrderRejected.value = false;
     submitMakeOrder()
         .finally(() => {
 
@@ -93,6 +95,7 @@ watch(isDirectOrderAccepted, (newValue) => {
     if (newValue) {
         clearInterval(intervalId);
         // replaceTo(RoutesManager.orders);
+
         router.push({
             path: RoutesManager.orders,
             query: { type: 'in_progress' }

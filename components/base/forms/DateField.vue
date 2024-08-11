@@ -3,7 +3,7 @@ import VueDatePicker from "@vuepic/vue-datepicker";
 import moment from "moment";
 
 const makeOrderStore = useMakeOrderStore();
-const { invalidInputs } = storeToRefs(makeOrderStore);
+const { invalidInputs, orderFormData } = storeToRefs(makeOrderStore);
 
 const props = defineProps([
   "modelValue",
@@ -31,24 +31,35 @@ const date = computed({
     }
   },
 });
+const minDate = ref(new Date())
 
 const format = (dateValue: Date) => {
   const d = moment(dateValue).format("L");
 
   return (date.value = d);
 };
+watch(orderFormData, (newValue) => {
+
+  if (newValue.length) {
+    let toDate;
+
+    orderFormData.value.forEach(item => {
+      if (item.type === 'date_from') {
+        toDate = item.value
+      }
+    })
+  
+    minDate.value = toDate ? new Date(toDate) : new Date()
+  }
+
+
+}, {deep: true})
 </script>
 <template>
-  <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
-  <vue-date-picker
-    v-model="date"
-    :format="format"
-    :placeholder="props.placeholder"
-    class="mt-1"
-    :readonly="disabled"
-    :enable-time-picker="false"
-    :min-date="new Date()"
-  >
+  <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
+      v-if="required">mdi-asterisk</v-icon></label>
+  <vue-date-picker v-model="date" :format="format" :placeholder="props.placeholder" class="mt-1" :readonly="disabled"
+    :enable-time-picker="false" :min-date="minDate">
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>
     </template>
@@ -68,6 +79,7 @@ const format = (dateValue: Date) => {
   //   filter: opacity(40%);
   // }
 }
+
 .dp__input_icon {
   left: 12px;
 }
@@ -75,6 +87,7 @@ const format = (dateValue: Date) => {
 .dp__clear_icon {
   display: none;
 }
+
 .dp__input {
   height: 56px;
   border: none;
@@ -84,9 +97,11 @@ const format = (dateValue: Date) => {
   border-radius: 8px;
   color: #6a6a6a;
 }
+
 .dp__input_icon_pad {
   padding-inline-start: 50px;
 }
+
 .v-locale--is-rtl {
   .dp__input_icon {
     left: unset;
@@ -107,6 +122,7 @@ const format = (dateValue: Date) => {
   padding-top: 6px;
   overflow: hidden;
   justify-content: space-between;
+
   .msg {
     line-height: 12px;
     word-break: break-word;

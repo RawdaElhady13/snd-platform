@@ -6,6 +6,7 @@ export interface Ticket {
     title: string
     body: string
     service: string
+    check_status:string
     date: string
     status: string
     type: string

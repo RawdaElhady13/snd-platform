@@ -10,7 +10,6 @@ import icon_8 from "@/assets/img/icons/google-logo.png";
 import icon_9 from "@/assets/img/icons/apple-logo.png";
 import iconMarkerPrimary from "@/assets/img/icons/icon-marker-primary.png";
 import iconTrioLogo from "@/assets/img/icons/icon-trio-logo.png";
-import icon_10 from "@/assets/img/icons/arrow-btn.png"
 export const icons = {
   icon_1,
   icon_2,
@@ -22,8 +21,7 @@ export const icons = {
   icon_8,
   icon_9,
   iconMarkerPrimary,
-  iconTrioLogo,
-  icon_10
+  iconTrioLogo
   
 };
 
@@ -67,6 +65,7 @@ import bg_6 from "@/assets/img/bg/bg-6.png";
 import bg_7 from "@/assets/img/bg/bg-7.png";
 import bg_8 from "@/assets/img/bg/bg-8.png";
 import bg_9 from "@/assets/img/bg/bg-9.png";
+import bg_10 from "@/assets/img/bg/bg-10.png";
 export const bg = {
   bg_1,
   bg_2,
@@ -77,6 +76,7 @@ export const bg = {
   bg_7,
   bg_8,
   bg_9,
+  bg_10
 };
 
 /*##########[ BRAND ]##########*/

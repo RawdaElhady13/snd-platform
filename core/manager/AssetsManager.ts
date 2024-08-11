@@ -67,7 +67,7 @@ import bg_6 from "@/assets/img/bg/bg-6.png";
 import bg_7 from "@/assets/img/bg/bg-7.png";
 import bg_8 from "@/assets/img/bg/bg-8.png";
 import bg_9 from "@/assets/img/bg/bg-9.png";
-import bg_10 from "@/assets/img/bg/bg-10.png";
+// import bg_10 from "@/assets/img/bg/bg-10.png";
 export const bg = {
   bg_1,
   bg_2,
@@ -78,7 +78,7 @@ export const bg = {
   bg_7,
   bg_8,
   bg_9,
-  bg_10
+  // bg_10
 };
 
 /*##########[ BRAND ]##########*/

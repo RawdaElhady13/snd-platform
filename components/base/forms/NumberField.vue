@@ -15,7 +15,7 @@ const requiredRule = () => {
   if (!props.required) return [];
 
 
-  return [(v: any) => !!v || 'required']
+  return [(v: any) => !!v || 'required', (v: any) => v >= 1 || 'must be at least 1']
 
 }
 </script>

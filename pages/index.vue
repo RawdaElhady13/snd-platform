@@ -49,8 +49,9 @@ const values = [
     <StaticLandingPageHeader />
     <!-- <StaticWhyTrio /> -->
    <StaticWhyTrio2/>
+   <StaticAboutUs2/>
     <StaticClientStatistics />
-    <StaticAboutUs />
+    <!-- <StaticAboutUs /> -->
     <StaticContactUsCardWithImage />
     <!-- <StaticTrackYourOrder /> -->
     <StaticServices />

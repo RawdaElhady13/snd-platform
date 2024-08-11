@@ -1,62 +1,62 @@
-<script setup>
-import {  heros } from "~/core/manager/AssetsManager";
-</script>
-
 <template>
-    <v-sheet color="transparent" class="about-us-container py-16">
-    <v-container>
-      <v-row >
-        <v-col cols="12" sm="6" class="d-flex align-center justify-center">
-          <v-img :src="heros.hero_1" width="75%" height="300px"></v-img>
-        </v-col>
-        <v-col cols="12" sm="6">
-          <div class="text-end">
-            <h1 class="about-us-h1">من نحن</h1>
-            <p class="text-md-h6 text-subtitle-2 about-us-p">
-              تريو هى شركه ناشئة تهدف الى تغير نموذج عمل القطاع اللوجيستى وتحوله
-              من مفهوم "المواصلاتى" الى مفهوم الشريك<br />
-              حيث تعمل الشركه على الوصول بنسبة نجاح تسليمات شحناتك الى 100% عن
-              طريق تقديم عنصر تقنى وبشرى مميز<br />
-              يساهم فى رفع مستوى المبيعات وخفض التكاليف وتحقيق اعلى نسبة رضاء
-              لعملائك
-            </p>
-            <!-- <v-btn
-              color="primary"
-              text="اعرف اكتر"
-              width="220px"
-              height="48px"
-              class="mt-16 text-surface font-weight-bold"
-              rounded="lg"
-            >
-            </v-btn> -->
-            <BaseGradientBtn >
-              اعرف اكتر             
-             </BaseGradientBtn>
-          </div>
-        </v-col>
-      </v-row>
-    </v-container>
+  <v-sheet class="about-us " color="transparent">
+    <div class="about-box">
+      <v-container>
+        <div class="info">
+          <h1 class="text-md-h4 text-h6 font-weight-bold info-h1">About <span class="text-primary">TRIO....?</span></h1>
+          <span class="text-md-h6  text-body-2 truncate line-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae soluta optio laboriosam! Veniam delectus soluta excepturi eveniet sunt blanditiis voluptas, ullam mollitia vitae dignissimos, reprehenderit ipsa, maxime deserunt. Est, fuga.</span>
+        </div>
+      </v-container>
+    </div>
   </v-sheet>
 </template>
 
-
+<script setup></script>
 
 <style lang="scss" scoped>
-.v-locale--is-ltr {
-    .about-us-h1,
-  .about-us-p {
-    text-align: end;
+.about-box {
+  width: 100%;
+  height: 70vh;
+  background: url("@/assets/img/bg/bg-11.png") no-repeat center;
+  background-size: contain;
+  position: relative;
+
+  .info{
+    width: 25%;
+    height: 53%;
+    position: absolute;
+    top: 15%;
+
+    .info-h1{
+        padding-bottom: 50px;
+
+        @include media-breakpoint-up(xs){
+            padding-bottom: 10px;
+        }
+        @include media-breakpoint-up(md){
+            padding-bottom: 40px;
+        }
+    }
+
+    @include media-breakpoint-up(xs){
+        width: 50%;
+        height: 10%;
+        top: 18%;
+    }
+    @include media-breakpoint-up(md){
+        width: 25%;
+        height: 53%;
+        top: 21%;
+    }
+
+
   }
+
+  @include media-breakpoint-up(xs){
+    height: 25vh;
+  }
+  @include media-breakpoint-up(md){
+    height: 70vh;
 }
-.v-locale--is-rtl{
-    .about-us-h1,
-  .about-us-p {
-    text-align: start;
-  }
-}
-.about-us {
-  h1 {
-    color: #012f47;
-  }
 }
 </style>

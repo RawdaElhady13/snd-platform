@@ -1,7 +1,7 @@
 import RoutesManager from "~/core/manager/RoutesManager";
 import { useMakeOrderStore } from "./../stores/makeOrder";
 
-export default defineNuxtRouteMiddleware(async (from, to) => {
+export default defineNuxtRouteMiddleware(async (to, from) => {
 
     
     

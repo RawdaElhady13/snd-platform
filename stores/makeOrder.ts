@@ -14,6 +14,17 @@ import type {
 } from "~/interfaces/user/services-list/servicesList.interface";
 
 export const useMakeOrderStore = defineStore("makeOrder", () => {
+
+
+  interface SavedSelectImageComponentsData {
+    [key: number]: SavedSelectImageComponentsDataItem
+  }
+  interface SavedSelectImageComponentsDataItem {
+    files: File[];
+    images: string[];
+    base64: string[];
+  }
+
   /*##########[ DEFINES ]##########*/
   const route = useRoute();
   const router = useRouter();
@@ -38,6 +49,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const indexTo = ref(0);
   const isIndexFromSet = ref(false);
   const isIndexToSet = ref(false);
+  const savedSelectImageComponentsData = ref<SavedSelectImageComponentsData>({})
   // const locationFrom=ref<number[]>([])
   /*##########[ COMPUTED ]##########*/
   /*##########[ ACTIONS ]##########*/
@@ -70,8 +82,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const fetchDistance = () => {
 
     orderFormData.value?.forEach((item) => {
-      if(item.value=='location'){
-       
+      if (item.value == 'location') {
+
       }
 
     })
@@ -98,14 +110,16 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       .then((response) => {
         orderOptions.value = response;
         orderFormData.value = [];
+        isIndexFromSet.value = false;
+        isIndexToSet.value = false;
+        savedSelectImageComponentsData.value = {};
         orderOptions.value.data.forEach((item, index) => {
-          
+
           orderFormData.value.push({
             id: item.id,
             value: null,
             type: item.type
           });
-
           if (item.type === 'location') {
 
             if (!isIndexFromSet.value) {
@@ -118,6 +132,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
               indexTo.value = index;
             }
           }
+
+          if (item.type === 'image' || item.type === 'multi_image') {
+            savedSelectImageComponentsData.value[item.id] = {
+              base64: [],
+              images: [],
+              files: [],
+            }
+          }
+
         });
       })
       .catch((error) => {
@@ -212,7 +235,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (orderType.value === 'direct') {
 
       if (!orderSelectedProvider.value) return;
-            ///######################## orderselectedprovider ??? ##############################
+      ///######################## orderselectedprovider ??? ##############################
       fd.append("provider_id", orderSelectedProvider.value.id.toString());
     }
 
@@ -229,7 +252,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     if (orderFormData.value[indexFrom.value].value && orderFormData.value[indexTo.value].value) {
       const distance = distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
-        fd.append(`distance_from_to`, distance);
+      fd.append(`distance_from_to`, distance);
     }
 
 
@@ -266,7 +289,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
         continue;
       }
-      
+
 
       fd.append(`service_options[${i}][native_value]`, data.value);
     }
@@ -312,7 +335,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (orderType.value === 'direct') {
 
       if (!orderSelectedProvider.value) return;
-            ///######################## orderselectedprovider ??? ##############################
+      ///######################## orderselectedprovider ??? ##############################
       fd.append("provider_id", orderSelectedProvider.value.id.toString());
     }
 
@@ -329,7 +352,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     if (orderFormData.value[indexFrom.value].value && orderFormData.value[indexTo.value].value) {
       const distance = distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
-        fd.append(`distance_from_to`, distance);
+      fd.append(`distance_from_to`, distance);
     }
 
 
@@ -371,7 +394,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
-      .eventRelistOrder(latestSubmitOrder.value.id.toString(),fd)
+      .eventRelistOrder(latestSubmitOrder.value.id.toString(), fd)
       .then((response) => {
         isOrderCompletedSuccessfully.value = true;
         // to cancel order
@@ -419,6 +442,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     optionsLoading,
     indexFrom,
     indexTo,
+    savedSelectImageComponentsData,
     fetchDistance,
     fetchOrderOptions,
     submitMakeOrder,

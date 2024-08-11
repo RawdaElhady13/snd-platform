@@ -52,7 +52,7 @@ const requiredRule = () => {
 <template>
   <v-text-field
     variant="solo-filled"
-    type="phone"
+    type="tel"
     placeholder="text"
     class="input-no-elevation mt-1"
     :rules="requiredRule()"

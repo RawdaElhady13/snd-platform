@@ -39,6 +39,7 @@ import hero_10 from "@/assets/img/heros/hero-10.png";
 import hero_11 from "@/assets/img/heros/hero-11.png";
 import hero_12 from "@/assets/img/heros/hero-12.png";
 import hero_13 from "@/assets/img/heros/hero-13.png";
+import hero_14 from "@/assets/img/heros/hero-14.png";
 export const heros = {
   hero_1,
   hero_2,
@@ -53,6 +54,7 @@ export const heros = {
   hero_11,
   hero_12,
   hero_13,
+  hero_14
 };
 
 /*##########[ BG ]##########*/

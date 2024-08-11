@@ -12,7 +12,7 @@ const props = defineProps([
 ]);
 
 const makeOrderStore = useMakeOrderStore();
-const { invalidInputs } = storeToRefs(makeOrderStore);
+const { invalidInputs, savedSelectImageComponentsData } = storeToRefs(makeOrderStore);
 
 const emit = defineEmits(["update:modelValue"]);
 const data = ref(null);
@@ -51,12 +51,16 @@ const uploadImage = async (value) => {
   if (!Array.isArray(value)) {
     images.value = await filesToBase64Images([value]);
     base64.value = await filesToBase64([value]);
+    sendImagesToStore([value])
+
+
 
     sendImagesToFormData();
     return;
   }
   images.value = [...(await filesToBase64Images(value)), ...images.value];
   base64.value = [...(await filesToBase64(value)), ...base64.value];
+  sendImagesToStore([...value])
   sendImagesToFormData();
 };
 const removeImage = (index) => {
@@ -77,6 +81,14 @@ const removeImage = (index) => {
 const sendImagesToFormData = () => {
   emit("update:modelValue", [...base64.value]);
 };
+const sendImagesToStore = (files) => {
+  if (files) {
+    savedSelectImageComponentsData.value[props.orderOptionValue.id].files = [...files];
+  }
+
+  savedSelectImageComponentsData.value[props.orderOptionValue.id].images = [...images.value];
+  savedSelectImageComponentsData.value[props.orderOptionValue.id].base64 = [...base64.value];
+};
 
 watch(props, (newValue) => {
   if (props.displayImages && !isDataSet.value) {
@@ -89,6 +101,17 @@ onMounted(() => {
   if (props.displayImages) {
     images.value = [...props.displayImages];
     base64.value = [...props.displayImages];
+  }
+
+  if (props.orderOptionValue) {
+    const stored = savedSelectImageComponentsData.value[props.orderOptionValue.id];
+    console.log(stored)
+    if (stored && stored.base64.length && stored.files.length && stored.images.length) {
+  
+      images.value = [...stored.images];
+      base64.value = [...stored.base64];
+      data.value = [...stored.files];
+    }
   }
 });
 </script>

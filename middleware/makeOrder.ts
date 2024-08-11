@@ -5,15 +5,15 @@ import type {
   Parent,
 } from "~/interfaces/user/services-list/servicesList.interface";
 
-export default defineNuxtRouteMiddleware(async (from, to) => {
+export default defineNuxtRouteMiddleware(async (to, from) => {
   if (process.server) return;
 
   const localePath = useLocalePath();
   const makeOrderStore = useMakeOrderStore();
+  const router = useRouter();
 
   const { fetchOrderOptions } = useMakeOrderStore();
   const { selectedParentService, selectedChildService, orderType } = storeToRefs(makeOrderStore);
-
 
 
   if (!selectedParentService.value && !selectedChildService.value) {
@@ -35,14 +35,13 @@ export default defineNuxtRouteMiddleware(async (from, to) => {
       console.log('save selectedChildService To Localestorage error ', error)
     }
   }
-  
-  if (orderType.value != 'direct') {
-    fetchOrderOptions()
-    
-  }
+
+
   orderType.value = '';
-  // if (localePath(from.path) != localePath(RoutesManager.DirectRequest) && localePath(to.path) != localePath(RoutesManager.DirectRequest)) {
-  //   return;
-  // }
+
+  if (localePath(from.path) === localePath(RoutesManager.DirectRequest)) {
+  } else {
+    fetchOrderOptions()
+  }
 
 });

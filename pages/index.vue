@@ -52,11 +52,11 @@ const values = [
     <StaticClientStatistics />
     <StaticAboutUs />
     <StaticContactUsCardWithImage />
-    <!-- <StaticTrackYourOrder /> -->
     <StaticServices />
     <StaticShippingFeature />
     <StaticOurServicesGallary />
-
+    
+    <StaticTrackYourOrder />
 
     
       <div>

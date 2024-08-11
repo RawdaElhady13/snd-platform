@@ -174,7 +174,7 @@ const validationRules = {
                         </div>
                         <v-divider></v-divider>
                         <div class="text-input d-flex align-end justify-center px-5">
-                            <v-text-field ref="messageInput" v-model="messageData" variant="solo-filled" color="primary"
+                            <v-text-field :disabled="ticketItem?.check_status=='closed' " ref="messageInput" v-model="messageData" variant="solo-filled" color="primary"
                                 placeholder="type a message">
                                 <template v-slot:append-inner>
                                     <v-btn @click="send" size="x-small" :loading="isLoading" class="" variant="plain"

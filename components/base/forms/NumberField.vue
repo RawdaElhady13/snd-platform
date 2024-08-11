@@ -15,7 +15,7 @@ const requiredRule = () => {
   if (!props.required) return [];
 
 
-  return [(v: any) => !!v || 'required']
+  return [(v: any) => !!v || 'required',(v:any)=>v >=0 || 'not applied amount']
 
 }
 </script>

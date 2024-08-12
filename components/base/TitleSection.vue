@@ -1,19 +1,11 @@
 <template>
     <div>
-        <div class="position-relative mb-16 font-weight-bolder text-md-h5 h6 text-center mx-5">
-            <h1 class="mb-5 head-text">TRIO Features </h1>
-            <v-row>
+       
+            <!-- <h1 class="mb-5 head-text">{{ props.first }} <span class="text-primary">{{ props.second }}</span> </h1>
 
-                <v-col cols="12" md="6" class="mx-auto">
-                    <p class=" text-md-body-1 text-body-2">Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                        Numquam,
-                        fuga. Commodi veritatis sequi
-                    </p>
-                </v-col>
-            </v-row>
             <img class="head-logo-left" :src="icons.iconTrioLogo" alt="">
-            <img class="head-logo-right" :src="icons.iconTrioLogo" alt="">
-        </div>
+            <img class="head-logo-right" :src="icons.iconTrioLogo" alt=""> -->
+       
     </div>
 </template>
 
@@ -25,7 +17,7 @@ const props = defineProps(['first', 'second'])
 </script>
 
 <style scoped>
-.head-text {
+/* .head-text {
     box-shadow: 0 0 0 1 black !important;
 }
 
@@ -83,5 +75,5 @@ const props = defineProps(['first', 'second'])
 
     }
 
-}
+} */
 </style>

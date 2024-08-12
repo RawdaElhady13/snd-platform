@@ -1,4 +1,5 @@
 <script setup>
+import { BaseTitleSection } from "~/components/base/TitleSection.vue";
 import { heros } from "~/core/manager/AssetsManager";
 import { icons } from "~/core/manager/AssetsManager";
 
@@ -39,9 +40,8 @@ const serviceCard = ref({
     <v-sheet class="services py-16">
         <v-container>
             <div class="position-relative mb-16 font-weight-bolder text-md-h5 h6 text-center mx-5">
-                <h1 class="mb-5 head-text">TRIO Features </h1>
+                <!-- <BaseTitleSection :first="Trio" :second="Features"/> -->
                 <v-row>
-
                     <v-col cols="12" md="6" class="mx-auto">
                         <p class=" text-md-body-1 text-body-2">Lorem ipsum dolor sit, amet consectetur adipisicing elit.
                             Numquam,
@@ -49,8 +49,6 @@ const serviceCard = ref({
                         </p>
                     </v-col>
                 </v-row>
-                <img class="head-logo-left" :src="icons.iconTrioLogo" alt="">
-                <img class="head-logo-right" :src="icons.iconTrioLogo" alt="">
             </div>
             <v-row>
                 <v-col cols="12" md="4" class="feature-card-item" v-for="(item, index) in serviceCard " :key="index">
@@ -82,65 +80,6 @@ const serviceCard = ref({
 
 
 <style scoped lang=scss>
-.head-text {
-    box-shadow: 0 0 0 1 black !important;
-}
-
-.head-logo-left {
-    width: 45px;
-    height: 45px;
-    position: absolute;
-    top: -55px;
-    left: 45px;
-    transform: rotate(60deg);
-    object-fit: contain;
-}
-
-.head-logo-right {
-    width: 45px;
-    height: 45px;
-    position: absolute;
-    top: 45px;
-    right: -35px;
-    transform: rotate(123deg);
-    -o-object-fit: contain;
-    object-fit: contain;
-}
-
-
-@include media-breakpoint-up(xs) {
-    .head-logo-left {
-        width: 25px;
-        height: 25px;
-        left: -20px;
-
-    }
-
-    .head-logo-right {
-        width: 25px;
-        height: 25px;
-        right: -30px;
-
-
-    }
-
-}
-
-@include media-breakpoint-up(md) {
-    .head-logo-left {
-        width: 45px;
-        height: 45px;
-        left: 45px;
-
-    }
-
-    .head-logo-right {
-        width: 45px;
-        height: 45px;
-
-    }
-
-}
 
 
 
@@ -161,4 +100,4 @@ const serviceCard = ref({
 //             margin-top: 200px;
 //         }
 
-//     }</style>
+   </style>

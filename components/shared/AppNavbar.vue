@@ -20,7 +20,7 @@ const test = ref(0);
 const localePath = useLocalePath();
 const router = useRouter();
 
-const serviceMenu = ref(["الخدمات الفرعيه", "الخدمات الرئيسيه"]);
+
 
 /*##########[ COMPUTED ]##########*/
 const navDrawer = computed({
@@ -49,11 +49,13 @@ const notifications = {
   1: { link: RoutesManager.notifications, name: "الاشعارات العامه" },
   2: { link: RoutesManager.notificationsOrder, name: "اشعارات الطلبات" },
 };
+const completeDataHandler = () => {
+  router.push({
+    path: localePath(RoutesManager.profile),
+    query: {section: 'edit'}
+  })
+}
 
-// const serviceLinks = {
-//   1: { link: RoutesManager.mainCategories, name: "الخدمات الرئيسيه" },
-//   2: { link: RoutesManager.subCategories, name: "الخدمات الفرعيه" },
-// };
 </script>
 <template>
   <v-app-bar scroll-behavior="elevate" class="app-navbar px-3">
@@ -78,15 +80,12 @@ const notifications = {
     <!--====== end nav menu ======-->
 
     <template v-slot:append>
-      <div class="btn-wrapper d-none d-md-flex">
-        <!-- <v-spacer></v-spacer> -->
-
-        <!-- mdi-bell-outline -->
-      </div>
+      
 
 
 
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
+        <v-btn @click="completeDataHandler" v-if="authStore.user && !authStore.user.complete_data" prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error" class="font-size-small font-weight-bold me-3">Complete data</v-btn>
         <ClientOnly>
           <v-menu v-if="isLoggedIn">
             <template v-slot:activator="{ props }">

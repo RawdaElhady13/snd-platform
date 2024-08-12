@@ -48,8 +48,15 @@ watch(orderFormData, (newValue) => {
         toDate = item.value
       }
     })
+
+    if (props.orderOptionValue.type === 'date_to') {
+
+      minDate.value = toDate ? new Date(toDate) : new Date()
+    } else {
+
+      minDate.value = new Date()
+    }
   
-    minDate.value = toDate ? new Date(toDate) : new Date()
   }
 
 

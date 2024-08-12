@@ -55,7 +55,7 @@ const data = ref({
             <v-col sm="6" cols="12" v-for="item in data">
               <div class="card-box d-flex flex-column-reverse flex-md-row align-center ga-5 pa-5 mb-1 rounded-lg">
                 <div class="w-100 info text-center text-md-start">
-                  <h2 class="font-weight-bold pb-1 text-md-h5 text-h5">
+                  <h2 class="font-weight-bold pb-1 truncate text-md-h5 text-h5">
                     {{ item.title }}
                   </h2>
                   <p class="info-card-subtitle font-weight-medium truncate line-3 px-5 px-md-0">

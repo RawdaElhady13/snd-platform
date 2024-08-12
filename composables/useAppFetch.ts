@@ -54,6 +54,7 @@ export const useAppFetch = <T>() => {
         changePassword: (FormData: FormData) => apiCall.post(`/auth/change-password`, FormData),
         loginEvent: (formData: FormData) => apiCall.post(`/auth/login`, formData),
         eventRelistOrder: (id: string,formData:FormData) => apiCall.post(`/service-orders/${id}/edit`,formData),
+        eventCompleteData:(fd:FormData)=>apiCall.post(`/auth/complete_data`,fd),
 
         //shared
         eventGetCountries: () => apiCall.get(`/countries`),
@@ -77,6 +78,7 @@ export const useAppFetch = <T>() => {
         eventGetUserTicketItem:(id:string)=>apiCall.get(`/tickets/${id}/show`),
         eventDeleteUserTicket:(id:string)=>apiCall.delete(`/tickets/${id}/delete`),
         eventAddMessage:(formData:FormData)=>apiCall.post(`/tickets/add_message`,formData),
+
 
         eventGetUserOrders: (status: string, type: OrderType, page: number) => apiCall.get(`/service-orders?status=${status}&type=${type}&page=${page}`),
 

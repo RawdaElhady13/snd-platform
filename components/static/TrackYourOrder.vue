@@ -9,10 +9,10 @@ import { icons } from '~/core/manager/AssetsManager';
       <v-row>
         <v-col cols="12" md="6">
 
-          <div class=" d-flex flex-column justify-center">
+          <div class="tracking-section ">
             <h1>Track Your Shipment</h1>
-            <div>
-              <v-text-field min-height="25" placeholder="enter tracking number" class="" text-color="primary"
+            <div class="">
+              <v-text-field  min-height="25" placeholder="enter tracking number" class="w-16" text-color="primary"
                 variant="solo-filled"></v-text-field>
                 <v-btn class="arrow-btn"> </v-btn>
             </div>
@@ -35,6 +35,12 @@ import { icons } from '~/core/manager/AssetsManager';
   width: 20%;
   height: 20%;
   background: url('@/assets/img/icons/arrow-btn.png') center no-repeat;
+}
+.tracking-section{
+  padding: 60px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 150px;
 }
 }
 </style>

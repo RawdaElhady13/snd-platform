@@ -5,7 +5,7 @@
             color="primary" rounded="lg">
             <v-icon v-if="showIcon" class="" size="40"  color="grey">mdi-card-account-details</v-icon>
             <img v-if="imageUrl" class="identity-image" width="100" height="100" :src=imageUrl alt="">
-            <input :disabled="props.disabled" class="file" type="file" name="" id="" @change="handleFileUpload" >
+            <input :disabled="props.disabled" class="file" type="file" accept="image/png, image/jpeg, image/jpg" name="" id="" @change="handleFileUpload" >
         </v-card>
     </div>
 </template>

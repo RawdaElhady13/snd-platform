@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { brand } from '~/core/manager/AssetsManager';
 import RoutesManager from '~/core/manager/RoutesManager';
 
@@ -13,10 +13,37 @@ const LocalePath = useLocalePath();
 const selectedType = ref('data');
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore)
+const imageUrl = ref('')
+const file = ref<File | null>(null)
+const route = useRoute();
+
+
+
 const handleChangeType = (type) => {
     selectedType.value = type;
 }
+
+
+
+const handleFileUpload = async (event: Event) => {
+    const target = event.target as HTMLInputElement;
+    if (!!!target.files?.length) return
+
+    file.value = target.files[0];
+
+    imageUrl.value = await fileToBase64Image(file.value)
+
+
+}
+
+
+
+
 definePageMeta({ middleware: 'auth' })
+onMounted(() => {
+
+    selectedType.value = route.query.section ? route.query.section.toString() : 'data'
+})
 
 </script>
 
@@ -47,10 +74,14 @@ definePageMeta({ middleware: 'auth' })
 
             </div>
 
-            <div class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
-                <v-avatar size="80">
-                    <v-img :lazy-src="brand.avatar" :src="user?.avatar_path"></v-img>
-                </v-avatar>
+            <div v-if="selectedType != 'edit'" class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
+                <div class="user-profile">
+                    <v-avatar class=" d-flex align-end" size="80">
+
+                        <v-img :lazy-src="brand.avatar" :src="imageUrl">
+                        </v-img>
+                    </v-avatar>
+                </div>
                 <span>{{ user?.name }}</span>
             </div>
 

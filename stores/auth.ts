@@ -3,6 +3,7 @@ import { useSharedStore } from "~/stores/shared";
 import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
 import type { ResponseError } from "~/interfaces/response/response.interface";
 import { useNotification } from "@kyvg/vue3-notification";
+import { Meta } from "#build/components";
 
 export const useAuthStore = defineStore("auth", () => {
   // /*##########[ DEFINES ]##########*/
@@ -191,6 +192,14 @@ export const useAuthStore = defineStore("auth", () => {
       })
       .finally(() => { });
   };
+  const completeData = async (formData: FormData) => {
+    authError.value = undefined;
+    await useAppFetch<AuthResponse>().eventCompleteData(formData).then((response) => {
+      SET_AUTH(response);
+    }).catch((error) => {
+      SET_ERROR(error);
+    })
+  }
 
   const changePassword = async (formData: FormData) => {
     authError.value = undefined
@@ -231,6 +240,7 @@ export const useAuthStore = defineStore("auth", () => {
     update,
     changePassword,
     resetPassword,
+    completeData
     // // updateProfile,
   };
 });

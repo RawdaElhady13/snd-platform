@@ -168,13 +168,17 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-      if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+      
+      if (Array.isArray(data.value) && (data.type === 'multicheckbox' || data.type === 'multiselect')) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
         });
         continue;
       }
-
+      if (data.type === 'select') {
+        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
+        continue;
+      }
       if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
@@ -263,10 +267,14 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-      if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+      if (Array.isArray(data.value) && (data.type === 'multicheckbox' || data.type === 'multiselect')) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
         });
+        continue;
+      }
+      if (data.type === 'select') {
+        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
         continue;
       }
 
@@ -360,10 +368,14 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-      if (Array.isArray(data.value) && (data.type === 'select' || data.type === 'multicheckbox' || data.type === 'multiselect')) {
+      if (Array.isArray(data.value) && (data.type === 'multicheckbox' || data.type === 'multiselect')) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
         });
+        continue;
+      }
+      if (data.type === 'select') {
+        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
         continue;
       }
 

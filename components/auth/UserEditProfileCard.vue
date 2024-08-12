@@ -181,13 +181,17 @@ onMounted(() => {
 
                         <v-img :lazy-src="brand.avatar" :src="imageUrl">
                         </v-img>
-                        <div class="position-absolute bg-grey camera-icon ">
-                            <v-icon size="20" color="white" class="">mdi-camera-plus</v-icon>
+                        <div class="position-absolute d-flex justify-center align-center camera-icon ">
+                            <v-icon size="17" color="white" class="">mdi-camera</v-icon>
                         </div>
                         <input class="file" accept="image/png, image/jpeg, image/jpg" type="file" @change="handleFileUpload">
                     </v-avatar>
                 </div>
-                <span>{{ user?.name }}</span>
+                <div class="d-flex align-center ga-3">
+                    
+                    {{ user?.name }}
+                    <v-icon v-if="user?.verification_cards?.status=='approved'" size="20" color="blue">mdi-check-decagram</v-icon>
+                </div>
             </div>
 
         <!-- Name -->
@@ -282,6 +286,9 @@ onMounted(() => {
 
 .camera-icon {
     width: 100%;
+    height: 35%;
+    background-color: #00000050;
+    padding-bottom: 5%;
 
 }
 </style>

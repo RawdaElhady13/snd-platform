@@ -51,7 +51,7 @@ const uploadImage = async (value) => {
   if (!Array.isArray(value)) {
     images.value = await filesToBase64Images([value]);
     base64.value = await filesToBase64([value]);
-    sendImagesToStore([value])
+    saveToStore([value])
 
 
 
@@ -60,7 +60,7 @@ const uploadImage = async (value) => {
   }
   images.value = [...(await filesToBase64Images(value)), ...images.value];
   base64.value = [...(await filesToBase64(value)), ...base64.value];
-  sendImagesToStore([...value])
+  saveToStore([...value])
   sendImagesToFormData();
 };
 const removeImage = (index) => {
@@ -76,12 +76,13 @@ const removeImage = (index) => {
   } else {
     data.value = null;
   }
+  saveToStore(data.value)
   // sendImagesToFormData();
 };
 const sendImagesToFormData = () => {
   emit("update:modelValue", [...base64.value]);
 };
-const sendImagesToStore = (files) => {
+const saveToStore = (files) => {
   if (files) {
     savedSelectImageComponentsData.value[props.orderOptionValue.id].files = [...files];
   }

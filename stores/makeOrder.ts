@@ -16,10 +16,10 @@ import type {
 export const useMakeOrderStore = defineStore("makeOrder", () => {
 
 
-  interface SavedSelectImageComponentsData {
-    [key: number]: SavedSelectImageComponentsDataItem
+  interface SavedSelectImageOrFileComponentsData {
+    [key: number]: SavedSelectImageOrFileComponentsDataItem
   }
-  interface SavedSelectImageComponentsDataItem {
+  interface SavedSelectImageOrFileComponentsDataItem {
     files: File[];
     images: string[];
     base64: string[];
@@ -49,7 +49,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const indexTo = ref(0);
   const isIndexFromSet = ref(false);
   const isIndexToSet = ref(false);
-  const savedSelectImageComponentsData = ref<SavedSelectImageComponentsData>({})
+  const savedSelectImageComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
+  const savedSelectFileComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
 
   // const locationFrom=ref<number[]>([])
   /*##########[ COMPUTED ]##########*/
@@ -111,6 +112,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         isIndexFromSet.value = false;
         isIndexToSet.value = false;
         savedSelectImageComponentsData.value = {};
+        savedSelectFileComponentsData.value = {};
         orderOptions.value.data.forEach((item, index) => {
 
           orderFormData.value.push({
@@ -133,6 +135,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
           if (item.type === 'image' || item.type === 'multi_image') {
             savedSelectImageComponentsData.value[item.id] = {
+              base64: [],
+              images: [],
+              files: [],
+            }
+          }
+          if (item.type === 'file' || item.type === 'multi_file') {
+            savedSelectFileComponentsData.value[item.id] = {
               base64: [],
               images: [],
               files: [],
@@ -441,6 +450,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     indexFrom,
     indexTo,
     savedSelectImageComponentsData,
+    savedSelectFileComponentsData,
     distanceBetweenFromTo,
     fetchOrderOptions,
     submitMakeOrder,

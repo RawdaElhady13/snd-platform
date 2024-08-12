@@ -13,28 +13,15 @@ const LocalePath = useLocalePath();
 const selectedType = ref('data');
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore)
-const imageUrl = ref('')
-const file = ref<File | null>(null)
 const route = useRoute();
 
 
 
-const handleChangeType = (type) => {
+const handleChangeType = (type:string) => {
     selectedType.value = type;
 }
 
 
-
-const handleFileUpload = async (event: Event) => {
-    const target = event.target as HTMLInputElement;
-    if (!!!target.files?.length) return
-
-    file.value = target.files[0];
-
-    imageUrl.value = await fileToBase64Image(file.value)
-
-
-}
 
 
 
@@ -78,7 +65,7 @@ onMounted(() => {
                 <div class="user-profile">
                     <v-avatar class=" d-flex align-end" size="80">
 
-                        <v-img :lazy-src="brand.avatar" :src="imageUrl">
+                        <v-img :lazy-src="brand.avatar" :src="user?.avatar_path||''">
                         </v-img>
                     </v-avatar>
                 </div>

@@ -40,6 +40,7 @@ import hero_11 from "@/assets/img/heros/hero-11.png";
 import hero_12 from "@/assets/img/heros/hero-12.png";
 import hero_13 from "@/assets/img/heros/hero-13.png";
 import hero_14 from "@/assets/img/heros/hero-14.png";
+import hero_15 from "@/assets/img/heros/hero-15.png";
 export const heros = {
   hero_1,
   hero_2,
@@ -54,7 +55,8 @@ export const heros = {
   hero_11,
   hero_12,
   hero_13,
-  hero_14
+  hero_14,
+  hero_15
 };
 
 /*##########[ BG ]##########*/
@@ -80,6 +82,13 @@ export const bg = {
   bg_9,
   // bg_10
 };
+
+
+/*##########[ Accessories ]##########*/
+import acc_4 from "@/assets/img/accessories/acc-4.png";
+export const accessories={
+  acc_4
+}
 
 /*##########[ BRAND ]##########*/
 import BrandLogo from "@/assets/img/logo.png";

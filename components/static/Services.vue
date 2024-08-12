@@ -6,7 +6,7 @@ import { icons } from "~/core/manager/AssetsManager";
 const serviceCard = ref({
     1: {
 
-        photo: heros.hero_7,
+        photo: heros.hero_2,
         title: 'قياده',
         listItem:
             ['Personalized Guidance: Our advisors assist you in finding the perfect program aligned with your aspirations.',
@@ -15,7 +15,7 @@ const serviceCard = ref({
 
     },
     2: {
-        photo: heros.hero_8,
+        photo: heros.hero_3,
         title: 'تكنولوجيا',
         listItem:
             ['Personalized Guidance: Our advisors assist you in finding the perfect program aligned with your aspirations.',
@@ -23,7 +23,7 @@ const serviceCard = ref({
                 'Path to Success: Set on a path to academic and professional success with our support.']
     },
     3: {
-        photo: heros.hero_9,
+        photo: heros.hero_4,
         title: 'حلول',
         listItem:
             ['Personalized Guidance: Our advisors assist you in finding the perfect program aligned with your aspirations.',
@@ -36,12 +36,11 @@ const serviceCard = ref({
 
 
 <template>
-    <v-sheet class="services py-16">
+    <v-sheet color="transparent" class="services py-16">
         <v-container>
             <div class="position-relative mb-16 font-weight-bolder text-md-h5 h6 text-center mx-5">
-                <h1 class="mb-5 head-text">TRIO Features </h1>
+               <BaseTitleSection first="Trio" second="Features"/>
                 <v-row>
-
                     <v-col cols="12" md="6" class="mx-auto">
                         <p class=" text-md-body-1 text-body-2">Lorem ipsum dolor sit, amet consectetur adipisicing elit.
                             Numquam,
@@ -54,19 +53,19 @@ const serviceCard = ref({
             </div>
             <v-row>
                 <v-col cols="12" md="4" class="feature-card-item" v-for="(item, index) in serviceCard " :key="index">
-                    <v-card class="mx-auto d-flex flex-column flex-sm-row  flex-lg-column" rounded="lg" width="100%">
+                    <v-card   color="white" class=" custom-shadow mx-auto d-flex flex-column flex-sm-row  flex-md-column" rounded="lg" width="100%">
                         <v-sheet width="100%" class="w-sm-100  h-md-100 wrap">
 
                             <v-img width="100%" height="100%"  :src="item.photo" cover position="top"></v-img>
                         </v-sheet>
 
-                        <div class="content-wrap pa-5">
+                        <div class="content-wrap px-5 pb-5">
 
                             <h5
-                                class=" text-md-center text-sm-start text-lg-center text-primary text-h5 mt-2 font-weight-bold ">
+                                class=" text-center text-sm-start text-md-center  text-primary text-h5 my-3 font-weight-bold ">
                                 {{ item.title }}
                             </h5>
-                            <p v-for="(item, index ) in item.listItem" :key="index" class="mb-3">
+                            <p v-for="(item, index ) in item.listItem" :key="index" class="mb-3 font-weight-medium">
                                 {{ item }}
                             </p>
 
@@ -82,8 +81,9 @@ const serviceCard = ref({
 
 
 <style scoped lang=scss>
-.head-text {
-    box-shadow: 0 0 0 1 black !important;
+
+.custom-shadow{
+    box-shadow: 1px 1px 5px #00000015 ;
 }
 
 .head-logo-left {
@@ -142,8 +142,6 @@ const serviceCard = ref({
 
 }
 
-
-
 // .feature-card-item {
 //     margin-top: 0;
 //     margin-bottom: 10px;
@@ -161,4 +159,4 @@ const serviceCard = ref({
 //             margin-top: 200px;
 //         }
 
-//     }</style>
+   </style>

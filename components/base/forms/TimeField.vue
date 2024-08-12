@@ -50,10 +50,10 @@ const timePickerLocales = computed(() => {
 
 </script>
 <template>
-  <label class="text-h6 font-weight-medium">{{ props.label }}</label>
-  <vue-date-picker v-model="date" text-input time-picker :is-24="false"
-    :format-locale="timePickerLocales" format="h:mm a" :placeholder="props.placeholder" class="mt-1"
-    :disabled='disabled'>
+  <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
+      v-if="required">mdi-asterisk</v-icon></label>
+  <vue-date-picker v-model="date" text-input time-picker :is-24="false" :format-locale="timePickerLocales"
+    format="h:mm a" :placeholder="props.placeholder" class="mt-1" :disabled='disabled'>
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
     </template>

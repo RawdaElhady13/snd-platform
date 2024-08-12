@@ -10,6 +10,7 @@ import { useNotification } from "@kyvg/vue3-notification";
 import type { currency } from "~/interfaces/shared/shared.interface";
 import type { ResponseData } from "~/interfaces/response/response.interface";
 
+const router = useRouter()
 const { notify } = useNotification();
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
@@ -72,13 +73,18 @@ const submitSave = async () => {
   if (!orderValidate() || !valid) return;
   console.log(valid);
 
-  saveOrder().finally(() => {
+  saveOrder()
+  .finally(() => {
     if (isOrderCompletedSuccessfully.value) {
+
       notify({
         type: "success",
         title: "Your Order has been successfuly saved",
       });
-      replaceTo(RoutesManager.orders);
+      router.replace({
+        path: localePath(RoutesManager.orders),
+        query: {type: "saved"}
+      })
     }
   });
   return;

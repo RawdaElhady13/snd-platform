@@ -14,6 +14,7 @@ import SelectFile from "~/components/base/forms/SelectFile.vue";
 import DateTimeField from "~/components/base/forms/DateTimeField.vue";
 import type { Option } from "~/interfaces/user/orders/order.interface";
 import { useNotification } from "@kyvg/vue3-notification";
+import QuantityMultiCheckBox from "~/components/base/forms/QuantityMultiCheckBox.vue";
 
 export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => {
   // location
@@ -54,7 +55,7 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => 
   if (orderOption.type === "select") return SelectField;
   if (orderOption.type === "text") return TextField;
   if (orderOption.type === "multicheckbox") return MultipleCheckBoxField;
-  if (orderOption.type === "multiselect") return MultipleCheckBoxField;
+  if (orderOption.type === "multiselect") return QuantityMultiCheckBox;
   if (orderOption.type === "date") return DateField;
   if (orderOption.type === "date_from") return DateField;
   if (orderOption.type === "date_to") return DateField;

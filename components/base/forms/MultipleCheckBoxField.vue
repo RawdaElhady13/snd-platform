@@ -45,6 +45,7 @@ return [(v: any) => !!v || 'required']
       class="mt-1"
       :readonly="disabled"
   ></v-select>
+  
 </template>
 
 <style scoped></style>

@@ -66,6 +66,14 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
     if (!latestSubmitOrder.value) return
 
-    if (latestSubmitOrder.value.status != 'saved') return navigateTo(localePath(RoutesManager.orders));
+    if (latestSubmitOrder.value.status == 'saved' || latestSubmitOrder.value.status == 'canceled') {
+        
+    }else{
+        return navigateTo(localePath(RoutesManager.orders));
+    }
+
+        
+       
+
 
 });

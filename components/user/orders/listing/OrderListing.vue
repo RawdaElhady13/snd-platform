@@ -50,6 +50,10 @@ const loadMoreHandler = () => {
   fetchOrdersListing();
 };
 
+const refreshData =()=>{
+  orders.value=null;
+  fetchOrdersListing();
+}
 onMounted(() => {
   fetchOrdersListing();
 });
@@ -76,7 +80,7 @@ onMounted(() => {
         v-for="(order, index) in orders?.data"
         :key="index"
       >
-        <UserOrdersCardsOrderCardVertical :status="status" :userOrder="order" />
+        <UserOrdersCardsOrderCardVertical :status="status" :userOrder="order" @refresh="refreshData"/>
       </v-col>
     </v-row>
 

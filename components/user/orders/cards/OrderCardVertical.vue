@@ -1,53 +1,121 @@
 <template>
   <v-card
-    @click="handleOpenCardDetails"
     class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3"
     variant="elevated"
     rounded="lg"
   >
-    <div
-      v-if="status === 'pending' && userOrder.bids_count > 0"
-      class="d-flex align-center justify-end w-100"
-    >
-      <v-badge
-        color="primary"
-        :content="userOrder.bids_count"
-        text-color="white"
+    <div @click="handleOpenCardDetails">
+      <div
+        v-if="status === 'pending' && userOrder.bids_count > 0"
+        class="d-flex align-center justify-end w-100"
       >
-      </v-badge>
+        <v-badge
+          color="primary"
+          :content="userOrder.bids_count"
+          text-color="white"
+        >
+        </v-badge>
+      </div>
+      <p class="text-brand-color-text-default text-h6 font-weight-medium w-100">
+        {{ userOrder.service.name }}
+      </p>
+      <v-divider
+        width="100%"
+        color="primary"
+        class="mt-5 mb-4"
+        thickness="2"
+      ></v-divider>
+      <p
+        class="text-center text-h6 font-weight-medium mb-1 text-brand-color-text-muted"
+      >
+        رقم الطلب
+      </p>
+      <p class="text-primary text-h6 font-weight-medium mb-2">
+        {{ userOrder.uid }}
+      </p>
+
+      <p class="text-body-1 d-flex align-center ga-2 font-weight-medium mb-5">
+        <v-icon size="17" icon="mdi-clock-outline" color="primary"></v-icon>
+        {{ userOrder.created_at }}
+      </p>
+
+      <v-img
+        :src="userOrder.service.icon_path"
+        width="75%"
+        height="125px"
+        contain
+      ></v-img>
     </div>
-    <p class="text-brand-color-text-default text-h6 font-weight-medium w-100">
-      {{ userOrder.service.name }}
-    </p>
-    <v-divider width="70%" color="primary" class="mt-5 mb-4" thickness="2"></v-divider>
-    <p class="text-center text-h6 font-weight-medium mb-1 text-brand-color-text-muted">رقم الطلب</p>
-    <p class="text-primary text-h6 font-weight-medium mb-2">
-      {{ userOrder.uid }}
-    </p>
-
-    <p class="text-body-1 d-flex align-center ga-2 font-weight-medium mb-5">
-      <v-icon size="17" icon="mdi-clock-outline" color="primary"></v-icon>
-      {{ userOrder.created_at }}
-    </p>
-
-    <v-img
-      :src="userOrder.service.icon_path"
-      width="75%"
-      height="125px"
-      contain
-    ></v-img>
-   
+    <template v-if="props.status === 'completed'">
+      <div class="text-center pa-4">
+        <base-gradient-btn
+          @click="dialog = true"
+          :loading="loading"
+          :disabled="loading"
+        >
+          تقييم
+        </base-gradient-btn>
+        <v-dialog v-model="dialog" width="auto">
+          <v-card class="d-flex align-center flex-column pa-10">
+            <h5 class="text-h5">التقييم</h5>
+            <v-rating
+              hover
+              v-model="rating"
+              active-color="primary"
+              color="grey-lighten-1"
+              class="mt-6 mb-6"
+              size="30"
+              empty-icon="mdi-star"
+            ></v-rating>
+            <div class="d-flex flex-column">
+              <v-text-field
+                placeholder="اضافه تعليق"
+                v-model="textInput"
+                class="mt-2"
+                variant="solo-filled"
+                type="text"
+                density="compact"
+              >
+              </v-text-field>
+              <base-gradient-btn
+                @click="addRating"
+                min-width="325px"
+                height="40"
+                :loading="loading"
+                :disabled="loading"
+              >
+                تاكيد
+              </base-gradient-btn>
+            </div>
+          </v-card>
+        </v-dialog>
+      </div>
+    </template>
+    <template v-if="props.status === 'in_progress'">
+      <base-gradient-btn @click="removeOrder" :loading="loading">الغاء الطلب</base-gradient-btn>
+    </template>
+    <template v-if="props.status ===  'in_progress_live'">
+      <base-gradient-btn @click="removeOrder" :loading="loading">الغاء الطلب</base-gradient-btn>
+    </template>
   </v-card>
 </template>
 
 <script setup lang="ts">
 import RoutesManager from "~/core/manager/RoutesManager";
+import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 
 const props = defineProps<{
   userOrder: UserOrder;
   status: string;
 }>();
+const emit = defineEmits(['refresh'])
+
+
+const dialog = ref(false);
+const rating = ref(1);
+const textInput = ref(null);
+const loading = ref(false);
 
 const handleOpenCardDetails = () => {
   if (props.status === "pending") {
@@ -61,9 +129,47 @@ const handleOpenCardDetails = () => {
     );
   }
 };
+
+const addRating = () => {
+  loading.value = true;
+  const fd = new FormData();
+  fd.append("rate", rating.value.toString());
+  if (textInput.value) {
+    fd.append("comment", textInput.value);
+  }
+
+  useAppFetch<ResponseWithValue<string>>()
+    .eventAddRating(props.userOrder.id.toString(), fd)
+    .then((response) => {
+      notifyAlert("success", response.meta.message);
+    })
+    .catch((error) => {
+      SET_ERROR(error);
+    })
+    .finally(() => {
+      loading.value = false;
+      dialog.value = false;
+    });
+};
+
+const removeOrder = () => {
+  loading.value=true;
+  useAppFetch()
+    .eventCancelOrder(props.userOrder.id.toString())
+    .then((response) => {
+      notifyAlert('success','Your Order has been successfuly Canceled')
+    })
+    .catch((error) => {
+      SET_ERROR(error);
+
+    }).finally(()=>{
+      loading.value=false;
+      emit('refresh');
+    })
+};
 </script>
 
-<style lang="scss" scoped>
+<style scoped>
 .order-card {
   box-shadow: 0 0 0 1px rgb(var(--v-theme-primary)) !important;
 }

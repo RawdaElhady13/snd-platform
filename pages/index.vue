@@ -1,77 +1,57 @@
 <script setup lang="ts">
-import { Value } from 'sass';
-import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
-import type { City, Country } from '~/interfaces/shared/shared.interface';
-
+import { Value } from "sass";
+import type {
+  ResponseData,
+  ResponseWithValue,
+} from "~/interfaces/response/response.interface";
+import type { City, Country } from "~/interfaces/shared/shared.interface";
 
 const formData = ref({
   service_id: 15,
-  service_options: []
-})
-
-
+  service_options: [],
+});
 
 const date = ref(new Date());
-const furnitureTypeTextInput = ref('');
-const elementsNum = ref('');
+const furnitureTypeTextInput = ref("");
+const elementsNum = ref("");
 const photo = ref(null);
 const listItem = ref<string[]>([]);
 const itemName = ref(null);
 
-
-
 const values = [
   {
-    "id": 55,
-    "name": "f",
-    "has_number": false
+    id: 55,
+    name: "f",
+    has_number: false,
   },
   {
-    "id": 56,
-    "name": "werwerwe2",
-    "has_number": true
+    id: 56,
+    name: "werwerwe2",
+    has_number: true,
   },
   {
-    "id": 57,
-    "name": "لا",
-    "has_number": false
-  }
-]
-
-
-
-
+    id: 57,
+    name: "لا",
+    has_number: false,
+  },
+];
 </script>
-
 
 <template>
   <v-sheet color="transparent" width="100%" min-height="100vh" class="pt-15">
     <StaticLandingPageHeader />
-    <!-- <StaticWhyTrio /> -->
-   <StaticWhyTrio2/>
-   <StaticAboutUs2/>
+    <StaticWhyTrio />
+    <StaticAboutUs />
     <StaticClientStatistics />
-    <!-- <StaticAboutUs /> -->
     <StaticContactUsCardWithImage />
     <StaticServices />
     <StaticShippingFeature />
     <StaticOurServicesGallary />
-    
     <StaticTrackYourOrder />
 
-    
-      <div>
-        <v-date-input label="Date input" variant="solo-filled"></v-date-input>
-      </div>
-  
-
-   
-
-
-
-
-
-
+    <div>
+      <v-date-input label="Date input" variant="solo-filled"></v-date-input>
+    </div>
 
     <!-- <v-dialog max-width="500">
       <template v-slot:activator="{ props: activatorProps }">
@@ -94,12 +74,8 @@ const values = [
       </template>
     </v-dialog> -->
 
-
-
     <!-- <UserOrdersCardsCanceledOrderCard/>    -->
   </v-sheet>
 </template>
-
-
 
 <style lang="scss" scoped></style>

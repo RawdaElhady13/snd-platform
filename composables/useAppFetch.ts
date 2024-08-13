@@ -64,6 +64,7 @@ export const useAppFetch = <T>() => {
         eventGetCity:()=>apiCall.get(`/cities`),
         eventActivateCity:(formData:FormData)=>apiCall.post(`/cities/update`,formData),
         eventdDeleteCity:(formdata:FormData)=>apiCall.post(`/cities/remove`,formdata),
+        eventAddRating:(id:string,formdata:FormData) => apiCall.post(`/service-orders/${id}/rate`,formdata),
 
         // user 
         eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),

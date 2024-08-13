@@ -6,7 +6,7 @@
 
 
 <template>
-    <v-btn min-width="150px" height="48px" class="gradient-btn text-white font-weight-bold" rounded="lg">
+    <v-btn min-width="150px" height="48px" class="gradient-btn text-white font-weight-bold" rounded="lg" >
         <slot />
     </v-btn>
 </template>

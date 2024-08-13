@@ -142,7 +142,7 @@ onMounted(() => {
       <v-row>
         <v-col cols="12" md="6" class="mx-auto">
           <v-btn
-            v-if="orderDetails?.status == 'saved'"
+            v-if="orderDetails?.status == 'saved' || 'canceled'"
             height="50"
             @click="reorder"
             block

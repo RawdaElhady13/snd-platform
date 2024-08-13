@@ -47,16 +47,20 @@
       ></v-img>
     </div>
     <template v-if="props.status === 'completed'">
-      <div class="text-center pa-4">
+      <div class="text-center pa- w-100" >
         <base-gradient-btn
           @click="dialog = true"
           :loading="loading"
           :disabled="loading"
+          height="40px"
+           block
+            width="100%"
+
         >
           تقييم
         </base-gradient-btn>
         <v-dialog v-model="dialog" width="auto">
-          <v-card class="d-flex align-center flex-column pa-10">
+          <v-card class="d-flex align-center flex-column pa-10" rounded="lg">
             <h5 class="text-h5">التقييم</h5>
             <v-rating
               hover
@@ -91,11 +95,11 @@
         </v-dialog>
       </div>
     </template>
-    <template v-if="props.status === 'in_progress'">
-      <base-gradient-btn @click="removeOrder" :loading="loading">الغاء الطلب</base-gradient-btn>
-    </template>
-    <template v-if="props.status ===  'in_progress_live'">
-      <base-gradient-btn @click="removeOrder" :loading="loading">الغاء الطلب</base-gradient-btn>
+    <template v-if="props.status === 'in_progress' ||  props.status === 'in_progress_live'">
+      <div class="text-center pa-1 w-100" >
+        <base-gradient-btn @click="removeOrder" :loading="loading" height="40px" block width="100%">الغاء الطلب</base-gradient-btn>
+
+      </div>
     </template>
   </v-card>
 </template>

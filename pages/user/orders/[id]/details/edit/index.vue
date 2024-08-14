@@ -3,7 +3,7 @@ import { heros } from "~/core/manager/AssetsManager";
 import RoutesManager from "~/core/manager/RoutesManager";
 const makeOrderStore = useMakeOrderStore();
 
-definePageMeta({ middleware: ["auth", "reorder"] });
+definePageMeta({ middleware: ["auth","make-order", "reorder"] });
 </script>
 
 <template>

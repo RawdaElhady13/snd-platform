@@ -17,7 +17,7 @@ interface SelectedItem {
     quantity: number
     name: string
 }
-
+const isDataSet = ref(false);
 const selectedItems = ref<SelectedItem[]>([])
 
 const emit = defineEmits(["update:modelValue"]);
@@ -60,7 +60,12 @@ const selectItemHandler = (item: OrderOptionValue) => {
     fireEmit()
 
 }
-
+watch(props, (newValue) => {
+  if (props.modelValue && !isDataSet.value) {
+    isDataSet.value = true;
+    selectedItems.value = [...props.modelValue];
+  }
+});
 //@ts-ignore
 const receiveQuantity = ({ quantity, selectItemId }) => {
     console.log(quantity)
@@ -71,10 +76,6 @@ const receiveQuantity = ({ quantity, selectItemId }) => {
         }
     })
     fireEmit()
-
-
-
-
 }
 const selectedQuantity = (id: number) => {
     let quantity = 0;
@@ -93,7 +94,7 @@ const selectedQuantity = (id: number) => {
 
     <v-menu :close-on-content-click="false">
         <template v-slot:activator="{ props, isActive }">
-            <div v-bind="props" width="20%"
+            <button :disabled="disabled" type="button" v-bind="props"
                 class="input-field mt-1 rounded-lg d-flex align-center justify-space-between pa-4 ">
                 <!-- DISPLAY NAME -->
                 <p v-if="selectedItems.length" class="display-name  font-weight-semibold font-size-regular">
@@ -108,14 +109,15 @@ const selectedQuantity = (id: number) => {
                     }}</p>
                 <v-icon :class="isActive ? 'rotate' : ''" class="input-icon"
                     color="grey-darken-1">mdi-chevron-down</v-icon>
-            </div>
+            </button>
         </template>
 
         <div
             class="items-bg d-flex flex-column justify-center align-center elevation-5 bg-surface rounded-b pa-4 ga-3   ">
             <template v-for="item in props.items">
-                <BaseQuantityNumber :quantity="selectedQuantity(item.id)" :selected="selectedIds.includes(item.id)" @select="selectItemHandler(item)"
-                    @get-quantity="receiveQuantity" class="w-100 " :selectItem="item" />
+                <BaseQuantityNumber :quantity="selectedQuantity(item.id)" :selected="selectedIds.includes(item.id)"
+                    @select="selectItemHandler(item)" @get-quantity="receiveQuantity" class="w-100 "
+                    :selectItem="item" />
             </template>
         </div>
     </v-menu>
@@ -147,6 +149,7 @@ const selectedQuantity = (id: number) => {
 
 <style scoped lang="scss">
 .input-field {
+    width: 100%;
     border: 1px solid rgba(var(--v-theme-primary));
     background: #efefef;
     height: 56px;

@@ -5,7 +5,7 @@ import type {
   Option,
   UserOffer,
 } from "~/interfaces/user/orders/order.interface";
-
+const makeOrderStore = useMakeOrderStore();
 const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
@@ -76,7 +76,7 @@ const reorder = () => {
   );
 };
 
-definePageMeta({ middleware: "auth" });
+definePageMeta({ middleware: ["auth", "order-details"] });
 onMounted(() => {
   fetchOrderOffer();
 });
@@ -84,75 +84,23 @@ onMounted(() => {
 <template>
   <v-sheet class="py-16">
     <v-container>
-      <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-        <NuxtLink
-          class="text-brand-color-text-default"
-          :to="localePath(RoutesManager.orders)"
-        >
-          الطلبات
-        </NuxtLink>
-        <v-icon>mdi-chevron-right</v-icon>
-        <NuxtLink v-if="orderDetails" class="text-primary">
-          {{ orderDetails.uid }}
-        </NuxtLink>
+      <div v-if="makeOrderStore.optionsLoading" class="d-flex justify-center align-center my-16">
+        <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
       </div>
-      <UserOrdersCardsOrderCardHorizontalWithDownloadBtn
-        v-if="orderDetails && orderDetails.provider"
-        :availableProvider="orderDetails.provider"
-        :downloadDetails="orderDetails"
-        class="mb-16"
-      />
-      <v-row>
-        <template v-for="orderDetail in unRepeatedOptions">
-          <template v-if="orderDetail.native_value">
-
-            <v-col cols="12" sm="6"
-              v-if="
-                orderDetail.type === 'multi_image' ||
-                orderDetail.type === 'image'
-              "
-            >
-              <label class="text-h6 font-weight-medium">
-                {{ orderDetail.name}}
-              </label>
-              <BaseFormsSelectImage
-                :disabled="true"
-                :display-images="mulitImage"
-              />
-            </v-col>
-            
-            <v-col cols="12" sm="6" v-if="orderDetail.type === 'file'">
-              <label class="text-h6 font-weight-medium">
-                {{ orderDetail.name }}
-              </label>
-              <BaseFormsSelectFile :disabled="true" :display-images="mulitFile" />
-            </v-col>
-            <v-col cols="12" sm="6" v-else>
-              <component
-                :is="dynamicTextFieldComponent(orderDetail)"
-                :label="orderDetail.name"
-                v-model="orderDetail.native_value"
-                :disabled="true"
-                :orderOptionValue="orderDetail.id"
-              ></component>
-            </v-col>
-          </template>
-        </template>
-      </v-row>
-      <v-row>
-        <v-col cols="12" md="6" class="mx-auto">
-          <v-btn
-            v-if="orderDetails?.status == 'saved' || 'canceled'"
-            height="50"
-            @click="reorder"
-            block
-            color="primary"
-            class="text-surface"
-            rounded="lg"
-            >Reorder</v-btn
-          >
-        </v-col>
-      </v-row>
+      <div v-if="
+        !makeOrderStore.optionsLoading &&
+        makeOrderStore.orderOptions &&
+        !!!makeOrderStore.orderOptions.data.length
+      " class="d-flex align-center justify-center flex-column">
+        <v-sheet color="transparent" width="100%" max-width="600" :height="$vuetify.display.smAndDown ? '400' : '600'">
+          <v-img :src="heros.hero_11" width="100%" height="100%" contain>
+          </v-img>
+        </v-sheet>
+        <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false">
+          الخدمه غير متاحه
+        </BaseGradientBtn>
+      </div>
+      <UserOrdersFormsDetailsOrderForm />
     </v-container>
   </v-sheet>
 </template>

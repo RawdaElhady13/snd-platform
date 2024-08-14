@@ -14,7 +14,8 @@ export default defineNuxtRouteMiddleware( async (to, from) => {
     await authStore.profile();
 
     if (authStore.authError && !authStore.authError.success) {
-        return navigateTo(localePath(RoutesManager.login));
+        // return navigateTo(localePath(RoutesManager.login));
+        replaceTo(RoutesManager.login)
 
     }
 })

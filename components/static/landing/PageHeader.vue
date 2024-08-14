@@ -27,7 +27,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-sheet class="main-header" theme="dark">
+  <v-sheet class="main-header" theme="dark" color="transparent">
     <div class="swiper-wrap-container">
       <Swiper
         :slides-per-view="1"

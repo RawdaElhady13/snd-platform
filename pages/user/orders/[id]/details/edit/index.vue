@@ -7,7 +7,7 @@ definePageMeta({ middleware: ["auth","make-order", "reorder"] });
 </script>
 
 <template>
-  <v-sheet class="py-16">
+  <v-sheet class="py-16" color="transparent">
     <v-container>
       <div
         v-if="makeOrderStore.optionsLoading"

@@ -99,7 +99,7 @@ const validationRules = {
 }
 </script>
 <template>
-    <v-sheet width="100%" class="py-16">
+    <v-sheet width="100%" class="py-16" color="transparent">
         <v-container>
             <v-card variant="outlined" class="ticket-datails-card" rounded="lg">
                 <div

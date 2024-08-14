@@ -27,7 +27,8 @@ const {
     orderType,
     indexFrom,
     indexTo,
-    distanceBetweenFromTo
+    distanceBetweenFromTo,
+    latestSubmitOrder
 } = storeToRefs(makeOrderStore);
 
 const loading = ref(false);
@@ -186,6 +187,12 @@ onMounted(() => {
                 <span class="">
                     {{ distanceBetweenFromTo }}
                     km
+                </span>
+            </div>
+            <div v-if="latestSubmitOrder && (latestSubmitOrder.accepted_price || latestSubmitOrder.target_price)" class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
+                <span class="text-primary">السعر </span>
+                <span class="">
+                    {{ latestSubmitOrder.accepted_price || latestSubmitOrder.target_price}}
                 </span>
             </div>
 

@@ -26,6 +26,7 @@ export interface UserOrder {
     invoice_images: any[]
     item_images: any[]
     provider: Provider
+    accepted_price: null | string;
 }
 export interface UserOffer {
     id: number
@@ -45,7 +46,7 @@ export interface UserOffer {
     distance_from_to: any
     invoice_images: any[]
     item_images: any[]
-    accepted_price: any
+    accepted_price: null | string;
     type: string
     provider: any
 }

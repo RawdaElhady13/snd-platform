@@ -43,11 +43,11 @@ const values = [
     <StaticWhyTrio />
     <StaticAboutUs />
     <StaticClientStatistics />
-    <StaticContactUsCardWithImage />
-    <StaticServices />
+    <StaticFeatures />
+    <StaticTrackYourOrder />
     <StaticShippingFeature />
     <StaticOurServicesGallary />
-    <StaticTrackYourOrder />
+    <StaticContactUsCardWithImage />
 
     <div>
       <v-date-input label="Date input" variant="solo-filled"></v-date-input>

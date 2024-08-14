@@ -1,6 +1,6 @@
 <template>
   <v-card
-    class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3"
+    class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3 pointer"
     variant="elevated"
     rounded="lg"
   >
@@ -95,12 +95,12 @@
         </v-dialog>
       </div>
     </template>
-    <template v-if="props.status === 'in_progress' ||  props.status === 'in_progress_live'">
+    <!-- <template v-if="props.status === 'in_progress' ||  props.status === 'in_progress_live'">
       <div class="text-center pa-1 w-100" >
         <base-gradient-btn @click="removeOrder" :loading="loading" height="40px" block width="100%">الغاء الطلب</base-gradient-btn>
 
       </div>
-    </template>
+    </template> -->
   </v-card>
 </template>
 
@@ -113,7 +113,7 @@ const props = defineProps<{
   userOrder: UserOrder;
   status: string;
 }>();
-const emit = defineEmits(['refresh'])
+
 
 
 const dialog = ref(false);
@@ -156,21 +156,21 @@ const addRating = () => {
     });
 };
 
-const removeOrder = () => {
-  loading.value=true;
-  useAppFetch()
-    .eventCancelOrder(props.userOrder.id.toString())
-    .then((response) => {
-      notifyAlert('success','Your Order has been successfuly Canceled')
-    })
-    .catch((error) => {
-      SET_ERROR(error);
+// const removeOrder = () => {
+//   loading.value=true;
+//   useAppFetch()
+//     .eventCancelOrder(props.userOrder.id.toString())
+//     .then((response) => {
+//       notifyAlert('success','Your Order has been successfuly Canceled')
+//     })
+//     .catch((error) => {
+//       SET_ERROR(error);
 
-    }).finally(()=>{
-      loading.value=false;
-      emit('refresh');
-    })
-};
+//     }).finally(()=>{
+//       loading.value=false;
+//       emit('refresh');
+//     })
+// };
 </script>
 
 <style scoped>

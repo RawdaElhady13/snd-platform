@@ -1,5 +1,6 @@
 <script setup>
 import { bg, icons } from "~/core/manager/AssetsManager";
+import RoutesManager from "~/core/manager/RoutesManager";
 
 const shippngFeature=ref({
     1:{text:'Tracking' ,icon:icons.icon_7 },
@@ -25,7 +26,7 @@ const shippngFeature=ref({
                         </div>
                         <p class="text-body-1 font-weight-bold" >{{item.text}}</p>
                     </div>
-                    <v-btn class="mt-7" block color="black" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'">شاهد جميع الخدمات</v-btn>
+                    <v-btn class="mt-7" block color="black" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'" :to="RoutesManager.categories">شاهد جميع الخدمات</v-btn>
                 </v-card>
           
             </v-card>

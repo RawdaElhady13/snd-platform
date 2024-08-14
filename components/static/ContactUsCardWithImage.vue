@@ -1,5 +1,6 @@
 <script setup>
-import { bg } from "~/core/manager/AssetsManager";
+import { bg, icons } from "~/core/manager/AssetsManager";
+import { appInfo } from "~/core/config/app.config";
 </script>
 <template>
   <v-card
@@ -27,7 +28,15 @@ import { bg } from "~/core/manager/AssetsManager";
 
     <p class="text-h5 text-lg-h4 mb-5 mb-md-10">من اجل تواصلك معنا</p>
 
-    <BaseGradientBtn class="my-16"> Contact us </BaseGradientBtn>
+    <BaseGradientBtn
+      :href="`https://wa.me/${appInfo.contact.phone}`"
+      target="_blank"
+      height="55"
+      class="my-16 text-md-h6 px-7"
+    >
+      <img :src="icons.whatsappIcon" width="30" class="me-3" />
+      Contact us via Whatsapp
+    </BaseGradientBtn>
   </v-card>
 </template>
 

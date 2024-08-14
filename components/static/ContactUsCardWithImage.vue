@@ -32,7 +32,7 @@ import { appInfo } from "~/core/config/app.config";
       :href="`https://wa.me/${appInfo.contact.phone}`"
       target="_blank"
       height="55"
-      class="my-16 text-md-h6 px-7"
+      class="my-16 px-7"
     >
       <img :src="icons.whatsappIcon" width="30" class="me-3" />
       Contact us via Whatsapp

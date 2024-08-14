@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
                 </v-avatar>
                 <v-sheet width="200px" class="d-flex flex-column justify-center">
                     <p class="text-md-h6 h6 font-weight-bold">{{ availableProvider.name }}</p>
-                    <p class="text-primary">{{ availableProvider.company_name }}</p>
+                    <p v-if="availableProvider.company_name" class="text-primary">{{ availableProvider.company_name }} Company</p>
                 </v-sheet>
             </div>
             <div class="d-flex flex-column align-center ga-2">

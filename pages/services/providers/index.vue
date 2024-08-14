@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
 
 <template>
 
-    <v-sheet class="py-16">
+    <v-sheet class="py-16" color="transparent">
         <v-container>
             <div v-if="loading" class="d-flex justify-center align-center my-16">
                 <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>

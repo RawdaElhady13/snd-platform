@@ -1,5 +1,5 @@
 <template>
-  <v-sheet class="py-16">
+  <v-sheet class="py-16" color="transparent">
     <v-container>
       <UserOrdersCardsOrderOfferCardHorizontalWithDetailsBtn v-if="userOffer" :user-offer="userOffer" />
       <template v-for="(item ,index) in userBids">

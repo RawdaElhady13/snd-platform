@@ -27,11 +27,11 @@ const authStore = useAuthStore();
 <template>
   <v-navigation-drawer temporary v-model="navDrawer" location="end">
 
-    <v-sheet height="90px" class="d-flex align-center">
+    <v-sheet height="90px" class="d-flex align-center" color="transparent">
       <v-btn @click="navDrawer = !navDrawer" rounded="circlur" icon="mdi-close"></v-btn>
     </v-sheet>
     <v-sheet width="300px" height="calc(100% - 100px)"
-      class="d-flex flex-column align-center justify-center ga-7 pb-16">
+      class="d-flex flex-column align-center justify-center ga-7 pb-16" color="transparent">
 
       <div class="nav-wrap">
         <NuxtLink class="link-item" :to="localePath(RoutesManager.home)">الرئيسيه</NuxtLink>

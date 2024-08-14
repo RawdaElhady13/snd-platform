@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import RoutesManager from "~/core/manager/RoutesManager";
+import { heros } from "~/core/manager/AssetsManager";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 import type {
   Option,
@@ -9,8 +10,6 @@ const makeOrderStore = useMakeOrderStore();
 const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
-  const loading = ref(false);
-  const router = useRouter();
 
 const mulitImage = computed(() => {
   if (!orderDetails.value) return;
@@ -78,127 +77,49 @@ const reorder = () => {
   );
 };
 
-
-const removeOrder = () => {
-  if(!orderDetails.value) return;
-  loading.value=true;
-  useAppFetch()
-    .eventCancelOrder(orderDetails.value.id.toString())
-    .then((response) => {
-      notifyAlert('success','Your Order has been successfuly Canceled')
-    })
-    .catch((error) => {
-      SET_ERROR(error);
-
-    }).finally(()=>{
-      loading.value=false;
-      router.push({
-        path: localePath(RoutesManager.orders),
-        query:{type: 'canceled'}
-      })
-    })
-};
-
 definePageMeta({ middleware: ["auth", "order-details"] });
-
 onMounted(() => {
   fetchOrderOffer();
 });
 </script>
 <template>
-  <v-sheet class="py-16">
+  <v-sheet color="transparent" class="py-16">
     <v-container>
-      <div v-if="makeOrderStore.optionsLoading" class="d-flex justify-center align-center my-16">
-        <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
+      <div
+        v-if="makeOrderStore.optionsLoading"
+        class="d-flex justify-center align-center my-16"
+      >
+        <v-progress-circular
+          :size="50"
+          color="primary"
+          indeterminate
+        ></v-progress-circular>
       </div>
-      <div v-if="
-        !makeOrderStore.optionsLoading &&
-        makeOrderStore.orderOptions &&
-        !!!makeOrderStore.orderOptions.data.length
-      " class="d-flex align-center justify-center flex-column">
-        <v-sheet color="transparent" width="100%" max-width="600" :height="$vuetify.display.smAndDown ? '400' : '600'">
+      <div
+        v-if="
+          !makeOrderStore.optionsLoading &&
+          makeOrderStore.orderOptions &&
+          !!!makeOrderStore.orderOptions.data.length
+        "
+        class="d-flex align-center justify-center flex-column"
+      >
+        <v-sheet
+          color="transparent"
+          width="100%"
+          max-width="600"
+          :height="$vuetify.display.smAndDown ? '400' : '600'"
+        >
           <v-img :src="heros.hero_11" width="100%" height="100%" contain>
           </v-img>
         </v-sheet>
-        <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false">
+        <BaseGradientBtn
+          @click="goTo(RoutesManager.categories)"
+          :ripple="false"
+        >
           الخدمه غير متاحه
         </BaseGradientBtn>
       </div>
-
-      <UserOrdersCardsOrderCardHorizontalWithDownloadBtn
-        v-if="orderDetails && orderDetails.provider"
-        :availableProvider="orderDetails.provider"
-        :downloadDetails="orderDetails"
-        class="mb-16"
-      />
-      <v-row>
-        <template v-for="orderDetail in unRepeatedOptions">
-          <template v-if="orderDetail.native_value">
-
-            <v-col cols="12" sm="6"
-              v-if="
-                orderDetail.type === 'multi_image' ||
-                orderDetail.type === 'image'
-              "
-            >
-              <label class="text-h6 font-weight-medium">
-                {{ orderDetail.name}}
-              </label>
-              <BaseFormsSelectImage
-                :disabled="true"
-                :display-images="mulitImage"
-              />
-            </v-col>
-            
-            <v-col cols="12" sm="6" v-if="orderDetail.type === 'file'">
-              <label class="text-h6 font-weight-medium">
-                {{ orderDetail.name }}
-              </label>
-              <BaseFormsSelectFile :disabled="true" :display-images="mulitFile" />
-            </v-col>
-            <v-col cols="12" sm="6" v-else>
-              <component
-                :is="dynamicTextFieldComponent(orderDetail)"
-                :label="orderDetail.name"
-                v-model="orderDetail.native_value"
-                :disabled="true"
-                :orderOptionValue="orderDetail.id"
-              ></component>
-            </v-col>
-          </template>
-        </template>
-      </v-row>
-      <v-row>
-        <v-col cols="12" md="6" class="mx-auto">
-          <v-btn
-            v-if="orderDetails?.status == 'saved' || orderDetails?.status =='canceled'"
-            height="50"
-            @click="reorder"
-            block
-            color="primary"
-            class="text-surface"
-            rounded="lg"
-            >Reorder</v-btn
-          >
-        </v-col>
-      </v-row>
-      <v-row>
-        <v-col cols="12" md="6" class="mx-auto">
-          <v-btn
-            v-if="orderDetails?.status == 'in_progress' || orderDetails?.status =='in_progress_live'"
-            height="50"
-            @click="removeOrder"
-            block
-            color="primary"
-            class="text-surface"
-            rounded="lg"
-            >Cancel Order</v-btn
-          >
-        </v-col>
-      </v-row>
-
       <UserOrdersFormsDetailsOrderForm />
-
     </v-container>
   </v-sheet>
 </template>

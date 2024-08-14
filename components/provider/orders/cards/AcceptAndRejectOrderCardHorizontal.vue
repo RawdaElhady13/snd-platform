@@ -59,7 +59,7 @@ const declineOffer = () => {
                 </v-avatar>
                 <v-sheet width="200px" class="d-flex flex-column justify-center">
                     <p class="text-md-h6 h6 font-weight-bold">{{ availableProvider.provider.name }}</p>
-                    <p class="text-primary">{{ availableProvider.provider.company_name }}</p>
+                    <p v-if="availableProvider.provider.company_name" class="text-primary">{{ availableProvider.provider.company_name }} Company</p>
                 </v-sheet>
             </div>
             <div class="d-flex flex-column align-center ga-2">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { heros } from "~/core/manager/AssetsManager";
+import { heros, icons } from "~/core/manager/AssetsManager";
 </script>
 <template>
   <v-sheet color="transparent" class="py-16">
@@ -12,6 +12,7 @@ import { heros } from "~/core/manager/AssetsManager";
               Molestiae soluta optio laboriosam! Veniam delectus soluta
               excepturi eveniet sunt blanditiis voluptas, ullam mollitia vitae
               dignissimos, reprehenderit ipsa, maxime deserunt. Est, fuga.</p>
+            <v-img width="70" height="70" :src="icons.iconTrioLogo" class="arrow-element-img mt-16 ms-16 " />
           </div>
         </v-col>
         <v-col md="6" cols="12" class="mt-0">
@@ -26,5 +27,13 @@ import { heros } from "~/core/manager/AssetsManager";
 </template>
 
 <style scoped lang="scss">
+.arrow-element-img {
+  transform: rotate(85deg);
+}
 
+.v-locale--is-rtl {
+  .arrow-element-img {
+    transform: rotate(-45deg);
+  }
+}
 </style>

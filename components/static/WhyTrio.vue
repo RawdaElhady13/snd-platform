@@ -42,9 +42,7 @@ const data = ref({
 <template>
   <v-sheet class="why-trio py-16" color="transparent">
     <v-container>
-      <h1 class="text-center font-weight-bold text-md-h3 text-h4 pb-8">
-        why <span class="text-primary">TRIO....?</span>
-      </h1>
+      <BaseTitleSection first="Why" second="TRIO....?" class="text-center" />
       <h2
         class="h2-line text-center font-weight-regular text-md-h6 text-subtitle-1"
       >

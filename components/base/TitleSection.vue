@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1 class="mb-5">{{ first }} <span class="text-primary">{{ second }}</span> </h1>
+        <h2 class="mb-5 font-weight-bold text-h3 ">{{ first }} <span class="text-primary">{{ second }}</span> </h2>
 
     </div>
 </template>

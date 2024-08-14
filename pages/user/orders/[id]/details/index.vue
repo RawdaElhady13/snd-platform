@@ -5,7 +5,7 @@ import type {
   Option,
   UserOffer,
 } from "~/interfaces/user/orders/order.interface";
-
+const makeOrderStore = useMakeOrderStore();
 const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
@@ -78,6 +78,7 @@ const reorder = () => {
   );
 };
 
+
 const removeOrder = () => {
   if(!orderDetails.value) return;
   loading.value=true;
@@ -98,7 +99,8 @@ const removeOrder = () => {
     })
 };
 
-definePageMeta({ middleware: "auth" });
+definePageMeta({ middleware: ["auth", "order-details"] });
+
 onMounted(() => {
   fetchOrderOffer();
 });
@@ -106,18 +108,23 @@ onMounted(() => {
 <template>
   <v-sheet class="py-16">
     <v-container>
-      <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-        <NuxtLink
-          class="text-brand-color-text-default"
-          :to="localePath(RoutesManager.orders)"
-        >
-          الطلبات
-        </NuxtLink>
-        <v-icon>mdi-chevron-right</v-icon>
-        <NuxtLink v-if="orderDetails" class="text-primary">
-          {{ orderDetails.uid }}
-        </NuxtLink>
+      <div v-if="makeOrderStore.optionsLoading" class="d-flex justify-center align-center my-16">
+        <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
       </div>
+      <div v-if="
+        !makeOrderStore.optionsLoading &&
+        makeOrderStore.orderOptions &&
+        !!!makeOrderStore.orderOptions.data.length
+      " class="d-flex align-center justify-center flex-column">
+        <v-sheet color="transparent" width="100%" max-width="600" :height="$vuetify.display.smAndDown ? '400' : '600'">
+          <v-img :src="heros.hero_11" width="100%" height="100%" contain>
+          </v-img>
+        </v-sheet>
+        <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false">
+          الخدمه غير متاحه
+        </BaseGradientBtn>
+      </div>
+
       <UserOrdersCardsOrderCardHorizontalWithDownloadBtn
         v-if="orderDetails && orderDetails.provider"
         :availableProvider="orderDetails.provider"
@@ -189,6 +196,9 @@ onMounted(() => {
           >
         </v-col>
       </v-row>
+
+      <UserOrdersFormsDetailsOrderForm />
+
     </v-container>
   </v-sheet>
 </template>

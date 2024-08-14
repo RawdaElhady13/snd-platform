@@ -75,7 +75,7 @@ const removeImage = (index) => {
     data.value = null;
   }
   saveToStore(data.value)
-  // sendImagesToFormData();
+  sendImagesToFormData();
 };
 const sendImagesToFormData = () => {
   emit("update:modelValue", [...base64.value]);
@@ -117,7 +117,7 @@ onMounted(() => {
 <template>
   <label class="text-h6 font-weight-medium">{{ label }}
     <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
-  <v-file-input v-if="!disabled" class="mt-1" variant="solo-filled" accept="application/pdf" prepend-icon=""
+  <v-file-input class="mt-1" variant="solo-filled" accept="application/pdf" prepend-icon=""
     :label="placeholder" v-model="data" @update:model-value="uploadImage" :clearable="false" :multiple="isMultiple"
     :readonly="disabled" :rules="required ? [(v) => (!!v && v.length) || base64.length || 'required'] : undefined">
     <template v-slot:append-inner>

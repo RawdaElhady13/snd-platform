@@ -24,38 +24,54 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
     const fetchOrderDetails = async () => {
         await useAppFetch<ResponseWithValue<UserOrder>>()
-            .eventGetUserOrder(from.params.id.toString())
+            .eventGetUserOrder(to.params.id.toString())
             .then((response) => {
                 console.log(response.data.options);
                 latestSubmitOrder.value = response.data
                 //@ts-ignore
                 selectedChildService.value = response.data.service
                 fetchOrderOptions()
-                .then(() => {
+                    .then(() => {
 
-                    const ar: string[] = []
-                    let storedIndex = 0;
-                    let isIndexSet = false;
-                    response.data.options.forEach((item, index) => {
+                        const ar: string[] = []
+                        let storedIndex = 0;
+                        let isIndexSet = false;
 
-                        if (item.type === 'image' || item.type === 'multi_image') {
+                        const ids = orderFormData.value.map(item => item.id);
 
-                            if (!isIndexSet) {
-                                isIndexSet = true;
-                                storedIndex = index;
+
+                        for (const [index, item] of response.data.options.entries()) {
+
+                            if (item.type === 'image' || item.type === 'multi_image') {
+
+
+                                ar.push(item.native_value);
+
+                                orderFormData.value[ids.indexOf(item.id)].value = [...ar]
+                                continue;
+
+
+                            }
+                            if (item.type === 'select') {
+
+                                orderFormData.value[ids.indexOf(item.id)].value = item.values.length ? item.values[0].id : null;
+                                continue;
+                            }
+                            if (item.type === 'multicheckbox') {
+
+                                orderFormData.value[ids.indexOf(item.id)].value = [...item.values.map(data => data.id)]
+                                continue;
+                            }
+                            if (item.type === 'multiselect') {
+
+                                orderFormData.value[ids.indexOf(item.id)].value = item.values
+                                continue;
                             }
 
-                            ar.push(item.native_value);
 
-                            orderFormData.value[storedIndex].value = [...ar]
-                            
-                        } else {
-                            
-                            orderFormData.value[index].value = item.native_value
+                            orderFormData.value[ids.indexOf(item.id)].value = item.native_value
                         }
                     })
-
-                })
 
             });
     };
@@ -67,13 +83,13 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     if (!latestSubmitOrder.value) return
 
     if (latestSubmitOrder.value.status == 'saved' || latestSubmitOrder.value.status == 'canceled') {
-        
-    }else{
+
+    } else {
         return navigateTo(localePath(RoutesManager.orders));
     }
 
-        
-       
+
+
 
 
 });

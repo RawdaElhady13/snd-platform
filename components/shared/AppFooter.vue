@@ -14,9 +14,23 @@
                     <v-col cols="12" md="3">
                         <div class="d-flex flex-column">
                             <h6 class="contact-info-title text-h5 mb-5 text-primary font-weight-medium">Contact Info</h6>
-                            <a :href="`tel:${appInfo.contact.phone}`" class="text-brand-color-text-default font-size-large font-weight-medium mb-1"> {{ appInfo.contact.phone }} </a>
-                            <a :href="`mailto:${appInfo.contact.email}`" class="text-brand-color-text-default font-size-large font-weight-medium mb-1">  {{ appInfo.contact.email }}  </a>
-                            <a :href="`http://maps.google.com/?q=1200 ${appInfo.contact.address}`" target="_blank" class="text-brand-color-text-default font-size-large font-weight-medium mb-1"> {{ appInfo.contact.address }} </a>
+                            <div class="d-flex align-center ga-3 mb-1">
+                                <v-icon color="success">mdi-whatsapp</v-icon>
+                                <a :href="`https://wa.me/${appInfo.contact.phone}`" class="text-brand-color-text-default font-size-large font-weight-medium" target="_blank"> {{ appInfo.contact.phone }} </a>
+                            </div>
+                            <div class="d-flex align-center ga-3 mb-1">
+                                <v-icon color="primary">mdi-email</v-icon>
+                                <a :href="`mailto:${appInfo.contact.email}`" class="text-brand-color-text-default font-size-large font-weight-medium" target="_blank">  {{ appInfo.contact.email }}  </a>
+                            </div>
+                            <div class="d-flex align-center ga-3 mb-1">
+                            <v-icon color="primary">mdi-map-marker-outline</v-icon>
+                            <a :href="`http://maps.google.com/?q=1200 ${appInfo.contact.address}`" target="_blank" class="text-brand-color-text-default font-size-large font-weight-medium"> {{ appInfo.contact.address }} </a>
+                        </div>
+                        <div class="d-flex align-center ga-3 mb-1">
+
+                            <v-icon color="primary">mdi-message-text-outline</v-icon>
+                            <NuxtLink :to="localePath(RoutesManager.tickets)" class="text-brand-color-text-default font-size-large font-weight-medium ">Support</NuxtLink>
+                        </div>
                         </div>
                     </v-col>
                 </v-row>
@@ -32,9 +46,12 @@
 import { brand } from '~/core/manager/AssetsManager';
 import { useLayoutStore } from '~/stores/layout';
 import { appInfo } from '~/core/config/app.config';
+import RoutesManager from '~/core/manager/RoutesManager';
 
 
 const layoutStore = useLayoutStore()
+const localePath = useLocalePath()
+
 
 </script>
 

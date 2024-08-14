@@ -8,8 +8,12 @@ import icon_6 from "@/assets/img/icons/icon-trio-info-6.png";
 import icon_7 from "@/assets/img/icons/icon-right-double-arrow-gradient.png";
 import icon_8 from "@/assets/img/icons/google-logo.png";
 import icon_9 from "@/assets/img/icons/apple-logo.png";
+import icon_10 from "@/assets/img/icons/icon-trio-info-black-1.png";
+import icon_11 from "@/assets/img/icons/icon-trio-info-black-3.png";
+import icon_12 from "@/assets/img/icons/icon-trio-info-black-5.png";
 import iconMarkerPrimary from "@/assets/img/icons/icon-marker-primary.png";
 import iconTrioLogo from "@/assets/img/icons/icon-trio-logo.png";
+import whatsappIcon from "@/assets/img/icons/whatsapp-icon.png";
 export const icons = {
   icon_1,
   icon_2,
@@ -20,8 +24,12 @@ export const icons = {
   icon_7,
   icon_8,
   icon_9,
+  icon_10,
+  icon_11,
+  icon_12,
   iconMarkerPrimary,
-  iconTrioLogo
+  iconTrioLogo,
+  whatsappIcon
   
 };
 

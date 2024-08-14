@@ -9,6 +9,8 @@ import type {
 const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
+  const loading = ref(false);
+  const router = useRouter();
 
 const mulitImage = computed(() => {
   if (!orderDetails.value) return;
@@ -74,6 +76,26 @@ const reorder = () => {
       route.params.id.toString()
     )
   );
+};
+
+const removeOrder = () => {
+  if(!orderDetails.value) return;
+  loading.value=true;
+  useAppFetch()
+    .eventCancelOrder(orderDetails.value.id.toString())
+    .then((response) => {
+      notifyAlert('success','Your Order has been successfuly Canceled')
+    })
+    .catch((error) => {
+      SET_ERROR(error);
+
+    }).finally(()=>{
+      loading.value=false;
+      router.push({
+        path: localePath(RoutesManager.orders),
+        query:{type: 'canceled'}
+      })
+    })
 };
 
 definePageMeta({ middleware: "auth" });
@@ -142,7 +164,7 @@ onMounted(() => {
       <v-row>
         <v-col cols="12" md="6" class="mx-auto">
           <v-btn
-            v-if="orderDetails?.status == 'saved' || 'canceled'"
+            v-if="orderDetails?.status == 'saved' || orderDetails?.status =='canceled'"
             height="50"
             @click="reorder"
             block
@@ -150,6 +172,20 @@ onMounted(() => {
             class="text-surface"
             rounded="lg"
             >Reorder</v-btn
+          >
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col cols="12" md="6" class="mx-auto">
+          <v-btn
+            v-if="orderDetails?.status == 'in_progress' || orderDetails?.status =='in_progress_live'"
+            height="50"
+            @click="removeOrder"
+            block
+            color="primary"
+            class="text-surface"
+            rounded="lg"
+            >Cancel Order</v-btn
           >
         </v-col>
       </v-row>

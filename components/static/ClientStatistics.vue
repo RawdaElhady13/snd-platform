@@ -17,19 +17,19 @@ const statistics = ref<StatisticsResponse | null>(null)
 
 const info = ref({
   1: {
-    icon: icons.icon_1,
+    icon: icons.icon_10,
     recycleNum: 14,
     text: "نحن نعمل لخدمتك هنا",
     slug: 'orders_count'
   },
   2: {
-    icon: icons.icon_3,
+    icon: icons.icon_11,
     recycleNum: "14k",
     text: "نحن نعمل لخدمتك هنا",
     slug: 'providers_count'
   },
   3: {
-    icon: icons.icon_5,
+    icon: icons.icon_12,
     recycleNum: "768k",
     text: "نحن نعمل لخدمتك هنا",
     slug: 'users_count'
@@ -67,7 +67,7 @@ onMounted(() => {
       </h1>
 
       <div class="spacer-between d-flex align-center justify-center">
-        <BaseGradientBtn> اكتشف الان </BaseGradientBtn>
+        <!-- <BaseGradientBtn> اكتشف الان </BaseGradientBtn> -->
       </div>
       <!-- <v-card color="secondary" class="pa-16"></v-card> -->
       <div class="stats-wrap">

@@ -54,8 +54,8 @@ export default defineNuxtConfig({
     mode: 'development',
     strategies: 'generateSW',
     registerType: 'autoUpdate',
-    includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
-    // includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+    // includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
+    includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
     manifest: {
       name: 'Nuxt Vite PWA',
       short_name: 'NuxtVitePWA',
@@ -85,15 +85,15 @@ export default defineNuxtConfig({
     workbox: {
       globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
     },
-    // client: {
-    //   installPrompt: true,
-    // },
-    // devOptions: {
-    //   enabled: true,
-    //   suppressWarnings: true,
-    //   navigateFallback: '/',
-    //   navigateFallbackAllowlist: [/^\/$/],
-    // },
+    client: {
+      installPrompt: true,
+    },
+    devOptions: {
+      enabled: true,
+      suppressWarnings: true,
+      navigateFallback: '/',
+      navigateFallbackAllowlist: [/^\/$/],
+    },
   },
   pinia: {
     storesDirs: ["./stores/**"],

@@ -5,14 +5,14 @@
 const navDrawer = ref(false);
 
 // If you want to use it in setup, import from the nuxtApp.
-const { $pwa } = useNuxtApp()
+// const { $pwa } = useNuxtApp()
 
-const toast = useToast()
+// const toast = useToast()
 
-onMounted(() => {
-    if ($pwa.offlineReady)
-        toast.success('App ready to work offline')
-})
+// onMounted(() => {
+//     if ($pwa.offlineReady)
+//         toast.success('App ready to work offline')
+// })
 
 
 </script>
@@ -44,7 +44,7 @@ onMounted(() => {
                 <slot />
 
                 <!-- You can use $pwa directly in templates! -->
-                <div v-show="$pwa.needRefresh">
+                <!-- <div v-show="$pwa.needRefresh">
                     <span>
                         New content available, click on reload button to update.
                     </span>
@@ -52,7 +52,7 @@ onMounted(() => {
                     <button @click="$pwa.updateServiceWorker()">
                         Reload
                     </button>
-                </div>
+                </div> -->
                 <!-- <ClientOnly>
                     <div v-if="$pwa?.offlineReady || $pwa?.needRefresh" class="pwa-toast" role="alert">
                         <div class="message">

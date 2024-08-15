@@ -1,294 +1,373 @@
 <script setup lang="ts">
-import { useNotification } from '@kyvg/vue3-notification';
-import type { ResponseData } from '~/interfaces/response/response.interface';
-import type { Country } from '~/interfaces/shared/shared.interface';
-import { brand } from '~/core/manager/AssetsManager';
+import { useNotification } from "@kyvg/vue3-notification";
+import type { ResponseData } from "~/interfaces/response/response.interface";
+import type { Country } from "~/interfaces/shared/shared.interface";
+import { brand } from "~/core/manager/AssetsManager";
+import type { AuthResponse } from "~/interfaces/auth/auth.interface";
 
-
-const countries = ref<Country[]>([])
-const selectedCountry = ref<Country | null>(null)
+const countries = ref<Country[]>([]);
+const selectedCountry = ref<Country | null>(null);
 const authStore = useAuthStore();
-const { user, authError } = storeToRefs(authStore)
+const { user, authError } = storeToRefs(authStore);
 const { update, completeData } = useAuthStore();
 const updateBtnLoading = ref(false);
 interface EditUserFormData {
-    email: null | string;
-    name: null | string;
-    phone_number: null | string;
-    country_code: null | string;
-    city_id: null | number;
-    password:null|string;
+  email: null | string;
+  name: null | string;
+  phone_number: null | string;
+  country_code: null | string;
+  city_id: null | number;
+  password: null | string;
 }
 
 const formData = ref<EditUserFormData>({
-    email: null,
-    name: null,
-    phone_number: null,
-    country_code: null,
-    city_id: null,
-    password:null
-})
-const confirmedPassword=ref(null);
-const { notify } = useNotification()
+  email: null,
+  name: null,
+  phone_number: null,
+  country_code: null,
+  city_id: null,
+  password: null,
+});
+const confirmedPassword = ref(null);
+const { notify } = useNotification();
 
-
-
-const imageUrl = ref('')
-const file = ref<File | null>(null)
+const imageUrl = ref("");
+const file = ref<File | null>(null);
 const userEditFormRef = ref(null);
 
-const userEditFormValidation = ({
-    required: (v: any) => !!v || 'required',
-    min: (v: any) => v.length >= 8 || 'at least 8 character',
-    match: (v: any) => v == formData.value.password || 'password not match'
-
-})
-
+const userEditFormValidation = {
+  required: (v: any) => !!v || "required",
+  min: (v: any) => v.length >= 8 || "at least 8 character",
+  match: (v: any) => v == formData.value.password || "password not match",
+};
 
 const fetchCountries = async () => {
-    await useAppFetch<ResponseData<Country>>().eventGetCountries()
-        .then((response) => {
-            countries.value = response.data
-
-        })
-}
+  await useAppFetch<ResponseData<Country>>()
+    .eventGetCountries()
+    .then((response) => {
+      countries.value = response.data;
+    });
+};
 const setData = () => {
-    if (user.value) {
-        formData.value.email = user.value.email
-        formData.value.name = user.value.name
-        formData.value.phone_number = user.value.phone_number
-        formData.value.country_code = user.value.country_code
+  if (user.value) {
+    formData.value.email = user.value.email;
+    formData.value.name = user.value.name;
+    formData.value.phone_number = user.value.phone_number;
+    formData.value.country_code = user.value.country_code;
 
-        if (user.value.city) {
-
-            formData.value.city_id = user.value.city.id
-        }
-
+    if (user.value.city) {
+      formData.value.city_id = user.value.city.id;
     }
-    countryChanged(formData.value.country_code)
-
-}
+  }
+  countryChanged(formData.value.country_code);
+};
 
 const countryChanged = (value: string | null) => {
-    const country = countries.value.find(country => country.country_code == value);
-    if (country) {
-        selectedCountry.value = country
-    }
-    if (!user.value?.complete_data) {
-
-        formData.value.city_id = null;
-    }
-}
-
+  const country = countries.value.find(
+    (country) => country.country_code == value
+  );
+  if (country) {
+    selectedCountry.value = country;
+  }
+  if (!user.value?.complete_data) {
+    formData.value.city_id = null;
+  }
+};
 
 const editFormSubmit = async () => {
-    if (!userEditFormRef.value) return
-    // @ts-ignore
-    const { valid } = await userEditFormRef.value?.validate()
-    if (!valid) return
+  if (!userEditFormRef.value) return;
+  // @ts-ignore
+  const { valid } = await userEditFormRef.value?.validate();
+  if (!valid) return;
 
-    console.log('ee')
-    const fd = new FormData()
-    for (const name in formData.value) {
-        if(name!='password'){
-
-            // @ts-ignore
-            fd.append(name, formData.value[name].toString())
-        }
-
+  console.log("ee");
+  const fd = new FormData();
+  for (const name in formData.value) {
+    if (name != "password") {
+      // @ts-ignore
+      fd.append(name, formData.value[name].toString());
     }
-    if(file.value){
-        fd.append('avatar_path',file.value)
+  }
+  if (file.value) {
+    fd.append("avatar_path", file.value);
+  }
+  updateBtnLoading.value = true;
+
+  update(fd).then(() => {
+    updateBtnLoading.value = false;
+    if (authError.value && !authError.value.success) {
+      notifyAlert("error", authError.value.error.message);
+      return;
     }
-    updateBtnLoading.value = true
-
-    update(fd)
-        .then(() => {
-
-            updateBtnLoading.value = false
-            if (authError.value && !authError.value.success) {
-                notifyAlert('error', authError.value.error.message)
-                return
-            }
-            notify({
-                type: 'success',
-                title: 'Your Profile has been updated'
-            })
-
-        })
-}
+    notify({
+      type: "success",
+      title: "Your Profile has been updated",
+    });
+  });
+};
 const completeFormData = async () => {
-    if (!userEditFormRef.value) return
+  if (!userEditFormRef.value) return;
+  // @ts-ignore
+  const { valid } = await userEditFormRef.value?.validate();
+  if (!valid) return;
+
+  console.log("ee");
+  const fd = new FormData();
+  for (const name in formData.value) {
     // @ts-ignore
-    const { valid } = await userEditFormRef.value?.validate()
-    if (!valid) return
-
-    console.log('ee')
-    const fd = new FormData()
-    for (const name in formData.value) {
-        // @ts-ignore
-        fd.append(name, formData.value[name].toString())
+    fd.append(name, formData.value[name].toString());
+  }
+  if (file.value) {
+    fd.append("avatar_path", file.value);
+  }
+  updateBtnLoading.value = true;
+  completeData(fd).then(() => {
+    updateBtnLoading.value = false;
+    if (authError.value && !authError.value.success) {
+      notifyAlert("error", authError.value.error.message);
+      return;
     }
-    if(file.value){
-        fd.append('avatar_path',file.value)
-    }
-    updateBtnLoading.value = true
-    completeData(fd)
-        .then(() => {
+    notify({
+      type: "success",
+      title: "Your Profile has been updated",
+    });
+  });
+};
+const handleFileUpload = async (event: Event) => {
+  const target = event.target as HTMLInputElement;
+  if (!!!target.files?.length) return;
 
-            updateBtnLoading.value = false
-            if (authError.value && !authError.value.success) {
-                notifyAlert('error', authError.value.error.message)
-                return
-            }
-            notify({
-                type: 'success',
-                title: 'Your Profile has been updated'
-            })
+  file.value = target.files[0];
 
-        })
-}
-const handleFileUpload =async (event: Event) => {
-    const target = event.target as HTMLInputElement;
-    if(!!!target.files?.length)return 
-
-    file.value = target.files[0];
-
-    imageUrl.value=await fileToBase64Image(file.value)
-
-
-}
-onMounted(() => {
-    fetchCountries()
-        .then(() => {
-            setData()
-        })
+  imageUrl.value = await fileToBase64Image(file.value);
+};
+const deleteProfile = () => {
+useAppFetch<AuthResponse>().deleteProfile().then((response)=>{
+    notifyAlert('success',response.meta.message)
 
 })
 
 
-
-
-
+};
+onMounted(() => {
+  fetchCountries().then(() => {
+    setData();
+  });
+});
 </script>
 
 
 <template>
-    <v-form ref="userEditFormRef" @submit.prevent="editFormSubmit">
-        <div class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
-                <div class="user-profile">
-                    <v-avatar class=" d-flex align-end" size="80">
-
-                        <v-img :lazy-src="brand.avatar" :src="imageUrl">
-                        </v-img>
-                        <div class="position-absolute d-flex justify-center align-center camera-icon ">
-                            <v-icon size="17" color="white" class="">mdi-camera</v-icon>
-                        </div>
-                        <input class="file" accept="image/png, image/jpeg, image/jpg" type="file" @change="handleFileUpload">
-                    </v-avatar>
-                </div>
-                <div class="d-flex align-center ga-3">
-                    
-                    {{ user?.name }}
-                    <v-icon v-if="user?.verification_cards?.status=='approved'" size="20" color="blue">mdi-check-decagram</v-icon>
-                </div>
+  <v-form ref="userEditFormRef" @submit.prevent="editFormSubmit">
+    <div class="d-flex justify-space-between align-center">
+      <div class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
+        <div class="user-profile">
+          <v-avatar class="d-flex align-end" size="80">
+            <v-img :lazy-src="brand.avatar" :src="imageUrl"> </v-img>
+            <div
+              class="position-absolute d-flex justify-center align-center camera-icon"
+            >
+              <v-icon size="17" color="white" class="">mdi-camera</v-icon>
             </div>
+            <input
+              class="file"
+              accept="image/png, image/jpeg, image/jpg"
+              type="file"
+              @change="handleFileUpload"
+            />
+          </v-avatar>
+        </div>
+        <div class="d-flex align-center ga-3">
+          {{ user?.name }}
+          <v-icon
+            v-if="user?.verification_cards?.status == 'approved'"
+            size="20"
+            color="blue"
+            >mdi-check-decagram</v-icon
+          >
+        </div>
+      </div>
 
-        <!-- Name -->
-        <label for="name" class="font-weight-medium ">Name</label>
-        <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.name" type="text" id="name"
-            variant="solo-filled" class="mt-1"></v-text-field>
-        <v-row>
-            <v-col cols="12" md="6">
-                <label for="email" class="font-weight-medium ">Email</label>
-                <v-text-field v-model="formData.email" :disabled="!!user?.email" class="mt-1" type="email" width="100%"
-                    placeholder="triosnd@gmail.com" variant="solo-filled" id="email"></v-text-field>
-            </v-col>
+      <UserOrdersFormsConfirmAction @confirm="deleteProfile">
+        <template v-slot="activatorProps">
+          <v-btn
+            v-bind="activatorProps"
+            height="45"
+            width="180"
+            rounded="lg"
+            color="red"
+            append-icon="mdi-trash-can-outline"
+            >Delete Account</v-btn
+          >
+        </template>
+      </UserOrdersFormsConfirmAction>
+    </div>
+    <!-- Name -->
+    <label for="name" class="font-weight-medium">Name</label>
+    <v-text-field
+      :rules="[userEditFormValidation.required]"
+      v-model="formData.name"
+      type="text"
+      id="name"
+      variant="solo-filled"
+      class="mt-1"
+    ></v-text-field>
+    <v-row>
+      <v-col cols="12" md="6">
+        <label for="email" class="font-weight-medium">Email</label>
+        <v-text-field
+          v-model="formData.email"
+          :disabled="!!user?.email"
+          class="mt-1"
+          type="email"
+          width="100%"
+          placeholder="triosnd@gmail.com"
+          variant="solo-filled"
+          id="email"
+        ></v-text-field>
+      </v-col>
 
-            <!-- Phone Number -->
-            <v-col cols="12" md="6">
-                <label for="phone_number" class="font-weight-medium ">Phone Number</label>
-                <BaseFormsPhoneField :disabled="user?.complete_data"
-                    :rules="[userEditFormValidation.required, userEditFormValidation.min]" :country-no-change="true"
-                    :country="selectedCountry" v-model="formData.phone_number" id="phone_number" variant="solo-filled"
-                    placeholder="Type your phone number" class="mt-1">
-                </BaseFormsPhoneField>
-            </v-col>
-            <!-- COUNTRY -->
+      <!-- Phone Number -->
+      <v-col cols="12" md="6">
+        <label for="phone_number" class="font-weight-medium"
+          >Phone Number</label
+        >
+        <BaseFormsPhoneField
+          :disabled="user?.complete_data"
+          :rules="[userEditFormValidation.required, userEditFormValidation.min]"
+          :country-no-change="true"
+          :country="selectedCountry"
+          v-model="formData.phone_number"
+          id="phone_number"
+          variant="solo-filled"
+          placeholder="Type your phone number"
+          class="mt-1"
+        >
+        </BaseFormsPhoneField>
+      </v-col>
+      <!-- COUNTRY -->
 
-            <v-col cols="12" md="6">
+      <v-col cols="12" md="6">
+        <label for="country" class="font-weight-medium"
+          >Country Of residence*</label
+        >
+        <v-select
+          :disabled="user?.complete_data"
+          @update:model-value="countryChanged"
+          v-model="formData.country_code"
+          :items="countries"
+          item-value="country_code"
+          class="mt-1"
+          variant="solo-filled"
+          item-title="name"
+          placeholder="type your country of residence"
+          menu-icon="mdi-chevron-down"
+          id="country"
+        >
+        </v-select>
+      </v-col>
 
-                <label for="country" class="font-weight-medium ">Country Of residence*</label>
-                <v-select :disabled="user?.complete_data" @update:model-value="countryChanged"
-                    v-model="formData.country_code" :items="countries" item-value="country_code" class="mt-1"
-                    variant="solo-filled" item-title="name" placeholder="type your country of residence"
-                    menu-icon="mdi-chevron-down" id="country">
-                </v-select>
+      <!-- CITIES -->
 
-            </v-col>
+      <v-col cols="12" md="6">
+        <label for="city"> City</label>
+        <v-select
+          :disabled="user?.complete_data"
+          v-model="formData.city_id"
+          :items="selectedCountry?.cities"
+          placeholder="city"
+          class="mt-1"
+          variant="solo-filled"
+          item-title="name"
+          :rules="[userEditFormValidation.required]"
+          item-value="id"
+        ></v-select>
+      </v-col>
+      <template v-if="!user?.complete_data">
+        <v-col cols="12" md="6">
+          <label for="password" class="font-weight-medium">Password*</label>
+          <v-text-field
+            v-model="formData.password"
+            class="mt-1"
+            type="password"
+            id="password"
+            variant="solo-filled"
+            placeholder="type your new password"
+            :rules="[
+              userEditFormValidation.required,
+              userEditFormValidation.min,
+            ]"
+          ></v-text-field>
+        </v-col>
 
-
-            <!-- CITIES -->
-
-            <v-col cols="12" md="6">
-                <label for="city"> City</label>
-                <v-select :disabled="user?.complete_data" v-model="formData.city_id" :items="selectedCountry?.cities"
-                    placeholder="city" class="mt-1" variant="solo-filled" item-title="name"
-                    :rules="[userEditFormValidation.required]" item-value="id"></v-select>
-
-            </v-col>
-            <template v-if="!user?.complete_data">
-
-                <v-col cols="12" md="6">
-                    <label for="password" class="font-weight-medium">Password*</label>
-                    <v-text-field v-model="formData.password" class="mt-1" type="password" id="password"
-                        variant="solo-filled" placeholder="type your new password"
-                        :rules="[userEditFormValidation.required, userEditFormValidation.min]"></v-text-field>
-                </v-col>
-    
-                <v-col cols="12" md="6">
-                    <label for="password" class="font-weight-medium">Confirm Password*</label>
-                    <v-text-field v-model="confirmedPassword" class="mt-1" type="password" id="password"
-                        variant="solo-filled" placeholder="confirm the new password"
-                        :rules="[userEditFormValidation.required, userEditFormValidation.match]"></v-text-field>
-                </v-col>
-            </template>
-            <!-- BUTTON -->
-            <v-col v-if="user?.complete_data" cols="12" md="6" class="mx-auto">
-                <v-btn rounded="lg" :disabled="updateBtnLoading" color="primary" type="submit" block
-                    class="text-surface mt-5" height="55" :loading="updateBtnLoading">save
-                </v-btn>
-            </v-col>
-            <v-col v-else cols="12" md="6" class="mx-auto">
-                <v-btn @click="completeFormData" rounded="lg" :disabled="updateBtnLoading" color="primary" type="button"
-                    block class="text-surface mt-5" height="55" :loading="updateBtnLoading">complete Data
-                </v-btn>
-            </v-col>
-        </v-row>
-
-    </v-form>
+        <v-col cols="12" md="6">
+          <label for="password" class="font-weight-medium"
+            >Confirm Password*</label
+          >
+          <v-text-field
+            v-model="confirmedPassword"
+            class="mt-1"
+            type="password"
+            id="password"
+            variant="solo-filled"
+            placeholder="confirm the new password"
+            :rules="[
+              userEditFormValidation.required,
+              userEditFormValidation.match,
+            ]"
+          ></v-text-field>
+        </v-col>
+      </template>
+      <!-- BUTTON -->
+      <v-col v-if="user?.complete_data" cols="12" md="6" class="mx-auto">
+        <v-btn
+          rounded="lg"
+          :disabled="updateBtnLoading"
+          color="primary"
+          type="submit"
+          block
+          class="text-surface mt-5"
+          height="55"
+          :loading="updateBtnLoading"
+          >save
+        </v-btn>
+      </v-col>
+      <v-col v-else cols="12" md="6" class="mx-auto">
+        <v-btn
+          @click="completeFormData"
+          rounded="lg"
+          :disabled="updateBtnLoading"
+          color="primary"
+          type="button"
+          block
+          class="text-surface mt-5"
+          height="55"
+          :loading="updateBtnLoading"
+          >complete Data
+        </v-btn>
+      </v-col>
+    </v-row>
+  </v-form>
 </template>
 
 
 
 <style scoped lang="scss">
 .user-profile {
-    position: relative;
+  position: relative;
 
-    .file {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        opacity: 0;
-
-    }
+  .file {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    opacity: 0;
+  }
 }
 
 .camera-icon {
-    width: 100%;
-    height: 35%;
-    background-color: #00000050;
-    padding-bottom: 5%;
-
+  width: 100%;
+  height: 35%;
+  background-color: #00000050;
+  padding-bottom: 5%;
 }
 </style>

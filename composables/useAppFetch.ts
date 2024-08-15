@@ -55,7 +55,7 @@ export const useAppFetch = <T>() => {
         loginEvent: (formData: FormData) => apiCall.post(`/auth/login`, formData),
         eventRelistOrder: (id: string,formData:FormData) => apiCall.post(`/service-orders/${id}/edit`,formData),
         eventCompleteData:(fd:FormData)=>apiCall.post(`/auth/complete_data`,fd),
-
+        deleteProfile:()=>apiCall.post(`/auth/delete_account`),
         //shared
         eventGetCountries: () => apiCall.get(`/countries`),
         eventGetCurrencies: () => apiCall.get(`/currencies`),

@@ -30,6 +30,7 @@
     "vuetify-nuxt-module": "^0.16.1"
   },
   "devDependencies": {
-    "@nuxtjs/color-mode": "^3.4.1"
+    "@nuxtjs/color-mode": "^3.4.1",
+    "@vite-pwa/assets-generator": "^0.2.4"
   }
 }

@@ -1,0 +1,32 @@
+<script setup lang="ts">
+// const dialog=ref(false);
+// const emit=defineEmits(['confirm'])
+// const confirm=()=>{
+//   dialog.value=false
+//   emit('confirm')
+  
+// }
+</script>
+
+
+<template>
+  <v-dialog max-width="350" >
+    <template v-slot:activator="{ props: activatorProps }">
+      <slot v-bind="activatorProps"></slot>
+    </template>
+
+    <template v-slot:default="{ isActive }">
+      <v-card  class="pb-7 pt-3 px-10" title="" rounded="lg">
+        <h2 class="text-center mb-10">Are you sure ?</h2>
+        <div class="d-flex justify-space-between align-center">
+          <v-btn width="45%"  rounded="lg" color="primary" variant="outlined" @click="isActive.value = false">cancel</v-btn>
+          <v-btn width="45%" @click="$emit('confirm')" class="text-surface" rounded="lg" color="primary">confirm</v-btn>
+        </div>
+      </v-card>
+    </template>
+  </v-dialog>
+</template>
+
+
+<style scoped lang="scss">
+</style>

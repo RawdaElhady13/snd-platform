@@ -4,7 +4,7 @@ export const appInfo = {
     description: 'Trio SND',
     version: '1.0.0',
     contact: {
-        phone: '+201024964885',
+        phone: '+20123456789',
         email: 'trio@gmail.com',
         address: 'Egypt, Tanta',
     }

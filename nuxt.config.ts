@@ -40,6 +40,10 @@ export default defineNuxtConfig({
     "@vite-pwa/nuxt",
     "nuxt-delay-hydration"
   ],
+  appConfig: {
+    // you don't need to include this: only for testing purposes
+    buildDate: new Date().toISOString(),
+  },
   delayHydration: {
     // enables nuxt-delay-hydration in dev mode for testing
     // NOTE: you should disable this once you've finished testing, it will break HMR
@@ -82,10 +86,10 @@ export default defineNuxtConfig({
     globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
   },
   client: {
-    installPrompt: true,
-    // you don't need to include this: only for testing purposes
-    // if enabling periodic sync for update use 1 hour or so (periodicSyncForUpdates: 3600)
-    periodicSyncForUpdates: 20,
+    // installPrompt: true,
+    // // you don't need to include this: only for testing purposes
+    // // if enabling periodic sync for update use 1 hour or so (periodicSyncForUpdates: 3600)
+    // periodicSyncForUpdates: 20,
   },
   devOptions: {
     enabled: true,

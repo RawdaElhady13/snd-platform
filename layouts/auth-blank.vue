@@ -11,6 +11,9 @@
 
     <v-app>
         
+        <NuxtPwaManifest />
+
+        
         <v-layout>
 
             <!--##########[ APP ]##########-->

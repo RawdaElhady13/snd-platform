@@ -12,6 +12,7 @@ const navDrawer = ref(false);
 <template>
 
     <v-app>
+        <NuxtPwaManifest />
 
         <!--##########[ APP PAGE LOADING ]##########-->
         <!-- <SharedAppLoadingPage></SharedAppLoadingPage> -->

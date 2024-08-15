@@ -52,7 +52,7 @@ const notifications = {
 const completeDataHandler = () => {
   router.push({
     path: localePath(RoutesManager.profile),
-    query: {section: 'edit'}
+    query: { section: 'edit' }
   })
 }
 
@@ -80,12 +80,14 @@ const completeDataHandler = () => {
     <!--====== end nav menu ======-->
 
     <template v-slot:append>
-      
+
 
 
 
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
-        <v-btn @click="completeDataHandler" v-if="authStore.user && !authStore.user.complete_data" prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error" class="font-size-small font-weight-bold me-3">Complete data</v-btn>
+        <v-btn @click="completeDataHandler" v-if="authStore.user && !authStore.user.complete_data"
+          prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
+          class="font-size-small font-weight-bold me-3">Complete data</v-btn>
         <ClientOnly>
           <v-menu v-if="isLoggedIn">
             <template v-slot:activator="{ props }">
@@ -107,63 +109,22 @@ const completeDataHandler = () => {
                 </template>
                 <v-list-item-title class="font-weight-bold">{{
                   authStore.user.name
-                  }}</v-list-item-title>
+                }}</v-list-item-title>
                 <v-list-item-subtitle>{{
                   authStore.user.email
-                  }}</v-list-item-subtitle>
+                }}</v-list-item-subtitle>
               </v-list-item>
               <v-divider class="my-2"></v-divider>
 
-              <v-dialog v-model="dialog" max-width="400" persistent>
-                <template v-slot:activator="{ props: activatorProps }">
+              <UserOrdersFormsConfirmAction @confirm="handleSignOut">
+                <template v-slot="activatorProps">
                   <v-list-item class="pointer" v-bind="activatorProps">
                     <v-icon>mdi mdi-logout</v-icon>
                     Sign out
                   </v-list-item>
                 </template>
+              </UserOrdersFormsConfirmAction>
 
-                <v-card class="pa-8" rounded="lg">
-                  <div class="d-flex flex-column align-center justify-center ga-5">
-                    <v-icon size="60" color="error">
-                      mdi-logout</v-icon>
-                    <h2 class="text-center font-weight-bold mb-3">
-                      Are You Sure You Want To Log Out ؟
-                    </h2>
-                    <div class="d-flex ga-5 justify-center">
-                      <v-btn height="45" width="70%" @click="dialog = false" color="error">
-                        Cancle
-                      </v-btn>
-
-                      <v-btn height="45" width="70%" @click="handleSignOut()" color="success">
-                        Yes,I'm Sure
-                      </v-btn>
-                    </div>
-                  </div>
-                </v-card>
-                <!-- <v-card title=" Sign out " text="Are You Sure You Want To  Sign out ?">
-                <template v-slot:actions>
-                  <v-spacer></v-spacer>
-
-                  <v-btn
-                    height="45"
-                    width="30%"
-                    @click="dialog = false"
-                    color="error"
-                  >
-                    Cancle
-                  </v-btn>
-
-                  <v-btn
-                    height="45"
-                    width="30%"
-                    @click="handleSignOut()"
-                    color="success"
-                  >
-                    Yes,I'm Sure
-                  </v-btn>
-                </template>
-              </v-card> -->
-              </v-dialog>
             </v-list>
           </v-menu>
 
@@ -203,7 +164,8 @@ const completeDataHandler = () => {
           </v-menu>
         </ClientOnly>
 
-        <v-btn @click="navDrawer = !navDrawer" color="primary" rounded="circlur" class="d-md-none" icon="mdi-menu"></v-btn>
+        <v-btn @click="navDrawer = !navDrawer" color="primary" rounded="circlur" class="d-md-none"
+          icon="mdi-menu"></v-btn>
 
       </div>
     </template>
@@ -215,6 +177,7 @@ const completeDataHandler = () => {
   border-bottom: 1px solid rgb(var(--v-theme-primary));
 
 }
+
 .nav-wrap {
   display: flex;
   gap: 1.5rem;

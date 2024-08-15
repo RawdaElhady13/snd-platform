@@ -5,12 +5,12 @@ const loading = ref(true);
 const cities = ref<City[]>([])
 const dialog = ref(false)
 const fetchCities = () => {
-  loading.value=true;
+  loading.value = true;
   useAppFetch<ResponseData<City>>().eventGetCity().then((response) => {
     cities.value = response.data
     console.log(cities)
   }).finally(() => {
-    loading.value=false;
+    loading.value = false;
   })
 
 }
@@ -22,10 +22,10 @@ const deleteCity = (id: any, index: any) => {
 
   const fd = new FormData();
   fd.append('city_id', id);
-
+  
   useAppFetch<ResponseWithValue<City>>().eventdDeleteCity(fd).then((response) => {
     fetchCities()
-    dialog.value = false
+    
     notifyAlert('success', response.meta.message)
   }).catch((error) => {
     SET_ERROR(error)
@@ -54,7 +54,7 @@ onMounted(() => {
         <div class="d-flex justify-center justify-md-end ps-5">
           <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" type="add">
             <template v-slot="activatorProps">
-              <v-btn v-if="$vuetify.display.mobile" icon class="text-surface" v-bind="activatorProps" height="55">
+              <v-btn v-if="$vuetify.display.mobile" class="text-surface" v-bind="activatorProps" height="55">
                 <v-icon color="primary" size="40">mdi-plus-circle</v-icon>
               </v-btn>
               <v-btn v-else rounded="lg" color="primary" height="55" block class="text-surface" v-bind="activatorProps"
@@ -94,28 +94,15 @@ onMounted(() => {
                 </v-list-item>
                 <v-divider></v-divider>
                 <v-list-item class="pa-0">
-                  <v-dialog v-model="dialog" max-width="500">
-                    <template v-slot:activator="{ props: activatorProps }">
-                      <v-btn v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
+                  <UserOrdersFormsConfirmAction @confirm="deleteCity(item.id, index)">
+                    <template v-slot="activatorProps">
+                      <v-btn  v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
                         variant="text" height="30">
                         حذف
                       </v-btn>
                     </template>
 
-                    <template v-slot:default="{ isActive }">
-                      <v-card class="pa-8" rounded="lg">
-                        <div class="d-flex flex-column align-center justify-center ga-5">
-
-                          <v-icon color="error" size="60"> mdi-close-circle-outline</v-icon>
-                          <h2 class="text-center font-weight-bold mb-3">Are you sure ?</h2>
-                          <div class="d-flex ga-5 justify-center ">
-                            <v-btn height="45" width="80%" @click="deleteCity(item.id, index)" color="green">Delete</v-btn>
-                            <v-btn height="45" width="80%" @click="closeDialog" color="error">Cancel</v-btn>
-                          </div>
-                        </div>
-                      </v-card>
-                    </template>
-                  </v-dialog>
+                  </UserOrdersFormsConfirmAction>
                 </v-list-item>
               </v-list>
             </v-menu>
@@ -123,7 +110,7 @@ onMounted(() => {
         </div>
       </div>
       <div class="custom-table-body" v-if="loading">
-        <div class="custom-table-row py-1" v-for="(i) in 8" >
+        <div class="custom-table-row py-1" v-for="(i) in 8">
           <v-skeleton-loader width="100%" color="transparent" type="subtitle"></v-skeleton-loader>
           <v-skeleton-loader width="100%" color="transparent" type="subtitle"></v-skeleton-loader>
           <v-skeleton-loader width="100%" color="transparent" type="subtitle"></v-skeleton-loader>

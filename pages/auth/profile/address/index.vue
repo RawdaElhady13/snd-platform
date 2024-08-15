@@ -94,7 +94,7 @@ onMounted(() => {
                 </v-list-item>
                 <v-divider></v-divider>
                 <v-list-item class="pa-0">
-                  <UserOrdersFormsConfirmAction @confirm="deleteCity(item.id, index)">
+                  <BaseConfirmActionDialog @confirm="deleteCity(item.id, index)">
                     <template v-slot="activatorProps">
                       <v-btn  v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
                         variant="text" height="30">
@@ -102,7 +102,7 @@ onMounted(() => {
                       </v-btn>
                     </template>
 
-                  </UserOrdersFormsConfirmAction>
+                  </BaseConfirmActionDialog>
                 </v-list-item>
               </v-list>
             </v-menu>

@@ -53,8 +53,8 @@ const serviceCard = ref({
             </div>
             <v-row>
                 <v-col cols="12" md="4" class="feature-card-item" v-for="(item, index) in serviceCard " :key="index">
-                    <v-card   color="white" class=" custom-shadow mx-auto d-flex flex-column flex-sm-row  flex-md-column" rounded="lg" width="100%">
-                        <v-sheet width="100%" class="w-sm-100  h-md-100 wrap">
+                    <v-card   color="secondary" class=" custom-shadow mx-auto d-flex flex-column flex-sm-row  flex-md-column" rounded="lg" width="100%">
+                        <v-sheet width="100%" height="275px" class="w-sm-100 wrap">
 
                             <v-img width="100%" height="100%"  :src="item.photo" cover position="top"></v-img>
                         </v-sheet>

@@ -188,7 +188,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <UserOrdersFormsConfirmAction @confirm="deleteProfile">
+      <BaseConfirmActionDialog @confirm="deleteProfile">
         <template v-slot="activatorProps">
           <v-btn
             v-bind="activatorProps"
@@ -200,7 +200,7 @@ onMounted(() => {
             >Delete Account</v-btn
           >
         </template>
-      </UserOrdersFormsConfirmAction>
+      </BaseConfirmActionDialog>
     </div>
     <!-- Name -->
     <label for="name" class="font-weight-medium">Name</label>

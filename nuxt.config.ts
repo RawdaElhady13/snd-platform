@@ -1,9 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
 export default defineNuxtConfig({
   devtools: { enabled: false },
   app: {
     head: {
       title: "Trio SND",
+      htmlAttrs: {lang: "en", dir: 'ltr'},
       meta: [{ name: "description", content: "Trio SND" }],
       link: [
         { rel: "icon", type: "image/png", href: "./logo.png" },

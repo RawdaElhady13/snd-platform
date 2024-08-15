@@ -116,14 +116,14 @@ const completeDataHandler = () => {
               </v-list-item>
               <v-divider class="my-2"></v-divider>
 
-              <UserOrdersFormsConfirmAction @confirm="handleSignOut">
+              <BaseConfirmActionDialog @confirm="handleSignOut">
                 <template v-slot="activatorProps">
                   <v-list-item class="pointer" v-bind="activatorProps">
                     <v-icon>mdi mdi-logout</v-icon>
                     Sign out
                   </v-list-item>
                 </template>
-              </UserOrdersFormsConfirmAction>
+              </BaseConfirmActionDialog>
 
             </v-list>
           </v-menu>

@@ -38,7 +38,7 @@ const values = [
 </script>
 
 <template>
-  <v-sheet color="transparent" width="100%" min-height="100vh" class="pt-15">
+  <v-sheet color="transparent" class="py-16">
     <StaticLandingPageHeader />
     <StaticWhyTrio />
     <StaticAboutUs />
@@ -46,8 +46,8 @@ const values = [
     <StaticFeatures />
     <StaticTrackYourOrder />
     <StaticShippingFeature />
-    <StaticOurServicesGallary />
     <StaticContactUsCardWithImage />
+    <StaticOurServicesGallary />
 
     <div>
       <v-date-input label="Date input" variant="solo-filled"></v-date-input>

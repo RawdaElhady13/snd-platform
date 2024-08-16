@@ -38,36 +38,34 @@ const serviceCard = ref({
 <template>
     <v-sheet color="transparent" class="services py-16">
         <v-container>
-            <div class="position-relative mb-16 font-weight-bolder text-md-h5 h6 text-center mx-5">
-               <BaseTitleSection first="Trio" second="Features"/>
-                <v-row>
-                    <v-col cols="12" md="6" class="mx-auto">
-                        <p class=" text-md-body-1 text-body-2">Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                            Numquam,
-                            fuga. Commodi veritatis sequi
-                        </p>
-                    </v-col>
-                </v-row>
+            <div class="position-relative mb-16 text-center">
+                <BaseTitleSection first="Trio" second="Features" />
+                <p class="w-100 w-md-75 mx-auto text-center font-size-large font-weight-medium px-3 px-sm-16">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing Nunc odio in et, lectus sit lorem id
+                    integer.
+                    Lorem ipsum dolor sit amet, consectetur
+                </p>
                 <img class="head-logo-left" :src="icons.iconTrioLogo" alt="">
                 <img class="head-logo-right" :src="icons.iconTrioLogo" alt="">
             </div>
             <v-row>
-                <v-col cols="12" md="4" class="feature-card-item" v-for="(item, index) in serviceCard " :key="index">
-                    <v-card   color="secondary" class=" custom-shadow mx-auto d-flex flex-column flex-sm-row  flex-md-column" rounded="lg" width="100%">
-                        <v-sheet width="100%" height="275px" class="w-sm-100 wrap">
-
-                            <v-img width="100%" height="100%"  :src="item.photo" cover position="top"></v-img>
+                <v-col cols="12" md="4" v-for="(item, index) in serviceCard " :key="index">
+                    <v-card elevation="0" color="secondary" class=" custom-shadow feature-card" rounded="lg">
+                        <v-sheet class="card-img-wrap flex-shrink-0 flex-grow-0">
+                            <v-img width="100%" height="100%" :src="item.photo" cover position="top"></v-img>
                         </v-sheet>
 
-                        <div class="content-wrap px-5 pb-5">
+                        <div class="pe-5 pb-5">
 
-                            <h5
-                                class=" text-center text-sm-start text-md-center  text-primary text-h5 my-3 font-weight-bold ">
+                            <h5 class=" text-center my-sm-5 my-md-5  text-primary text-h5 my-3 font-weight-bold ">
                                 {{ item.title }}
                             </h5>
-                            <p v-for="(item, index ) in item.listItem" :key="index" class="mb-3 font-weight-medium">
-                                {{ item }}
-                            </p>
+                            <div v-for="(item, index ) in item.listItem" :key="index" class="d-flex mb-4">
+                                <v-icon color="primary" size="30" class="ms-3 me-2">mdi-circle-small</v-icon>
+                                <p>
+                                    {{ item }}
+                                </p>
+                            </div>
 
                         </div>
                     </v-card>
@@ -81,9 +79,44 @@ const serviceCard = ref({
 
 
 <style scoped lang=scss>
+.custom-shadow {
+    // box-shadow: 1px 1px 5px #00000015;
+}
 
-.custom-shadow{
-    box-shadow: 1px 1px 5px #00000015 ;
+.feature-card {
+    display: flex;
+    flex-direction: column;
+
+
+    .card-img-wrap {
+        width: 100%;
+        height: 275px;
+
+        @include media-breakpoint-up(sm) {
+            width: 300px;
+            height: auto;
+        }
+
+        @include media-breakpoint-up(md) {
+            width: 300px;
+            height: auto;
+        }
+
+        @include media-breakpoint-up(lg) {
+            width: 100%;
+            height: 275px;
+        }
+    }
+
+    @include media-breakpoint-up(sm) {
+        flex-direction: row;
+    }
+    @include media-breakpoint-up(md) {
+        flex-direction: row;
+    }
+    @include media-breakpoint-up(lg) {
+        flex-direction: column;
+    }
 }
 
 .head-logo-left {
@@ -141,22 +174,4 @@ const serviceCard = ref({
     }
 
 }
-
-// .feature-card-item {
-//     margin-top: 0;
-//     margin-bottom: 10px;
-
-//     &:nth-of-type(2) {
-
-//         @include media-breakpoint-up(md) {
-//             margin-top: 100px;
-//         }
-//     }
-
-//     &:nth-of-type(3) {
-
-//         @include media-breakpoint-up(md) {
-//             margin-top: 200px;
-//         }
-
-   </style>
+</style>

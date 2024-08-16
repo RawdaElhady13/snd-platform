@@ -9,7 +9,7 @@
                 <v-list dir="ltr">
                     <v-list-item class="locale-dropdown px-5" v-for="(locale, i) in locales" :key="i"
                         :class="currentLocale.code === locale.code ? 'text-primary' : undefined"
-                        @click.prevent.stop="setLocale(locale.code)">
+                        @click="setLocale(locale.code)">
                         <template v-slot:prepend>
                             <v-avatar size="25" :image="locale.icon"></v-avatar>
                         </template>
@@ -43,6 +43,18 @@ const currentLocale = computed(() => {
 
 watch(locale, (newValue, oldValue) => {
     current.value = newValue;
+    const i18nHead = useLocaleHead({
+        addSeoAttributes: {
+            canonicalQueries: ['seo']
+        }
+    })
+    useHead({
+        htmlAttrs: {
+            lang: i18nHead.value.htmlAttrs.lang
+        },
+        link: [...(i18nHead.value.link || [])],
+        meta: [...(i18nHead.value.meta || [])]
+    })
 });
 
 </script>

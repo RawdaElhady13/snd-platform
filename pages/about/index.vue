@@ -1,16 +1,10 @@
 <template>
   <v-sheet
-    class="about-us pt-15"
+    class="about-us py-16"
     color="transparent"
-    width="100%"
-    min-height="100vh"
   >
-    <v-container>
       <StaticAboutUs />
       <StaticWhyTrio />
-      <StaticFeatures />
-      <StaticContactUsCardWithImage />
-    </v-container>
   </v-sheet>
 </template>
 

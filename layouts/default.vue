@@ -22,6 +22,8 @@ const navDrawer = ref(false);
 <template>
 
     <v-app>
+        <!-- <NuxtLoadingIndicator :color="'#0000'" :height="10"/> -->
+
         <NuxtPwaAssets />
 
         <!--##########[ APP PAGE LOADING ]##########-->
@@ -43,16 +45,8 @@ const navDrawer = ref(false);
 
                 <slot />
 
-                <!-- You can use $pwa directly in templates! -->
-                <!-- <div v-show="$pwa.needRefresh">
-                    <span>
-                        New content available, click on reload button to update.
-                    </span>
 
-                    <button @click="$pwa.updateServiceWorker()">
-                        Reload
-                    </button>
-                </div> -->
+                <!-- You can use $pwa directly in templates! -->
                 <!-- <ClientOnly>
                     <div v-if="$pwa?.offlineReady || $pwa?.needRefresh" class="pwa-toast" role="alert">
                         <div class="message">
@@ -91,7 +85,8 @@ const navDrawer = ref(false);
             <!--##########[ APP FOOTER ]##########-->
             <SharedAppFooter></SharedAppFooter>
         </v-layout>
-        <!-- <NuxtLoadingIndicator :color="'#ffffff'" :height="10"/> -->
+        <SharedAppBottomNavigation></SharedAppBottomNavigation>
+        
     </v-app>
 </template>
 

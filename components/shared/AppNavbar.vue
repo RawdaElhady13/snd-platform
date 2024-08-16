@@ -59,7 +59,7 @@ const completeDataHandler = () => {
 </script>
 <template>
   <!-- <v-app-bar scroll-behavior="elevate" class="app-navbar px-3"> -->
-  <v-app-bar scroll-behavior="hide" class="app-navbar px-3">
+  <v-app-bar scroll-behavior="fully-hide elevate"  class="app-navbar px-3">
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10" color="transparent">
       <NuxtLink :to="localePath(RoutesManager.home)">
         <img src="@/assets/img/logo.png" height="30" alt="" />
@@ -130,21 +130,25 @@ const completeDataHandler = () => {
           </v-menu>
 
           <template v-else>
-            <div class="ga-2 d-none d-md-flex">
-              <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
+            <div class="ga-2 d-flex">
+              <!-- <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
                 class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
                 سجل واشحن الان
+              </BaseGradientBtn> -->
+              <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
+                class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
+                تسجيل الدخول
               </BaseGradientBtn>
 
-              <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
+              <!-- <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
                 class="font-size-small font-weigh-medium" @click="$router.push(`${RoutesManager.introLogin}`)">
                 تسجيل الدخول
-              </v-btn>
+              </v-btn> -->
             </div>
           </template>
         </ClientOnly>
 
-        <BaseColorModeToggle />
+        <!-- <BaseColorModeToggle /> -->
         <BaseLocaleDropdown />
 
         <ClientOnly>
@@ -168,8 +172,8 @@ const completeDataHandler = () => {
           </v-menu>
         </ClientOnly>
 
-        <v-btn @click="navDrawer = !navDrawer" color="primary" rounded="circlur" class="d-md-none"
-          icon="mdi-menu"></v-btn>
+        <!-- <v-btn @click="navDrawer = !navDrawer" color="primary" rounded="circlur" class="d-md-none"
+          icon="mdi-menu"></v-btn> -->
 
       </div>
     </template>

@@ -1,17 +1,17 @@
 <template>
     <div>
         <v-row>
-            <v-col cols="12" md="6">
+            <v-col cols="12" sm="6">
                 <AuthUploadPhotoCard :image="user?.verification_cards?.card_id_front"
                     :disabled="user?.verification_cards?.status == 'pending'" @sendFile="receiveFront"
                     label="Enter photo of the front of card" />
             </v-col>
-            <v-col cols="12" md="6">
+            <v-col cols="12" sm="6">
                 <AuthUploadPhotoCard :image="user?.verification_cards?.card_id_back"
                     :disabled="user?.verification_cards?.status == 'pending'" @sendFile="receiveBack"
                     label="Enter photo of the back of card" />
             </v-col>
-            <v-col cols="12" md="6" class="mx-auto mt-5">
+            <v-col cols="12" sm="6" class="mx-auto mt-5">
                 <v-btn :loading="loading" :disabled="user?.verification_cards?.status == 'pending'" rounded="lg"
                     @click="sendUserVerification" block color="primary" class=" text-surface" height="50">
                     <span v-if="user?.verification_cards?.status == 'pending'">قيد المراجعه</span>

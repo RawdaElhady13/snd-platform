@@ -32,7 +32,7 @@ const navDrawer = ref(false);
 
         <Notifications position="bottom right"></Notifications>
         <!--##########[ APP NAV DRAWER ]##########-->
-        <SharedAppNavDrawer v-model="navDrawer"></SharedAppNavDrawer>
+        <!-- <SharedAppNavDrawer v-model="navDrawer"></SharedAppNavDrawer> -->
 
         <!--##########[ APP NAV BAR ]##########-->
         <SharedAppNavbar v-model="navDrawer" />

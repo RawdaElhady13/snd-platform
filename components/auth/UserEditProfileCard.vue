@@ -142,10 +142,10 @@ const handleFileUpload = async (event: Event) => {
   imageUrl.value = await fileToBase64Image(file.value);
 };
 const deleteProfile = () => {
-useAppFetch<AuthResponse>().deleteProfile().then((response)=>{
-    notifyAlert('success',response.meta.message)
+  useAppFetch<AuthResponse>().deleteProfile().then((response) => {
+    notifyAlert('success', response.meta.message)
 
-})
+  })
 
 
 };
@@ -164,186 +164,94 @@ onMounted(() => {
         <div class="user-profile">
           <v-avatar class="d-flex align-end" size="80">
             <v-img :lazy-src="brand.avatar" :src="imageUrl"> </v-img>
-            <div
-              class="position-absolute d-flex justify-center align-center camera-icon"
-            >
+            <div class="position-absolute d-flex justify-center align-center camera-icon">
               <v-icon size="17" color="white" class="">mdi-camera</v-icon>
             </div>
-            <input
-              class="file"
-              accept="image/png, image/jpeg, image/jpg"
-              type="file"
-              @change="handleFileUpload"
-            />
+            <input class="file" accept="image/png, image/jpeg, image/jpg" type="file" @change="handleFileUpload" />
           </v-avatar>
         </div>
         <div class="d-flex align-center ga-3">
           {{ user?.name }}
-          <v-icon
-            v-if="user?.verification_cards?.status == 'approved'"
-            size="20"
-            color="blue"
-            >mdi-check-decagram</v-icon
-          >
+          <v-icon v-if="user?.verification_cards?.status == 'approved'" size="20"
+            color="blue">mdi-check-decagram</v-icon>
         </div>
       </div>
 
       <BaseConfirmActionDialog @confirm="deleteProfile">
         <template v-slot="activatorProps">
-          <v-btn
-            v-bind="activatorProps"
-            height="45"
-            width="180"
-            rounded="lg"
-            color="red"
-            append-icon="mdi-trash-can-outline"
-            >Delete Account</v-btn
-          >
+          <v-btn v-bind="activatorProps" height="45" width="180" rounded="lg" color="red"
+            append-icon="mdi-trash-can-outline">Delete Account</v-btn>
         </template>
       </BaseConfirmActionDialog>
     </div>
-    <!-- Name -->
-    <label for="name" class="font-weight-medium">Name</label>
-    <v-text-field
-      :rules="[userEditFormValidation.required]"
-      v-model="formData.name"
-      type="text"
-      id="name"
-      variant="solo-filled"
-      class="mt-1"
-    ></v-text-field>
-    <v-row>
-      <v-col cols="12" md="6">
-        <label for="email" class="font-weight-medium">Email</label>
-        <v-text-field
-          v-model="formData.email"
-          :disabled="!!user?.email"
-          class="mt-1"
-          type="email"
-          width="100%"
-          placeholder="triosnd@gmail.com"
-          variant="solo-filled"
-          id="email"
-        ></v-text-field>
-      </v-col>
 
+    <v-row>
+      <!-- Name -->
+
+      <v-col cols="12" sm="12">
+        <label for="name" class="font-weight-medium">Name</label>
+        <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.name" type="text" id="name"
+          variant="solo-filled" class="mt-1"></v-text-field>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <label for="email" class="font-weight-medium">Email</label>
+        <v-text-field v-model="formData.email" :disabled="!!user?.email" class="mt-1" type="email" width="100%"
+          placeholder="triosnd@gmail.com" variant="solo-filled" id="email"></v-text-field>
+      </v-col>
       <!-- Phone Number -->
-      <v-col cols="12" md="6">
-        <label for="phone_number" class="font-weight-medium"
-          >Phone Number</label
-        >
-        <BaseFormsPhoneField
-          :disabled="user?.complete_data"
-          :rules="[userEditFormValidation.required, userEditFormValidation.min]"
-          :country-no-change="true"
-          :country="selectedCountry"
-          v-model="formData.phone_number"
-          id="phone_number"
-          variant="solo-filled"
-          placeholder="Type your phone number"
-          class="mt-1"
-        >
+      <v-col cols="12" sm="6">
+        <label for="phone_number" class="font-weight-medium">Phone Number</label>
+        <BaseFormsPhoneField :disabled="user?.complete_data"
+          :rules="[userEditFormValidation.required, userEditFormValidation.min]" :country-no-change="true"
+          :country="selectedCountry" v-model="formData.phone_number" id="phone_number" variant="solo-filled"
+          placeholder="Type your phone number" class="mt-1">
         </BaseFormsPhoneField>
       </v-col>
       <!-- COUNTRY -->
 
-      <v-col cols="12" md="6">
-        <label for="country" class="font-weight-medium"
-          >Country Of residence*</label
-        >
-        <v-select
-          :disabled="user?.complete_data"
-          @update:model-value="countryChanged"
-          v-model="formData.country_code"
-          :items="countries"
-          item-value="country_code"
-          class="mt-1"
-          variant="solo-filled"
-          item-title="name"
-          placeholder="type your country of residence"
-          menu-icon="mdi-chevron-down"
-          id="country"
-        >
+      <v-col cols="12" sm="6">
+        <label for="country" class="font-weight-medium">Country Of residence*</label>
+        <v-select :disabled="user?.complete_data" @update:model-value="countryChanged" v-model="formData.country_code"
+          :items="countries" item-value="country_code" class="mt-1" variant="solo-filled" item-title="name"
+          placeholder="type your country of residence" menu-icon="mdi-chevron-down" id="country">
         </v-select>
       </v-col>
-
       <!-- CITIES -->
 
-      <v-col cols="12" md="6">
+      <v-col cols="12" sm="6">
         <label for="city"> City</label>
-        <v-select
-          :disabled="user?.complete_data"
-          v-model="formData.city_id"
-          :items="selectedCountry?.cities"
-          placeholder="city"
-          class="mt-1"
-          variant="solo-filled"
-          item-title="name"
-          :rules="[userEditFormValidation.required]"
-          item-value="id"
-        ></v-select>
+        <v-select :disabled="user?.complete_data" v-model="formData.city_id" :items="selectedCountry?.cities"
+          placeholder="city" class="mt-1" variant="solo-filled" item-title="name"
+          :rules="[userEditFormValidation.required]" item-value="id"></v-select>
       </v-col>
       <template v-if="!user?.complete_data">
-        <v-col cols="12" md="6">
+        <v-col cols="12" sm="6">
           <label for="password" class="font-weight-medium">Password*</label>
-          <v-text-field
-            v-model="formData.password"
-            class="mt-1"
-            type="password"
-            id="password"
-            variant="solo-filled"
-            placeholder="type your new password"
-            :rules="[
+          <v-text-field v-model="formData.password" class="mt-1" type="password" id="password" variant="solo-filled"
+            placeholder="type your new password" :rules="[
               userEditFormValidation.required,
               userEditFormValidation.min,
-            ]"
-          ></v-text-field>
+            ]"></v-text-field>
         </v-col>
 
-        <v-col cols="12" md="6">
-          <label for="password" class="font-weight-medium"
-            >Confirm Password*</label
-          >
-          <v-text-field
-            v-model="confirmedPassword"
-            class="mt-1"
-            type="password"
-            id="password"
-            variant="solo-filled"
-            placeholder="confirm the new password"
-            :rules="[
+        <v-col cols="12" sm="6">
+          <label for="password" class="font-weight-medium">Confirm Password*</label>
+          <v-text-field v-model="confirmedPassword" class="mt-1" type="password" id="password" variant="solo-filled"
+            placeholder="confirm the new password" :rules="[
               userEditFormValidation.required,
               userEditFormValidation.match,
-            ]"
-          ></v-text-field>
+            ]"></v-text-field>
         </v-col>
       </template>
       <!-- BUTTON -->
-      <v-col v-if="user?.complete_data" cols="12" md="6" class="mx-auto">
-        <v-btn
-          rounded="lg"
-          :disabled="updateBtnLoading"
-          color="primary"
-          type="submit"
-          block
-          class="text-surface mt-5"
-          height="55"
-          :loading="updateBtnLoading"
-          >save
+      <v-col v-if="user?.complete_data" cols="12" sm="7" class="mx-auto">
+        <v-btn rounded="lg" :disabled="updateBtnLoading" color="primary" type="submit" block class="text-surface mt-5"
+          height="55" :loading="updateBtnLoading">save
         </v-btn>
       </v-col>
-      <v-col v-else cols="12" md="6" class="mx-auto">
-        <v-btn
-          @click="completeFormData"
-          rounded="lg"
-          :disabled="updateBtnLoading"
-          color="primary"
-          type="button"
-          block
-          class="text-surface mt-5"
-          height="55"
-          :loading="updateBtnLoading"
-          >complete Data
+      <v-col v-else cols="12" sm="7" class="mx-auto">
+        <v-btn @click="completeFormData" rounded="lg" :disabled="updateBtnLoading" color="primary" type="button" block
+          class="text-surface mt-5" height="55" :loading="updateBtnLoading">complete Data
         </v-btn>
       </v-col>
     </v-row>

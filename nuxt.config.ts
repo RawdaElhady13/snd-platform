@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: "Trio SND",
-      htmlAttrs: {lang: "en", dir: 'ltr'},
+      htmlAttrs: { lang: "en", dir: 'ltr' },
       meta: [{ name: "description", content: "Trio SND" }],
       link: [
         { rel: "icon", type: "image/png", href: "./logo.png" },
@@ -42,6 +42,16 @@ export default defineNuxtConfig({
     "@vite-pwa/nuxt",
     "nuxt-delay-hydration"
   ],
+  colorMode: {
+    preference: 'light', // default value of $colorMode.preference
+    fallback: 'light', // fallback value if not system preference found
+    hid: 'nuxt-color-mode-script',
+    globalName: '__NUXT_COLOR_MODE__',
+    componentName: 'ColorScheme',
+    classPrefix: '',
+    classSuffix: '-mode',
+    storageKey: 'nuxt-color-mode'
+  },
   appConfig: {
     // you don't need to include this: only for testing purposes
     buildDate: new Date().toISOString(),

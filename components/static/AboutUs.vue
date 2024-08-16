@@ -24,7 +24,7 @@ import { heros, icons } from "~/core/manager/AssetsManager";
           </div>
         </v-col>
         <v-col sm="4" md="6" cols="12">
-          <div class="space d-block d-md-none my-16"></div>
+          <div class="space d-block d-sm-none my-16"></div>
           <div class="d-flex justify-center align-center">
             <v-img height="400" :src="heros.hero_15" class="about-img" />
           </div>

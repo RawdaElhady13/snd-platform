@@ -40,82 +40,33 @@ import { accessories } from "~/core/manager/AssetsManager";
 <style lang="scss" scoped>
 .search-bg {
   width: 100%;
-  // min-height: 70vh;
-  background: none;
   position: relative;
-  
+
   @include media-breakpoint-up(lg) {
-    background: url('@/assets/img/bg/bg-11.png') no-repeat bottom right;
-    background-size: contain;
     min-height: 70vh;
   }
-  @include media-breakpoint-up(xl) {
+
+  &::before {
+    content: '';
+    width: 100%;
+    height: 100%;
     background: url('@/assets/img/bg/bg-11.png') no-repeat bottom right;
     background-size: contain;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+
+    @include media-breakpoint-up(lg) {
+      display: block;
+    }
   }
-
-  // .decoration {
-  //   width: 100%;
-  //   height: 400px;
-  //   display: flex;
-  //   align-items: center;
-  //   justify-content: center;
-  //   background: url('@/assets/img/bg/bg-10.png') no-repeat bottom right;
-  //   background-size: contain;
-  //   position: absolute;
-  //   bottom: 0;
-  //   right: 0;
-
-  //   img {
-  //     width: 100%;
-  //     height: 70%;
-  //     object-fit: contain;
-  //   }
-
-  //   @include media-breakpoint-up(sm) {
-  //     width: 100%;
-  //     height: 550px;
-  //   }
-
-  //   @include media-breakpoint-up(md) {
-  //     width: 70%;
-  //     height: 550px;
-
-  //     img {
-  //       width: 100%;
-  //       height: 65%;
-  //       margin-bottom: 5%;
-  //     }
-  //   }
-  //   @include media-breakpoint-up(lg) {
-  //     width: 70%;
-  //     height: 650px;
-
-  //     img {
-  //       width: 70%;
-  //       height: 60%;
-  //       margin-bottom: 5%;
-  //       margin-left: 5%;
-  //     }
-  //   }
-  // }
-
-  // &::before {
-  //   content: '';
-  //   width: 50%;
-  //   height: 100%;
-  //   background: url('@/assets/img/heros/hero-14.png') no-repeat center;
-  //   background-size: contain;
-  //   position: absolute;
-  //   bottom: 0;
-  //   right: 0;
-  //   z-index: 5;
-  // }
 
   .track-section {
     display: flex;
     flex-direction: column;
     gap: 100px;
+    position: relative;
     // height: 400px;
 
     .track-arrow-img {
@@ -175,9 +126,35 @@ import { accessories } from "~/core/manager/AssetsManager";
 
   }
 
+  [lang="ar"] & {
+
+    &::before {
+      content: '';
+      width: 100%;
+      height: 100%;
+      background: url('@/assets/img/bg/bg-11.png') no-repeat bottom right;
+      background-size: contain;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: rotatey(180deg);
+
+    }
+
+    .track-section {
+
+      .track-arrow-img {
+        transform: rotatey(180deg);
+      }
+    }
+  }
+
+
+
 
 
 }
+
 
 // @include media-breakpoint-up(xs) {
 

@@ -1,33 +1,16 @@
 <template>
-  <v-card
-    class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3 pointer"
-    variant="elevated"
-    rounded="lg"
-  >
+  <v-card class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3 pointer" variant="elevated"
+    rounded="lg">
     <div @click="handleOpenCardDetails">
-      <div
-        v-if="status === 'pending' && userOrder.bids_count > 0"
-        class="d-flex align-center justify-end w-100"
-      >
-        <v-badge
-          color="primary"
-          :content="userOrder.bids_count"
-          text-color="white"
-        >
+      <div v-if="status === 'pending' && userOrder.bids_count > 0" class="d-flex align-center justify-end w-100">
+        <v-badge color="primary" :content="userOrder.bids_count" text-color="white">
         </v-badge>
       </div>
       <p class="text-brand-color-text-default text-h6 font-weight-medium w-100">
         {{ userOrder.service.name }}
       </p>
-      <v-divider
-        width="100%"
-        color="primary"
-        class="mt-5 mb-4"
-        thickness="2"
-      ></v-divider>
-      <p
-        class="text-center text-h6 font-weight-medium mb-1 text-brand-color-text-muted"
-      >
+      <v-divider width="100%" color="primary" class="mt-5 mb-4" thickness="2"></v-divider>
+      <p class="text-center text-h6 font-weight-medium mb-1 text-brand-color-text-muted">
         رقم الطلب
       </p>
       <p class="text-primary text-h6 font-weight-medium mb-2">
@@ -39,55 +22,27 @@
         {{ userOrder.created_at }}
       </p>
 
-      <v-img
-        :src="userOrder.service.icon_path"
-        width="75%"
-        height="125px"
-        contain
-      ></v-img>
+      <div class="img-wrap d-flex align-center justify-center py-3">
+        <v-img :src="userOrder.service.icon_path" width="50%" height="100px"></v-img>
+      </div>
     </div>
     <template v-if="props.status === 'completed'">
-      <div class="text-center pa- w-100" >
-        <base-gradient-btn
-          @click="dialog = true"
-          :loading="loading"
-          :disabled="loading"
-          height="40px"
-           block
-            width="100%"
-
-        >
+      <div class="text-center mt-3 w-100">
+        <base-gradient-btn @click="dialog = true" :loading="loading" :disabled="loading" height="40px" block
+          width="100%">
           تقييم
         </base-gradient-btn>
         <v-dialog v-model="dialog" width="auto">
           <v-card class="d-flex align-center flex-column pa-10" rounded="lg">
             <h5 class="text-h5">التقييم</h5>
-            <v-rating
-              hover
-              v-model="rating"
-              active-color="primary"
-              color="grey-lighten-1"
-              class="mt-6 mb-6"
-              size="30"
-              empty-icon="mdi-star"
-            ></v-rating>
+            <v-rating hover v-model="rating" active-color="primary" color="grey-lighten-1" class="mt-6 mb-6" size="30"
+              empty-icon="mdi-star"></v-rating>
             <div class="d-flex flex-column">
-              <v-text-field
-                placeholder="اضافه تعليق"
-                v-model="textInput"
-                class="mt-2"
-                variant="solo-filled"
-                type="text"
-                density="compact"
-              >
+              <v-text-field placeholder="اضافه تعليق" v-model="textInput" class="mt-2" variant="solo-filled" type="text"
+                density="compact">
               </v-text-field>
-              <base-gradient-btn
-                @click="addRating"
-                min-width="325px"
-                height="40"
-                :loading="loading"
-                :disabled="loading"
-              >
+              <base-gradient-btn @click="addRating" min-width="325px" height="40" :loading="loading"
+                :disabled="loading">
                 تاكيد
               </base-gradient-btn>
             </div>

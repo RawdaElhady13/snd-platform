@@ -19,7 +19,7 @@
 
 
 /* Global styles */
-html[lang="ar"] {
+html[dir="rtl"] {
     font-family: 'Cairo', sans-serif !important;
     
     * {
@@ -28,7 +28,7 @@ html[lang="ar"] {
     }
 }
 
-html[lang="en"] {
+html[dir="ltr"] {
     font-family: "Noto Sans", sans-serif !important;
     * {
         

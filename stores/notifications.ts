@@ -68,6 +68,12 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const notReadNotificationLength = computed(
     () => notReadNotification.value.length
   );
+  const publicNotificationLength = computed(
+    () => publicNotifications.value.filter((item) => !item.is_read).length
+  );
+  const orderNotificationLength = computed(
+    () => orderNotifications.value.filter((item) => !item.is_read).length
+  );
 
   /*##########[ ACTIONS ]##########*/
   const fetchNotifications = async () => {
@@ -141,5 +147,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
     fetchNotifications,
     markAsRead,
     markAllRead,
+    publicNotificationLength,
+    orderNotificationLength
   };
 });

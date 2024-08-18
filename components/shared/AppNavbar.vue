@@ -5,7 +5,7 @@ import { ref } from "vue";
 import { heros, brand } from "~/core/manager/AssetsManager";
 import { useAuthStore } from "~/stores/auth";
 const notificationsStore = useNotificationsStore();
-const { notReadNotificationLength } = storeToRefs(notificationsStore);
+const { notReadNotificationLength ,orderNotificationLength,publicNotificationLength} = storeToRefs(notificationsStore);
 
 /*##########[ DEFINES ]##########*/
 const { user, isLoggedIn, logout } = useAuthStore();
@@ -166,8 +166,21 @@ const completeDataHandler = () => {
               </v-btn>
             </template>
             <v-list>
-              <v-list-item width="250" rounded="lg" v-for="item in notifications" :key="index">
-                <v-list-item-title class="cursor-pointer" @click="goTo(item.link)">{{ item.name }}</v-list-item-title>
+              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notifications)" >
+                <v-list-item-title class="cursor-pointer"> الاشعارات العامه </v-list-item-title>
+                <template v-if="!!publicNotificationLength" v-slot:append>
+                  <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
+                    {{ publicNotificationLength }}
+                  </v-avatar>
+                </template>
+              </v-list-item>
+              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notificationsOrder)" >
+                <v-list-item-title class="cursor-pointer"> اشعارات الطلبات </v-list-item-title>
+                <template v-if="!!orderNotificationLength" v-slot:append>
+                  <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
+                    {{ orderNotificationLength }}
+                  </v-avatar>
+                </template>
               </v-list-item>
             </v-list>
           </v-menu>

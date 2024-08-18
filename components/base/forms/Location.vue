@@ -27,6 +27,7 @@ const markersData = [
 const markers = ref([]);
 const geocoder = ref(null);
 const fullAddress = ref({});
+const savedEnterLocationAddress = ref(null);
 
 // Define the allowed region bounds
 const allowedBounds = ref({
@@ -152,6 +153,9 @@ const geocodeLatLng = async (position) => {
         console.log("Address: ", results);
         console.log("Address: " + results[0].formatted_address);
         console.log("lat: " + results[0].geometry);
+        if (!savedEnterLocationAddress.value) {
+          savedEnterLocationAddress.value = results;
+        }
         fullAddress.value.title = results[0].formatted_address;
       } else {
         console.log("No results found");
@@ -202,6 +206,7 @@ const getLocation = () => {
 
       center.value.lat = position.coords.latitude;
       center.value.lng = position.coords.longitude;
+      geocodeLatLng(center.value);
     });
   } else {
     // Geolocation is not supported by this browser.

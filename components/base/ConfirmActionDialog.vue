@@ -6,11 +6,12 @@
 //   emit('confirm')
   
 // }
+const props=defineProps(['loading','dialog'])
 </script>
 
 
 <template>
-  <v-dialog max-width="350" >
+  <v-dialog v-model="props.dialog"  max-width="350" >
     <template v-slot:activator="{ props: activatorProps }">
       <slot v-bind="activatorProps"></slot>
     </template>
@@ -20,7 +21,7 @@
         <h2 class="text-center mb-10">Are you sure ?</h2>
         <div class="d-flex justify-space-between align-center">
           <v-btn width="45%"  rounded="lg" color="primary" variant="outlined" @click="isActive.value = false">cancel</v-btn>
-          <v-btn width="45%" @click="$emit('confirm')" class="text-surface" rounded="lg" color="primary">confirm</v-btn>
+          <v-btn :loading="props.loading" width="45%" @click="$emit('confirm')" class="text-surface" rounded="lg" color="primary">confirm</v-btn>
         </div>
       </v-card>
     </template>

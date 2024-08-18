@@ -48,7 +48,7 @@ const authStore = useAuthStore();
           </BaseGradientBtn>
 
           <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" class="font-size-small font-weigh-medium"
-            @click="$router.push(`${RoutesManager.introLogin}`)">
+            @click="$router.push(`${localePath(RoutesManager.introLogin)}`)">
             تسجيل الدخول
           </v-btn>
         </template>

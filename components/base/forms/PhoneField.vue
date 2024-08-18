@@ -42,20 +42,15 @@ onMounted(() => {
   }
 });
 
-const requiredRule = () => {
-  if (!props.required) return [];
-
-  return [(v: any) => !!v || "required"];
-};
 </script>
 
 <template>
   <v-text-field
     variant="solo-filled"
-    type="tel"
+    type="number"
     placeholder="text"
     class="input-no-elevation mt-1"
-    :rules="requiredRule()"
+    :rules="[(v: any) => !!v && (v.length >= 4 && v >= 0) || 'at least 4 character']"
     :readonly="disabled"
   >
     <template v-slot:prepend-inner>

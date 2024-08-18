@@ -6,6 +6,8 @@ import type { Country } from '~/interfaces/shared/shared.interface';
 
 const { register } = useAuthStore();
 const authStore = useAuthStore();
+const localePath = useLocalePath();
+
 
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
@@ -127,21 +129,21 @@ onMounted(() => {
 
             <!-- NAME -->
             <v-col cols="12" md="6">
-                <label for="first-name" class="font-weight-medium">Name*</label>
+                <label for="first-name" class="font-weight-medium">Name <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field id="first-name" v-model="formData.name" variant="solo-filled" type="text"
                     :rules="[validationRules.required]" placeholder="First name" class="mt-1"></v-text-field>
             </v-col>
 
             <!-- EMAIL -->
             <v-col cols="12" md="6">
-                <label for="email" class="font-weight-medium">Email*</label>
+                <label for="email" class="font-weight-medium">Email <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field id="email" v-model="formData.email" variant="solo-filled" type="email"
                     :rules="[validationRules.required]" placeholder="Your email" class="mt-1"></v-text-field>
             </v-col>
 
             <!-- COUNTRY -->
             <v-col cols="12" md="4">
-                <label for="country" class="font-weight-medium">Country of residence*</label>
+                <label for="country" class="font-weight-medium">Country of residence <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-select v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
                     item-value="country_code" item-title="name" id="country" variant="solo-filled"
                     :rules="[validationRules.required]" placeholder="Select your country of residence"
@@ -150,7 +152,7 @@ onMounted(() => {
 
             <!-- CITY -->
             <v-col cols="12" md="4">
-                <label for="city" class="font-weight-medium">City*</label>
+                <label for="city" class="font-weight-medium">City <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-select v-model="formData.city_id" :items="selectedCountry?.cities" item-value="id" item-title="name"
                     id="city" variant="solo-filled" :rules="[validationRules.required]" placeholder="Select your City"
                     class="mt-1"></v-select>
@@ -158,7 +160,7 @@ onMounted(() => {
 
             <!-- PHONE NUMBER -->
             <v-col cols="12" md="4">
-                <label for="phone_number" class="font-weight-medium">Phone number*</label>
+                <label for="phone_number" class="font-weight-medium">Phone number <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <BaseFormsPhoneField :country-no-change="true" :country="selectedCountry"
                     v-model="formData.phone_number" id="phone_number" variant="solo-filled"
                     :rules="[validationRules.required]" placeholder="Type your phone number" class="mt-1">
@@ -167,7 +169,7 @@ onMounted(() => {
 
             <!-- PASSWORD -->
             <v-col cols="12" md="6">
-                <label for="password" class="font-weight-medium">Password*</label>
+                <label for="password" class="font-weight-medium">Password <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field v-model="formData.password" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
                     @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
                     :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]"
@@ -175,7 +177,7 @@ onMounted(() => {
             </v-col>
             <!-- CONFIRM PASSWORD -->
             <v-col cols="12" md="6">
-                <label for="confirm-password" class="font-weight-medium">Confirm Password*</label>
+                <label for="confirm-password" class="font-weight-medium">Confirm Password <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field v-model="confirmPassword"
                     :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
                     @click:append-inner="showConfirmPassword = !showConfirmPassword" id="confirm-password"

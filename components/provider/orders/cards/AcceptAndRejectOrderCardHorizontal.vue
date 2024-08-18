@@ -5,6 +5,7 @@ import type { orderBids } from "~/interfaces/user/orders/orderBids.interface";
 
 
 const sharedStore = useSharedStore();
+const localePath = useLocalePath();
 
 
 const actionBtnLoading = ref(false);

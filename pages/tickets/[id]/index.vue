@@ -53,8 +53,8 @@ const fetchTicketItem = () => {
                 messages: [...ar],
             }
 
-            messages.value = [...messages.value.reverse()]
         })
+        messages.value = [...messages.value.reverse()]
     })
 }
 

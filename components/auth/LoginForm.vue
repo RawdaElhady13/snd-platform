@@ -187,7 +187,7 @@ onMounted(() => {
             v-model="formData.phone_number" :rules="[validationRules.required]" />
 
 
-        <label for="password" class="font-weight-medium">Password*</label>
+        <label for="password" class="font-weight-medium">Password</label>
         <v-text-field :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'" v-model="formData.password"
             @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
             :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]"

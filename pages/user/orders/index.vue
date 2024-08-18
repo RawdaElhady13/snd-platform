@@ -1,13 +1,15 @@
 <script setup>
+import RoutesManager from '~/core/manager/RoutesManager';
+
 const router = useRouter();
 const route = useRoute();
-
+const localPath = useLocalePath();
 const type = ref("");
 
 const changeOrderType = (ordertype) => {
   type.value = ordertype;
   router.push({
-    path: "/user/orders",
+    path:localPath(RoutesManager.orders),
     query: { type: ordertype },
   });
 };

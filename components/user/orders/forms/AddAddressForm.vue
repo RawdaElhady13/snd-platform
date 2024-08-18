@@ -34,6 +34,7 @@ const fetchCountries = () => {
 const handleSelectedCountry = (countryId: any) => {
     selectedCity.value = null
     selectedCountry.value = countries.value.find((item) => {
+        selectedCity.value=null
         return item.id == countryId
 
 
@@ -75,7 +76,7 @@ const onsubmit = async () => {
         }).catch((error) => {
             SET_ERROR(error)
         }).finally(() => {
-            
+
         })
     }
 }

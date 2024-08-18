@@ -15,6 +15,7 @@ const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
 
 const dialog = ref(false);
+const loading = ref(false)
 const test = ref(0);
 
 const localePath = useLocalePath();
@@ -34,7 +35,7 @@ const navDrawer = computed({
 
 /*#########[METHODS]#########*/
 const handleSignOut = () => {
-  dialog.value = false;
+  loading.value = true
   logout();
 };
 
@@ -59,7 +60,7 @@ const completeDataHandler = () => {
 </script>
 <template>
   <!-- <v-app-bar scroll-behavior="elevate" class="app-navbar px-3"> -->
-  <v-app-bar scroll-behavior="fully-hide elevate"  class="app-navbar px-3">
+  <v-app-bar scroll-behavior="fully-hide elevate" class="app-navbar px-3">
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10" color="transparent">
       <NuxtLink :to="localePath(RoutesManager.home)">
         <img src="@/assets/img/logo.png" height="30" alt="" />
@@ -117,7 +118,7 @@ const completeDataHandler = () => {
               </v-list-item>
               <v-divider class="my-2"></v-divider>
 
-              <BaseConfirmActionDialog @confirm="handleSignOut">
+              <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
                 <template v-slot="activatorProps">
                   <v-list-item class="pointer" v-bind="activatorProps">
                     <v-icon>mdi mdi-logout</v-icon>

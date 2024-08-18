@@ -34,6 +34,8 @@ const { notify } = useNotification();
 const imageUrl = ref("");
 const file = ref<File | null>(null);
 const userEditFormRef = ref(null);
+const loading=ref(false)
+const dialogActivation=ref(false)
 
 const userEditFormValidation = {
   required: (v: any) => !!v || "required",
@@ -142,9 +144,17 @@ const handleFileUpload = async (event: Event) => {
   imageUrl.value = await fileToBase64Image(file.value);
 };
 const deleteProfile = () => {
+  loading.value=true
   useAppFetch<AuthResponse>().deleteProfile().then((response) => {
     notifyAlert('success', response.meta.message)
+    loading.value=false
+    dialogActivation.value=false
+    
+    
 
+  }).catch(()=>{
+    loading.value=false
+    dialogActivation.value=false
   })
 
 
@@ -177,9 +187,9 @@ onMounted(() => {
         </div>
       </div>
 
-      <BaseConfirmActionDialog @confirm="deleteProfile">
+      <BaseConfirmActionDialog @confirm="deleteProfile" :loading="loading" v-model="dialogActivation"  >
         <template v-slot="activatorProps">
-          <v-btn v-bind="activatorProps" height="45" width="180" rounded="lg" color="red"
+          <v-btn  v-bind="activatorProps" height="45" width="180" rounded="lg" color="red"
             append-icon="mdi-trash-can-outline">Delete Account</v-btn>
         </template>
       </BaseConfirmActionDialog>

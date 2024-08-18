@@ -169,8 +169,8 @@ onMounted(() => {
 
 <template>
   <v-form ref="userEditFormRef" @submit.prevent="editFormSubmit">
-    <div class="d-flex justify-space-between align-center">
-      <div class="py-10 d-flex ga-6 align-center font-weight-medium text-h6">
+    <div class="d-flex flex-column flex-md-row align-md-center py-10 ga-6  justify-space-between align-start">
+      <div class=" d-flex ga-6 align-center font-weight-medium text-h6">
         <div class="user-profile">
           <v-avatar class="d-flex align-end" size="80">
             <v-img :lazy-src="brand.avatar" :src="imageUrl"> </v-img>
@@ -189,8 +189,8 @@ onMounted(() => {
 
       <BaseConfirmActionDialog @confirm="deleteProfile" :loading="loading" v-model="dialogActivation"  >
         <template v-slot="activatorProps">
-          <v-btn  v-bind="activatorProps" height="45" width="180" rounded="lg" color="red"
-            append-icon="mdi-trash-can-outline">Delete Account</v-btn>
+          <v-btn  v-bind="activatorProps" size="large" rounded="lg" color="red"
+            append-icon="mdi-trash-can-outline" >Delete Account</v-btn>
         </template>
       </BaseConfirmActionDialog>
     </div>
@@ -211,8 +211,9 @@ onMounted(() => {
       <!-- Phone Number -->
       <v-col cols="12" sm="6">
         <label for="phone_number" class="font-weight-medium">Phone Number</label>
-        <BaseFormsPhoneField :disabled="user?.complete_data"
-          :rules="[userEditFormValidation.required, userEditFormValidation.min]" :country-no-change="true"
+        <BaseFormsPhoneField 
+        :required="false"
+          :country-no-change="true"
           :country="selectedCountry" v-model="formData.phone_number" id="phone_number" variant="solo-filled"
           placeholder="Type your phone number" class="mt-1">
         </BaseFormsPhoneField>

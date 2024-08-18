@@ -16,7 +16,7 @@ definePageMeta({
         <v-container>
             <v-row>
                 <v-col cols="12" md="10" class="mx-auto">
-                    <AuthFormCard title="Welcome to BESA">
+                    <AuthFormCard title="Welcome to SND ">
                         <AuthUserRegisterForm />
                     </AuthFormCard>
                 </v-col>

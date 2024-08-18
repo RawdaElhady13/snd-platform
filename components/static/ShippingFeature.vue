@@ -6,7 +6,11 @@ const shippngFeature=ref({
     1:{text:'Tracking' ,icon:icons.icon_7 },
     2:{text:'Approve of deliver',icon:icons.icon_7},
     3:{text:'Target price request',icon:icons.icon_7}
-})
+});
+
+const localPath = useLocalePath();
+
+
 </script>
 
 
@@ -26,7 +30,7 @@ const shippngFeature=ref({
                         </div>
                         <p class="text-body-1 font-weight-bold" >{{item.text}}</p>
                     </div>
-                    <v-btn class="mt-7" block color="black" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'" :to="RoutesManager.categories">شاهد جميع الخدمات</v-btn>
+                    <v-btn class="mt-7" block color="black" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'" :to="localPath(RoutesManager.categories)">شاهد جميع الخدمات</v-btn>
                 </v-card>
           
             </v-card>

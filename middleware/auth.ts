@@ -8,6 +8,8 @@ export default defineNuxtRouteMiddleware( async (to, from) => {
     if (process.server) return
     
     
+
+    
     const authStore = useAuthStore();
     const localePath = useLocalePath();
 

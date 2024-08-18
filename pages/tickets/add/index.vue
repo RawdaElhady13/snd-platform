@@ -4,7 +4,7 @@ import type { ResponseData, ResponseWithValue } from '~/interfaces/response/resp
 import type { Ticket } from '~/interfaces/tickets/tickets.interface';
 import type { Parent, UserServicesList } from '~/interfaces/user/services-list/servicesList.interface';
 
-
+const {user} = useAuthStore();
 
 const listItem = [
     { name: 'دعم فني', type: 'technical_support' },
@@ -15,7 +15,7 @@ const formRef = ref(null);
 const formData = ref({
     type: null,
     service_id: null,
-    phone_number: null,
+    phone_number: user?.phone_number,
     title: null,
     body: null,
 })
@@ -24,12 +24,13 @@ const formData = ref({
 // const formData={
 
 // }
-
+const localPath = useLocalePath();
 const mainService = ref<Parent[]>([])
 const loading=ref(false);
 const fetchServices = () => {
     useAppFetch<ResponseData<UserServicesList>>().eventGetUserServices().then((response) => {
         response.data.forEach((childItem) => {
+            
             const arr = mainService.value.filter((item) => item.id == childItem.parent.id)
             if (!arr.length) {
                 mainService.value.push(childItem.parent)
@@ -95,7 +96,7 @@ definePageMeta({middleware:'auth'})
         <v-container>
          
             <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-                <NuxtLink class="text-brand-color-text-default" :to="RoutesManager.tickets">
+                <NuxtLink class="text-brand-color-text-default" :to="localPath(RoutesManager.tickets)">
                     الدعم الفني
                 </NuxtLink>
                 <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>
@@ -104,7 +105,7 @@ definePageMeta({middleware:'auth'})
             <v-form ref="formRef" @submit.prevent="sendComplaints">
                 <v-row>
                     <v-col cols="12" md="6">
-                        <label for="">اختيار القسم*</label>
+                        <label for="">اختيار القسم <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-select v-model="formData.type
                             " :rules=[validationRules.required] menu-icon="mdi-chevron-down" class="mt-1"
                             variant="solo-filled" placeholder="الدعم الفني" :items="listItem" item-title="name"
@@ -124,18 +125,18 @@ definePageMeta({middleware:'auth'})
                     <v-col cols="12" md="6">
                         <label for="">رقم الهاتف</label>
                         <v-text-field v-model="formData.phone_number" :rules=[validationRules.required] class="mt-2"
-                            type="number" variant="solo-filled" placeholder="رقم الهاتف">
+                            type="number" variant="solo-filled" placeholder="رقم الهاتف" disabled>
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="6">
-                        <label for="">الموضوع</label>
+                        <label for="">الموضوع <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-text-field v-model="formData.title" :rules=[validationRules.required] class="mt-2"
                             type="text" variant="solo-filled" placeholder="الموضوع">
                         </v-text-field>
                     </v-col>
 
                     <v-col cols="12">
-                        <label for="">الوصف*</label>
+                        <label for="">الوصف <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-textarea v-model="formData.body" :rules=[validationRules.required] class="mt-2"
                             type="text" variant="solo-filled" placeholder="يرجي ادخال وصف الموضوع">
                         </v-textarea>

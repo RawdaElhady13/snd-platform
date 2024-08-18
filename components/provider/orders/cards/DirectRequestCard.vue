@@ -23,6 +23,7 @@ const timer = ref(60);
 const timerDialog = ref(false);
 const loading = ref(false);
 const router = useRouter();
+const localePath = useLocalePath();
 
 
 let intervalId: NodeJS.Timeout;
@@ -97,7 +98,7 @@ watch(isDirectOrderAccepted, (newValue) => {
         // replaceTo(RoutesManager.orders);
 
         router.push({
-            path: RoutesManager.orders,
+            path: localePath(RoutesManager.orders),
             query: { type: 'in_progress' }
         })
 

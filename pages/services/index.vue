@@ -118,13 +118,10 @@ onMounted(() => {
 <template>
   <v-sheet color="transparent" class="py-16">
     <v-container>
-      <v-card
-        theme="dark"
-        width="100%"
-        min-height="70vh"
-        :image="bg.bg_4"
-        class="d-flex align-end"
-      >
+      <v-card theme="dark" width="100%" class="header-card d-flex align-end">
+        <template v-slot:image>
+          <v-img cover :src="bg.bg_4"></v-img>
+        </template>
         <div class="content-wrap">
           <h1 class="text-h5 text-md-h4 text-md-h3 mb-4 shadow">
             الخدمات الرئيسيه
@@ -137,11 +134,7 @@ onMounted(() => {
         </div>
       </v-card>
 
-      <v-card
-        color="primary text-white my-10 py-5 px-7"
-        elevation="0"
-        rounded="lg"
-      >
+      <v-card color="primary text-white my-10 py-5 px-7" elevation="0" rounded="lg">
         <h1 class="text-h5 text-md-h4 text-md-h3 font-weight-medium">
           تعرف علي خدماتنا الرئيسية
         </h1>
@@ -150,69 +143,37 @@ onMounted(() => {
 
     <v-container class="mt-0 mb-16">
       <div class="services-tabs-wrap">
-        <v-btn
-          v-for="(item, index) in serviceList"
-          :key="item.id"
-          @click="changeService(item)"
-          class="font-weight-bold"
-          height="50"
-          rounded="lg"
-          :color="
-            selectedParentService && selectedParentService.id == item.id
-              ? 'primary'
-              : 'grey-darken-1'
-          "
-          :class="
-            selectedParentService && selectedParentService.id == item.id
+        <v-btn v-for="(item, index) in serviceList" :key="item.id" @click="changeService(item)" class="font-weight-bold"
+          height="50" rounded="lg" :color="selectedParentService && selectedParentService.id == item.id
+            ? 'primary'
+            : 'grey-darken-1'
+            " :class="selectedParentService && selectedParentService.id == item.id
               ? 'text-white'
               : ''
-          "
-        >
+              ">
           {{ item.name }}
         </v-btn>
       </div>
     </v-container>
 
     <div v-if="loading" class="d-flex justify-center align-center my-16">
-      <v-progress-circular
-        :size="50"
-        color="primary"
-        indeterminate
-      ></v-progress-circular>
+      <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
     </div>
 
-    <v-sheet
-      v-if="selectedParentService"
-      color="grey-lighten-3"
-      class="service-info-card py-16"
-    >
+    <v-sheet v-if="selectedParentService" color="grey-lighten-3" class="service-info-card py-16">
       <div class="service-info mb-10 mb-sm-0">
-        <h1
-          class="text-h5 text-md-h4 text-md-h3 mb-3 text-primary font-weight-bold"
-        >
+        <h1 class="text-h5 text-md-h4 text-md-h3 mb-3 text-primary font-weight-bold">
           {{ selectedParentService?.name }}
         </h1>
         <div class="divider mb-7"></div>
-        <p
-          class="truncate line-4 font-weight-medium text-brand-color-text-default"
-        >
+        <p class="truncate line-4 font-weight-medium text-brand-color-text-default">
           {{ selectedParentService?.description }}
         </p>
       </div>
       <div class="px-5 hero-wrapper">
-        <v-card
-          color="transparent"
-          elevation="0"
-          rounded="lg"
-          width="100%"
-          height="300px"
-        >
+        <v-card color="transparent" elevation="0" rounded="lg" width="100%" height="300px">
           <template v-slot:image>
-            <v-img
-              width="100%"
-              height="100%"
-              :src="selectedParentService?.icon_path"
-            ></v-img>
+            <v-img width="100%" height="100%" :src="selectedParentService?.icon_path"></v-img>
           </template>
         </v-card>
       </div>
@@ -223,10 +184,7 @@ onMounted(() => {
         <v-row v-if="subServiceLoading">
           <template v-for="i in 8">
             <v-col cols="12" sm="6" md="4" lg="3">
-              <v-skeleton-loader
-                class="border"
-                type="image, article"
-              ></v-skeleton-loader>
+              <v-skeleton-loader class="border" type="image, article"></v-skeleton-loader>
             </v-col>
           </template>
         </v-row>
@@ -234,49 +192,24 @@ onMounted(() => {
         <v-row>
           <template v-for="item in subServiceList">
             <v-col cols="12" sm="6" md="4" lg="3">
-              <v-card
-                class="sub-service-card pa-4"
-                rounded="lg"
-                color="primary"
-                variant="outlined"
-              >
-                <v-card
-                  color="transparent"
-                  elevation="0"
-                  rounded="lg"
-                  width="100%"
-                  height="200px"
-                >
+              <v-card class="sub-service-card pa-4" rounded="lg" color="primary" variant="outlined">
+                <v-card color="transparent" elevation="0" rounded="lg" width="100%" height="200px">
                   <template v-slot:image>
-                    <v-img
-                      width="100%"
-                      height="100%"
-                      :src="item.icon_path"
-                    ></v-img>
+                    <v-img width="100%" height="100%" :src="item.icon_path"></v-img>
                   </template>
                 </v-card>
-                <h5
-                  class="text-h6 mb-1 mt-5 text-brand-color-text-default font-weight-bold"
-                >
+                <h5 class="text-h6 mb-1 mt-5 text-brand-color-text-default font-weight-bold">
                   {{ item.name }}
                 </h5>
                 <div class="divider mb-4"></div>
-                <p
-                  class="description truncate line-2 font-weight-medium text-brand-color-text-default"
-                >
+                <p class="description truncate line-2 font-weight-medium text-brand-color-text-default">
                   {{ item.description }}
                 </p>
                 <div class="divider-dots mt-7 mb-5"></div>
 
-                <v-btn
-                  @click="selectChild(item)"
-                  block
-                  rounded="lg"
-                  height="45"
-                  color="primary"
-                  class="mt-5 text-white"
-                  >اطلب الخدمه </v-btn
-                >
+                <v-btn @click="selectChild(item)" block rounded="lg" height="45" color="primary"
+                  class="mt-5 text-white">اطلب
+                  الخدمه </v-btn>
               </v-card>
             </v-col>
           </template>
@@ -292,29 +225,56 @@ onMounted(() => {
   font-weight: bold;
 }
 
-.content-wrap {
-  width: 85%;
-  background-color: rgb(var(--v-theme-primary), 0.8);
-  border-radius: 0 0.75em 0.75em 0;
-  padding: 25px 15px 25px 25px;
-  margin-bottom: 150px;
+.header-card {
+  min-height: 350px;
+  padding-bottom: 100px;
+  padding-bottom: 50px;
 
   @include media-breakpoint-up(sm) {
-    width: 65%;
+    min-height: 350px;
+    padding-bottom: 50px;
   }
 
   @include media-breakpoint-up(md) {
-    width: 55%;
+    min-height: 500px;
+    padding-bottom: 100px;
   }
 
   @include media-breakpoint-up(lg) {
-    width: 45%;
+    min-height: 500px;
+    padding-bottom: 100px;
   }
 
   @include media-breakpoint-up(xl) {
-    width: 45%;
+    min-height: 500px;
+    padding-bottom: 100px;
+  }
+
+  .content-wrap {
+    width: 85%;
+    background-color: rgb(var(--v-theme-primary), 0.8);
+    border-radius: 0 0.75em 0.75em 0;
+    padding: 25px 15px 25px 25px;
+    // margin-bottom: 150px;
+
+    @include media-breakpoint-up(sm) {
+      width: 65%;
+    }
+
+    @include media-breakpoint-up(md) {
+      width: 55%;
+    }
+
+    @include media-breakpoint-up(lg) {
+      width: 45%;
+    }
+
+    @include media-breakpoint-up(xl) {
+      width: 45%;
+    }
   }
 }
+
 
 .services-tabs-wrap {
   display: grid;

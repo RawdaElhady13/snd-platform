@@ -28,7 +28,8 @@ const markers = ref([]);
 const geocoder = ref(null);
 const fullAddress = ref({});
 const savedEnterLocationAddress = ref(null);
-
+const savedEnterCountry = ref(null);
+const isWithinCountry = ref(true);
 // Define the allowed region bounds
 const allowedBounds = ref({
   north: 50.0,
@@ -48,13 +49,14 @@ const openDialog = () => {
   if (props.disabled) return;
   // console.log("open");
   dialog.value = true;
-  setTimeout(() => {
-    showListingsOnMap();
+  const timeout = setTimeout(() => {
+    clearTimeout(timeout)
+    initializeGoogleMap();
   }, 300);
 };
 
 
-const showListingsOnMap = async () => {
+const initializeGoogleMap = async () => {
   const loader = new Loader({
     apiKey: config.public.googleMapsApiKey,
     version: "weekly",
@@ -91,7 +93,7 @@ const showListingsOnMap = async () => {
     map.value = new google.maps.Map(mapEl, mapOptions);
     geocoder.value = new google.maps.Geocoder();
 
-    await geocodeCountryFromMyLocation(center.value)
+    await geocodeCountryFromMyLocation()
 
     const marker = new google.maps.Marker({
       position: new google.maps.LatLng(center.value),
@@ -110,7 +112,8 @@ const showListingsOnMap = async () => {
     // });
     marker.addListener("dragend", async () => {
 
-      if (!isWithinBounds(marker.getPosition())) {
+      await geocodeCountryFromMarkerLocation(marker.getPosition());
+      if (!isWithinCountry.value) {
 
         map.value.setCenter(center.value);
         marker.setPosition(center.value)
@@ -120,22 +123,24 @@ const showListingsOnMap = async () => {
 
       map.value.setCenter(marker.getPosition());
       // console.log(map.value.get)
-      await geocodeLatLng(marker.getPosition());
+      await getAddressFromLatLng(marker.getPosition());
+
+
       fullAddress.value.lat = marker.getPosition().lat().toString();
       fullAddress.value.lng = marker.getPosition().lng().toString();
 
       setLocation();
-      console.log(fullAddress.value);
+      // console.log(fullAddress.value);
     });
     marker.addListener("click", async () => {
       map.value.setCenter(marker.getPosition());
       // console.log(map.value.get)
-      await geocodeLatLng(marker.getPosition());
+      await getAddressFromLatLng(marker.getPosition());
       fullAddress.value.lat = marker.getPosition().lat().toString();
       fullAddress.value.lng = marker.getPosition().lng().toString();
 
       setLocation();
-      console.log(fullAddress.value);
+      // console.log(fullAddress.value);
     });
     // map.value.addListener("idle", () => {
     //     marker.setPosition(map.value.getCenter());
@@ -146,13 +151,13 @@ const showListingsOnMap = async () => {
     // });
   });
 };
-const geocodeLatLng = async (position) => {
+const getAddressFromLatLng = async (position) => {
   await geocoder.value.geocode({ location: position }, (results, status) => {
     if (status === "OK") {
       if (results[0]) {
-        console.log("Address: ", results);
-        console.log("Address: " + results[0].formatted_address);
-        console.log("lat: " + results[0].geometry);
+        // console.log("Address: ", results);
+        // console.log("Address: " + results[0].formatted_address);
+        // console.log("lat: " + results[0].geometry);
         if (!savedEnterLocationAddress.value) {
           savedEnterLocationAddress.value = results;
         }
@@ -165,14 +170,34 @@ const geocodeLatLng = async (position) => {
     }
   });
 };
-const geocodeCountryFromMyLocation = async (position) => {
+const geocodeCountryFromMyLocation = async () => {
+  await geocoder.value.geocode({ location: center.value }, (results, status) => {
+    if (status === "OK") {
+      results.forEach(item => {
+        if (item.types.includes('country')) {
+          // console.log(item)
+          // console.log(item.formatted_address)
+          savedEnterCountry.value = item.formatted_address
+        }
+      });
+    } else {
+      console.log("Geocoder failed due to: " + status);
+    }
+  });
+};
+const geocodeCountryFromMarkerLocation = async (position) => {
   await geocoder.value.geocode({ location: position }, (results, status) => {
     if (status === "OK") {
       results.forEach(item => {
         if (item.types.includes('country')) {
-          console.log(item)
-          console.log(item.formatted_address)
-          geocodeCountryBoundsFromMyLocation(item.formatted_address)
+          // console.log(item)
+          // console.log(item.formatted_address)
+          if (savedEnterCountry.value !== item.formatted_address) {
+            isWithinCountry.value = false
+          } else {
+            
+            isWithinCountry.value = true;
+          }
         }
       });
     } else {
@@ -206,8 +231,8 @@ const getLocation = () => {
 
       center.value.lat = position.coords.latitude;
       center.value.lng = position.coords.longitude;
-      geocodeLatLng(center.value);
-    });
+      // getAddressFromLatLng(center.value);
+    }); 
   } else {
     // Geolocation is not supported by this browser.
   }
@@ -249,6 +274,8 @@ const requiredRule = () => {
 <template>
   <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
       v-if="required">mdi-asterisk</v-icon></label>
+
+
   <v-text-field @click="openDialog" :readonly="true" variant="solo-filled" height="55" color="primary"
     :placeholder="!!fullAddress.title ? fullAddress.title : placeholder" :rules="requiredRule()" v-model="inputValue"
     class="mt-1">
@@ -256,6 +283,8 @@ const requiredRule = () => {
       <v-icon color="primary">mdi-map-marker-outline</v-icon>
     </template>
   </v-text-field>
+
+
   <v-dialog v-model="dialog" max-width="800">
     <v-card rounded="xl">
       <div id="get-location-map"></div>

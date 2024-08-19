@@ -143,6 +143,13 @@ const getItemImages = (orderOption: OrderOption, value: string[]) => {
 
   return undefined;
 };
+const getItemFiles = (orderOption: OrderOption, value: string[]) => {
+  if (orderOption.type === "file" || orderOption.type === "multi_file") {
+    return value;
+  }
+
+  return undefined;
+};
 const reorder = () => {
   goTo(
     RoutesManager.editOrderForm.replace(
@@ -235,6 +242,9 @@ onMounted(() => {
               :items="getItemValues(orderOption)"
               :display-images="
                 getItemImages(orderOption, orderFormData[index].value)
+              "
+              :display-files="
+                getItemFiles(orderOption, orderFormData[index].value)
               "
               :required="orderOption.is_required"
               v-model="orderFormData[index].value"

@@ -156,3 +156,11 @@ export const notifyAlert = (type: 'success' | 'error' | 'warn', title: string | 
 
 
 }
+
+export const byteToMb = (bytes: number) => {
+  // Convert bytes to kilobytes (1 KB = 1024 bytes)
+  const kb = bytes / 1024;
+  // Convert kilobytes to megabytes (1 MB = 1024 KB)
+  const mb = kb / 1024;
+  return parseFloat(mb.toFixed(2));
+}

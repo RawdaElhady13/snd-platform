@@ -10,6 +10,7 @@ const props = defineProps([
   "orderOptionValue",
   "displayImages",
 ]);
+const validErrorMessage = ref('')
 
 const makeOrderStore = useMakeOrderStore();
 const { invalidInputs, savedSelectImageComponentsData } = storeToRefs(makeOrderStore);
@@ -47,8 +48,36 @@ const uploadPhoto = computed({
     emit("update:modelValue", ar);
   },
 });
+const checkFileSizeValid = (fileSize) => {
+
+  if (fileSize > 2) {
+      // if file > 4mb show alert message max file size is 4mb
+
+      validErrorMessage.value = 'Max image size is 2MB'
+
+      
+
+      return false;
+    }
+
+
+    return true
+}
 const uploadImage = async (value) => {
+
+  
   if (!Array.isArray(value)) {
+
+    const fileSize = byteToMb(value.size);
+    
+    if (!checkFileSizeValid(fileSize)) {
+      data.value = null;
+      images.value = []
+      base64.value = []
+      return
+    
+    };
+
     images.value = await filesToBase64Images([value]);
     base64.value = await filesToBase64([value]);
     saveToStore([value])
@@ -58,6 +87,42 @@ const uploadImage = async (value) => {
     sendImagesToFormData();
     return;
   }
+
+  let isFileSizeValid = true;
+  // const invalidItems = [];
+
+  for (const [index, item] of data.value.entries()) {
+
+        const fileSize = byteToMb(item.size)
+        if (!checkFileSizeValid(fileSize)) {
+        //  invalidItems.push(index);
+          isFileSizeValid = false;
+          // continue;
+          break;
+        }
+  }
+
+  if (!isFileSizeValid) {
+    data.value = null;
+    images.value = [];
+    base64.value = [];
+    return;
+  }
+
+  // invalidItems.forEach(item => {
+
+  //   data.value.splice(item, 1);
+  //   images.value.splice(item, 1);
+  //   base64.value.splice(item, 1);
+
+  // })
+
+  // if (Array.isArray(data.value) && !data.value.length) {
+  //   data.value = null;
+  // }
+  
+  // if (!isFileSizeValid) return;
+
   images.value = [...(await filesToBase64Images(value)), ...images.value];
   base64.value = [...(await filesToBase64(value)), ...base64.value];
   saveToStore([...value])
@@ -120,7 +185,7 @@ onMounted(() => {
 <template>
   <label class="text-h6 font-weight-medium">{{ label }}
     <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
-  <v-file-input accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled"
+  <v-file-input :error-messages="validErrorMessage" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled"
     prepend-icon="" :label="placeholder" v-model="data" @update:model-value="uploadImage" :clearable="false"
     :multiple="isMultiple" :readonly="disabled"
     :rules="required ? [(v) => (!!v && v.length) || base64.length || 'required'] : undefined">
@@ -143,6 +208,7 @@ onMounted(() => {
           <template v-slot:default="{ isActive }">
             <v-card rounded="0" color="black"class="primary-border" >
               <v-img width="100%" height="100%" :lazy-src="image" :src="image" class=""></v-img>
+              <v-btn @click="isActive.value = false" size="x-small" color="primary" variant="tonal" class="preview-image-dialog-close-btn"  icon="mdi-close"></v-btn>
             </v-card>
           </template>
         </v-dialog>
@@ -179,6 +245,11 @@ onMounted(() => {
     left: 1%;
     z-index: 2;
   }
+}
+.preview-image-dialog-close-btn {
+  position: absolute;
+  right: 2%;
+  top: 2%;
 }
 
 // .error-msg {

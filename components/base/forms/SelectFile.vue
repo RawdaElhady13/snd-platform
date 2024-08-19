@@ -8,7 +8,7 @@ const props = defineProps([
   "items",
   "disabled",
   "orderOptionValue",
-  "displayImages",
+  "displayFiles",
 ]);
 
 const makeOrderStore = useMakeOrderStore();
@@ -89,16 +89,16 @@ const saveToStore = (files) => {
   savedSelectFileComponentsData.value[props.orderOptionValue.id].base64 = [...base64.value];
 };
 watch(props, (newValue) => {
-  if (props.displayImages && !isDataSet.value) {
+  if (props.displayFiles && !isDataSet.value) {
     isDataSet.value = true;
-    images.value = [...props.displayImages];
-    base64.value = [...props.displayImages];
+    images.value = [...props.displayFiles];
+    base64.value = [...props.displayFiles];
   }
 });
 onMounted(() => {
-  if (props.displayImages) {
-    images.value = [...props.displayImages];
-    base64.value = [...props.displayImages];
+  if (props.displayFiles) {
+    images.value = [...props.displayFiles];
+    base64.value = [...props.displayFiles];
   }
 
   if (props.orderOptionValue) {

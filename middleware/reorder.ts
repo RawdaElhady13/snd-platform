@@ -52,6 +52,16 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
 
                             }
+                            if (item.type === 'file' || item.type === 'multi_file') {
+
+
+                              
+
+                                orderFormData.value[ids.indexOf(item.id)].value = [item.native_value]
+                                continue;
+
+
+                            }
                             if (item.type === 'select') {
 
                                 orderFormData.value[ids.indexOf(item.id)].value = item.values.length ? item.values[0].id : null;

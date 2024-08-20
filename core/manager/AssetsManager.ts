@@ -14,6 +14,13 @@ import icon_12 from "@/assets/img/icons/icon-trio-info-black-5.png";
 import iconMarkerPrimary from "@/assets/img/icons/icon-marker-primary.png";
 import iconTrioLogo from "@/assets/img/icons/icon-trio-logo.png";
 import whatsappIcon from "@/assets/img/icons/whatsapp-icon.png";
+import icon_13 from "@/assets/img/icons/icon-trio-info-7.png";
+import icon_14 from "@/assets/img/icons/icon-trio-info-8.png";
+import icon_15 from "@/assets/img/icons/icon-trio-info-9.png";
+import icon_16 from "@/assets/img/icons/icon-trio-info-10.png";
+import icon_17 from "@/assets/img/icons/icon-trio-info-11.png";
+import icon_18 from "@/assets/img/icons/icon-trio-info-12.png";
+import icon_19 from "@/assets/img/icons/icon-trio-info-13.png";
 export const icons = {
   icon_1,
   icon_2,
@@ -29,8 +36,15 @@ export const icons = {
   icon_12,
   iconMarkerPrimary,
   iconTrioLogo,
-  whatsappIcon
-  
+  whatsappIcon,
+  icon_13,
+  icon_14,
+  icon_15,
+  icon_16,
+  icon_17,
+  icon_18,
+  icon_19
+
 };
 
 /*##########[ HEROS ]##########*/
@@ -94,7 +108,7 @@ export const bg = {
 
 /*##########[ Accessories ]##########*/
 import acc_4 from "@/assets/img/accessories/acc-4.png";
-export const accessories={
+export const accessories = {
   acc_4
 }
 

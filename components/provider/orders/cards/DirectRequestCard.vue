@@ -133,8 +133,8 @@ onBeforeUnmount(() => {
                 <v-avatar rounded="lg" size="70" class="half-shadow">
                     <v-img :lazy-src="brand.avatar" :src="availableProvider.avatar_path"></v-img>
                 </v-avatar>
-                <v-sheet width="200px" class="d-flex flex-column justify-center">
-                    <p class="text-md-h6 h6 font-weight-bold">{{ availableProvider.name }}</p>
+                <v-sheet width="200px" class="d-flex flex-column justify-center text-center text-md-start">
+                    <p class="font-size-large-+ font-weight-bold ">{{ availableProvider.name }}</p>
                     <p v-if="availableProvider.company_name" class="text-primary">{{ availableProvider.company_name }} Company</p>
                 </v-sheet>
             </div>

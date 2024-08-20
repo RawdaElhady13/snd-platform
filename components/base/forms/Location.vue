@@ -101,14 +101,35 @@ const initializeGoogleMap = async () => {
     map.value = new google.maps.Map(mapEl, mapOptions);
     geocoder.value = new google.maps.Geocoder();
 
-    const marker = new google.maps.Marker({
-      position: new google.maps.LatLng(center.value),
-      map: map.value,
-      icon: icons.iconMarkerPrimary,
-      // optimized: false // Ensure marker is re-rendered on each position change
-      draggable: true,
-      clickable: true,
-    });
+    // const marker = new google.maps.Marker({
+    //   position: new google.maps.LatLng(center.value),
+    //   map: map.value,
+    //   icon: icons.iconMarkerPrimary,
+    //   // optimized: false // Ensure marker is re-rendered on each position change
+    //   draggable: true,
+    //   clickable: true,
+    // });
+
+    // Function to reposition the marker at the map's center
+    const updateMarkerPosition = async () => {
+      
+      await geocodeCountryFromMarkerLocation(map.value.getCenter());
+      if (!isWithinCountry.value) {
+
+        map.value.setCenter(center.value);
+        return
+      }
+
+      // map.value.setCenter(marker.getPosition());
+      // console.log(map.value.get)
+      await getAddressFromLatLng(map.value.getCenter());
+
+
+      fullAddress.value.lat = map.value.getCenter().lat().toString();
+      fullAddress.value.lng = map.value.getCenter().lng().toString();
+
+      setLocation();
+    }
 
     // Create a bounding box with sides ~10km away from the center point
     const defaultBounds = {
@@ -118,12 +139,6 @@ const initializeGoogleMap = async () => {
       west: center.value.lng - 1,
     };
     const input = document.getElementById("pac-input");
-    const options = {
-      bounds: defaultBounds,
-      componentRestrictions: { country: "eg" },
-      fields: ["address_components", "geometry", "icon", "name"],
-      strictBounds: false,
-    };
 
     // Create the search box and link it to the UI element.
     const searchBox = new google.maps.places.SearchBox(input);
@@ -165,21 +180,20 @@ const initializeGoogleMap = async () => {
         }
       });
       map.value.fitBounds(bounds);
-      marker.setPosition(map.value.getCenter())
-      await geocodeCountryFromMarkerLocation(marker.getPosition());
+      // marker.setPosition(map.value.getCenter())
+      await geocodeCountryFromMarkerLocation(map.value.getCenter());
       if (!isWithinCountry.value) {
 
         map.value.setCenter(center.value);
-        marker.setPosition(center.value)
-        await getAddressFromLatLng(marker.getPosition());
+        await getAddressFromLatLng(map.value.getCenter());
         fullAddress.value.lat = center.value.lat.toString();
         fullAddress.value.lng = center.value.lng.toString();
         setLocation();
 
         return
       }
-      fullAddress.value.lat = marker.getPosition().lat().toString();
-      fullAddress.value.lng = marker.getPosition().lng().toString();
+      fullAddress.value.lat = map.value.getCenter().lat().toString();
+      fullAddress.value.lng = map.value.getCenter().lng().toString();
       fullAddress.value.title = places[0].name + ', ' + places[0].formatted_address;
       setLocation();
     });
@@ -196,53 +210,61 @@ const initializeGoogleMap = async () => {
     //         icon: data.icon
     //     });
     // });
-    marker.addListener("dragend", async () => {
+    // marker.addListener("dragend", async () => {
 
-      await geocodeCountryFromMarkerLocation(marker.getPosition());
-      if (!isWithinCountry.value) {
+    //   await geocodeCountryFromMarkerLocation(marker.getPosition());
+    //   if (!isWithinCountry.value) {
 
-        map.value.setCenter(center.value);
-        marker.setPosition(center.value)
+    //     map.value.setCenter(center.value);
+    //     marker.setPosition(center.value)
 
-        return
-      }
+    //     return
+    //   }
 
-      map.value.setCenter(marker.getPosition());
-      // console.log(map.value.get)
-      await getAddressFromLatLng(marker.getPosition());
+    //   map.value.setCenter(marker.getPosition());
+    //   // console.log(map.value.get)
+    //   await getAddressFromLatLng(marker.getPosition());
 
 
-      fullAddress.value.lat = marker.getPosition().lat().toString();
-      fullAddress.value.lng = marker.getPosition().lng().toString();
+    //   fullAddress.value.lat = marker.getPosition().lat().toString();
+    //   fullAddress.value.lng = marker.getPosition().lng().toString();
 
-      setLocation();
-      // console.log(fullAddress.value);
-    });
-    marker.addListener("click", async () => {
-      await geocodeCountryFromMarkerLocation(marker.getPosition());
-      if (!isWithinCountry.value) {
-
-        map.value.setCenter(center.value);
-        marker.setPosition(center.value)
-
-        return
-      }
-      map.value.setCenter(marker.getPosition());
-      // console.log(map.value.get)
-      await getAddressFromLatLng(marker.getPosition());
-      fullAddress.value.lat = marker.getPosition().lat().toString();
-      fullAddress.value.lng = marker.getPosition().lng().toString();
-
-      setLocation();
-      // console.log(fullAddress.value);
-    });
-    // map.value.addListener("idle", () => {
-    //     marker.setPosition(map.value.getCenter());
+    //   setLocation();
+    //   // console.log(fullAddress.value);
     // });
-    // marker.addListener("click", () => {
-    //     this.map.setZoom(18);
-    //     this.map.setCenter(marker.getPosition());
+    // marker.addListener("click", async () => {
+    //   await geocodeCountryFromMarkerLocation(marker.getPosition());
+    //   if (!isWithinCountry.value) {
+
+    //     map.value.setCenter(center.value);
+    //     marker.setPosition(center.value)
+
+    //     return
+    //   }
+    //   map.value.setCenter(marker.getPosition());
+    //   // console.log(map.value.get)
+    //   await getAddressFromLatLng(marker.getPosition());
+    //   fullAddress.value.lat = marker.getPosition().lat().toString();
+    //   fullAddress.value.lng = marker.getPosition().lng().toString();
+
+    //   setLocation();
+    //   // console.log(fullAddress.value);
     // });
+    // Update the marker position on map events
+    google.maps.event.addListener(map.value, 'idle', function () {
+      updateMarkerPosition();
+    });
+
+    // If you want to update marker on zoom, drag, and other map events
+    google.maps.event.addListener(map.value, 'zoom_changed', function () {
+      updateMarkerPosition();
+    });
+    google.maps.event.addListener(map.value, 'dragend', function () {
+      updateMarkerPosition();
+    });
+
+    // Initial marker position update
+    updateMarkerPosition();
   });
 };
 const getAddressFromLatLng = async (position) => {
@@ -340,6 +362,8 @@ const setLocation = () => {
 watch(props, (newValue, oldValue) => {
   if (newValue.modelValue) {
     fullAddress.value = props.modelValue;
+    center.value.lat = parseFloat(props.modelValue.lat);
+    center.value.lng = parseFloat(props.modelValue.lng);
     inputValue.value = fullAddress.value.title;
   } else {
     fullAddress.value = {};
@@ -352,6 +376,8 @@ onMounted(() => {
 
   if (props.modelValue) {
     fullAddress.value = props.modelValue;
+    center.value.lat = parseFloat(props.modelValue.lat);
+    center.value.lng = parseFloat(props.modelValue.lng);
     inputValue.value = fullAddress.value.title;
   } else {
     fullAddress.value = {};
@@ -381,10 +407,12 @@ const requiredRule = () => {
   <v-dialog v-model="dialog" max-width="1000">
     <template v-slot:default="{ isActive }">
       <div class="text-end">
-        <v-btn @click="isActive.value = false" size="x-small" color="primary" variant="elevated" class="text-white mb-2 preview-image-dialog-close-btn"  icon="mdi-close"></v-btn>
+        <v-btn @click="isActive.value = false" size="x-small" color="primary" variant="elevated"
+          class="text-white mb-2 preview-image-dialog-close-btn" icon="mdi-close"></v-btn>
         <v-card rounded="xl" class="position-relative">
           <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address">
           <div id="get-location-map"></div>
+          <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
         </v-card>
       </div>
     </template>
@@ -397,7 +425,14 @@ const requiredRule = () => {
   height: 75vh;
 
 }
-
+.marker-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  z-index: 99999;
+}
 .pac-card {
   height: 50px;
   background-color: #fff;
@@ -411,18 +446,15 @@ const requiredRule = () => {
   font-family: Roboto;
   padding: 0;
 }
-
 .pac-container {
   padding-bottom: 12px;
   margin-right: 12px;
   z-index: 9999;
 }
-
 .pac-controls {
   display: inline-block;
   padding: 5px 11px;
 }
-
 .pac-controls label {
   font-family: Roboto;
   font-size: 13px;

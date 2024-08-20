@@ -206,10 +206,12 @@ onMounted(() => {
           </template>
 
           <template v-slot:default="{ isActive }">
-            <v-card rounded="0" color="black"class="primary-border" >
-              <v-img width="100%" height="100%" :lazy-src="image" :src="image" class=""></v-img>
-              <v-btn @click="isActive.value = false" size="x-small" color="primary" variant="tonal" class="preview-image-dialog-close-btn"  icon="mdi-close"></v-btn>
-            </v-card>
+            <div class="text-end">
+              <v-btn @click="isActive.value = false" size="x-small" color="black" variant="tonal" class="mb-2 preview-image-dialog-close-btn"  icon="mdi-close"></v-btn>
+              <v-card height="500"rounded="0" color="white" class="primary-border" >
+                <v-img width="100%" height="100%" :lazy-src="image" :src="image" class=""></v-img>
+              </v-card>
+            </div>
           </template>
         </v-dialog>
       </div>
@@ -247,9 +249,9 @@ onMounted(() => {
   }
 }
 .preview-image-dialog-close-btn {
-  position: absolute;
-  right: 2%;
-  top: 2%;
+  // position: absolute;
+  // right: 2%;
+  // top: -5%;
 }
 
 // .error-msg {

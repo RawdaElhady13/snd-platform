@@ -82,18 +82,24 @@ const initializeGoogleMap = async () => {
       zoom: 15,
       center: new google.maps.LatLng(center.value),
       mapTypeId: google.maps.MapTypeId.satellite,
-      mapTypeControl: !1,
-      mapTypeControlOptions: {
-        style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,
-        position: google.maps.ControlPosition.LEFT_CENTER,
-      },
+      zoomControl: false,
+      mapTypeControl: false,
+      streetViewControl: false,
+      scaleControl: true,
+      fullscreenControl: false,
+      gestureHandling: 'greedy'
+      // mapTypeControlOptions: {
+      //   // style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,
+      //   position: google.maps.ControlPosition.LEFT_TOP,
+      // },
+      //   streetViewControlOptions: {
+      //   position: google.maps.ControlPosition.LEFT_TOP,
+      // },
     };
 
     /*==| INITIAL MAP |==*/
     map.value = new google.maps.Map(mapEl, mapOptions);
     geocoder.value = new google.maps.Geocoder();
-
-    await geocodeCountryFromMyLocation()
 
     const marker = new google.maps.Marker({
       position: new google.maps.LatLng(center.value),
@@ -103,6 +109,86 @@ const initializeGoogleMap = async () => {
       draggable: true,
       clickable: true,
     });
+
+    // Create a bounding box with sides ~10km away from the center point
+    const defaultBounds = {
+      north: center.value.lat + 1,
+      south: center.value.lat - 1,
+      east: center.value.lng + 1,
+      west: center.value.lng - 1,
+    };
+    const input = document.getElementById("pac-input");
+    const options = {
+      bounds: defaultBounds,
+      componentRestrictions: { country: "eg" },
+      fields: ["address_components", "geometry", "icon", "name"],
+      strictBounds: false,
+    };
+
+    // Create the search box and link it to the UI element.
+    const searchBox = new google.maps.places.SearchBox(input);
+
+    map.value.controls[google.maps.ControlPosition.LEFT_TOP].push(input);
+    // Bias the SearchBox results towards current map's viewport.
+    map.value.addListener("bounds_changed", () => {
+      searchBox.setBounds(map.value.getBounds());
+    });
+
+    // Listen for the event fired when the user selects a prediction and retrieve
+    // more details for that place.
+    searchBox.addListener("places_changed", async () => {
+      const places = searchBox.getPlaces();
+
+      console.log(places)
+
+      if (places.length == 0) {
+        return;
+      }
+
+
+      // For each place, get the icon, name and location.
+      const bounds = new google.maps.LatLngBounds();
+
+      places.forEach((place) => {
+
+        if (!place.geometry || !place.geometry.location) {
+          console.log("Returned place contains no geometry");
+          return;
+        }
+
+
+        if (place.geometry.viewport) {
+          // Only geocodes have viewport.
+          bounds.union(place.geometry.viewport);
+        } else {
+          bounds.extend(place.geometry.location);
+        }
+      });
+      map.value.fitBounds(bounds);
+      marker.setPosition(map.value.getCenter())
+      await geocodeCountryFromMarkerLocation(marker.getPosition());
+      if (!isWithinCountry.value) {
+
+        map.value.setCenter(center.value);
+        marker.setPosition(center.value)
+        await getAddressFromLatLng(marker.getPosition());
+        fullAddress.value.lat = center.value.lat.toString();
+        fullAddress.value.lng = center.value.lng.toString();
+        setLocation();
+
+        return
+      }
+      fullAddress.value.lat = marker.getPosition().lat().toString();
+      fullAddress.value.lng = marker.getPosition().lng().toString();
+      fullAddress.value.title = places[0].name + ', ' + places[0].formatted_address;
+      setLocation();
+    });
+
+
+
+    await geocodeCountryFromMyLocation()
+
+
     // markersData.forEach(data => {
     //     new google.maps.Marker({
     //         position: new google.maps.LatLng(data.position),
@@ -118,7 +204,7 @@ const initializeGoogleMap = async () => {
         map.value.setCenter(center.value);
         marker.setPosition(center.value)
 
-        return 
+        return
       }
 
       map.value.setCenter(marker.getPosition());
@@ -133,6 +219,14 @@ const initializeGoogleMap = async () => {
       // console.log(fullAddress.value);
     });
     marker.addListener("click", async () => {
+      await geocodeCountryFromMarkerLocation(marker.getPosition());
+      if (!isWithinCountry.value) {
+
+        map.value.setCenter(center.value);
+        marker.setPosition(center.value)
+
+        return
+      }
       map.value.setCenter(marker.getPosition());
       // console.log(map.value.get)
       await getAddressFromLatLng(marker.getPosition());
@@ -195,7 +289,7 @@ const geocodeCountryFromMarkerLocation = async (position) => {
           if (savedEnterCountry.value !== item.formatted_address) {
             isWithinCountry.value = false
           } else {
-            
+
             isWithinCountry.value = true;
           }
         }
@@ -232,7 +326,7 @@ const getLocation = () => {
       center.value.lat = position.coords.latitude;
       center.value.lng = position.coords.longitude;
       // getAddressFromLatLng(center.value);
-    }); 
+    });
   } else {
     // Geolocation is not supported by this browser.
   }
@@ -272,9 +366,9 @@ const requiredRule = () => {
 </script>
 
 <template>
+
   <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
       v-if="required">mdi-asterisk</v-icon></label>
-
 
   <v-text-field @click="openDialog" :readonly="true" variant="solo-filled" height="55" color="primary"
     :placeholder="!!fullAddress.title ? fullAddress.title : placeholder" :rules="requiredRule()" v-model="inputValue"
@@ -284,17 +378,75 @@ const requiredRule = () => {
     </template>
   </v-text-field>
 
-
-  <v-dialog v-model="dialog" max-width="800">
-    <v-card rounded="xl">
-      <div id="get-location-map"></div>
-    </v-card>
+  <v-dialog v-model="dialog" max-width="1000">
+    <template v-slot:default="{ isActive }">
+      <div class="text-end">
+        <v-btn @click="isActive.value = false" size="x-small" color="primary" variant="elevated" class="text-white mb-2 preview-image-dialog-close-btn"  icon="mdi-close"></v-btn>
+        <v-card rounded="xl" class="position-relative">
+          <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address">
+          <div id="get-location-map"></div>
+        </v-card>
+      </div>
+    </template>
   </v-dialog>
 </template>
 
-<style scoped>
+<style>
 #get-location-map {
   width: 100%;
-  height: 500px;
+  height: 75vh;
+
 }
+
+.pac-card {
+  height: 50px;
+  background-color: #fff;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px -1px rgba(0, 0, 0, 0.3);
+  margin: 10px;
+  padding: 0 0.5em;
+  font: 400 18px Roboto, Arial, sans-serif;
+  overflow: hidden;
+  font-family: Roboto;
+  padding: 0;
+}
+
+.pac-container {
+  padding-bottom: 12px;
+  margin-right: 12px;
+  z-index: 9999;
+}
+
+.pac-controls {
+  display: inline-block;
+  padding: 5px 11px;
+}
+
+.pac-controls label {
+  font-family: Roboto;
+  font-size: 13px;
+  font-weight: 300;
+}
+
+#pac-input {
+  height: 40px !important;
+  background-color: #fff;
+  font-family: Roboto;
+  font-size: 15px;
+  font-weight: 300;
+  padding: 0 11px 0 13px;
+  text-overflow: ellipsis;
+  width: calc(100% - (30px));
+  margin: 15px;
+  box-shadow: 0 0 15px #0000002e, 0 0 0 1px rgb(var(--v-theme-primary));
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  position: absolute;
+}
+
+/* #pac-input:focus {
+  border-color: #4d90fe;
+} */
 </style>

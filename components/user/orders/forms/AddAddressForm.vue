@@ -110,7 +110,7 @@ onMounted(() => {
                 <v-form ref="formRef" @submit.prevent="onsubmit()">
                     <v-row>
                         <v-col cols="12" sm="6">
-                            <label for="">الدوله *</label>
+                            <label for="">الدوله <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                             <v-select :readonly="readonly" v-model="selectedCountry" :rules="[validationRules.required]"
                                 placeholder="select country" @update:model-value="handleSelectedCountry" class="mt-2"
                                 variant="solo-filled" menu-icon="mdi-chevron-down" color="primary" :items="countries"
@@ -119,7 +119,7 @@ onMounted(() => {
 
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <label for="">المدينه *</label>
+                            <label for="">المدينه <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                             <v-select v-model="selectedCity" :readonly="readonly" :rules="[validationRules.required]"
                                 placeholder="select city" class="mt-2" variant="solo-filled"
                                 menu-icon="mdi-chevron-down" :items="selectedCountry ? selectedCountry.cities : []"

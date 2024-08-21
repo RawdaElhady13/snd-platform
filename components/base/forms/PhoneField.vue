@@ -52,6 +52,7 @@ onMounted(() => {
     class="input-no-elevation mt-1"
     :rules="[(v: any) => !!v && (v.length >= 4 && v >= 0) || 'at least 4 character']"
     :readonly="disabled"
+    hide-spin-buttons
   >
     <template v-slot:prepend-inner>
       <v-menu>

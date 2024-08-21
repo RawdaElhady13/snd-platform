@@ -5,7 +5,7 @@
 definePageMeta({
     layout: "auth-blank"
 })
-const cardName=ref('Login to Trio')
+const cardName=ref('Login to SND')
 
 </script>
 

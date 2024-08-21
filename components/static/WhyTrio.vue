@@ -42,7 +42,7 @@ const data = ref({
 <template>
   <v-sheet class="why-trio py-16" color="transparent">
     <v-container>
-      <ProviderOrdersCardsOrderStatistics/>
+      <!-- <ProviderOrdersCardsOrderStatistics/> -->
       <BaseTitleSection first="Why" second="TRIO....?" class="text-center" />
       <p class="w-100 w-md-75 mx-auto text-center font-size-large font-weight-medium px-3 px-sm-16">
         Lorem ipsum dolor sit amet, consectetur adipiscing Nunc odio in et, lectus sit lorem id integer.

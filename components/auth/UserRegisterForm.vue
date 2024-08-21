@@ -41,7 +41,7 @@ const fetchContries = () => {
         })
 }
 const validationRules = {
-    required: (v: any) => !!v || 'phone number is required',
+    required: (v: any) => !!v || 'Field is required',
     min: (v: any) => v.length >= 8 || 'At leaset 8 character',
 }
 
@@ -131,7 +131,7 @@ onMounted(() => {
             <v-col cols="12" md="6">
                 <label for="first-name" class="font-weight-medium">Name <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field id="first-name" v-model="formData.name" variant="solo-filled" type="text"
-                    :rules="[validationRules.required]" placeholder="First name" class="mt-1"></v-text-field>
+                    :rules="[validationRules.required]" placeholder="Name" class="mt-1"></v-text-field>
             </v-col>
 
             <!-- EMAIL -->
@@ -182,7 +182,7 @@ onMounted(() => {
                     :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
                     @click:append-inner="showConfirmPassword = !showConfirmPassword" id="confirm-password"
                     variant="solo-filled" :type="showConfirmPassword ? 'text' : 'password'"
-                    :rules="[validationRules.required, v => v == formData.password || 'Password did not match']"
+                    :rules="[validationRules.required, v => v == formData.password || 'Password does not match']"
                     placeholder="Confirm your password" class="mt-1"></v-text-field>
             </v-col>
             <v-col cols="12">

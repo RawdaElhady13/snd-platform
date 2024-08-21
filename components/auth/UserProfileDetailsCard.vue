@@ -1,6 +1,6 @@
 <template>
     <v-card color="blue-grey-lighten-5" class="pa-7 mt-5" rounded="xl" elevation="0">
-        <h4 class="text-primary text-h5 font-weight-bold mb-8 ">About</h4>
+        <!-- <h4 class="text-primary text-h5 font-weight-bold mb-8 ">About</h4> -->
 
 
         <div class="d-flex flex-column ga-7">

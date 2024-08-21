@@ -164,7 +164,7 @@ onMounted(() => {
                 <label for="phone_number" class="font-weight-medium">Phone number <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <BaseFormsPhoneField :country-no-change="true" :country="selectedCountry"
                     v-model="formData.phone_number" id="phone_number" variant="solo-filled"
-                    :rules="[validationRules.required]" placeholder="Type your phone number" class="mt-1">
+                    placeholder="Type your phone number" class="mt-1">
                 </BaseFormsPhoneField>
             </v-col>
 

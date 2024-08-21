@@ -23,7 +23,11 @@ const setCountry = (country: Country) => {
   selectedCountry.value = country;
   emit("country-changed", selectedCountry.value);
 };
+const validationRules=ref({
+ min: (v: any) => !!v && (v.length >= 1 && v != 0) || 'at least 1 character',
+num:(v:any)=> v>=0 || "can't accept negative phone number",
 
+})
 watch(
   props,
   (newValue) => {
@@ -50,7 +54,7 @@ onMounted(() => {
     type="number"
     placeholder="text"
     class="input-no-elevation mt-1"
-    :rules="[(v: any) => !!v && (v.length >= 4 && v >= 0) || 'at least 4 character']"
+    :rules="[validationRules.num, validationRules.min]"
     :readonly="disabled"
     hide-spin-buttons
   >

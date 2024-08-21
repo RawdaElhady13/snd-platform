@@ -2,7 +2,7 @@
 import { ref } from "vue";
 // import Swiper core and required modules
 import { Navigation, Pagination } from "swiper/modules";
-import { bg } from "~/core/manager/AssetsManager";
+import { bg, brand } from "~/core/manager/AssetsManager";
 // Import Swiper Vue.js components
 import { Swiper, SwiperSlide } from "swiper/vue";
 
@@ -27,69 +27,73 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-sheet class="main-header" theme="dark" color="transparent">
-    <div class="swiper-wrap-container">
-      <Swiper
-        :slides-per-view="1.25"
-        :modules="modules"
-        :pagination="true"
-        :loop="true"
-        :centered-slides="true"
-        :initial-slide="2"
-        :space-between="20"
-      >
-        <SwiperSlide
-          v-if="!userBanners || (userBanners && !userBanners.data.length)"
-        >
-          <v-card
-            width="100%"
-            min-height="25vh"
-            class="pt-16 d-flex flex-column justify-center"
-          >
-          </v-card>
-        </SwiperSlide>
-        <SwiperSlide
-          v-for="(userBanner, index) in userBanners?.data"
-          :key="index"
-        >
-          <v-card
-            width="100%" height="150px"
-            class="pt-16 d-flex flex-column justify-center"
-          >
-            <template v-slot:image>
-              <v-img :src="userBanner.image_path" position="top" cover></v-img>
-            </template>
-          </v-card>
-        </SwiperSlide>
+  <v-sheet class="main-header d-block d-md-none" theme="dark" color="transparent">
+    <div class="swiper-wrap-container-mobile">
+      <Swiper  :slides-per-view="1.25" :modules="modules" :pagination="true" :loop="false" :centered-slides="true"
+        :initial-slide="1" :space-between="18" class="pb-10 pt-5">
+        <!-- <template v-if="!userBanners || (userBanners && !userBanners.data.length)">
+          <SwiperSlide v-for="index in 3">
+            <v-card elevation="0" width="100%" height="125px" variant="outlined" color="primary" class="rounded-regular pt-16 d-flex flex-column justify-center">
+            </v-card>
+          </SwiperSlide>
+        </template> -->
+        <template v-if="userBanners">
+          <SwiperSlide v-for="(userBanner, index) in userBanners.data" :key="index">
+            <v-card color="transparent" elevation="0" width="100%" height="125px" class="rounded-regular elevation-light pt-16 d-flex flex-column justify-center">
+              <template v-slot:image>
+                <v-img :src="userBanner.image_path" position="center" cover></v-img>
+              </template>
+            </v-card>
+          </SwiperSlide>
+        </template>
       </Swiper>
     </div>
   </v-sheet>
 </template>
 
-<style lang="scss">
-.swiper-wrap-container {
+<style scoped lang="scss">
+.swiper-wrap-container-mobile {
   width: 100%;
   height: 300px;
-  /* overflow: hidden; */
-
+  overflow: visible;
+  
   img {
     width: 100%;
   }
-  .swiper-button-next:after,
-  .swiper-button-prev:after {
+  
+  ::v-deep .swiper-button-next:after,
+  ::v-deep .swiper-button-prev:after {
     content: "";
   }
-  .swiper-pagination-bullet-active {
-    background: #fff;
-    width: 15px;
-    height: 15px;
+  
+  
+  
+  ::v-deep .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    transition: all 150ms ease-in-out;
   }
-  .swiper-pagination-bullet {
-    width: 15px;
-    height: 15px;
+
+  ::v-deep .swiper-pagination-bullet-active {
+    background: rgb(var(--v-theme-primary));
+    width: 20px;
+    height: 10px;
+    border-radius: 2em;
   }
-  .swiper-pagination-horizontal {
-    bottom: 46px;
+  
+  ::v-deep .swiper-pagination-horizontal {
+    // bottom: -46px !important;
+  }
+
+  ::v-deep .swiper-slide {
+    transition: all 300ms ease-in-out;
+  }
+  
+  ::v-deep .swiper-slide-prev,
+  ::v-deep .swiper-slide-next {
+    transform: scaleY(0.9) !important;
+    /* Scale down to 90% */
   }
 }
+
 </style>

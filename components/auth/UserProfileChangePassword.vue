@@ -6,14 +6,14 @@
 
     <v-row>
       <v-col cols="12" sm="6">
-        <label for="password" class="font-weight-medium">New Password*</label>
+        <label for="password" class="font-weight-medium">New Password<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-text-field v-model="formData.newPassword" class="mt-1" id="password" variant="solo-filled"
           placeholder="type your new password" :rules="[validationRules.required, validationRules.min]"
           :append-inner-icon="visible1 ? 'mdi-eye-off' : 'mdi-eye'" :type="visible1 ? 'text' : 'password'"
           @click:append-inner="visible1 = !visible1"></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
-        <label for="password" class="font-weight-medium">Confirm New Password*</label>
+        <label for="password" class="font-weight-medium">Confirm New Password<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-text-field v-model="formData.confirmedPassword" class="mt-1" id="password" variant="solo-filled"
           placeholder="confirm the new password" :rules="[validationRules.required, validationRules.match]"
           :append-inner-icon="visible2 ? 'mdi-eye-off' : 'mdi-eye'" :type="visible2 ? 'text' : 'password'"

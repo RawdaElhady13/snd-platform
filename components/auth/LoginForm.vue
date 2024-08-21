@@ -25,7 +25,7 @@ const formData = ref({
 });
 const loading = ref(false);
 const validationRules = {
-    required: (v: any) => !!v || 'phone number is required',
+    required: (v: any) => !!v || 'Field is required',
     min: (v: any) => v.length >= 8 || 'At leaset 8 character',
 }
 
@@ -175,6 +175,9 @@ onMounted(() => {
 })
 
 </script>
+
+
+
 
 <template>
     <v-form ref="formRef" @submit.prevent="onSubmit">

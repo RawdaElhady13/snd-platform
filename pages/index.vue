@@ -41,7 +41,7 @@ const values = [
   <v-sheet color="transparent" class="py-16">
     <StaticLandingPageHeader  />
     <StaticLandingPageHeaderMobile />
-    <StaticWhyTrio />
+    <!-- <StaticWhyTrio /> -->
     <StaticAboutUs />
     <StaticClientStatistics />
     <StaticFeatures />

@@ -54,8 +54,8 @@ onMounted(() => {
 <style scoped lang="scss">
 .swiper-wrap-container-mobile {
   width: 100%;
-  height: 300px;
-  overflow: visible;
+  // height: 300px;
+  // overflow: visible;
   
   img {
     width: 100%;

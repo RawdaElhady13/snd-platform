@@ -2,6 +2,9 @@
 import { icons } from "~/core/manager/AssetsManager";
 import * as gmaps from "@googlemaps/js-api-loader";
 const { Loader } = gmaps;
+import mapStyle from '~/assets/gmap-style/gmapStyle.json';
+
+const display = useDisplay()
 
 const config = useRuntimeConfig();
 const props = defineProps([
@@ -14,7 +17,7 @@ const props = defineProps([
   "orderOptionValue",
 ]);
 const emit = defineEmits(["update:modelValue", "set-location"]);
-
+const isDataSet = ref(false);
 const inputValue = ref(null);
 const center = ref({ lat: 0, lng: 0 });
 const map = ref(null);
@@ -30,6 +33,7 @@ const fullAddress = ref({});
 const savedEnterLocationAddress = ref(null);
 const savedEnterCountry = ref(null);
 const isWithinCountry = ref(true);
+const isAddressFromInputSet = ref(false);
 // Define the allowed region bounds
 const allowedBounds = ref({
   north: 50.0,
@@ -50,13 +54,14 @@ const openDialog = () => {
   if (props.disabled) return;
   // console.log("open");
   dialog.value = true;
-  const timeout = setTimeout(() => {
-    clearTimeout(timeout);
-    initializeGoogleMap();
-  }, 300);
+  initializeGoogleMap();
+  // const timeout = setTimeout(() => {
+  //   clearTimeout(timeout);
+  // }, 300);
 };
 
 const initializeGoogleMap = async () => {
+  console.log(mapStyle)
   const loader = new Loader({
     apiKey: config.public.googleMapsApiKey,
     version: "weekly",
@@ -66,6 +71,7 @@ const initializeGoogleMap = async () => {
   });
 
   // Initialize the geocoder
+
 
   loader.load().then(async () => {
     console.log("Map Loaded");
@@ -83,6 +89,7 @@ const initializeGoogleMap = async () => {
       scaleControl: true,
       fullscreenControl: false,
       gestureHandling: "greedy",
+      // styles: mapStyle
       // mapTypeControlOptions: {
       //   // style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,
       //   position: google.maps.ControlPosition.LEFT_TOP,
@@ -108,8 +115,11 @@ const initializeGoogleMap = async () => {
     // Function to reposition the marker at the map's center
     const updateMarkerPosition = async () => {
       await geocodeCountryFromMarkerLocation(map.value.getCenter());
+
+      console.log('in')
+
       if (!isWithinCountry.value) {
-        map.value.setCenter(center.value);
+        await map.value.setCenter(center.value);
         return;
       }
 
@@ -131,11 +141,17 @@ const initializeGoogleMap = async () => {
       west: center.value.lng - 1,
     };
     const input = document.getElementById("pac-input");
+    const mobileAppbar = document.querySelector(".dialog-card-wrap-mobile-appbar");
 
     // Create the search box and link it to the UI element.
     const searchBox = new google.maps.places.SearchBox(input);
 
-    map.value.controls[google.maps.ControlPosition.LEFT_TOP].push(input);
+    if (display.mobile) {
+      map.value.controls[google.maps.ControlPosition.LEFT_TOP].push(mobileAppbar);
+
+    } else {
+      // map.value.controls[google.maps.ControlPosition.LEFT_TOP].push(input);
+    }
     // Bias the SearchBox results towards current map's viewport.
     map.value.addListener("bounds_changed", () => {
       searchBox.setBounds(map.value.getBounds());
@@ -146,7 +162,7 @@ const initializeGoogleMap = async () => {
     searchBox.addListener("places_changed", async () => {
       const places = searchBox.getPlaces();
 
-      console.log(places);
+      // console.log(places);
 
       if (places.length == 0) {
         return;
@@ -168,7 +184,8 @@ const initializeGoogleMap = async () => {
           bounds.extend(place.geometry.location);
         }
       });
-      map.value.fitBounds(bounds);
+      isAddressFromInputSet.value = true;
+      await map.value.fitBounds(bounds);
       // marker.setPosition(map.value.getCenter())
       await geocodeCountryFromMarkerLocation(map.value.getCenter());
       if (!isWithinCountry.value) {
@@ -179,12 +196,14 @@ const initializeGoogleMap = async () => {
         setLocation();
 
         return;
+      } else {
+        // console.log('set address from input')
+        fullAddress.value.lat = map.value.getCenter().lat().toString();
+        fullAddress.value.lng = map.value.getCenter().lng().toString();
+        fullAddress.value.title = places[0].name + ", " + places[0].formatted_address;
+        setLocation();
+        // isAddressFromInputSet.value = true;
       }
-      fullAddress.value.lat = map.value.getCenter().lat().toString();
-      fullAddress.value.lng = map.value.getCenter().lng().toString();
-      fullAddress.value.title =
-        places[0].name + ", " + places[0].formatted_address;
-      setLocation();
     });
 
     await geocodeCountryFromMyLocation();
@@ -236,16 +255,19 @@ const initializeGoogleMap = async () => {
     //   // console.log(fullAddress.value);
     // });
     // Update the marker position on map events
-    google.maps.event.addListener(map.value, "idle", function () {
-      updateMarkerPosition();
+    google.maps.event.addListener(map.value, "idle", async function () {
+      if (isAddressFromInputSet.value) return;
+      await updateMarkerPosition();
     });
 
     // If you want to update marker on zoom, drag, and other map events
-    google.maps.event.addListener(map.value, "zoom_changed", function () {
-      updateMarkerPosition();
+    google.maps.event.addListener(map.value, "zoom_changed", async function () {
+      if (isAddressFromInputSet.value) return;
+      await updateMarkerPosition();
     });
     google.maps.event.addListener(map.value, "dragend", function () {
-      updateMarkerPosition();
+      console.log('draaaaged')
+      isAddressFromInputSet.value = false;
     });
 
     // Initial marker position update
@@ -348,14 +370,19 @@ const setLocation = () => {
 watch(
   props,
   (newValue, oldValue) => {
-    if (newValue.modelValue) {
-      fullAddress.value = props.modelValue;
-      center.value.lat = parseFloat(props.modelValue.lat);
-      center.value.lng = parseFloat(props.modelValue.lng);
-      inputValue.value = fullAddress.value.title;
-    } else {
-      fullAddress.value = {};
-      inputValue.value = null;
+
+    if (!isDataSet.value) {
+
+      if (newValue.modelValue) {
+        isDataSet.value = true;
+        fullAddress.value = props.modelValue;
+        center.value.lat = parseFloat(props.modelValue.lat);
+        center.value.lng = parseFloat(props.modelValue.lng);
+        inputValue.value = fullAddress.value.title;
+      } else {
+        fullAddress.value = {};
+        inputValue.value = null;
+      }
     }
   },
   { deep: true }
@@ -366,8 +393,8 @@ onMounted(() => {
 
   if (props.modelValue) {
     fullAddress.value = props.modelValue;
-    center.value.lat = parseFloat(props.modelValue.lat);
-    center.value.lng = parseFloat(props.modelValue.lng);
+    // center.value.lat = parseFloat(props.modelValue.lat);
+    // center.value.lng = parseFloat(props.modelValue.lng);
     inputValue.value = fullAddress.value.title;
   } else {
     fullAddress.value = {};
@@ -382,22 +409,12 @@ const requiredRule = () => {
 </script>
 
 <template>
-  <label class="text-h6 font-weight-medium"
-    >{{ props.label }}
-    <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label
-  >
+  <label class="text-h6 font-weight-medium">{{ props.label }}
+    <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
 
-  <v-text-field
-    @click="openDialog"
-    :readonly="true"
-    variant="solo-filled"
-    height="55"
-    color="primary"
-    :placeholder="!!fullAddress.title ? fullAddress.title : placeholder"
-    :rules="requiredRule()"
-    v-model="inputValue"
-    class="mt-1"
-  >
+  <v-text-field @click="openDialog" :readonly="true" variant="solo-filled" height="55" color="primary"
+    :placeholder="!!fullAddress.title ? fullAddress.title : placeholder" :rules="requiredRule()" v-model="inputValue"
+    class="mt-1">
     <template v-slot:prepend-inner>
       <v-icon color="primary">mdi-map-marker-outline</v-icon>
     </template>
@@ -407,21 +424,13 @@ const requiredRule = () => {
     <v-dialog v-model="dialog" max-width="1000">
       <template v-slot:default="{ isActive }">
         <div class="text-end">
-          <v-btn
-            @click="isActive.value = false"
-            size="x-small"
-            color="primary"
-            variant="elevated"
-            class="text-white mb-2 preview-image-dialog-close-btn"
-            icon="mdi-close"
-          ></v-btn>
+          <div class="dialog-card-wrap-mobile-appbar d-flex align-center justify-center">
+            <v-btn size="small" class="mobile-back-btn" color="white" @click="isActive.value = false"
+              :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
+            <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" />
+          </div>
           <v-card rounded="xl" class="position-relative">
-            <input
-              id="pac-input"
-              type="text"
-              class="controls rounded-xl"
-              placeholder="Search for address"
-            />
+            <!-- <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" /> -->
             <div id="get-location-map"></div>
             <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
           </v-card>
@@ -433,34 +442,20 @@ const requiredRule = () => {
     <v-dialog transition="dialog-bottom-transition" fullscreen v-model="dialog">
       <template v-slot:default="{ isActive }">
         <div class="dialog-card-wrap-mobile">
-          <v-sheet width="100%" height="65px" color="surface" class="dialog-card-wrap-mobile-appbar d-flex align-center justify-center">
-            <NuxtLink width="10%" @click="$router.back()" class="text-primary pointer text-decoration-none " 
-                :ripple="false">
-                <v-icon color="primary" :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-icon>
-            </NuxtLink>
-            <input
-              id="pac-input"
-              type="text"
-              class="controls rounded-xl"
-              placeholder="Search for address"
-            />
-          </v-sheet>
+          <div class="dialog-card-wrap-mobile-appbar d-flex align-center justify-center">
+            <v-btn size="small" class="mobile-back-btn" color="white" @click="isActive.value = false"
+              :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
+            <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" />
+          </div>
           <div id="get-location-map" class="mobile"></div>
           <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
-          <v-btn
-          @click="isActive.value = false"
-            color="primary"
-            width="75%"
-            height="45"
-            rounded="lg"
-            class="set-location-btn text-white"
-            >
-              <template v-slot:prepend>
-                <v-icon  size="17" class="mt-1" >mdi-crosshairs-gps</v-icon>
-              </template>  
+          <v-btn @click="isActive.value = false" color="primary" width="75%" height="45" rounded="lg"
+            class="set-location-btn text-white">
+            <template v-slot:prepend>
+              <v-icon size="17" class="mt-1">mdi-crosshairs-gps</v-icon>
+            </template>
             Set Location
-            </v-btn
-          >
+          </v-btn>
         </div>
       </template>
     </v-dialog>
@@ -469,16 +464,8 @@ const requiredRule = () => {
 
 <style lang="scss">
 .dialog-card-wrap-mobile {
-  width: 100vw;
+  width: 100%;
   height: 100vh;
-  position: relative;
-
-  .dialog-card-wrap-mobile-appbar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-  }
 
   .set-location-btn {
     position: absolute;
@@ -487,7 +474,22 @@ const requiredRule = () => {
     transform: translateX(-50%);
     z-index: 1;
   }
+
 }
+
+.dialog-card-wrap-mobile-appbar {
+  width: 100%;
+  position: absolute;
+}
+
+
+
+.mobile-back-btn {
+  background-color: #fff !important;
+  border: 1px solid rgb(var(--v-theme-primary)) !important;
+  color: rgb(var(--v-theme-primary)) !important;
+}
+
 #get-location-map {
   width: 100%;
   height: 75vh;
@@ -504,7 +506,10 @@ const requiredRule = () => {
   transform: translate(-50%, -50%);
   object-fit: contain;
   z-index: 1;
+  pointer-events: none;
+  /* Ensures clicks pass through the image */
 }
+
 .pac-card {
   height: 50px;
   background-color: #fff;
@@ -518,15 +523,18 @@ const requiredRule = () => {
   font-family: Roboto;
   padding: 0;
 }
+
 .pac-container {
   padding-bottom: 12px;
   margin-right: 12px;
   z-index: 9999;
 }
+
 .pac-controls {
   display: inline-block;
   padding: 5px 11px;
 }
+
 .pac-controls label {
   font-family: Roboto;
   font-size: 13px;
@@ -539,7 +547,7 @@ const requiredRule = () => {
   font-family: Roboto;
   font-size: 15px;
   font-weight: 300;
-  padding: 0 11px 0 13px;
+  padding: 0 1.5rem;
   text-overflow: ellipsis;
   width: 80%;
   margin: 15px;
@@ -547,7 +555,7 @@ const requiredRule = () => {
   box-sizing: border-box;
   outline: none;
   border: none;
-  position: absolute;
+  // position: absolute;
 }
 
 /* #pac-input:focus {

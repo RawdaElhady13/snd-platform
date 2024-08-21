@@ -145,7 +145,8 @@ const handleFileUpload = async (event: Event) => {
 };
 const deleteProfile = () => {
   loading.value=true
-  useAppFetch<AuthResponse>().deleteProfile().then((response) => {
+  const fd=new FormData()
+  useAppFetch<AuthResponse>().deleteProfile(fd).then((response) => {
     notifyAlert('success', response.meta.message)
     loading.value=false
     dialogActivation.value=false

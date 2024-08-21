@@ -47,6 +47,7 @@ const validationRules = {
 
 const countryChanged = (value: string | null) => {
 
+    formData.value.city_id = null;
     const ar = countries.value.filter(item => item.country_code == formData.value.country_code);
 
     if (!!ar.length) {

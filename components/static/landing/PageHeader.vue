@@ -27,7 +27,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-sheet class="main-header" theme="dark" color="transparent">
+  <v-sheet class="main-header d-none d-md-block" theme="dark" color="transparent">
     <div class="swiper-wrap-container">
       <Swiper
         :slides-per-view="1"
@@ -74,7 +74,7 @@ onMounted(() => {
   </v-sheet>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
 .swiper-wrap-container {
   width: 100%;
   overflow: hidden;
@@ -82,26 +82,26 @@ onMounted(() => {
   img {
     width: 100%;
   }
-  .swiper-button-next:after,
-  .swiper-button-prev:after {
+  ::v-deep .swiper-button-next:after,
+  ::v-deep .swiper-button-prev:after {
     content: "";
   }
-  .swiper-pagination-bullet-active {
+  ::v-deep .swiper-pagination-bullet-active {
     background: #fff;
     width: 15px;
     height: 15px;
   }
-  .swiper-pagination-bullet {
+  ::v-deep .swiper-pagination-bullet {
     width: 15px;
     height: 15px;
   }
-  .swiper-pagination-horizontal {
+  ::v-deep .swiper-pagination-horizontal {
     bottom: 46px;
   }
 }
 
 .v-locale--is-ltr {
-  .swiper-button-next {
+  ::v-deep .swiper-button-next {
     width: 40px;
     height: 40px;
     background: url("@/assets/img/icons/icon-arrow-rounded-borderd-white.png")
@@ -111,7 +111,7 @@ onMounted(() => {
     top: 90%;
     right: 12%;
   }
-  .swiper-button-prev {
+  ::v-deep .swiper-button-prev {
     width: 40px;
     height: 40px;
     background: url("@/assets/img/icons/icon-arrow-rounded-borderd-white.png")
@@ -124,7 +124,7 @@ onMounted(() => {
   }
 }
 .v-locale--is-rtl {
-  .swiper-button-next {
+  ::v-deep .swiper-button-next {
     width: 40px;
     height: 40px;
     background: url("@/assets/img/icons/icon-arrow-rounded-borderd-white.png")
@@ -135,7 +135,7 @@ onMounted(() => {
     left: 12%;
     transform: rotate(180deg);
   }
-  .swiper-button-prev {
+  ::v-deep .swiper-button-prev {
     width: 40px;
     height: 40px;
     background: url("@/assets/img/icons/icon-arrow-rounded-borderd-white.png")

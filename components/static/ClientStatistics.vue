@@ -45,9 +45,9 @@ watch(
 
 const fetchStatistics = () => {
   useAppFetch<StatisticsResponse>().eventGetStatistics()
-  .then((response) => {
-    statistics.value = response;
-  })
+    .then((response) => {
+      statistics.value = response;
+    })
 
 }
 onMounted(() => {
@@ -58,33 +58,39 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-sheet color="transparent" class="client-statistics-section pt-16" theme="dark">
-    <div class="box-bg"></div>
-    <v-container class="position-relative text-center">
-      <h1 class="section-title spacer-between text-h3 text-white text-md-h2 text-lg-h1 font-weight-black  "
-        :class="$vuetify.display.name">
-        مئات العملاء يثقون بنا
-      </h1>
+  <v-sheet theme="dark" class="client-statistics-section pb-16">
+    <v-card width="100%" rounded="0" class="title-card pt-16">
+      <template v-slot:image>
+        <v-img cover :src="bg.bg_7"></v-img>
+      </template>
+      <v-container>
+        <h1 class="text-h3 text-sm-h2 text-lg-h1 mt-16  px-lg-16 font-weight-black text-center " :class="$vuetify.display.name">
+          مئات العملاء يثقون بنا
+        </h1>
+      </v-container>
+    </v-card>
 
-      <div class="spacer-between d-flex align-center justify-center">
-        <!-- <BaseGradientBtn> اكتشف الان </BaseGradientBtn> -->
-      </div>
-      <!-- <v-card color="secondary" class="pa-16"></v-card> -->
-      <div class="stats-wrap">
-        <template v-for="item in info">
-          <div class="stats-item">
-            <div class="position-relative">
-              <v-img :src="item.icon" class="icon-img"></v-img>
-            </div>
-            <p class="stats-counter position-relative font-weight-bold text-primary">
-              {{ statistics ? statistics.data[item.slug] || 0 : 0 }}
-            </p>
-            <p class="stats-description position-relative font-weight-medium text-brand-color-text-muted">
-              {{ item.text }}
-            </p>
-          </div>
-        </template>
-      </div>
+    <v-container class="wrap-container position-relative text-center">
+
+
+        <!-- <v-card color="secondary" class="pa-16"></v-card> -->
+        <v-card width="100%" color="primary" elevation="10" rounded="lg" class="stats-card py-7 px-7">
+          <v-row>
+            <template v-for="item in info">
+              <v-col cols="12" sm="4">
+                <v-sheet color="white" elevation="5" class="py-3 px-3 " rounded="lg">
+                  <p class="font-weight-bold text-h3 text-brand-text-color-default">
+                    {{ statistics ? statistics.data[item.slug] || 0 : 0 }}
+                  </p>
+                  <v-divider class="mt-3 mb-3" thickness="2" color="primary"></v-divider>
+                  <p class="position-relative font-weight-medium pb-2 ">
+                    {{ item.text }}
+                  </p>
+                </v-sheet>
+              </v-col>
+            </template>
+          </v-row>
+        </v-card>
     </v-container>
   </v-sheet>
 </template>
@@ -93,44 +99,33 @@ onMounted(() => {
 .client-statistics-section {
   width: 100%;
   position: relative;
-  //why?
-  padding-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
 
-  @include media-breakpoint-up(sm) {
-    margin-bottom: 30px;
-  }
-
-  @include media-breakpoint-up(md) {
-    margin-bottom: 50px;
-  }
-
-  .box-bg {
-    width: 100%;
-    height: 400px;
-    background: url("@/assets/img/bg/bg-7.png") no-repeat top;
-    background-size: cover;
-    position: absolute;
-    left: 0;
-    top: 0;
-
-    @include media-breakpoint-up(sm) {
-      height: 475px;
-    }
-
-    @include media-breakpoint-up(md) {
-      height: 500px;
-    }
+  .title-card {
+    height: 475px;
 
     @include media-breakpoint-up(lg) {
-      height: 525px;
-    }
-
-    @include media-breakpoint-up(xl) {
-      height: 675px;
+      height: 550px;
     }
   }
 
+  .wrap-container {
+    margin-top: -100px;
+  }
+
+  /* .client-statistics-wrap {
+    width: 100%;
+    max-height: 80vh;
+    background: url('~/assets/img/bg/bg-7.png') no-repeat center center;
+    background-size: cover;
+  } */
+
+
   .section-title {
+    margin-bottom: 200px;
 
     // margin-top: 125px;
 
@@ -159,24 +154,9 @@ onMounted(() => {
     }
 
 
-    // @include media-breakpoint-up(sm) {
-    //   padding-top: 50px;
-    // }
-
-    // @include media-breakpoint-up(md) {
-    //   padding-top: 50px;
-    // }
-
-    // @include media-breakpoint-up(lg) {
-    //   padding-top: 50px;
-    // }
-
-    // @include media-breakpoint-up(xl) {
-    //   padding-top: 125px;
-    // }
   }
 
-  .spacer-between {
+  /* .spacer-between {
     margin-bottom: 60px;
 
     @include media-breakpoint-up(sm) {
@@ -186,139 +166,6 @@ onMounted(() => {
     @include media-breakpoint-up(xl) {
       margin-bottom: 100px;
     }
-  }
-
-  .stats-wrap {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    // gap: 2rem;
-    padding: 0;
-
-    // @include media-breakpoint-up(xl) {
-    //     padding: 0 125px;
-    // }
-    // @include media-breakpoint-up(xxl) {
-    //     padding: 0 135px;
-    // }
-
-    .stats-item {
-      width: 30%;
-      height: 95px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: url("@/assets/img/bg/bg-6.png") center no-repeat;
-      background-size: contain;
-
-      // height: 200px;
-      // background: url('@/assets/img/bg/bg-6.png') center no-repeat;
-      // background-size: contain;
-      position: relative;
-      padding: 3% 2% 5%;
-
-      .icon-img {
-        width: 20px;
-        height: 20px;
-        object-fit: contain;
-        margin-bottom: 7px;
-      }
-
-      .stats-counter {
-        margin-bottom: 3px;
-      }
-
-      .stats-description {
-        font-size: 7px;
-      }
-
-      @include media-breakpoint-up(sm) {
-        height: 150px;
-        padding: 1% 2% 5%;
-
-        .icon-img {
-          width: 40px;
-          height: 40px;
-          object-fit: contain;
-          margin-bottom: 7px;
-        }
-
-        .stats-counter {
-          font-size: 28px;
-          margin-bottom: 3px;
-        }
-
-        .stats-description {
-          font-size: 14px;
-        }
-      }
-
-      @include media-breakpoint-up(md) {
-        height: 195px;
-        padding: 1% 2% 5%;
-
-        .icon-img {
-          width: 55px;
-          height: 55px;
-          object-fit: contain;
-          margin-bottom: 7px;
-        }
-
-        .stats-counter {
-          font-size: 36px;
-          margin-bottom: 3px;
-        }
-
-        .stats-description {
-          font-size: 14px;
-        }
-      }
-
-      @include media-breakpoint-up(xl) {
-        height: 225px;
-        padding: 1% 2% 5%;
-
-        .icon-img {
-          width: 60px;
-          height: 60px;
-          object-fit: contain;
-          margin-bottom: 16px;
-        }
-
-        .stats-counter {
-          font-size: 46px;
-          margin-bottom: 3px;
-        }
-
-        .stats-description {
-          font-size: 18px;
-        }
-      }
-
-      @include media-breakpoint-up(xxl) {
-        height: 260px;
-        padding: 1% 2% 5%;
-
-        .icon-img {
-          width: 70px;
-          height: 70px;
-          object-fit: contain;
-          margin-bottom: 16px;
-        }
-
-        .stats-counter {
-          font-size: 56px;
-          margin-bottom: 3px;
-        }
-
-        .stats-description {
-          font-size: 20px;
-        }
-      }
-
-
-    }
-  }
+  } */
 }
 </style>

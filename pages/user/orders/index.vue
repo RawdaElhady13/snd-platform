@@ -7,11 +7,17 @@ const localPath = useLocalePath();
 const type = ref("");
 
 const changeOrderType = (ordertype) => {
-  type.value = ordertype;
   router.push({
-    path:localPath(RoutesManager.orders),
+    path: localPath(RoutesManager.orders),
     query: { type: ordertype },
   });
+  type.value = ordertype;
+  const tab = document.querySelector(`#order-tab-${ordertype}`);
+  const tabsWrap = document.querySelector(`.tabs-wrap`);
+  tabsWrap.scrollTo({
+    left: tabsWrap.scrollLeft + (tab.offsetLeft - tabsWrap.offsetLeft),
+    behavior: 'smooth'
+  })
 };
 
 const tabs = {
@@ -47,6 +53,12 @@ definePageMeta({
 
 onMounted(() => {
   type.value = route.query.type ? route.query.type : 'pending';
+  const tab = document.querySelector(`#order-tab-${type.value}`);
+  const tabsWrap = document.querySelector(`.tabs-wrap`);
+  tabsWrap.scrollTo({
+    left: tabsWrap.scrollLeft + (tab.offsetLeft - tabsWrap.offsetLeft - 50),
+    behavior: 'smooth'
+  })
 });
 </script>
 
@@ -55,27 +67,16 @@ onMounted(() => {
     <v-container class="mt-5">
       <v-row>
         <v-col cols="12" lg="10" class="mx-auto">
-          <v-card
-            elevation="0"
-            rounded="pill"
-            class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-between ga-2 pa-2"
-          >
+          <v-card elevation="0" rounded="pill"
+            class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-between ga-2 pa-2">
             <template v-for="tab in tabs">
-              <v-btn
-                class="tabs-btn-width"
-                rounded="pill"
-                :class="
-                  type === `${tab.slug}`
-                    ? 'text-md-h6 text-white pb-1'
-                    : 'text-sm-h6'
-                "
-                :color="
-                  type === `${tab.slug}`
+              <v-btn class="tabs-btn-width" rounded="pill" :id="`order-tab-${tab.slug}`" :class="type === `${tab.slug}`
+                  ? 'text-md-h6 text-white pb-1'
+                  : 'text-sm-h6'
+                " :color="type === `${tab.slug}`
                     ? 'primary'
                     : 'transparent'
-                "
-                @click="changeOrderType(`${tab.slug}`)"
-              >
+                  " @click="changeOrderType(`${tab.slug}`)">
                 {{ tab.name }}
               </v-btn>
             </template>
@@ -83,38 +84,14 @@ onMounted(() => {
         </v-col>
       </v-row>
 
-      <UserOrdersListingOrderListing
-        class="mt-16"
-        v-if="type === 'in_progress_live'"
-        :status="type"
-      />
-      <UserOrdersListingOrderListing
-        class="mt-16"
-        v-if="type === 'completed'"
-        :status="type"
-      />
-      <UserOrdersListingOrderListing
-        class="mt-16"
-        v-if="type === 'canceled'"
-        :status="type"
-      />
+      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'in_progress_live'" :status="type" />
+      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'completed'" :status="type" />
+      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'canceled'" :status="type" />
 
-      <UserOrdersListingOrderListing
-        class="mt-16"
-        v-if="type === 'saved'"
-        :status="type"
-      />
-      <UserOrdersListingOrderListing
-        class="mt-16"
-        v-if="type === 'in_progress'"
-        :status="type"
-      />
+      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'saved'" :status="type" />
+      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'in_progress'" :status="type" />
 
-      <UserOrdersListingOrderListing
-        class="mt-16"
-        v-if="type === 'pending'"
-        :status="type"
-      />
+      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'pending'" :status="type" />
     </v-container>
   </v-sheet>
 </template>
@@ -131,14 +108,17 @@ onMounted(() => {
       width: 80px;
       height: 30px;
     }
+
     @include media-breakpoint-up(sm) {
       width: 90px;
       height: 30px;
     }
+
     @include media-breakpoint-up(md) {
       width: 100px;
       height: 52px;
     }
+
     @include media-breakpoint-up(lg) {
       width: 125px;
       height: 52px;

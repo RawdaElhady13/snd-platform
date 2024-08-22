@@ -7,8 +7,8 @@ import { heros, icons } from "~/core/manager/AssetsManager";
       <v-row>
         <v-col sm="8" md="6" cols="12">
           <div class="d-flex flex-column ga-3">
-            <BaseTitleSection first="About" second="TRIO....?" />
-            <p class="font-size-large font-weight-medium" color="grey">
+            <BaseTitleSection first="About" class="text-center text-sm-start" second="TRIO....?" />
+            <p class="font-size-large font-weight-medium text-center text-sm-start" color="grey">
               Lorem ipsum dolor sit amet consectetur
               adipisicing elit.
               Molestiae soluta optio laboriosam! Veniam delectus soluta

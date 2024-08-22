@@ -433,6 +433,13 @@ const requiredRule = () => {
             <!-- <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" /> -->
             <div id="get-location-map"></div>
             <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
+            <v-btn max-width="350px" @click="isActive.value = false" color="primary" width="75%" height="45" rounded="lg"
+            class="set-location-btn text-white">
+            <template v-slot:prepend>
+              <v-icon size="17" class="mt-1">mdi-crosshairs-gps</v-icon>
+            </template>
+            Set Location
+          </v-btn>
           </v-card>
         </div>
       </template>
@@ -468,14 +475,14 @@ const requiredRule = () => {
   height: 100vh;
   background-color: #fff !important;
 
-  .set-location-btn {
-    position: absolute;
-    bottom: 3%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1;
-  }
-
+  
+}
+.set-location-btn {
+  position: absolute !important;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
 }
 
 .location-card-map {

@@ -29,6 +29,7 @@ const formData = ref<EditUserFormData>({
   password: null,
 });
 const confirmedPassword = ref(null);
+const deleteMessage=ref(null)
 const { notify } = useNotification();
 
 const imageUrl = ref("");
@@ -146,6 +147,10 @@ const handleFileUpload = async (event: Event) => {
 const deleteProfile = () => {
   loading.value=true
   const fd=new FormData()
+  if(deleteMessage.value){
+
+    fd.append('message',deleteMessage.value)
+  }
   useAppFetch<AuthResponse>().deleteProfile(fd).then((response) => {
     notifyAlert('success', response.meta.message)
     loading.value=false
@@ -189,6 +194,9 @@ onMounted(() => {
       </div>
 
       <BaseConfirmActionDialog @confirm="deleteProfile" :loading="loading" v-model="dialogActivation"  >
+      <template v-slot:delete-message>
+     <v-text-field v-model="deleteMessage" variant="solo-filled" density="compact" class="mb-4" placeholder="Tell us why?"></v-text-field>
+      </template>
         <template v-slot="activatorProps">
           <v-btn  v-bind="activatorProps" size="large" rounded="lg" color="red"
             append-icon="mdi-trash-can-outline" >Delete Account</v-btn>

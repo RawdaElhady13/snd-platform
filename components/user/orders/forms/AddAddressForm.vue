@@ -9,7 +9,7 @@ const formRef = ref(null)
 
 const selectedCity = ref<number | null>(null);
 const dialog = ref(false)
-const props = defineProps(['city', 'type', 'readonly'])
+const props = defineProps(['city', 'type', 'readonly','countryId'])
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore);
 const emit = defineEmits(['update-cities'])
@@ -17,9 +17,9 @@ const isActivated = ref(false);
 
 
 //#################### METHODS ############
-const fetchCountries = () => {
+const fetchCountries = async () => {
     console.log('hi')
-    useAppFetch<ResponseData<Country>>().eventGetCountries().then((response) => {
+    await useAppFetch<ResponseData<Country>>().eventGetCountries().then((response) => {
         countries.value = response.data
 
         selectedCountry.value = countries.value.find((item) => {
@@ -66,7 +66,7 @@ const onsubmit = async () => {
         })
     }
     if (props.type == 'update') {
-        console.log(selectedCity.value)
+        // console.log(selectedCity.value)
         useAppFetch<ResponseWithValue<City>>().eventActivateCity(fd).then((response) => {
 
             props.city.is_active_user = !props.city.is_active_user;
@@ -85,9 +85,15 @@ const onsubmit = async () => {
 onMounted(() => {
     console.log("User", user.value)
     fetchCountries()
-    if (props.city) {
-        selectedCity.value = props.city.id
-    }
+    .then(() => {
+
+        if(props.countryId){
+            handleSelectedCountry(props.countryId)
+        }
+        if (props.city) {
+            selectedCity.value = props.city.id
+        }
+    })
 })
 
 

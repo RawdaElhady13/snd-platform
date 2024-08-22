@@ -35,6 +35,7 @@ const deleteCity = (id: any, index: any) => {
 const closeDialog = () => {
   dialog.value = false
 }
+definePageMeta({ middleware: 'auth' })
 onMounted(() => {
   fetchCities()
 })
@@ -83,7 +84,7 @@ onMounted(() => {
 
               <v-list rounded="lg" class="pa-0">
                 <v-list-item class="pa-0">
-                  <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" :readonly="true" :city="item"
+                  <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" :country-id="item.country_id" :readonly="true" :city="item"
                     type="update">
                     <template v-slot="activatorProps">
                       <v-btn v-bind="activatorProps" width="125" append-icon="mdi-pencil" variant="text" height="30">

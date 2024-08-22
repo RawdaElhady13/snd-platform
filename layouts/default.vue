@@ -42,13 +42,13 @@ const navDrawer = ref(false);
             <v-main>
 
 
-
                 <slot />
 
 
                 <!-- You can use $pwa directly in templates! -->
-                <!-- <ClientOnly>
-                    <div v-if="$pwa?.offlineReady || $pwa?.needRefresh" class="pwa-toast" role="alert">
+                <ClientOnly>
+
+                    <!-- <div v-if="$pwa?.offlineReady || $pwa?.needRefresh" class="pwa-toast" role="alert">
                         <div class="message">
                             <span v-if="$pwa.offlineReady">
                                 App ready to work offline
@@ -63,8 +63,8 @@ const navDrawer = ref(false);
                         <button @click="$pwa.cancelPrompt()">
                             Close
                         </button>
-                    </div>
-                    <div v-if="$pwa?.showInstallPrompt && !$pwa?.offlineReady && !$pwa?.needRefresh" class="pwa-toast"
+                    </div> -->
+                    <!-- <div v-if="$pwa?.showInstallPrompt && !$pwa?.offlineReady && !$pwa?.needRefresh" class="pwa-toast"
                         role="alert">
                         <div class="message">
                             <span>
@@ -77,8 +77,8 @@ const navDrawer = ref(false);
                         <button @click="$pwa.cancelInstall()">
                             Cancel
                         </button>
-                    </div>
-                </ClientOnly> -->
+                    </div> -->
+                </ClientOnly>
 
             </v-main>
 

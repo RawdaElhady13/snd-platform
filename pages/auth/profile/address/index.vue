@@ -4,7 +4,7 @@ import type { City } from '~/interfaces/shared/shared.interface';
 const loading = ref(true);
 const cities = ref<City[]>([])
 const dialog = ref(false)
-const dialogActivation=ref(false)
+// const dialogActivation=ref(false)
 const fetchCities = () => {
   loading.value = true;
   useAppFetch<ResponseData<City>>().eventGetCity().then((response) => {
@@ -20,13 +20,13 @@ const fetchUpdatedCities = (city: City) => {
   fetchCities()
 }
 const deleteCity = (id: any, index: any) => {
-
+dialog.value=true
   const fd = new FormData();
   fd.append('city_id', id);
   
   useAppFetch<ResponseWithValue<City>>().eventdDeleteCity(fd).then((response) => {
     fetchCities()
-    
+    dialog.value=false
     notifyAlert('success', response.meta.message)
   }).catch((error) => {
     SET_ERROR(error)
@@ -96,7 +96,7 @@ onMounted(() => {
                 </v-list-item>
                 <v-divider></v-divider>
                 <v-list-item class="pa-0">
-                  <BaseConfirmActionDialog @confirm="deleteCity(item.id, index)" :loading="loading" v-model="dialogActivation">
+                  <BaseConfirmActionDialog @confirm="deleteCity(item.id, index)" :loading="loading" v-model="dialog">
                     <template v-slot="activatorProps" >
                       <v-btn  v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
                         variant="text" height="30">

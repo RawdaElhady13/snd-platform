@@ -131,16 +131,15 @@ onMounted(() => {
             <!-- NAME -->
             <v-col cols="12" md="6">
                 <label for="first-name" class="font-weight-medium">Name <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="first-name" v-model="formData.name" autocomplete="off" variant="solo-filled" type="text"
-                    :rules="[(v: any) => !!v || 'Name is required']" placeholder="Name" class="mt-1"></v-text-field>
+                <v-text-field id="first-name" v-model="formData.name" variant="solo-filled" type="text"
+                    :rules="[validationRules.required]" placeholder="Name" class="mt-1"></v-text-field>
             </v-col>
 
             <!-- EMAIL -->
             <v-col cols="12" md="6">
                 <label for="email" class="font-weight-medium">Email <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field style="display:none;" autocomplete="new-email" name="dummy-email"></v-text-field>
                 <v-text-field id="email" v-model="formData.email" variant="solo-filled" type="email"
-                    :rules="[(v: any) => !!v || 'Email is required']" placeholder="Your email" class="mt-1"></v-text-field>
+                    :rules="[validationRules.required]" placeholder="Your email" class="mt-1"></v-text-field>
             </v-col>
 
             <!-- COUNTRY -->
@@ -148,16 +147,15 @@ onMounted(() => {
                 <label for="country" class="font-weight-medium">Country of residence <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-select v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
                     item-value="country_code" item-title="name" id="country" variant="solo-filled"
-                    :rules="[(v: any) => !!v || 'Country is required']" placeholder="Select your country of residence"
+                    :rules="[validationRules.required]" placeholder="Select your country of residence"
                     class="mt-1"></v-select>
             </v-col>
 
             <!-- CITY -->
             <v-col cols="12" md="4">
                 <label for="city" class="font-weight-medium">City <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select  no-data-text="Please Select your country of residence" v-model="formData.city_id" :items="selectedCountry?.cities" item-value="id" item-title="name"
-                    id="city" variant="solo-filled" :rules="[(v: any) => !!v || 'City is required']" placeholder="Select your City"
-
+                <v-select v-model="formData.city_id" :items="selectedCountry?.cities" item-value="id" item-title="name"
+                    id="city" variant="solo-filled" :rules="[validationRules.required]" placeholder="Select your City"
                     class="mt-1"></v-select>
             </v-col>
 
@@ -175,7 +173,7 @@ onMounted(() => {
                 <label for="password" class="font-weight-medium">Password <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field v-model="formData.password" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
                     @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
-                    :type="showPassword ? 'text' : 'password'" :rules="[(v: any) => !!v || 'Password is required', validationRules.min]"
+                    :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]"
                     placeholder="Your password" class="mt-1"></v-text-field>
             </v-col>
             <!-- CONFIRM PASSWORD -->
@@ -185,7 +183,7 @@ onMounted(() => {
                     :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
                     @click:append-inner="showConfirmPassword = !showConfirmPassword" id="confirm-password"
                     variant="solo-filled" :type="showConfirmPassword ? 'text' : 'password'"
-                    :rules="[(v: any) => !!v || 'Confirm Password is required', v => v == formData.password || 'Password does not match']"
+                    :rules="[validationRules.required, v => v == formData.password || 'Password does not match']"
                     placeholder="Confirm your password" class="mt-1"></v-text-field>
             </v-col>
             <v-col cols="12">

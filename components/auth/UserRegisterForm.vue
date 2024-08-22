@@ -138,8 +138,14 @@ onMounted(() => {
             <!-- EMAIL -->
             <v-col cols="12" md="6">
                 <label for="email" class="font-weight-medium">Email <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="email" v-model="formData.email" variant="solo-filled" type="email"
+<<<<<<<<< Temporary merge branch 1
+                <v-text-field style="display:none;" autocomplete="new-email" name="dummy-email"></v-text-field>
+                <v-text-field id="email" v-model="formData.email" autocomplete="off" variant="solo-filled" type="email"
                     :rules="[(v: any) => !!v || 'Email is required']" placeholder="Your email" class="mt-1"></v-text-field>
+=========
+                <v-text-field id="email" v-model="formData.email" variant="solo-filled" type="email"
+                    :rules="[validationRules.required]" placeholder="Your email" class="mt-1"></v-text-field>
+>>>>>>>>> Temporary merge branch 2
             </v-col>
 
             <!-- COUNTRY -->

@@ -126,8 +126,8 @@ onBeforeUnmount(() => {
 
 
 <template>
-    <v-container>
-        <div class="d-flex  justify-space-between align-center direct-request-border pa-8 rounded-lg"
+    <div class="w-100">
+        <v-card width="100%" color="secondary-lighten" class="d-flex justify-space-between align-center direct-request-border pa-8 rounded-lg"
             :class="$vuetify.display.smAndDown ? 'flex-column ga-4' : ''">
             <div class="d-flex ga-6 " :class="$vuetify.display.smAndDown ? 'flex-column align-center' : ''">
                 <v-avatar rounded="lg" size="70" class="half-shadow">
@@ -135,7 +135,8 @@ onBeforeUnmount(() => {
                 </v-avatar>
                 <v-sheet width="200px" class="d-flex flex-column justify-center text-center text-md-start">
                     <p class="font-size-large-+ font-weight-bold ">{{ availableProvider.name }}</p>
-                    <p v-if="availableProvider.company_name" class="text-primary">{{ availableProvider.company_name }} Company</p>
+                    <p v-if="availableProvider.company_name" class="text-primary">{{ availableProvider.company_name }}
+                        Company</p>
                 </v-sheet>
             </div>
             <div class="d-flex flex-column align-center ga-2">
@@ -144,19 +145,19 @@ onBeforeUnmount(() => {
                 <v-rating size="25" active-color="primary" readonly empty-icon="mdi-star" color="blue-grey-lighten-5"
                     v-model="availableProvider.avg_rate"></v-rating>
                 <!-- <template v-for="index in 5">
-                    <v-icon v-if="index <= userRate" color="primary"> mdi-star </v-icon>
-                    <v-icon color="blue-grey-lighten-5" v-else> mdi-star </v-icon>
-                </template> -->
+                        <v-icon v-if="index <= userRate" color="primary"> mdi-star </v-icon>
+                        <v-icon color="blue-grey-lighten-5" v-else> mdi-star </v-icon>
+                    </template> -->
             </div>
             <div class="d-flex ga-4">
-                <v-btn @click="handleProviderRequest" :loading="loading" :disabled="submitLoading" width="110"
-                    height="45" rounded="lg" color="primary" class="text-surface">Request</v-btn>
+                <v-btn @click="handleProviderRequest" :loading="loading" :disabled="submitLoading" width="110" height="45"
+                    rounded="lg" color="primary" class="text-surface">Request</v-btn>
             </div>
-        </div>
+        </v-card>
         <v-dialog v-model="timerDialog" persistent max-width="300">
             <v-card>
                 <v-card-text class="text-center">
-
+    
                     <h6 class="text-h5 font-weight-bold text-brand-text-color-default">برجاء الانتظار</h6>
                     <h3 class="text-h4 font-weight-medium text-primary d-flex align-center justify-center ga-2 my-4">
                         <v-icon size="35" color="primary">mdi-alarm-check</v-icon>
@@ -171,7 +172,7 @@ onBeforeUnmount(() => {
                 </v-card-text>
             </v-card>
         </v-dialog>
-    </v-container>
+    </div>
 
 </template>
 

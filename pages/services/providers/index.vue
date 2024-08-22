@@ -52,11 +52,11 @@ onBeforeUnmount(() => {
 
     <v-sheet class="py-16" color="transparent">
         <v-container>
-            <ProviderOrdersCardsDirectRequestHeaderMap />
+            <ProviderOrdersCardsDirectRequestHeaderMap :providers="providers" class="mb-10" />
             <div v-if="loading" class="d-flex justify-center align-center my-16">
                 <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
             </div>
-            <ProviderOrdersCardsDirectRequestCard :available-provider="item" v-for="item in providers" />
+            <ProviderOrdersCardsDirectRequestCard :available-provider="item" v-for="item in providers" class="mb-5" />
             <div v-if="!loading && !!!providers.length" class="d-flex align-center justify-center flex-column">
                 <v-sheet color="transparent" width="100%" max-width="600"
                     :height="$vuetify.display.smAndDown ? '400' : '600'">

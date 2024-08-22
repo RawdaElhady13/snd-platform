@@ -4,6 +4,8 @@ import * as gmaps from "@googlemaps/js-api-loader";
 const { Loader } = gmaps;
 import mapStyle from '~/assets/gmap-style/gmapStyle.json';
 
+defineProps(['providers'])
+
 const display = useDisplay()
 
 const config = useRuntimeConfig();
@@ -148,9 +150,9 @@ onMounted(() => {
 <template>
     <v-card class="direct-request-header-map-card" width="100%" height="350px" elevation="0" rounded="lg">
         <div id="direct-request-header-map"></div>
-        <div class="content-wrap">
+        <div class="content-wrap-overlay">
             <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
-            <v-btn class="text-white px-7 font-weight-bold font-size-small" height="40" rounded="lg" color="primary">اعرض علي الخريطة</v-btn>
+            <ProviderOrdersCardsListingMap :providers="providers" />
         </div>
     </v-card>
 </template>
@@ -159,7 +161,7 @@ onMounted(() => {
 .direct-request-header-map-card {
     position: relative;
 
-    .content-wrap {
+    .content-wrap-overlay {
         width: 100%;
         height: 100%;
         background-color: #00000020;

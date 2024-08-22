@@ -18,7 +18,6 @@ const props=defineProps(['loading','dialog'])
 
     <template v-slot:default="{ isActive }">
       <v-card  class="pb-7 pt-3 px-10" title="" rounded="lg">
-        <slot name="message"></slot>
         <h2 class="text-center mb-10">Are you sure ?</h2>
         <div class="d-flex justify-space-between align-center">
           <v-btn width="45%"  rounded="lg" color="primary" variant="outlined" @click="isActive.value = false">cancel</v-btn>

@@ -4,6 +4,7 @@ import type { City } from '~/interfaces/shared/shared.interface';
 const loading = ref(true);
 const cities = ref<City[]>([])
 const dialog = ref(false)
+const dialogActivation=ref(false)
 const fetchCities = () => {
   loading.value = true;
   useAppFetch<ResponseData<City>>().eventGetCity().then((response) => {
@@ -94,8 +95,8 @@ onMounted(() => {
                 </v-list-item>
                 <v-divider></v-divider>
                 <v-list-item class="pa-0">
-                  <BaseConfirmActionDialog @confirm="deleteCity(item.id, index)">
-                    <template v-slot="activatorProps">
+                  <BaseConfirmActionDialog @confirm="deleteCity(item.id, index)" :loading="loading" v-model="dialogActivation">
+                    <template v-slot="activatorProps" >
                       <v-btn  v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
                         variant="text" height="30">
                         حذف

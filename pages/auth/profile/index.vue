@@ -17,7 +17,7 @@ const route = useRoute();
 
 
 
-const handleChangeType = (type:string) => {
+const handleChangeType = (type: string) => {
     selectedType.value = type;
 }
 
@@ -44,20 +44,22 @@ onMounted(() => {
                     class="cursor-pointer font-weight-bold profile-tab-item   ">
                     {{ item.name }}
                 </span>
+                <span @click="handleChangeType('account-verification')"
+                    class="cursor-pointer font-weight-bold profile-tab-item "
+                    :class="{ 'text-primary': selectedType == 'account-verification' }">Account Verification</span>
+
+                <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
+                    :to="LocalePath(RoutesManager.addcity)">
+                    Add Address
+                </NuxtLink>
 
                 <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.orders)">
                     My Orders
                 </NuxtLink>
 
-                <span @click="handleChangeType('account-verification')"
-                    class="cursor-pointer font-weight-bold profile-tab-item "
-                    :class="{ 'text-primary': selectedType == 'account-verification' }">Account Verification</span>
-                <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
-                    :to="LocalePath(RoutesManager.addcity)">
-                    Add Address
 
-                </NuxtLink>
+
 
             </div>
 
@@ -65,7 +67,7 @@ onMounted(() => {
                 <div class="user-profile">
                     <v-avatar class=" d-flex align-end" size="80">
 
-                        <v-img :lazy-src="brand.avatar" :src="user?.avatar_path||''">
+                        <v-img :lazy-src="brand.avatar" :src="user?.avatar_path || ''">
                         </v-img>
                     </v-avatar>
                 </div>

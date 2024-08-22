@@ -29,6 +29,8 @@ const formData = ref<EditUserFormData>({
   password: null,
 });
 const confirmedPassword = ref(null);
+const deleteMessage=ref(null)
+const messageInput=ref(null)
 const { notify } = useNotification();
 
 const imageUrl = ref("");
@@ -37,6 +39,10 @@ const userEditFormRef = ref(null);
 const loading=ref(false)
 const dialogActivation=ref(false)
 
+
+const validationRules=ref({
+  required:(v:any)=>!!v || 'required'
+})
 const userEditFormValidation = {
   required: (v: any) => !!v || "required",
   min: (v: any) => v.length >= 8 || "at least 8 character",
@@ -143,9 +149,19 @@ const handleFileUpload = async (event: Event) => {
 
   imageUrl.value = await fileToBase64Image(file.value);
 };
-const deleteProfile = () => {
-  loading.value=true
+const deleteProfile = async() => {
+  //@ts-ignore
+  await messageInput.value.validate() 
+  if(!deleteMessage.value)return
+
   const fd=new FormData()
+  if(deleteMessage.value){
+    
+    fd.append('message',deleteMessage.value)
+  }
+  
+  
+  loading.value=true
   useAppFetch<AuthResponse>().deleteProfile(fd).then((response) => {
     notifyAlert('success', response.meta.message)
     loading.value=false
@@ -189,6 +205,9 @@ onMounted(() => {
       </div>
 
       <BaseConfirmActionDialog @confirm="deleteProfile" :loading="loading" v-model="dialogActivation"  >
+      <template v-slot:delete-message>
+     <v-text-field ref="messageInput" :rules="[validationRules.required]" v-model="deleteMessage" variant="solo-filled" density="compact" class="mb-4" placeholder="Tell us why?"></v-text-field>
+      </template>
         <template v-slot="activatorProps">
           <v-btn  v-bind="activatorProps" size="large" rounded="lg" color="red"
             append-icon="mdi-trash-can-outline" >Delete Account</v-btn>

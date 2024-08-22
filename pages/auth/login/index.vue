@@ -15,7 +15,7 @@ const cardName=ref('Login to SND')
 
         <v-container>
             <v-row>
-                <v-col cols="12" md="6">
+                <v-col cols="12" md="6" class="mx-auto">
                     <AuthFormCard :title="cardName">
                         <AuthLoginForm />
                     </AuthFormCard>

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <p class="font-weight-bold mb-1 ">{{ label }}</p>
+        <p class="font-weight-bold  mb-1 ">{{ label }}</p>
         <v-card class="mb-5 d-flex align-center justify-center position-relative" variant="outlined" height="200"
             color="primary" rounded="lg">
             <v-icon v-if="showIcon" class="" size="40"  color="grey">mdi-card-account-details</v-icon>

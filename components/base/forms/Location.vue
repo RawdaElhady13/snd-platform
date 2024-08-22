@@ -80,7 +80,7 @@ const initializeGoogleMap = async () => {
 
     /*==| SET MAP OPTIONS |==*/
     const mapOptions = {
-      zoom: 15,
+      zoom: 17,
       center: new google.maps.LatLng(center.value),
       mapTypeId: google.maps.MapTypeId.satellite,
       zoomControl: false,
@@ -429,7 +429,7 @@ const requiredRule = () => {
               :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
             <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" />
           </div>
-          <v-card rounded="xl" class="position-relative">
+          <v-card rounded="xl" class="location-card-map position-relative">
             <!-- <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" /> -->
             <div id="get-location-map"></div>
             <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
@@ -441,7 +441,7 @@ const requiredRule = () => {
   <template v-else>
     <v-dialog transition="dialog-bottom-transition" fullscreen v-model="dialog">
       <template v-slot:default="{ isActive }">
-        <div class="dialog-card-wrap-mobile">
+        <div class="dialog-card-wrap-mobile location-card-map">
           <div class="dialog-card-wrap-mobile-appbar d-flex align-center justify-center">
             <v-btn size="small" class="mobile-back-btn" color="white" @click="isActive.value = false"
               :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
@@ -466,6 +466,7 @@ const requiredRule = () => {
 .dialog-card-wrap-mobile {
   width: 100%;
   height: 100vh;
+  background-color: #fff !important;
 
   .set-location-btn {
     position: absolute;
@@ -475,6 +476,21 @@ const requiredRule = () => {
     z-index: 1;
   }
 
+}
+
+.location-card-map {
+  .marker-img {
+    width: 25px;
+    height: 50px;
+    position: absolute;
+    top: calc(50% - 25px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    z-index: 1;
+    pointer-events: none;
+    /* Ensures clicks pass through the image */
+  }
 }
 
 .dialog-card-wrap-mobile-appbar {
@@ -499,16 +515,7 @@ const requiredRule = () => {
   }
 }
 
-.marker-img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  object-fit: contain;
-  z-index: 1;
-  pointer-events: none;
-  /* Ensures clicks pass through the image */
-}
+
 
 .pac-card {
   height: 50px;

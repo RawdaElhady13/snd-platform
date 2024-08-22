@@ -154,8 +154,8 @@ onMounted(() => {
             <!-- CITY -->
             <v-col cols="12" md="4">
                 <label for="city" class="font-weight-medium">City <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select v-model="formData.city_id" :items="selectedCountry?.cities" item-value="id" item-title="name"
-                    id="city" variant="solo-filled" :rules="[validationRules.required]" placeholder="Select your City"
+                <v-select  no-data-text="Please select the country " v-model="formData.city_id" :items="selectedCountry?.cities" item-value="id" item-title="name"
+                    id="city" variant="solo-filled" :rules="[(v: any) => !!v || 'City is required']" placeholder="Select your City"
 
                     class="mt-1"></v-select>
             </v-col>

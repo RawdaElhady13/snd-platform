@@ -115,7 +115,7 @@ definePageMeta({middleware:'auth'})
 
                     </v-col>
                     <v-col cols="12" md="6">
-                        <label for="">اختيار الخدمه</label>
+                        <label for="">اختيار الخدمه<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-select :rules=[validationRules.required] v-model="formData.service_id" :items="mainService" item-title="name"
                             item-value="id" menu-icon="mdi-chevron-down" class="mt-2" variant="solo-filled"
                             placeholder="الدعم الفني">

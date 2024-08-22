@@ -247,7 +247,7 @@ onMounted(() => {
             </template>
 
             <template v-slot:default="{ isActive }">
-              <v-card title="تحديد سعر">
+              <v-card rounded="lg" title="تحديد سعر">
                 <v-card-text>
                   <v-text-field type="number" v-model="targetPrice" :rules="[(v) => !!v || 'Required!']"
                     variant="solo-filled" placeholder="Enter your target price">
@@ -272,15 +272,10 @@ onMounted(() => {
                       </v-menu>
                     </template>
                   </v-text-field>
-                </v-card-text>
-
-                <v-card-actions>
-                  <v-spacer></v-spacer>
-
                   <v-btn text="Send" @click="submitHandler('targetPrice')" :disabled="!!!targetPrice" variant="elevated"
-                    rounded="lg" width="125" class="text-white" color="primary"
+                    rounded="lg" block height="45"class="text-white mt-3" color="primary"
                     :loading="submitLoading && loadingType === 'targetPrice'"></v-btn>
-                </v-card-actions>
+                </v-card-text>
               </v-card>
             </template>
           </v-dialog>

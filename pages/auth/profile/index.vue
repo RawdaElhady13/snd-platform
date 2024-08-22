@@ -7,6 +7,7 @@ const profileLinks = {
     1: { name: 'My Data', type: 'data' },
     2: { name: ' Edit', type: 'edit' },
     3: { name: 'Change Password', type: 'change-password' },
+    4: { name: 'Account Verification', type: 'account-verification' },
 }
 
 const LocalePath = useLocalePath();
@@ -14,13 +15,28 @@ const selectedType = ref('data');
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore)
 const route = useRoute();
-
+const router = useRouter()
+const localePath = useLocalePath();
 
 
 const handleChangeType = (type: string) => {
     selectedType.value = type;
+    router.push({
+        path: localePath(RoutesManager.profile),
+        query: { type },
+    });
+    scrollToTab()
 }
-
+const scrollToTab = () => {
+    const tab = document.querySelector(`#profile-tab-${selectedType.value}`);
+    const tabsWrap = document.querySelector(`.tabs-wrap`);
+    //@ts-ignore
+    tabsWrap.scrollTo({
+        //@ts-ignore
+        left: tabsWrap.scrollLeft + (tab.offsetLeft - tabsWrap?.offsetLeft),
+        behavior: 'smooth'
+    })
+}
 
 
 
@@ -29,7 +45,8 @@ const handleChangeType = (type: string) => {
 definePageMeta({ middleware: 'auth' })
 onMounted(() => {
 
-    selectedType.value = route.query.section ? route.query.section.toString() : 'data'
+    selectedType.value = route.query.type ? route.query.type.toString() : 'data'
+    scrollToTab()
 })
 
 </script>
@@ -38,15 +55,12 @@ onMounted(() => {
     <v-sheet color="transparent" class="py-16">
 
         <v-container>
-            <div class="d-flex ga-5 ga-sm-7 ga-md-10 pt-16 text-brand-color-text-default overflow-auto pb-2">
-                <span @click="handleChangeType(item.type)" :class="{ 'text-primary': item.type == selectedType }"
-                    v-for="(item, index) in profileLinks" :key="index"
-                    class="cursor-pointer font-weight-bold profile-tab-item   ">
+            <div class="d-flex ga-5 ga-sm-7 ga-md-10 pt-16 text-brand-color-text-default overflow-auto pb-3 tabs-wrap">
+                <span @click="handleChangeType(item.type)" :id="`profile-tab-${item.type}`"
+                    :class="{ 'text-primary': item.type == selectedType }" v-for="(item, index) in profileLinks"
+                    :key="index" class="cursor-pointer font-weight-bold profile-tab-item   ">
                     {{ item.name }}
                 </span>
-                <span @click="handleChangeType('account-verification')"
-                    class="cursor-pointer font-weight-bold profile-tab-item "
-                    :class="{ 'text-primary': selectedType == 'account-verification' }">Account Verification</span>
 
                 <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.addcity)">

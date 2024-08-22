@@ -164,7 +164,7 @@ onMounted(() => {
     .content-wrap-overlay {
         width: 100%;
         height: 100%;
-        background-color: #00000020;
+        background-color: #0000004c;
         position: absolute;
         top: 0;
         left: 0;

@@ -198,11 +198,11 @@ onMounted(() => {
                     <v-img width="100%" height="100%" :src="item.icon_path"></v-img>
                   </template>
                 </v-card>
-                <h5 class="text-h6 mb-1 mt-5 text-brand-color-text-default font-weight-bold">
+                <h5 class="text-h6 mb-1 mt-5 text-brand-color-text-default text-center font-weight-bold">
                   {{ item.name }}
                 </h5>
-                <div class="divider mb-4"></div>
-                <p class="description truncate line-2 font-weight-medium text-brand-color-text-default">
+                <div class="divider mb-4 mx-auto"></div>
+                <p class="description truncate line-2 text-center font-weight-medium text-brand-color-text-default">
                   {{ item.description }}
                 </p>
                 <div class="divider-dots mt-7 mb-5"></div>

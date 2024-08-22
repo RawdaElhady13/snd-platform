@@ -3,8 +3,10 @@ import type { ResponseWithValue } from '~/interfaces/response/response.interface
 import type { TicketMessage, Ticket } from '~/interfaces/tickets/tickets.interface';
 
 import { brand } from '~/core/manager/AssetsManager';
+import RoutesManager from '~/core/manager/RoutesManager';
 
 const authStore = useAuthStore();
+const localPath = useLocalePath();
 
 interface CustomMessages {
     type: string;
@@ -101,12 +103,19 @@ const validationRules = {
 <template>
     <v-sheet width="100%" class="py-16" color="transparent">
         <v-container>
+            <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
+                <NuxtLink class="text-brand-color-text-default" :to="localPath(RoutesManager.tickets)">
+                    الدعم الفني
+                </NuxtLink>
+                <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>
+                <p class="text-primary">{{ ticketItem?.title }}  </p>
+            </div>
             <v-card variant="outlined" class="ticket-datails-card" rounded="lg">
-                <div
+                <!-- <div
                     class="card-title font-weight-bold text-center text-h6 text-md-h5 d-flex align-center justify-center">
                     {{ ticketItem?.title }}
-                </div>
-                <v-divider></v-divider>
+                </div> -->
+                <!-- <v-divider></v-divider> -->
 
                 <v-expansion-panels class="d-block d-md-none  my-5 px-3 " elevation="0">
                     <v-expansion-panel title="تفاصيل الشكوي" class="expansion-details font-weight-bold" rounded="lg"
@@ -221,7 +230,8 @@ const validationRules = {
 
     .wrap {
         width: 100%;
-        height: calc(100% - 71px);
+        height: 100%;
+        /* height: calc(100% - 71px); */
 
         .ticket-wrap {
             width: 375px;

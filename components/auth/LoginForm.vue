@@ -187,13 +187,13 @@ onMounted(() => {
 
         <label for="phone-number" class="font-weight-medium">Phone number</label>
         <BaseFormsPhoneField @country-changed="handleCountry" id="phone-number" placeholder="Your phone number"
-            v-model="formData.phone_number" :rules="[validationRules.required]" />
+            v-model="formData.phone_number" :rules="[ (v: any) => !!v || 'Phone Number is required']" />
 
 
         <label for="password" class="font-weight-medium">Password</label>
         <v-text-field :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'" v-model="formData.password"
             @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
-            :type="showPassword ? 'text' : 'password'" :rules="[validationRules.required, validationRules.min]"
+            :type="showPassword ? 'text' : 'password'" :rules="[(v: any) => !!v || 'Password is required', validationRules.min]"
             placeholder="Your password" class="mt-1"></v-text-field>
 
 

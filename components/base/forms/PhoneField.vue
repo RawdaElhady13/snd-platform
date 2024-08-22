@@ -2,7 +2,13 @@
 import type { ResponseData } from "~/interfaces/response/response.interface";
 import type { Country } from "~/interfaces/shared/shared.interface";
 
-const props = defineProps(["country", "countryNoChange", "required",'disabled','orderOptionValue']);
+const props = defineProps([
+  "country",
+  "countryNoChange",
+  "required",
+  "disabled",
+  "orderOptionValue",
+]);
 const emit = defineEmits(["country-changed"]);
 
 const countries = ref<Country[]>([]);
@@ -23,11 +29,11 @@ const setCountry = (country: Country) => {
   selectedCountry.value = country;
   emit("country-changed", selectedCountry.value);
 };
-const validationRules=ref({
- min: (v: any) => !!v && (v.length >= 1 && v != 0) || 'at least 1 character',
-num:(v:any)=> v>=0 || "can't accept negative phone number",
-
-})
+const validationRules = ref({
+  required: (v: any) => !!v || "Phone Number is required",
+  min: (v: any) => (!!v && v.length >= 1 && v != 0) || "at least 1 character",
+  num: (v: any) => v >= 0 || "can't accept negative phone number",
+});
 watch(
   props,
   (newValue) => {
@@ -45,7 +51,6 @@ onMounted(() => {
     emit("country-changed", selectedCountry.value);
   }
 });
-
 </script>
 
 <template>
@@ -54,7 +59,11 @@ onMounted(() => {
     type="number"
     placeholder="text"
     class="input-no-elevation mt-1"
-    :rules="[validationRules.num, validationRules.min]"
+    :rules="[
+      validationRules.required,
+      validationRules.num,
+      validationRules.min  
+    ]"
     :readonly="disabled"
     hide-spin-buttons
   >

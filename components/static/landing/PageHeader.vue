@@ -65,7 +65,7 @@ onMounted(() => {
               <p v-if="userBanner.description" class="text-md-h4 text-sm-h5 text-h6 pb-16">
                 {{ userBanner.description }}
               </p>
-              <BaseGradientBtn :href="userBanner.action_path" v-if="userBanner.action_path"> اكتشف الان </BaseGradientBtn>
+              <BaseGradientBtn :href="userBanner.action_path" v-if="userBanner.action_path && userBanner.action === 'url'"> اكتشف الان </BaseGradientBtn>
             </v-container>
           </v-card>
         </SwiperSlide>

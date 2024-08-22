@@ -69,8 +69,8 @@ export default defineNuxtConfig({
     // includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
     includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
     manifest: {
-      name: 'Nuxt Vite PWA',
-      short_name: 'NuxtVitePWA',
+      name: 'Trio-SND',
+      short_name: 'Trio-SND',
       theme_color: '#ffffff',
       icons: [
         {

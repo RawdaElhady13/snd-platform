@@ -90,7 +90,7 @@ const completeDataHandler = () => {
         <v-btn @click="completeDataHandler" v-if="authStore.user && !authStore.user.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
           class="font-size-small font-weight-bold me-3">Complete data</v-btn>
-        <ClientOnly>
+        <!-- <ClientOnly> -->
           <v-menu v-if="isLoggedIn">
             <template v-slot:activator="{ props }">
               <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
@@ -147,7 +147,7 @@ const completeDataHandler = () => {
               </v-btn> -->
             </div>
           </template>
-        </ClientOnly>
+        <!-- </ClientOnly> -->
 
         <!-- <BaseColorModeToggle /> -->
         <BaseLocaleDropdown />

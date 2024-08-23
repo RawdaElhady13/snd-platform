@@ -22,16 +22,6 @@ export const useAuthStore = defineStore("auth", () => {
   const isPasswordChange = ref(false);
 
 
-  //   const userCookie = useCookie("user",{
-  //     maxAge:60*60*24
-  //   });
-  //   const tokenCookie = useCookie("token",{
-  //     maxAge:60*60*24
-  //   });
-  //   const isLoggedInCookie = useCookie("isLoggedIn",{
-  //     maxAge:60*60*24
-  //   });
-
   // /*##########[ COMPUTED ]##########*/
 
   // /*##########[ MUTATIONS ]##########*/
@@ -47,10 +37,6 @@ export const useAuthStore = defineStore("auth", () => {
     } catch (error) { }
   };
   const SET_TOKEN = (t: string) => {
-    // window.localStorage.removeItem("token");
-    // window.localStorage.setItem("token", t);
-    // tokenCookie.value = null;
-    // tokenCookie.value = t;
     token.value = t;
     // SET COOKIE
     tokenCookie.value = t

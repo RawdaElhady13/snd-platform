@@ -10,7 +10,9 @@ export const useAuthStore = defineStore("auth", () => {
   const userType = ref("user");
   const sharedStore = useSharedStore();
   const { notify } = useNotification()
-
+  const userCookie = useCookie<User | null>('userCookie')
+  const isLoggedInCookie = useCookie<boolean>('isLoggedInCookie')
+  const tokenCookie = useCookie<string | null>('tokenCookie')
   // /*##########[ STATE ]##########*/
   const user = ref<User | null>(null);
   const isLoggedIn = ref<boolean>(false);
@@ -45,25 +47,24 @@ export const useAuthStore = defineStore("auth", () => {
     } catch (error) { }
   };
   const SET_TOKEN = (t: string) => {
-    window.localStorage.removeItem("token");
-    window.localStorage.setItem("token", t);
+    // window.localStorage.removeItem("token");
+    // window.localStorage.setItem("token", t);
     // tokenCookie.value = null;
     // tokenCookie.value = t;
     token.value = t;
+    // SET COOKIE
+    tokenCookie.value = t
   };
   const DISTROY_TOKEN = () => {
-    // tokenCookie.value = null;
-    window.localStorage.removeItem("token");
+    tokenCookie.value = '';
     token.value = "";
   };
   const SET_AUTH = (response: AuthResponse) => {
     user.value = response.data;
     isLoggedIn.value = response.success;
-
-    // userCookie.value = JSON.stringify(response.data);
-    // isLoggedInCookie.value = response.success.toString();
-    window.localStorage.setItem("user", JSON.stringify(response.data));
-    window.localStorage.setItem("isLoggedIn", response.success.toString());
+    // SET COOKIES
+    isLoggedInCookie.value = response.success;
+    userCookie.value = response.data;
   };
   const DISTROY_AUTH = () => {
     user.value = null;
@@ -71,25 +72,24 @@ export const useAuthStore = defineStore("auth", () => {
     authError.value = undefined;
 
     DISTROY_TOKEN();
-    // userCookie.value = null;
-    // isLoggedInCookie.value = null;
-    window.localStorage.removeItem("user");
-    window.localStorage.removeItem("isLoggedIn");
+    isLoggedInCookie.value = false;
+    userCookie.value = null;
   };
 
   const enter = () => {
     try {
       authError.value = undefined;
-      const storedToken = window.localStorage.getItem("token");
-      const storedUser = window.localStorage.getItem("user");
-      const storedIsLoggedIn = window.localStorage.getItem("isLoggedIn");
+
+      const storedToken = tokenCookie.value;
+      const storedUser = userCookie.value;
+      const storedIsLoggedIn = isLoggedInCookie.value;
       if (
         !!storedToken &&
         !!storedUser &&
         !!storedIsLoggedIn
       ) {
         token.value = storedToken;
-        user.value = JSON.parse(storedUser);
+        user.value = storedUser;
         isLoggedIn.value = storedIsLoggedIn ? true : false;
       } else {
         DISTROY_AUTH();

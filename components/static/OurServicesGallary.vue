@@ -7,6 +7,8 @@ import type {
 } from "~/interfaces/user/services-list/servicesList.interface.ts";
 
 const serviceList = ref<Parent[]>([]);
+const localePath = useLocalePath();
+
 
 const fetchUserServices = () => {
   useAppFetch<UserServicesListResponse>()
@@ -118,12 +120,12 @@ onMounted(() => {
                 </v-card>
                 <div
                   class="d-flex flex-column align-center pb-3 pb-sm-5 pe-3 pe-sm-5"
-                  @click="goTo(RoutesManager.categories)"
                 >
                   <v-btn
                     class="gradient-bg"
                     rounded="lg"
                     size="small"
+                    :to="localePath(RoutesManager.categories)"
                     :icon="
                       $vuetify.locale.isRtl
                         ? 'mdi-arrow-left'
@@ -132,7 +134,7 @@ onMounted(() => {
                   ></v-btn>
                   <NuxtLink
                     class="mt-3 text-center font-weight-bold text-decoration-none text-brand-color-text-default"
-                    :to="'/categories'"
+                    :to="localePath(RoutesManager.categories)"
                     >Explore Now</NuxtLink
                   >
                 </div>

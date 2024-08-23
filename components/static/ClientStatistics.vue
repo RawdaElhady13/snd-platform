@@ -64,9 +64,9 @@ onMounted(() => {
         <v-img cover :src="bg.bg_7"></v-img>
       </template>
       <v-container>
-        <h1 class="text-h3 text-sm-h2 text-lg-h1 mt-16  px-lg-16 font-weight-black text-center " :class="$vuetify.display.name">
+        <h2 class="text-h3 text-sm-h2 text-lg-h1 mt-16  px-lg-16 font-weight-black text-center " :class="$vuetify.display.name">
           مئات العملاء يثقون بنا
-        </h1>
+        </h2>
       </v-container>
     </v-card>
 
@@ -78,7 +78,7 @@ onMounted(() => {
           <v-row>
             <template v-for="item in info">
               <v-col cols="12" sm="4">
-                <v-sheet color="white" elevation="5" class="py-3 px-3 " rounded="lg">
+                <v-sheet color="white" elevation="5" class="pb-3 pt-5 px-3 " rounded="lg">
                   <p class="font-weight-bold text-h3 text-brand-text-color-default">
                     {{ statistics ? statistics.data[item.slug] || 0 : 0 }}
                   </p>

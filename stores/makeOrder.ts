@@ -26,8 +26,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   }
 
   /*##########[ DEFINES ]##########*/
-  const route = useRoute();
-  const router = useRouter();
   const sharedStore = useSharedStore();
   /*##########[ STATE ]##########*/
   const orderFormData = ref<MakeOrderFormDataItem[]>([]);

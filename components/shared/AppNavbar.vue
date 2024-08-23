@@ -156,7 +156,7 @@ const completeDataHandler = () => {
           <v-menu v-if="isLoggedIn">
             <template v-slot:activator="{ props }">
               <v-btn color="primary" size="small" variant="outlined" v-bind="props" icon=" mdi mdi-bell">
-                <v-badge v-if="!!notReadNotificationLength" color="success">
+                <v-badge dir="ltr" v-if="!!notReadNotificationLength" color="success">
                   <template v-slot:badge>
                     <span class="font-size-xx-small font-weight-bold">{{ notReadNotificationLength }}</span>
                   </template>

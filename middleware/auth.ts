@@ -2,16 +2,8 @@ import RoutesManager from "~/core/manager/RoutesManager";
 import { useAuthStore } from "~/stores/auth"
 
 export default defineNuxtRouteMiddleware( async (to, from) => {
-
-    
-    
-    if (process.server) return
-    
-    
-
     
     const authStore = useAuthStore();
-    const localePath = useLocalePath();
 
     await authStore.profile();
 
@@ -20,4 +12,5 @@ export default defineNuxtRouteMiddleware( async (to, from) => {
         replaceTo(RoutesManager.login)
 
     }
+    
 })

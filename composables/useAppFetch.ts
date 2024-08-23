@@ -3,12 +3,9 @@ import type { OrderType } from "~/interfaces/shared/shared.interface";
 export const useAppFetch = <T>() => {
     let token: string = "";
 
-    if (!process.server) {
-        const paramToken = new URLSearchParams(window.location.search).get("token") || null;
-        const storedToken = window.localStorage.getItem("token") || null;
+    const tokenCookie = useCookie('tokenCookie');
 
-        token = paramToken || storedToken || "";
-    }
+    token = tokenCookie.value || "";
 
     const config = useRuntimeConfig();
     const BASE_URL = config.public.apiBaseURL;

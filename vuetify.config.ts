@@ -1,7 +1,6 @@
 // vuetify.config.ts
 import type { ExternalVuetifyOptions } from 'vuetify-nuxt-module'
-
-console.log('here')
+import { ar, en } from 'vuetify/locale'
 const light = {
     dark: false,
     colors: {
@@ -49,8 +48,9 @@ const dark = {
 export default {
     /* vuetify options */
     locale: {
-        locale: 'en'
+        messages: { en, ar },
     },
+    localeMessages: ["ar", 'en'],
     theme: {
         defaultTheme: "light",
         themes: {
@@ -69,12 +69,6 @@ export default {
         },
     },
     defaults: {
-    //     global: {
-    // 
-    //     },
-    //     VCard: {
-    //         // elevation: 0,
-    //     },
         VBtn: {
             elevation: '0',
             class: "text-body-1 font-weight-medium",

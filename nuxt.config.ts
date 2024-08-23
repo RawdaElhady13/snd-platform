@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: "Trio SND",
-      htmlAttrs: { lang: "en", dir: 'ltr' },
+      htmlAttrs: { lang: "en", dir: 'ltr', translate: 'no' },
       meta: [{ name: "description", content: "Trio SND" }],
       link: [
         { rel: "icon", type: "image/png", href: "./logo.png" },
@@ -139,7 +139,7 @@ export default defineNuxtConfig({
     strategy: "prefix_except_default",
     defaultLocale: "en",
     lazy: true,
-    // vueI18n: "./core/config/i18n.config.ts",
+    vueI18n: "./core/config/i18n.config.ts",
     baseUrl: process.env.BASE_URL,
     // detectBrowserLanguage: {
     //   useCookie: true,

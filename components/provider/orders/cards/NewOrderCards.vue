@@ -21,21 +21,33 @@ import { heros } from "~/core/manager/AssetsManager";
           <div>
             <v-img width="100" height="100" :src="heros.hero_1"></v-img>
           </div>
-          <div class="d-flex flex-column ga-7">
-            <div class="d-flex align-start">
-              <h4 class="text-black">رقم الطلب:</h4>
-              <p class="font-size-regular text-black">ffff</p>
-            </div>
-            <div class="d-flex align-start">
-              <h4 class="text-black">تاريخ الطلب:</h4>
+          <div class="d-flex flex-column ga-5">
+            <!-- NUMBER -->
+            <div class="d-flex">
+              <div class="title-wrap">
+                <h4 class="text-black">رقم الطلب:</h4>
+              </div>
               <p class="font-size-regular text-black">ryry</p>
             </div>
-            <div class="d-flex align-start">
-              <h4 class="text-black">من موقع:</h4>
-              <p class="font-size-regular text-black">gjg</p>
+            <!-- DATE -->
+            <div class="d-flex">
+              <div class="title-wrap">
+                <h4 class="text-black">تاريخ الطلب:</h4>
+              </div>
+              <p class="font-size-regular text-black">ryry</p>
             </div>
-            <div class="d-flex align-start">
-              <h4 class="text-black">الي موقع:</h4>
+            <!-- FROM -->
+            <div class="d-flex">
+              <div class="title-wrap">
+                <h4 class="text-black">من موقع:</h4>
+              </div>
+              <p class="font-size-regular text-black">gjgj</p>
+            </div>
+            <!-- TO -->
+            <div class="d-flex">
+              <div class="title-wrap">
+                <h4 class="text-black">الي موقع:</h4>
+              </div>
               <p class="font-size-regular text-black">gjgj</p>
             </div>
           </div>
@@ -47,4 +59,7 @@ import { heros } from "~/core/manager/AssetsManager";
 
 
 <style scoped>
+.title-wrap {
+  width: 100px;
+}
 </style>

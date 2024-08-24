@@ -71,6 +71,7 @@ onMounted(() => {
         </SwiperSlide>
       </Swiper>
     </div>
+    <ProviderOrdersCardsOrderStatistics/>
   </v-sheet>
 </template>
 

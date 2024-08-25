@@ -136,10 +136,10 @@ onMounted(() => {
     padding: 1rem 2rem;
     box-shadow: 0 0 0 1.5px rgb(var(--v-theme-primary));
     border-radius: 10px;
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: 500;
 
-    @include media-breakpoint-up(xs) {
+    @include media-breakpoint-up(sm) {
       font-size: 1rem;
 
     }

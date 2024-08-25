@@ -34,6 +34,7 @@ onMounted(() => {
   <v-sheet color="transparent" class="py-16">
     <v-container>
       <ProviderOrdersCardsNewOrderCards/>
+      
 <ProviderOrdersCardsProviderMap/>
       <v-row>
         <v-col

@@ -6,7 +6,6 @@
   <v-sheet color="transparent" class="py-16">
     <StaticLandingPageHeader  />
     <StaticLandingPageHeaderMobile />
-    <BaseDownloadBtn />
     <StaticWhyTrio />
     <StaticAboutUs />
     <StaticClientStatistics />

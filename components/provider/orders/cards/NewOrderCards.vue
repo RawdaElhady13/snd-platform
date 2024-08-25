@@ -14,41 +14,43 @@ import { heros } from "~/core/manager/AssetsManager";
         v-for="(item, index) in 5"
         :key="index"
       >
-        <div class="ps-16">
-          <h3 class="ps-10">title</h3>
-        </div>
-        <div class="d-flex">
+       
+         
+       
+        <div class="d-flex align-center">
           <div>
             <v-img width="100" height="100" :src="heros.hero_1"></v-img>
           </div>
           <div class="d-flex flex-column ga-5">
+            <h3 class="">جامبو</h3>
             <!-- NUMBER -->
             <div class="d-flex">
+
               <div class="title-wrap">
                 <h4 class="text-black">رقم الطلب:</h4>
               </div>
-              <p class="font-size-regular text-black">ryry</p>
+              <p class="font-size-regular text-blue-grey-darken-3">ryry</p>
             </div>
             <!-- DATE -->
             <div class="d-flex">
               <div class="title-wrap">
                 <h4 class="text-black">تاريخ الطلب:</h4>
               </div>
-              <p class="font-size-regular text-black">ryry</p>
+              <p class="font-size-regular text-blue-grey-darken-3">ryry</p>
             </div>
             <!-- FROM -->
             <div class="d-flex">
               <div class="title-wrap">
                 <h4 class="text-black">من موقع:</h4>
               </div>
-              <p class="font-size-regular text-black">gjgj</p>
+              <p class="font-size-regular text-blue-grey-darken-3">الغربيه طنطا سبرباي</p>
             </div>
             <!-- TO -->
             <div class="d-flex">
               <div class="title-wrap">
                 <h4 class="text-black">الي موقع:</h4>
               </div>
-              <p class="font-size-regular text-black">gjgj</p>
+              <p class="font-size-regular text-blue-grey-darken-3">الغربيه طنطا سبرباي</p>
             </div>
           </div>
         </div>

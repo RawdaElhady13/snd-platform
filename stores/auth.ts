@@ -42,7 +42,8 @@ export const useAuthStore = defineStore("auth", () => {
     tokenCookie.value = t
   };
   const DISTROY_TOKEN = () => {
-    tokenCookie.value = '';
+
+    tokenCookie.value = null;
     token.value = "";
   };
   const SET_AUTH = (response: AuthResponse) => {
@@ -53,6 +54,7 @@ export const useAuthStore = defineStore("auth", () => {
     userCookie.value = response.data;
   };
   const DISTROY_AUTH = () => {
+
     user.value = null;
     isLoggedIn.value = false;
     authError.value = undefined;

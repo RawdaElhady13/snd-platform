@@ -9,7 +9,7 @@ const makeOrderStore = useMakeOrderStore();
 const notificationsStore = useNotificationsStore();
 const { notifications } = storeToRefs(notificationsStore);
 const { fetchNotifications } = useNotificationsStore();
-const { submitMakeOrder } = useMakeOrderStore();
+const { submitMakeOrder, submitRelistOrder } = useMakeOrderStore();
 const { orderSelectedProvider, isOrderCompletedSuccessfully, submitLoading, latestSubmitOrder, isDirectOrderAccepted, isDirectOrderRejected } = storeToRefs(makeOrderStore);
 
 const props = defineProps<{
@@ -37,11 +37,45 @@ const handleProviderRequest = () => {
 
     orderSelectedProvider.value = props.availableProvider;
 
-    loading.value = true;
-
+    
     isDirectOrderAccepted.value = false;
     isDirectOrderRejected.value = false;
+    
+    loading.value = true;
+    if (latestSubmitOrder.value && (latestSubmitOrder.value.status === 'saved' || latestSubmitOrder.value.status === 'canceled')) {
+        edit();
+    } else {
+        submit();
+    }
+}
+const submit = () => {
     submitMakeOrder()
+        .finally(() => {
+
+            loading.value = false;
+
+            if (isOrderCompletedSuccessfully.value) {
+                timerDialog.value = true;
+                timer.value = 60;
+                // notify({
+                //     type: 'success',
+                //     title: 'Your Order has been successfuly created'
+                // })
+
+                intervalId = setInterval(() => {
+                    timer.value--;
+
+                    if (timer.value <= 0) {
+
+                        clearInterval(intervalId)
+                        timerDialog.value = false
+                    }
+                }, 1000)
+            }
+        })
+}
+const edit = () => {
+    submitRelistOrder()
         .finally(() => {
 
             loading.value = false;

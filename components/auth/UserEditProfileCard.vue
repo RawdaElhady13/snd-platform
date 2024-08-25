@@ -233,6 +233,7 @@ onMounted(() => {
         <label for="phone_number" class="font-weight-medium">Phone Number</label>
         <BaseFormsPhoneField 
         :required="false"
+        disabled="true"
           :country-no-change="true"
           :country="selectedCountry" v-model="formData.phone_number" id="phone_number" variant="solo-filled"
           placeholder="Type your phone number" class="mt-1">

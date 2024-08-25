@@ -39,7 +39,7 @@ onMounted(() => {
         </template> -->
         <template v-if="userBanners">
           <SwiperSlide v-for="(userBanner, index) in userBanners.data" :key="index">
-            <v-card color="transparent" elevation="0" width="100%" height="125px" class="rounded-regular elevation-light pt-16 d-flex flex-column justify-center">
+            <v-card  :href="userBanner.action_path" v-if="userBanner.action_path && userBanner.action === 'url'" color="transparent" elevation="0" width="100%" height="125px" class="rounded-regular elevation-light pt-16 d-flex flex-column justify-center">
               <template v-slot:image>
                 <v-img :src="userBanner.image_path" position="center" cover></v-img>
               </template>

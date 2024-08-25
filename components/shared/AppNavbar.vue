@@ -8,8 +8,9 @@ const notificationsStore = useNotificationsStore();
 const { notReadNotificationLength ,orderNotificationLength,publicNotificationLength} = storeToRefs(notificationsStore);
 
 /*##########[ DEFINES ]##########*/
-const { user, isLoggedIn, logout } = useAuthStore();
+const { logout } = useAuthStore();
 const authStore = useAuthStore();
+const {user, isLoggedIn} = storeToRefs(authStore)
 
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
@@ -110,10 +111,10 @@ const completeDataHandler = () => {
                   </v-avatar>
                 </template>
                 <v-list-item-title class="font-weight-bold">{{
-                  authStore.user.name
+                  authStore.user?.name
                 }}</v-list-item-title>
                 <v-list-item-subtitle>{{
-                  authStore.user.email
+                  authStore.user?.email
                 }}</v-list-item-subtitle>
               </v-list-item>
               <v-divider class="my-2"></v-divider>
@@ -149,7 +150,7 @@ const completeDataHandler = () => {
           </template>
         <!-- </ClientOnly> -->
 
-        <!-- <BaseColorModeToggle /> -->
+        <BaseColorModeToggle />
         <BaseLocaleDropdown />
 
         <ClientOnly>

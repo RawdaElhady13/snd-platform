@@ -21,6 +21,7 @@ import icon_16 from "@/assets/img/icons/icon-trio-info-10.png";
 import icon_17 from "@/assets/img/icons/icon-trio-info-11.png";
 import icon_18 from "@/assets/img/icons/icon-trio-info-12.png";
 import icon_19 from "@/assets/img/icons/icon-trio-info-13.png";
+import icon_download_white from "@/assets/img/icons/icon-download-white.png";
 export const icons = {
   icon_1,
   icon_2,
@@ -43,8 +44,8 @@ export const icons = {
   icon_16,
   icon_17,
   icon_18,
-  icon_19
-
+  icon_19,
+  icon_download_white
 };
 
 /*##########[ HEROS ]##########*/
@@ -63,6 +64,7 @@ import hero_12 from "@/assets/img/heros/hero-12.png";
 import hero_13 from "@/assets/img/heros/hero-13.png";
 import hero_14 from "@/assets/img/heros/hero-14.png";
 import hero_15 from "@/assets/img/heros/hero-15.png";
+import hero_16 from "@/assets/img/heros/hero-16.png";
 export const heros = {
   hero_1,
   hero_2,
@@ -78,7 +80,8 @@ export const heros = {
   hero_12,
   hero_13,
   hero_14,
-  hero_15
+  hero_15,
+  hero_16
 };
 
 /*##########[ BG ]##########*/
@@ -91,6 +94,7 @@ import bg_6 from "@/assets/img/bg/bg-6.png";
 import bg_7 from "@/assets/img/bg/bg-7.png";
 import bg_8 from "@/assets/img/bg/bg-8.png";
 import bg_9 from "@/assets/img/bg/bg-9.png";
+import bg_13 from "@/assets/img/bg/bg-13.png";
 // import bg_10 from "@/assets/img/bg/bg-10.png";
 export const bg = {
   bg_1,
@@ -102,6 +106,7 @@ export const bg = {
   bg_7,
   bg_8,
   bg_9,
+  bg_13,
   // bg_10
 };
 

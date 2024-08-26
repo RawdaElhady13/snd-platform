@@ -10,7 +10,7 @@ const light = {
         "primary": "#FFB200",
         "primary-darken": "#CC5500",
         "secondary-lighten": "#ffffff",
-        "secondary": "#eeeeee",
+        "secondary": "#F4F6FA",
         "secondary-darken": "#161417",
         "error": "#B00020",
         "info": "#2196F3",

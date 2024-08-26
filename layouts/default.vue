@@ -80,6 +80,7 @@ const navDrawer = ref(false);
                     </div> -->
                 </ClientOnly>
 
+                <BaseDownloadBtn />
             </v-main>
 
             <!--##########[ APP FOOTER ]##########-->

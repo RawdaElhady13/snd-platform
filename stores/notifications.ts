@@ -36,6 +36,11 @@ export const useNotificationsStore = defineStore("notifications", () => {
       console.log("Message received. ", payload);
       // ...
 
+      const data = {
+        subject_id: '',
+        type: '',
+      }
+
       if (payload.data) {
 
         if (payload.data.type === "SERVICE_ORDER_IN_PROGRESS") {
@@ -45,12 +50,32 @@ export const useNotificationsStore = defineStore("notifications", () => {
           console.log("test");
           isDirectOrderRejected.value = true;
         }
+
+
+
+        console.log('notification data =>>>', payload.data?.subject_id)
+        console.log('notification data =>>>', payload.data?.type)
+
+
+        if (payload.data.type && payload.data.subject_id) {
+          data.type = payload.data.type
+          data.subject_id = payload.data.subject_id
+
+        } else {
+
+          data.type = "public"
+          data.subject_id = ''
+        }
       }
+
+
 
       notify({
         type: "success",
         title: payload.notification?.title,
         text: payload.notification?.body,
+        data: JSON.stringify(data).toString(),
+        duration:10000
       });
     });
   };

@@ -13,8 +13,8 @@
 //  // Give the service worker access to Firebase Messaging.
 //  // Note that you can only use Firebase Messaging here. Other Firebase libraries
 //  // are not available in the service worker.
- importScripts('https://www.gstatic.com/firebasejs/9.2.0/firebase-app-compat.js');
- importScripts('https://www.gstatic.com/firebasejs/9.2.0/firebase-messaging-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/9.2.0/firebase-app-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/9.2.0/firebase-messaging-compat.js');
 
 //  // Initialize the Firebase app in the service worker by passing in
 //  // your app's Firebase config object.
@@ -70,12 +70,34 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage(function (payload) {
     console.log('[firebase-messaging-sw.js] Received background message ', payload);
     // Customize notification here
-    // const notificationTitle = 'Background Message Title';
-    // const notificationOptions = {
-    //     body: 'Background Message body.',
-    //     icon: '/firebase-logo.png'
-    // };
+    const notificationTitle = payload.notification.title;
+    const notificationOptions = {
+        body: payload.notification.body,
+        icon: './logo.png'
+    };
 
-    // self.registration.showNotification(notificationTitle,
-    //     notificationOptions);
+    self.registration.showNotification(notificationTitle, notificationOptions);
 });
+
+
+// Handle notification clicks
+// self.addEventListener('notificationclick', function (event) {
+//     console.log('SW notification click event', event)
+//     const url = 'localhost:3000'
+//     event.waitUntil(
+//         clients.matchAll({ type: 'window' }).then(windowClients => {
+//             // Check if there is already a window/tab open with the target URL
+//             for (var i = 0; i < windowClients.length; i++) {
+//                 var client = windowClients[i];
+//                 // If so, just focus it.
+//                 if (client.url === url && 'focus' in client) {
+//                     return client.focus();
+//                 }
+//             }
+//             // If not, then open the target URL in a new window/tab.
+//             // if (clients.openWindow) {
+//             //     return clients.openWindow(url);
+//             // }
+//         })
+//     );
+// })

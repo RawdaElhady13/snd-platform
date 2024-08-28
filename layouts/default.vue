@@ -1,4 +1,6 @@
 <script setup>
+import RoutesManager from '~/core/manager/RoutesManager';
+
 
 
 /*##########[ DEFINES ]##########*/
@@ -14,7 +16,28 @@ const navDrawer = ref(false);
 //         toast.success('App ready to work offline')
 // })
 
+const notificationTypes = {
+    success: 'success',
+    warn: 'warning',
+    error: 'error'
+}
+const notificationActionHandler = (props) => {
 
+    const data = JSON.parse(props.item.data)
+    if (data.type.includes('ORDER')) {
+        if (data.subject_id) {
+            goTo(RoutesManager.userOrderDetails.replace('__order_id__', data.subject_id))
+        }
+    } else {
+        goTo(RoutesManager.notifications)
+    }
+    const timeOut = setTimeout(() => {
+        props.close();
+        clearTimeout(timeOut)
+    }, 1000)
+
+
+}
 </script>
 
 
@@ -30,7 +53,13 @@ const navDrawer = ref(false);
         <!-- <SharedAppLoadingPage></SharedAppLoadingPage> -->
 
 
-        <Notifications position="bottom right"></Notifications>
+        <Notifications position="bottom right">
+            <template #body="props">
+                <v-alert @click="notificationActionHandler(props)" closable :title="props.item.title"
+                    :text="props.item.text" :type="notificationTypes[props.item.type]" @click.self:close="close">
+                </v-alert>
+            </template>
+        </Notifications>
         <!--##########[ APP NAV DRAWER ]##########-->
         <!-- <SharedAppNavDrawer v-model="navDrawer"></SharedAppNavDrawer> -->
 
@@ -87,7 +116,7 @@ const navDrawer = ref(false);
             <SharedAppFooter></SharedAppFooter>
         </v-layout>
         <SharedAppBottomNavigation></SharedAppBottomNavigation>
-        
+
     </v-app>
 </template>
 

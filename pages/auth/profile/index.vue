@@ -2,12 +2,12 @@
 import { brand } from '~/core/manager/AssetsManager';
 import RoutesManager from '~/core/manager/RoutesManager';
 
-
+const {t}=useI18n();
 const profileLinks = {
-    1: { name: 'My Data', type: 'data' },
-    2: { name: ' Edit', type: 'edit' },
-    3: { name: 'Change Password', type: 'change-password' },
-    4: { name: 'Account Verification', type: 'account-verification' },
+    1: { name: t('my_data'), type: 'data' },
+    2: { name: t('edit'), type: 'edit' },
+    3: { name: t('change_password'), type: 'change-password' },
+    4: { name: t('account_verification'), type: 'account-verification' },
 }
 
 const LocalePath = useLocalePath();
@@ -64,12 +64,12 @@ onMounted(() => {
 
                 <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.addcity)">
-                    Add Address
+                    {{ $t('add_address') }} 
                 </NuxtLink>
 
                 <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.orders)">
-                    My Orders
+                    {{ $t('my_orders') }} 
                 </NuxtLink>
 
 

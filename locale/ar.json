@@ -119,10 +119,36 @@
     "add_support":"اضافه شكوي جديده",
     "ticket_number":"رقم التذكره",
     "status_ticket":"حاله الشكوي",
+    "desc_ticket":"تفاصيل الشكوي",
+    "choose_section":"اختيار القسم",
+    "choose_service":"اختيار الخدمه",
+    "subject":"الموضوع",
+    "desc":"الوصف",
+    "desc_subject":"يرجي ادخال وصف الموضوع",
+    "type_message":"اكتب الرساله",
+    "customer_service":"خدمه العملاء",
+    "complaints":"الشكاوي",
+    "main_service":"الخدمات الرئيسيه",
+    "learn_main_service":"تعرف علي خدماتنا الرئيسيه",
+    "request_service":"اطلب الخدمه",
+    "no_providers":"لا يوجد مقدمي الخدمه",
+    "no_notification":"لا توجد اشعارات",
+    "reset_password":"اعاده تعيين الرقم السري",
+    "login_snd":"الدخول الي SND",
+    "welcom_snd":"مرحبا بك في SND",
+    "status":"الحاله",
+    "add_new_address":"اضافه عنوان جديد",
+    "edit":"تعديل",
+    "delete":"حذف",
+    "my_data":"البيانات الشخصيه",
+    "change_password":"تعديل الرقم السري",
+    "account_verification":"توثيق الحساب",
+    "add_address":"اضافه عنوان",
+    "my_orders":"طالباتي  ",
     "shared": {
         "app_footer": {
-            "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse ut labore repellat quas quia nam eius vitae voluptatem libero. Velit vero eveniet repellat! Amet impedit omnis rerum, iure inventore ratione?",
-            "copy_right": "جميع الحقوق محفوظه تريو"
+            "description": "ربط الشاحنين والناقلين بكل سلاسة. SND هي منصتك المثالية للخدمات اللوجستية المباشرة بدون عمولات. سواء كنت شاحنًا، ناقلًا، أو وكيل شحن، نحن نسهل عملياتك بكفاءة وشفافية.",
+            "copy_right": "©️ 2024 SND Platform. جميع الحقوق محفوظة."
         }
     },
     "why_snd_section": {

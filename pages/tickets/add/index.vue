@@ -5,11 +5,12 @@ import type { Ticket } from '~/interfaces/tickets/tickets.interface';
 import type { Parent, UserServicesList } from '~/interfaces/user/services-list/servicesList.interface';
 
 const {user} = useAuthStore();
+const {t} = useI18n();
 
 const listItem = [
-    { name: 'دعم فني', type: 'technical_support' },
-    { name: 'خدمه عملاء', type: 'customer_service' },
-    { name: 'شكاوي', type: 'complaints' }
+    { name: t('support'), type: 'technical_support' },
+    { name: t('customer_service'), type: 'customer_service' },
+    { name: t('complaints') ,type: 'complaints' }
 ]
 const formRef = ref(null);
 const formData = ref({
@@ -105,46 +106,46 @@ definePageMeta({middleware:'auth'})
             <v-form ref="formRef" @submit.prevent="sendComplaints">
                 <v-row>
                     <v-col cols="12" md="6">
-                        <label for="">اختيار القسم <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                        <label for=""> {{ $t('choose_section') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-select v-model="formData.type
                             " :rules=[validationRules.required] menu-icon="mdi-chevron-down" class="mt-1"
-                            variant="solo-filled" placeholder="الدعم الفني" :items="listItem" item-title="name"
+                            variant="solo-filled" :placeholder="$t('support')" :items="listItem" item-title="name"
                             item-value="type">
 
                         </v-select>
 
                     </v-col>
                     <v-col cols="12" md="6">
-                        <label for="">اختيار الخدمه<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                        <label for="">{{ $t('choose_service') }}<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-select :rules=[validationRules.required] v-model="formData.service_id" :items="mainService" item-title="name"
                             item-value="id" menu-icon="mdi-chevron-down" class="mt-2" variant="solo-filled"
-                            placeholder="الدعم الفني">
+                            :placeholder="$t('support')">
 
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="6">
-                        <label for="">رقم الهاتف</label>
+                        <label for="">{{ $t('phone_number') }}</label>
                         <v-text-field v-model="formData.phone_number" :rules=[validationRules.required] class="mt-2"
-                            type="number" variant="solo-filled" placeholder="رقم الهاتف" disabled>
+                            type="number" variant="solo-filled" :placeholder="$t('phone_number')" disabled>
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="6">
-                        <label for="">الموضوع <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                        <label for="">{{ $t('subject') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-text-field v-model="formData.title" :rules=[validationRules.required] class="mt-2"
-                            type="text" variant="solo-filled" placeholder="الموضوع">
+                            type="text" variant="solo-filled" :placeholder="$t('subject')">
                         </v-text-field>
                     </v-col>
 
                     <v-col cols="12">
-                        <label for="">الوصف <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                        <label for="">{{ $t('desc') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-textarea v-model="formData.body" :rules=[validationRules.required] class="mt-2"
-                            type="text" variant="solo-filled" placeholder="يرجي ادخال وصف الموضوع">
+                            type="text" variant="solo-filled" :placeholder="$t('desc_subject')">
                         </v-textarea>
                     </v-col>
 
 
                     <v-col cols="12" md="6" class="mx-auto">
-                        <v-btn :loading="loading" :disabled="loading" type="submit" height="50" rounded="lg" color="primary" block class="text-white">ارسال</v-btn>
+                        <v-btn :loading="loading" :disabled="loading" type="submit" height="50" rounded="lg" color="primary" block class="text-white">{{ $t('send') }}</v-btn>
                     </v-col>
 
                 </v-row>

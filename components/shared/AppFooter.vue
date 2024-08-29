@@ -18,15 +18,15 @@
                             </h6>
                             <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="success">mdi-whatsapp</v-icon>
-                                <a :href="`https://wa.me/+1(305)900-2026 `"
+                                <a :href="`https://wa.me/+13059002026`"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"> +1(305)900-2026 </a>
+                                    target="_blank"> +1 (305) 900-2026 </a>
                             </div>
                             <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="primary">mdi-email</v-icon>
                                 <a :href="`mailto:support@TrioSND.com`"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"> support@TrioSND.com </a>
+                                    target="_blank"> support@TrioSND.com</a>
                             </div>
                             <!-- <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="primary">mdi-map-marker-outline</v-icon>

@@ -11,7 +11,7 @@
     "sign_out":"Sign Out",
     "login_in":"Login In",
     "profile":"Profile",
-    "support":"Support",
+    "support":"Technical support",
     "explore_now":"Explore now",
     "statics":"Hundreds of customers trust us",
     "user":"Users",
@@ -118,12 +118,38 @@
     "add_support":"Add a new complaint",
     "ticket_number":"Ticket number",
     "status_ticket":"Complaint status",
+    "desc_ticket":"Complaint details",
+    "choose_section":"Choose a section",
+    "choose_service":"Choose a service",
+    "subject":"Subject",
+    "desc":"Description",
+    "desc_subject":"Please enter a subject description",
+    "type_message":"Type Message",
+    "customer_service":"Customer service",
+    "complaints":"Complaints",
+    "main_service":"Main services",
+    "learn_main_service":"Learn about our main services",
+    "request_service":"Request the service",
+    "no_providers":"there is no providers",
+    "no_notification":"there is no notification",
+    "reset_password":"Reset password",
+    "login_snd":"Login to SND",
+    "welcom_snd":"Welcome to SND",
+    "status":"Status",
+    "add_new_address":"Add a new address",
+    "edit":"Edit",
+    "delete":"Delete",
+    "my_data":"My data",
+    "change_password":"Change Password",
+    "account_verification":"Account Verification",
+    "add_address":"Add address",
+    "my_orders":"My orders",
 
 
     "shared": {
         "app_footer": {
-            "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse ut labore repellat quas quia nam eius vitae voluptatem libero. Velit vero eveniet repellat! Amet impedit omnis rerum, iure inventore ratione?",
-            "copy_right": "Trio All Right Reserved"
+            "description": "Seamlessly connecting shippers with carriers. SND is your go-to platform for direct, commission-free logistics. Whether you're a shipper, carrier, or shipping agent, we streamline your operations with efficiency and transparency.",
+            "copy_right": "©️ 2024 SND Platform. All Rights Reserved."
         }
     },
     "why_snd_section": {

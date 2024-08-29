@@ -7,7 +7,7 @@ import RoutesManager from '~/core/manager/RoutesManager';
 
 const authStore = useAuthStore();
 const localPath = useLocalePath();
-
+const {t} = useI18n();
 interface CustomMessages {
     type: string;
     messages: TicketMessage[]
@@ -20,9 +20,9 @@ const messageInput = ref(null)
 const messageData = ref<string | null>(null)
 const isLoading = ref(false);
 const ticketTypes: {[key: string]: string} = {
-    technical_support: 'دعم فني',
-    customer_service: 'خدمه عملاء',
-    complaints: 'شكاوي',
+    technical_support: t('support'),
+    customer_service: t('customer_service'),
+    complaints: t('complaints'),
 }
 
 const fetchTicketItem = () => {
@@ -105,7 +105,7 @@ const validationRules = {
         <v-container>
             <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
                 <NuxtLink class="text-brand-color-text-default" :to="localPath(RoutesManager.tickets)">
-                    الدعم الفني
+                     {{ $t('support') }}
                 </NuxtLink>
                 <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>
                 <p class="text-primary">{{ ticketItem?.title }}  </p>
@@ -118,7 +118,7 @@ const validationRules = {
                 <!-- <v-divider></v-divider> -->
 
                 <v-expansion-panels class="d-block d-md-none  my-5 px-3 " elevation="0">
-                    <v-expansion-panel title="تفاصيل الشكوي" class="expansion-details font-weight-bold" rounded="lg"
+                    <v-expansion-panel :title="$t('desc_ticket')" class="expansion-details font-weight-bold" rounded="lg"
                         height="">
                         <v-expansion-panel-text>
                             <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded-lg text-center">{{
@@ -184,7 +184,7 @@ const validationRules = {
                         <v-divider></v-divider>
                         <div class="text-input d-flex align-end justify-center px-5">
                             <v-text-field :disabled="ticketItem?.check_status=='closed' " ref="messageInput" v-model="messageData" variant="solo-filled" color="primary"
-                                placeholder="type a message">
+                                :placeholder="$t('type_message')">
                                 <template v-slot:append-inner>
                                     <v-btn @click="send" size="x-small" :loading="isLoading" class="" variant="plain"
                                         icon :ripple="isLoading">

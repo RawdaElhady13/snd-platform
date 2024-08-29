@@ -47,9 +47,9 @@ onMounted(() => {
 
       <div class="custom-table-head mt-16">
         <div class="custom-table-row-title">
-          <span>الدوله</span>
-          <span>المدينه</span>
-          <span>الحاله</span>
+          <span>{{ $t('country') }}</span>
+          <span>{{ $t('city') }}</span>
+          <span>{{ $t('status') }}</span>
         </div>
 
 
@@ -64,7 +64,7 @@ onMounted(() => {
                 <template v-slot:prepend>
                   <v-icon size="30"> mdi-plus-circle</v-icon>
                 </template>
-                اضافه عنوان جديد</v-btn>
+                  {{ $t('add_new_address') }}</v-btn>
             </template>
           </UserOrdersFormsAddAddressForm>
         </div>
@@ -74,8 +74,8 @@ onMounted(() => {
         <div class="custom-table-row" v-for="(item, index) in cities">
           <span>{{ item.country }}</span>
           <span>{{ item.name }}</span>
-          <span v-if="item.is_active_user"> نشط</span>
-          <span v-if="!item.is_active_user"> غير نشط</span>
+          <span v-if="item.is_active_user"> {{ $t('activate') }}</span>
+          <span v-if="!item.is_active_user"> {{ $t('deactivate') }} </span>
           <div class="option">
             <v-menu>
               <template v-slot:activator="{ props }">
@@ -88,7 +88,7 @@ onMounted(() => {
                     type="update">
                     <template v-slot="activatorProps">
                       <v-btn v-bind="activatorProps" width="125" append-icon="mdi-pencil" variant="text" height="30">
-                        تعديل
+                        {{ $t('edit') }}
                       </v-btn>
                     </template>
 
@@ -100,7 +100,7 @@ onMounted(() => {
                     <template v-slot="activatorProps" >
                       <v-btn  v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
                         variant="text" height="30">
-                        حذف
+                        {{ $t('delete') }}
                       </v-btn>
                     </template>
 

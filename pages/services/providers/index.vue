@@ -62,7 +62,7 @@ onBeforeUnmount(() => {
                     :height="$vuetify.display.smAndDown ? '400' : '600'">
                     <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
                 </v-sheet>
-                <BaseGradientBtn :ripple="false"> لا يوجد مقدمي الخدمة</BaseGradientBtn>
+                <BaseGradientBtn :ripple="false"> {{ $t('no_providers') }}  </BaseGradientBtn>
             </div>
         </v-container>
     </v-sheet>

@@ -21,7 +21,7 @@ onMounted(() => {
   <v-sheet color="transparent" width="100%" min-height="100vh" class="py-16">
     <v-container>
       <p class="font-weight-black mt-16 mb-6 font-size-large">
-        Notifications for public
+        {{ $t('general_notifications') }}
       </p>
 
       <UserOrdersCardsNotificationCard v-if="notifications" v-for="(item, index) in publicNotifications"
@@ -33,7 +33,7 @@ onMounted(() => {
           <v-img :src="heros.hero_11" width="100%" height="100%" contain>
           </v-img>
         </v-sheet>
-        <BaseGradientBtn :ripple="false"> لا توجد اشعارات</BaseGradientBtn>
+        <BaseGradientBtn :ripple="false"> {{ $t('no_notification') }}  </BaseGradientBtn>
       </div>
 
       <div v-if="loading" class="d-flex justify-center align-center my-16">

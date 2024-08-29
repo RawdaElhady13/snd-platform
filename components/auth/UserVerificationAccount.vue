@@ -13,7 +13,7 @@
             </v-col>
             <v-col cols="12" sm="6" class="mx-auto mt-5">
                 <v-btn :loading="loading" :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" rounded="lg"
-                    @click="sendUserVerification" block color="primary" class=" text-surface" height="50">
+                    @click="sendUserVerification" block color="primary" class=" text-white" height="50">
                     <span v-if="user?.verification_cards?.status == 'pending'">{{ $t('review') }}</span>
                     <span v-else-if="user?.verification_cards?.status == 'verified'">{{ $t('accept') }}</span>
                     <span v-else-if="user?.verification_cards?.status != null"> تم رفض التوثيق قم باعاده المحاوله </span>

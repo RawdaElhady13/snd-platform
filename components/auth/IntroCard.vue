@@ -31,7 +31,7 @@ const changeUserTypeHandling = (type: string) => {
         height="50"
         color="primary"
         rounded="lg"
-        class="text-surface"
+        class="text-white"
         @click="changeUserTypeHandling('provider') "
       
         >Provider</v-btn
@@ -41,7 +41,7 @@ const changeUserTypeHandling = (type: string) => {
         height="50"
         color="primary"
         rounded="lg"
-        class="text-surface"
+        class="text-white"
         @click="changeUserTypeHandling('user')"
         >User</v-btn
       >

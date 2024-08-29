@@ -89,7 +89,7 @@ onMounted(() => {
       class="mt-16 d-flex justify-center"
     >
       <v-btn
-        class="load-more text-surface"
+        class="load-more text-white"
         @click="loadMoreHandler"
         color="primary"
         rounded="lg"

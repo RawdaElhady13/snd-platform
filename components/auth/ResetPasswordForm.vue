@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
     <v-btn
       :loading="loading"
       color="primary"
-      class="text-surface text-md-h5 mt-5"
+      class="text-white text-md-h5 mt-5"
       rounded="lg"
       width="100%"
       size="x-large"

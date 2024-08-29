@@ -8,29 +8,29 @@ const localepath = useLocalePath();
 
 
 <template>
-    <v-bottom-navigation color="primary" bg-color="secondary" class="d-flex d-md-none app-bottom-navigation" :elevation="0" grow>
+    <v-bottom-navigation color="primary" bg-color="secondary" class="d-flex d-md-none app-bottom-navigation" :elevation="0" mode="shift">
         <v-btn :to="localepath(RoutesManager.orders)">
             <v-icon>mdi-border-all</v-icon>
-            <span>{{$t('track_your_order')}}</span>
+            <span class="font-size-x-small">{{$t('track_your_order')}}</span>
         </v-btn>
         <v-btn :to="localepath(RoutesManager.categories)">
             <v-icon>mdi-car-multiple</v-icon>
-            <span>{{$t('our_services')}}</span>
+            <span class="font-size-x-small">{{$t('our_services')}}</span>
         </v-btn>
 
         <v-btn :to="localepath(RoutesManager.home)">
             <v-icon>mdi-home-outline</v-icon>
-            <span>{{$t('home') }}</span>
+            <span class="font-size-x-small">{{$t('home') }}</span>
         </v-btn>
-        <v-btn :to="localepath(RoutesManager.profile)">
+        <v-btn class="font-size-x-small" :to="localepath(RoutesManager.profile)">
             <v-icon>mdi-account-outline</v-icon>
-            <span>{{ $t('profile') }}</span>
+            <span class="font-size-x-small">{{ $t('profile') }}</span>
         </v-btn>
 
         <v-btn :to="localepath(RoutesManager.tickets)">
             <v-icon>mdi-message-text-outline</v-icon>
 
-            <span>{{$t('support') }}</span>
+            <span class="font-size-x-small">{{$t('support') }}</span>
         </v-btn>
     </v-bottom-navigation>
 </template>

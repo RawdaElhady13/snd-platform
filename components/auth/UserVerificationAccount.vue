@@ -16,8 +16,8 @@
                     @click="sendUserVerification" block color="primary" class=" text-surface" height="50">
                     <span v-if="user?.verification_cards?.status == 'pending'">قيد المراجعه</span>
                     <span v-else-if="user?.verification_cards?.status == 'verified'">تم الموافقة</span>
+                    <span v-else-if="user?.verification_cards?.status != null"> تم رفض التوثيق قم باعاده المحاوله </span>
                     <span v-else>ارسال</span>
-
                 </v-btn>
 
             </v-col>

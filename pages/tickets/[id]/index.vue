@@ -86,6 +86,7 @@ const send = async () => {
     })
 }
 
+
 onMounted(() => {
     fetchTicketItem()
 
@@ -110,7 +111,7 @@ const validationRules = {
                 <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>
                 <p class="text-primary">{{ ticketItem?.title }}  </p>
             </div>
-            <v-card variant="outlined" class="ticket-datails-card" rounded="lg">
+            <v-card color="" variant="outlined" class="ticket-datails-card" rounded="lg">
                 <!-- <div
                     class="card-title font-weight-bold text-center text-h6 text-md-h5 d-flex align-center justify-center">
                     {{ ticketItem?.title }}
@@ -121,19 +122,19 @@ const validationRules = {
                     <v-expansion-panel title="تفاصيل الشكوي" class="expansion-details font-weight-bold" rounded="lg"
                         height="">
                         <v-expansion-panel-text>
-                            <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded-lg text-center">{{
+                            <p class="mb-4 font-weight-medium bg-secondary pa-3 rounded-lg text-center">{{
                                 ticketItem?.id }}
                             </p>
-                            <p  class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{
+                            <p  class="mb-4 font-weight-medium bg-secondary pa-3 rounded text-center">{{
                                 ticketItem ? ticketTypes[ticketItem.type] : ''
                             }}
                             
                             </p>
-                            <p class=" mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{
+                            <p class=" mb-4 font-weight-medium bg-secondary pa-3 rounded text-center">{{
                                 ticketItem?.status
                             }}
                             </p>
-                            <p class="mb-4 font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center ">{{
+                            <p class="mb-4 font-weight-medium bg-secondary pa-3 rounded text-center ">{{
                                 ticketItem?.body }}
                             </p>
                         </v-expansion-panel-text>
@@ -144,14 +145,14 @@ const validationRules = {
                 <v-divider class="d-block d-md-none"></v-divider>
                 <div class="wrap d-flex" :class="$vuetify.display.mobile ? 'wrap-mobile' : 'wrap'">
                     <div class="d-md-flex flex-column ga-7 d-none  ticket-wrap pa-10  ">
-                        <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded-lg text-center">{{ ticketItem?.id }}
+                        <p class="font-weight-medium bg-secondary pa-3 rounded-lg text-center">{{ ticketItem?.id }}
                         </p>
-                        <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{ ticketItem ? ticketTypes[ticketItem.type] : '' }}
+                        <p class="font-weight-medium bg-secondary pa-3 rounded text-center">{{ ticketItem ? ticketTypes[ticketItem.type] : '' }}
                         </p>
-                        <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center">{{ ticketItem?.status
+                        <p class="font-weight-medium bg-secondary pa-3 rounded text-center">{{ ticketItem?.status
                             }}
                         </p>
-                        <p class="font-weight-medium bg-grey-lighten-3 pa-3 rounded text-center ">{{ ticketItem?.body }}
+                        <p class="font-weight-medium bg-secondary pa-3 rounded text-center ">{{ ticketItem?.body }}
                         </p>
                     </div>
                     <v-divider class="d-none d-block" vertical></v-divider>
@@ -213,18 +214,18 @@ const validationRules = {
 <style scoped lang="scss">
 .ticket-datails-card {
     height: auto;
-    border: 1px solid #00000010;
-
+    border: 1px solid rgb(var(--v-theme-secondary)) !important;
+    
     @include media-breakpoint-up(md) {
         height: 80vh;
     }
-
+    
     .card-title {
         height: 70px;
     }
-
+    
     .expansion-details {
-        border: 1px solid #00000010;
+        border: 1px solid rgb(var(--v-theme-secondary)) !important;
     }
 
 

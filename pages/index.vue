@@ -10,7 +10,7 @@
     <StaticAboutUs />
     <StaticClientStatistics />
     <StaticFeatures />
-    <StaticTrackYourOrder />
+    <!-- <StaticTrackYourOrder /> -->
     <StaticShippingFeature />
     <StaticContactUsCardWithImage />
     <StaticOurServicesGallary />

@@ -5,31 +5,40 @@
 
             <v-row>
                 <v-col cols="12" md="4" sm="6">
-                    <v-card elevation="0" @click="goTo(RoutesManager.addTicket)" min-height="140" height="100%"
+                    <v-card theme="light" elevation="0" @click="goTo(RoutesManager.addTicket)" min-height="140" height="100%"
                         rounded="lg" color="primary" class="d-flex flex-column align-center justify-center">
                         <v-icon size="35" color="white">mdi-file-plus</v-icon>
                         <p class="text-surface">اضافه شكوي جديده</p>
                     </v-card>
                 </v-col>
                 <v-col cols="12" md="4" sm="6" v-for="(item, index) in tickets">
-                    <v-card @click="goTo(RoutesManager.ticketDetails.replace('__ticket_id__',item.id.toString()))" rounded="lg" variant="outlined" color="primary"
-                        class="pa-1">
+                    <v-card @click.self="openTicketDetails(item.id)"
+                        rounded="lg" variant="outlined" color="primary" class="pa-1">
 
                         <div class="font-weight-medium text-brand-color-text-default text-start pa-2 ">
                             <div class=" d-flex align-center justify-space-between ">
-                                <p class="">رقم التذكره: {{ item.id }}</p>
-                                <v-icon @click="deleteTicket(item.id.toString(), index)" class="cursor-pointer"
-                                    color="primary" size="25"> mdi-trash-can-outline</v-icon>
+                                <p @click="openTicketDetails(item.id)" class="">رقم التذكره: {{ item.id }}</p>
+                                <BaseConfirmActionDialog @confirm="deleteTicket(item.id.toString(), index)"
+                                    v-model="dialog[index]" :dialog="dialog[index]" :loading="loading">
+                                    <template v-slot="activatorProps">
+                                        <v-icon v-bind="activatorProps" class="cursor-pointer" color="primary"
+                                            size="25">
+                                            mdi-trash-can-outline</v-icon>
+                                    </template>
+                                </BaseConfirmActionDialog>
                             </div>
 
-                            <p class="font-weight-bold truncate pe-7">{{ item.title }}</p>
-                            <p class="truncate pe-7">{{ item.body }}</p>
-                            <div class="d-flex align-center justify-space-between">
-                                <p class="text-green text-end my-4 ">حاله الشكوي {{ item.status }}</p>
-                                <div class="d-flex ga-2 align-center">
-                                    <span v-if="!!item.messages.length">{{ item.messages.length }}</span>
-                                    <v-icon v-if="!!item.messages.length" size="22"
-                                        color="grey">mdi-message-text</v-icon>
+
+                            <div @click="openTicketDetails(item.id)">
+                                <p class="font-weight-bold truncate pe-7">{{ item.title }}</p>
+                                <p class="truncate pe-7">{{ item.body }}</p>
+                                <div class="d-flex align-center justify-space-between">
+                                    <p class="text-green text-end my-4 ">حاله الشكوي {{ item.status }}</p>
+                                    <div class="d-flex ga-2 align-center">
+                                        <span v-if="!!item.messages.length">{{ item.messages.length }}</span>
+                                        <v-icon v-if="!!item.messages.length" size="22"
+                                            color="grey">mdi-message-text</v-icon>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -56,12 +65,16 @@ const tickets = ref<Ticket[]>([])
 
 const loading = ref(true);
 const route = useRoute()
+const dialog = ref<boolean[]>([])
 
 const fetchTickets = () => {
-
     loading.value = true
     useAppFetch<ResponseData<Ticket>>().eventGetUserTickets().then((response) => {
         tickets.value = response.data
+        response.data.forEach((ticketItem,index) => {
+           dialog.value.push(false) 
+
+        })
         loading.value = false
     }).
         finally(() => {
@@ -76,6 +89,7 @@ const deleteTicket = (id: string, index: number) => {
         console.log(response)
         notifyAlert('success', response.meta.message)
         tickets.value.splice(index, 1)
+         dialog.value[index]=false
 
 
 
@@ -83,6 +97,9 @@ const deleteTicket = (id: string, index: number) => {
 
 }
 
+const openTicketDetails = (id: number) => {
+    goTo(RoutesManager.ticketDetails.replace('__ticket_id__', id.toString()))
+}
 
 
 

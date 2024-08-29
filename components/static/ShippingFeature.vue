@@ -15,9 +15,9 @@ const localPath = useLocalePath();
 
 
 <template>
-    <v-sheet theme="light" color="transparent" class="shipping-feature py-16">
+    <v-sheet color="transparent" class="shipping-feature py-16">
         <v-container>
-            <v-card :image="bg.bg_9" width="100%" :height="$vuetify.display.smAndUp ? '80vh' : '70vh'" class="d-flex flex-column align-center justify-center px-5 ">
+            <v-card rounded="lg" color="transparent" :image="bg.bg_9" width="100%" :height="$vuetify.display.smAndUp ? '80vh' : '70vh'" class="d-flex flex-column align-center justify-center px-5 ">
 
                 <div class="mb-16 bg-surface pa-6 rounded-lg"  >
                     <h1 class="text-h4 text-md-h2 text-center font-weight-bold ">مميزات التوصيل لدينا</h1>
@@ -30,7 +30,7 @@ const localPath = useLocalePath();
                         </div>
                         <p class="text-body-1 font-weight-bold" >{{item.text}}</p>
                     </div>
-                    <v-btn class="mt-7" block color="black" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'" :to="localPath(RoutesManager.categories)">شاهد جميع الخدمات</v-btn>
+                    <v-btn class="mt-7" block :color="$colorMode.value === 'dark' ? 'white' : 'black'" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'" :to="localPath(RoutesManager.categories)">شاهد جميع الخدمات</v-btn>
                 </v-card>
           
             </v-card>

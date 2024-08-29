@@ -77,7 +77,7 @@ const minTime = computed(() => {
 <template>
   <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
       v-if="required">mdi-asterisk</v-icon></label>
-  <vue-date-picker v-model="date" time-picker :min-time="minTime" :is-24="false" :format-locale="timePickerLocales"
+  <vue-date-picker :dark="true" v-model="date" time-picker :min-time="minTime" :is-24="false" :format-locale="timePickerLocales"
     format="h:mm a" :placeholder="props.placeholder" class="mt-1" :disabled='disabled'>
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-clock-outline</v-icon>
@@ -91,6 +91,15 @@ const minTime = computed(() => {
 </template>
 
 <style lang="scss">
+.dp__theme_dark {
+    background-color: #212121 !important;
+    color: #fff !important;
+    
+}
+.dp__theme_light {
+    background-color: #fff !important;
+    color: #212121 !important;
+}
 .dp__main {
   width: 100%;
   background-color: #f6f6f6;

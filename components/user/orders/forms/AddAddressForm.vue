@@ -116,18 +116,18 @@ onMounted(() => {
                 <v-form ref="formRef" @submit.prevent="onsubmit()">
                     <v-row>
                         <v-col cols="12" sm="6">
-                            <label for="">الدوله <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                            <label for="">{{ $t('country') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                             <v-select :readonly="readonly" v-model="selectedCountry" :rules="[validationRules.required]"
-                                placeholder="select country" @update:model-value="handleSelectedCountry" class="mt-2"
+                                :placeholder="$t('select_country')" @update:model-value="handleSelectedCountry" class="mt-2"
                                 variant="solo-filled" menu-icon="mdi-chevron-down" color="primary" :items="countries"
                                 item-value="id" item-title="name">
                             </v-select>
 
                         </v-col>
                         <v-col cols="12" sm="6">
-                            <label for="">المدينه <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                            <label for="">{{ $t('city') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                             <v-select v-model="selectedCity" :readonly="readonly" :rules="[validationRules.required]"
-                                placeholder="select city" class="mt-2" variant="solo-filled"
+                                :placeholder="$t('select_city')" class="mt-2" variant="solo-filled"
                                 menu-icon="mdi-chevron-down" :items="selectedCountry ? selectedCountry.cities : []"
                                 item-title="name" item-value="id">
 
@@ -139,18 +139,18 @@ onMounted(() => {
                         <v-col v-if="props.type == 'add'" cols="12" sm="6" class="mx-auto">
                             <v-btn type="submit" height="45" rounded="lg" width="100%" color="primary"
                                 class="text-surface">
-                                Add
+                                {{$t('add')}}
                             </v-btn>
 
                         </v-col>
                         <v-col v-if="props.type == 'update'" cols="12" sm="6" class="mx-auto">
                             <v-btn v-if="city.is_active_user" type="submit" height="45" rounded="lg" width="100%"
                                 color="primary" variant="outlined" class="text-surface">
-                                Deactivate
+                                {{ $t('deactivate') }}
                             </v-btn>
                             <v-btn v-else type="submit" height="45" rounded="lg" width="100%" color="primary"
                                 class="text-surface">
-                                Activate
+                                {{$t('activate')}}
                             </v-btn>
 
                         </v-col>

@@ -4,19 +4,19 @@
             <v-col cols="12" sm="6">
                 <AuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' || user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_front : undefined"
                     :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" @sendFile="receiveFront"
-                    label="Enter photo of the front of card" />
+                    :label="$t('enter_front_card')" />
             </v-col>
             <v-col cols="12" sm="6">
                 <AuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_back : undefined"
                     :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" @sendFile="receiveBack"
-                    label="Enter photo of the back of card" />
+                    :label="$t('enter_back_card')" />
             </v-col>
             <v-col cols="12" sm="6" class="mx-auto mt-5">
                 <v-btn :loading="loading" :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" rounded="lg"
                     @click="sendUserVerification" block color="primary" class=" text-surface" height="50">
-                    <span v-if="user?.verification_cards?.status == 'pending'">قيد المراجعه</span>
-                    <span v-else-if="user?.verification_cards?.status == 'verified'">تم الموافقة</span>
-                    <span v-else>ارسال</span>
+                    <span v-if="user?.verification_cards?.status == 'pending'">{{ $t('review') }}</span>
+                    <span v-else-if="user?.verification_cards?.status == 'verified'">{{ $t('accept') }}</span>
+                    <span v-else>{{ $t('send') }}</span>
 
                 </v-btn>
 

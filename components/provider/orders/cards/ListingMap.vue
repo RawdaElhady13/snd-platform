@@ -202,7 +202,7 @@ const requiredRule = () => {
 <template>
 
     <v-btn @click="openDialog" class="text-white px-7 font-weight-bold font-size-small" height="40" rounded="lg"
-        color="primary">اعرض علي الخريطة</v-btn>
+        color="primary">{{ $t('show_on_map') }}</v-btn>
 
 
     <!-- DESKTOP -->
@@ -215,7 +215,7 @@ const requiredRule = () => {
                         <v-btn size="small" class="mobile-back-btn" color="white" @click="isActive.value = false"
                             :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
                         <input id="pac-input" type="text" class="controls rounded-xl"
-                            placeholder="Search for address" />
+                            :placeholder="$t('search_for_address')" />
                     </div>
                     <!-- MAP -->
                     <v-card rounded="xl" class="location-card-map position-relative">
@@ -242,7 +242,7 @@ const requiredRule = () => {
                         <v-btn size="small" class="mobile-back-btn" color="white" @click="isActive.value = false"
                             :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
                         <input id="pac-input" type="text" class="controls rounded-xl"
-                            placeholder="Search for address" />
+                            :placeholder="$t('search_for_address')" />
                     </div>
                     <!-- MAP -->
                     <div id="providers-listing-map" class="mobile"></div>

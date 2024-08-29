@@ -80,6 +80,8 @@ const submit = async () => {
   });
 };
 
+const {t} = useI18n();
+
 const submitSave = async () => {
   //   if (!resetForm.value) return;
   //@ts-ignore
@@ -90,8 +92,8 @@ const submitSave = async () => {
   saveOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
       notify({
-        type: "success",
-        title: "Your Order has been successfuly saved",
+        type: t('success'),
+        title: t('success_saved_notification'),
       });
       replaceTo(RoutesManager.orders);
     }
@@ -208,7 +210,7 @@ onMounted(() => {
       <div
         class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1"
       >
-        <span class="text-primary">المسافه </span>
+        <span class="text-primary">{{ $t('distance') }} </span>
         <span class="">
           {{ distanceBetweenFromTo }}
           km
@@ -221,7 +223,7 @@ onMounted(() => {
         "
         class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1"
       >
-        <span class="text-primary">السعر </span>
+        <span class="text-primary">{{ $t('price') }}</span>
         <span class="">
           {{
             latestSubmitOrder.accepted_price || latestSubmitOrder.target_price
@@ -265,7 +267,7 @@ onMounted(() => {
               latestSubmitOrder?.status == 'saved' ||
               latestSubmitOrder?.status == 'canceled'
             ">
-            Reorder
+            {{ $t('reorder') }}
           </base-gradient-btn>
           <base-gradient-btn
             v-if="
@@ -276,7 +278,7 @@ onMounted(() => {
             class="mb-5"
             width="400"
           >
-          Cancel Order
+          {{ $t('cancel_order') }}
           </base-gradient-btn>
         </div>
       </template>

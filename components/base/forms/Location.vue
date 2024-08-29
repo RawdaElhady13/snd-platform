@@ -402,9 +402,10 @@ onMounted(() => {
   }
 });
 
+const {t}=useI18n();
 const requiredRule = () => {
   if (!props.required) return [];
-  return [(v) => !!v || "required"];
+  return [(v) => !!v || t('required')];
 };
 </script>
 
@@ -427,7 +428,7 @@ const requiredRule = () => {
           <div class="dialog-card-wrap-mobile-appbar d-flex align-center justify-center">
             <v-btn size="small" class="mobile-back-btn" color="white" @click="isActive.value = false"
               :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
-            <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" />
+            <input id="pac-input" type="text" class="controls rounded-xl" :placeholder="$t('search_for_address')" />
           </div>
           <v-card rounded="xl" class="location-card-map position-relative">
             <!-- <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" /> -->
@@ -438,7 +439,7 @@ const requiredRule = () => {
             <template v-slot:prepend>
               <v-icon size="17" class="mt-1">mdi-crosshairs-gps</v-icon>
             </template>
-            Set Location
+            {{ $t('set_location') }}
           </v-btn>
           </v-card>
         </div>
@@ -452,7 +453,7 @@ const requiredRule = () => {
           <div class="dialog-card-wrap-mobile-appbar d-flex align-center justify-center">
             <v-btn size="small" class="mobile-back-btn" color="white" @click="isActive.value = false"
               :icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'"></v-btn>
-            <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" />
+            <input id="pac-input" type="text" class="controls rounded-xl" :placeholder="$t('search_for_address')" />
           </div>
           <div id="get-location-map" class="mobile"></div>
           <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
@@ -461,7 +462,7 @@ const requiredRule = () => {
             <template v-slot:prepend>
               <v-icon size="17" class="mt-1">mdi-crosshairs-gps</v-icon>
             </template>
-            Set Location
+           {{ $t('set_location') }}
           </v-btn>
         </div>
       </template>

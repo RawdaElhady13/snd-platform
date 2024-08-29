@@ -97,10 +97,10 @@ definePageMeta({middleware:'auth'})
          
             <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
                 <NuxtLink class="text-brand-color-text-default" :to="localPath(RoutesManager.tickets)">
-                    الدعم الفني
+                     {{ $t('support') }}
                 </NuxtLink>
                 <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>
-                <p class="text-primary">اضافه شكوي جديده</p>
+                <p class="text-primary">{{ $t('add_support') }}</p>
             </div>
             <v-form ref="formRef" @submit.prevent="sendComplaints">
                 <v-row>

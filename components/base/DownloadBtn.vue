@@ -29,7 +29,7 @@ onMounted(() => {
                                 <v-img width="100" height="225" :src="heros.hero_16"></v-img>
                             </div>
                             <h4 class="text-h4 font-weight-bold pt-4">
-                                حمل الموقع كتطبيق موبايل
+                                {{ $t('download_as_mobile') }}
                             </h4>
                         </div>
                         <v-btn @click="$pwa.install()" elevation="5" height="45" rounded="lg"
@@ -38,7 +38,7 @@ onMounted(() => {
                                 <v-icon size="35" color="primary">mdi-cloud-download</v-icon>
                             </template>
                             <span class="text-primary font-weight-bold">
-                                تحميل الان
+                                 {{ $t('download_now') }}
                             </span>
                         </v-btn>
 

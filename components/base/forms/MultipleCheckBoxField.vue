@@ -20,12 +20,14 @@ const checkValue = computed({
     emit("update:modelValue", value);
   },
 });
+
+const {t} = useI18n();
 const requiredRule = () => {
 
 if (!props.required) return [];
 
 
-return [(v: any) => !!v || 'required']
+return [(v: any) => !!v || t('required')]
 
 }
 </script>

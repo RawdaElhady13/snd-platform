@@ -124,19 +124,19 @@ onMounted(() => {
         </template>
         <div class="content-wrap">
           <h1 class="text-h5 text-md-h4 text-md-h3 mb-4 shadow">
-            الخدمات الرئيسيه
+             {{ $t('main_service') }}
           </h1>
-          <p class="truncate line-3">
+          <!-- <p class="truncate line-3">
             Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
             reiciendis consequatur blanditiis voluptatibus nulla quaerat! Modi
             iure fuga explicabo nobis tenetur
-          </p>
+          </p> -->
         </div>
       </v-card>
 
       <v-card color="primary text-white my-10 py-5 px-7" elevation="0" rounded="lg">
         <h1 class="text-h5 text-md-h4 text-md-h3 font-weight-medium">
-          تعرف علي خدماتنا الرئيسية
+          {{ $t('learn_main_service') }}
         </h1>
       </v-card>
     </v-container>
@@ -208,8 +208,7 @@ onMounted(() => {
                 <div class="divider-dots mt-7 mb-5"></div>
 
                 <v-btn @click="selectChild(item)" block rounded="lg" height="45" color="primary"
-                  class="mt-5 text-white">اطلب
-                  الخدمه </v-btn>
+                  class="mt-5 text-white">{{ $t('request_service') }}</v-btn>
               </v-card>
             </v-col>
           </template>

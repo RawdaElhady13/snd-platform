@@ -1,11 +1,11 @@
 <script setup lang="ts">
 
 
-
+const {t}= useI18n();
 definePageMeta({
     layout: "auth-blank"
 })
-const cardName=ref('Login to SND')
+const cardName=ref(t('login_snd'))
 
 </script>
 

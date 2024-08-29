@@ -2,7 +2,9 @@
 definePageMeta({
   layout: "auth-blank",
 });
-const resetPassword=ref('Reset Password')
+
+const {t} = useI18n();
+const resetPassword=ref(t('reset_password'))
 </script>
 
 <template>

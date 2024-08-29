@@ -63,7 +63,7 @@ const sendComplaints = async () => {
     .then((response)=>{
         // console.log(response)
         notifyAlert('success', response.meta.message)
-        
+        replaceTo(RoutesManager.tickets)
         formData.value.body=null
         formData.value.phone_number=null
         formData.value.service_id=null
@@ -104,7 +104,7 @@ definePageMeta({middleware:'auth'})
             </div>
             <v-form ref="formRef" @submit.prevent="sendComplaints">
                 <v-row>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6">
                         <label for="">اختيار القسم <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-select v-model="formData.type
                             " :rules=[validationRules.required] menu-icon="mdi-chevron-down" class="mt-1"
@@ -114,21 +114,21 @@ definePageMeta({middleware:'auth'})
                         </v-select>
 
                     </v-col>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6">
                         <label for="">اختيار الخدمه<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                        <v-select :rules=[validationRules.required] v-model="formData.service_id" :items="mainService" item-title="name"
+                        <v-select no-data-text="لا يوجد خدمات" :rules=[validationRules.required] v-model="formData.service_id" :items="mainService" item-title="name"
                             item-value="id" menu-icon="mdi-chevron-down" class="mt-2" variant="solo-filled"
-                            placeholder="الدعم الفني">
+                            placeholder="اختر الخدمه">
 
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6">
                         <label for="">رقم الهاتف</label>
                         <v-text-field v-model="formData.phone_number" :rules=[validationRules.required] class="mt-2"
                             type="number" variant="solo-filled" placeholder="رقم الهاتف" disabled>
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="6">
+                    <v-col cols="12" sm="6">
                         <label for="">الموضوع <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                         <v-text-field v-model="formData.title" :rules=[validationRules.required] class="mt-2"
                             type="text" variant="solo-filled" placeholder="الموضوع">

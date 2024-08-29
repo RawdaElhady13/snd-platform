@@ -72,6 +72,7 @@ onMounted(() => {
     width: 10px;
     height: 10px;
     transition: all 150ms ease-in-out;
+    background: rgb(var(--v-theme-primary));
   }
 
   ::v-deep .swiper-pagination-bullet-active {

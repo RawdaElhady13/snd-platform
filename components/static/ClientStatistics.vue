@@ -56,8 +56,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-sheet theme="dark" class="client-statistics-section pb-16">
-    <v-card width="100%" rounded="0" class="title-card pt-16">
+  <v-sheet  class="client-statistics-section pb-16">
+    <v-card theme="dark" width="100%" rounded="0" class="title-card pt-16">
       <template v-slot:image>
         <v-img cover :src="bg.bg_7"></v-img>
       </template>
@@ -76,7 +76,7 @@ onMounted(() => {
           <v-row>
             <template v-for="item in info">
               <v-col cols="12" sm="4">
-                <v-sheet color="white" elevation="5" class="pb-3 pt-5 px-3 " rounded="lg">
+                <v-sheet color="surface" elevation="5" class="pb-3 pt-5 px-3 " rounded="lg">
                   <p class="font-weight-bold text-h3 text-brand-text-color-default">
                     {{ statistics ? statistics.data[item.slug] || 0 : 0 }}
                   </p>

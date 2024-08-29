@@ -146,7 +146,7 @@ onMounted(() => {
         <v-btn v-for="(item, index) in serviceList" :key="item.id" @click="changeService(item)" class="font-weight-bold"
           height="50" rounded="lg" :color="selectedParentService && selectedParentService.id == item.id
             ? 'primary'
-            : 'grey-darken-1'
+            : 'secondary-darken'
             " :class="selectedParentService && selectedParentService.id == item.id
               ? 'text-white'
               : ''
@@ -160,7 +160,7 @@ onMounted(() => {
       <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
     </div>
 
-    <v-sheet v-if="selectedParentService" color="grey-lighten-3" class="service-info-card py-16">
+    <v-sheet v-if="selectedParentService" color="surface" class="service-info-card py-16">
       <div class="service-info mb-10 mb-sm-0">
         <h1 class="text-h5 text-md-h4 text-md-h3 mb-3 text-primary font-weight-bold">
           {{ selectedParentService?.name }}
@@ -304,12 +304,13 @@ onMounted(() => {
 .service-info-card {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   border-top: 1.5px solid rgb(var(--v-theme-primary));
   border-bottom: 1.5px solid rgb(var(--v-theme-primary));
 
   .service-info {
     width: 90%;
-    background-color: #fff;
+    background-color: rgb(var(--v-theme-background));
     border-radius: 0 0.75em 0.75em 0;
     padding: 30px 15px 30px 25px;
     // margin-bottom: 150px;
@@ -335,7 +336,7 @@ onMounted(() => {
     align-items: center;
 
     .service-info {
-      width: 55%;
+      width: 50%;
     }
 
     .hero-wrapper {
@@ -346,7 +347,7 @@ onMounted(() => {
 
   @include media-breakpoint-up(lg) {
     .service-info {
-      width: 55%;
+      width: 50%;
     }
 
     .hero-wrapper {
@@ -356,7 +357,7 @@ onMounted(() => {
 
   @include media-breakpoint-up(xl) {
     .service-info {
-      width: 55%;
+      width: 50%;
     }
 
     .hero-wrapper {
@@ -366,6 +367,7 @@ onMounted(() => {
 }
 
 .sub-service-card {
+  background-color: rgb(var(--v-theme-surface));
   .divider {
     width: 45%;
     height: 2.5px;

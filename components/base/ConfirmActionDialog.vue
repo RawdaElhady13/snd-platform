@@ -22,7 +22,7 @@ const props=defineProps(['loading','dialog'])
         <slot name="delete-message"></slot>
         <div class="d-flex justify-space-between align-center">
           <v-btn width="45%"  rounded="lg" color="primary" variant="outlined" @click="isActive.value = false">{{ $t('cancel') }}</v-btn>
-          <v-btn :loading="props.loading" width="45%" @click="$emit('confirm')" class="text-surface" rounded="lg" color="primary">{{ $t('confirm') }}</v-btn>
+          <v-btn :loading="props.loading" width="45%" @click="$emit('confirm')" class="text-white" rounded="lg" color="primary">{{ $t('confirm') }}</v-btn>
         </div>
       </v-card>
     </template>

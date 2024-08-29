@@ -32,6 +32,7 @@ const formData = ref({
 const confirmPassword = ref(null);
 const selectedCountry = ref<Country | null>(null);
 const loading = ref(false);
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const {t} = useI18n();
 
@@ -44,7 +45,8 @@ const fetchContries = () => {
 }
 const validationRules = {
     required: (v: any) => !!v || 'Field is required',
-    min: (v: any) => v.length >= 4 || t('at_least_four_char'),
+    min: (v: any) => v.length >= 8 || t('at_least_four_char'),
+    email: (v: any) => v.match(emailRegex) || "invalid email" 
 }
 
 const countryChanged = (value: string | null) => {
@@ -142,7 +144,7 @@ onMounted(() => {
                 <label for="email" class="font-weight-medium">{{ $t('email') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field style="display:none;" autocomplete="new-email" name="dummy-email"></v-text-field>
                 <v-text-field id="email" v-model="formData.email" autocomplete="off" variant="solo-filled" type="email"
-                    :rules="[(v: any) => !!v || $t('email_required')]" :placeholder="$t('email')" class="mt-1"></v-text-field>
+                    :rules="[(v: any) => !!v || $t('email_required'), validationRules.email]" :placeholder="$t('email')" class="mt-1"></v-text-field>
 
             </v-col>
 

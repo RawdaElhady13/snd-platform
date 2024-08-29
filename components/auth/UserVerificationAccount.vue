@@ -16,8 +16,8 @@
                     @click="sendUserVerification" block color="primary" class=" text-surface" height="50">
                     <span v-if="user?.verification_cards?.status == 'pending'">{{ $t('review') }}</span>
                     <span v-else-if="user?.verification_cards?.status == 'verified'">{{ $t('accept') }}</span>
+                    <span v-else-if="user?.verification_cards?.status != null"> تم رفض التوثيق قم باعاده المحاوله </span>
                     <span v-else>{{ $t('send') }}</span>
-
                 </v-btn>
 
             </v-col>

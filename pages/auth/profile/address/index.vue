@@ -56,10 +56,10 @@ onMounted(() => {
         <div class="d-flex justify-center justify-md-end ps-5">
           <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" type="add">
             <template v-slot="activatorProps">
-              <v-btn v-if="$vuetify.display.mobile" class="text-surface" v-bind="activatorProps" height="55">
-                <v-icon color="primary" size="40">mdi-plus-circle</v-icon>
+              <v-btn v-if="$vuetify.display.mobile" icon class="text-surface" color="primary" v-bind="activatorProps" >
+                <v-icon color="white" size="30">mdi-plus</v-icon>
               </v-btn>
-              <v-btn v-else rounded="lg" color="primary" height="55" block class="text-surface" v-bind="activatorProps"
+              <v-btn theme="light" v-else rounded="lg" color="primary" height="55" block class="text-surface" v-bind="activatorProps"
                 variant="flat">
                 <template v-slot:prepend>
                   <v-icon size="30"> mdi-plus-circle</v-icon>
@@ -132,7 +132,7 @@ onMounted(() => {
     height: 55px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    background-color: #f5f5f5;
+    background-color: rgb(var(--v-theme-secondary));
     padding: 1rem 2rem;
     box-shadow: 0 0 0 1.5px rgb(var(--v-theme-primary));
     border-radius: 10px;
@@ -163,7 +163,7 @@ onMounted(() => {
   .custom-table-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    background-color: #f5f5f5;
+    background-color:rgb(var(--v-theme-secondary));
     margin-bottom: 20px;
     padding: 1rem 2rem;
     font-size: 1rem;

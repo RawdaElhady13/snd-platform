@@ -40,7 +40,7 @@ definePageMeta({ middleware: ["auth","make-order", "reorder"] });
           @click="goTo(RoutesManager.categories)"
           :ripple="false"
         >
-          الخدمه غير متاحه
+          {{ $t('unavailable_service') }}  
         </BaseGradientBtn>
       </div>
       <UserOrdersFormsEditOrderForm />

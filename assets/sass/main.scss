@@ -11,6 +11,8 @@
 
 @import '@vuepic/vue-datepicker/dist/main.css';
 @import 'vue3-timepicker/dist/VueTimepicker.css';
+
+
 .dp__theme_dark {
     --dp-background-color: #212121 !important;
     --dp-text-color: #fff !important;
@@ -20,29 +22,30 @@
     --dp-background-color: #fff !important;
     --dp-text-color: #212121 !important;
 }
-// * {
+
+* {
         
-//     font-family: 'Cairo', sans-serif !important;
-// }
+    font-family: 'Cairo', sans-serif !important;
+}
 
 
 /* Global styles */
-html[dir="rtl"] {
-    font-family: 'Cairo', sans-serif !important;
+// html[dir="rtl"] {
+//     font-family: 'Cairo', sans-serif !important;
     
-    * {
+//     * {
         
-        font-family: 'Cairo', sans-serif !important;
-    }
-}
+//         font-family: 'Cairo', sans-serif !important;
+//     }
+// }
 
-html[dir="ltr"] {
-    font-family: "Noto Sans", sans-serif !important;
-    * {
+// html[dir="ltr"] {
+//     font-family: "Noto Sans", sans-serif !important;
+//     * {
         
-        font-family: "Noto Sans", sans-serif !important;
-    }
-}
+//         font-family: "Noto Sans", sans-serif !important;
+//     }
+// }
 
 
 .v-container {

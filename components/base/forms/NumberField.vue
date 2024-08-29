@@ -1,4 +1,6 @@
 <script setup lang="ts">
+
+
 const props = defineProps(["label", "placeholder", "modelValue", 'required','isMultiple','items','disabled','orderOptionValue']);
 const emit = defineEmits(["update:modelValue"]);
 const textInput = computed({
@@ -9,13 +11,13 @@ const textInput = computed({
     emit("update:modelValue", value);
   },
 });
-
+const {t} = useI18n();
 const requiredRule = () => {
 
   if (!props.required) return [];
 
 
-  return [(v: any) => !!v || 'required', (v: any) => v >= 1 || 'must be at least 1']
+  return [(v: any) => !!v || t('required'), (v: any) => v >= 1 || 'must be at least 1']
 
 }
 </script>

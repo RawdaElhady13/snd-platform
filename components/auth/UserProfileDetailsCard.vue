@@ -9,7 +9,7 @@
                 <div class="d-flex align-start ga-3">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary" icon="mdi-email"></v-icon>
-                        <span class="font-weight-bold">Email:</span>
+                        <span class="font-weight-bold">{{ $t("email") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.email }}</span>
                 </div>
@@ -17,7 +17,7 @@
                 <div class="d-flex align-start ga-3">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary" icon="mdi-phone"></v-icon>
-                        <span class="font-weight-bold">Phone:</span>
+                        <span class="font-weight-bold">{{ $t("phone_number") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.phone_number }}</span>
                 </div>
@@ -25,7 +25,7 @@
                 <div class="d-flex align-start ga-3">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary" icon="mdi-web"></v-icon>
-                        <span class="font-weight-bold">Country:</span>
+                        <span class="font-weight-bold">{{ $t("country") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.country_code }}</span>
                 </div>
@@ -33,7 +33,7 @@
                 <div class="d-flex align-start ga-3">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary"  icon="mdi-city-variant-outline"></v-icon>
-                        <span class="font-weight-bold">City:</span>
+                        <span class="font-weight-bold">{{ $t("city") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.city?.name }}</span>
                 </div>
@@ -46,18 +46,16 @@
 
 <script setup lang="ts">
 const authStore = useAuthStore();
-const { user } = storeToRefs(authStore)
-
+const { user } = storeToRefs(authStore);
 </script>
 
 <style scoped>
-
 .title-wrap {
-    width: 100px;
-    flex-grow: 0;
-    flex-shrink: 0;
+  width: 100px;
+  flex-grow: 0;
+  flex-shrink: 0;
 }
 .value-wrap {
-    word-break: break-all;
+  word-break: break-all;
 }
 </style>

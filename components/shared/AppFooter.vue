@@ -14,31 +14,31 @@
                     <v-col cols="12" md="3">
                         <div class="space my-16 my-md-0"></div>
                         <div class="d-flex flex-column ">
-                            <h6 class="contact-info-title text-h5 mb-10 text-primary font-weight-medium">Contact Info
+                            <h6 class="contact-info-title text-h5 mb-10 text-primary font-weight-medium">{{$t('contact_us')}}
                             </h6>
                             <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="success">mdi-whatsapp</v-icon>
-                                <a :href="`https://wa.me/${appInfo.contact.phone}`"
+                                <a :href="`https://wa.me/+1(305)900-2026 `"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"> {{ appInfo.contact.phone }} </a>
+                                    target="_blank"> +1(305)900-2026 </a>
                             </div>
                             <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="primary">mdi-email</v-icon>
-                                <a :href="`mailto:${appInfo.contact.email}`"
+                                <a :href="`mailto:support@TrioSND.com`"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"> {{ appInfo.contact.email }} </a>
+                                    target="_blank"> support@TrioSND.com </a>
                             </div>
-                            <div class="d-flex align-center ga-3 mb-3">
+                            <!-- <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="primary">mdi-map-marker-outline</v-icon>
                                 <a :href="`http://maps.google.com/?q=1200 ${appInfo.contact.address}`" target="_blank"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"> {{
                                     appInfo.contact.address }} </a>
-                            </div>
+                            </div> -->
                             <div class="d-flex align-center ga-3 mb-3">
 
                                 <v-icon color="primary">mdi-message-text-outline</v-icon>
                                 <NuxtLink :to="localePath(RoutesManager.tickets)"
-                                    class="text-brand-color-text-default font-size-large font-weight-medium ">Support
+                                    class="text-brand-color-text-default font-size-large font-weight-medium ">{{ $t('support') }}
                                 </NuxtLink>
                             </div>
                         </div>
@@ -61,6 +61,7 @@ import RoutesManager from '~/core/manager/RoutesManager';
 
 const layoutStore = useLayoutStore()
 const localePath = useLocalePath()
+
 
 
 </script>

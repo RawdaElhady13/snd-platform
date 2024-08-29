@@ -1,53 +1,44 @@
 <script setup lang="ts">
 import { icons } from "~/core/manager/AssetsManager";
+const {t} = useI18n();
 
 const data = ref({
   0: {
-    title: "Title Title",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing eli Nunc odio in et",
+    title: t('why_snd_section.reason_1_title'),
+    subtitle:t('why_snd_section.reason_1_desc'),
     icon: icons.icon_1,
   },
   1: {
-    title: "Title Title",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing eli Nunc odio in et, lectus sit lorem id integer.",
+    title: t('why_snd_section.reason_2_title'),
+    subtitle:t('why_snd_section.reason_2_desc'),
     icon: icons.icon_2,
   },
   2: {
-    title: "Title Title",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing eli Nunc odio in et, lectus sit lorem id integer.",
+    title: t('why_snd_section.reason_3_title'),
+    subtitle:t('why_snd_section.reason_3_desc'),
     icon: icons.icon_3,
   },
   3: {
-    title: "Title Title",
-    subtitle:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing eli Nunc odio in et, lectus sit lorem id integer.",
+    title:t('why_snd_section.reason_4_title'),
+    subtitle:t('why_snd_section.reason_4_desc'),
     icon: icons.icon_4,
   },
   4: {
-    title: "Title Title",
-    subtitle:
-      "Lorem ipsum dolor sit amet consectetur adipisicing elit. Id nostrum ullam eaque nisi vero distinctio odit! Omnis tenetur, tempore, sit iste quia pariatur explicabo placeat sequi beatae a accusantium earum.",
+    title:t('why_snd_section.reason_5_title'),
+    subtitle:t('why_snd_section.reason_5_desc'),
     icon: icons.icon_5,
-  },
-  5: {
-    title: "Title Title",
-    subtitle: "Lorem ipsum dolor sit amet.",
-    icon: icons.icon_6,
-  },
+  }
 });
 </script>
 <template>
   <v-sheet class="why-trio py-16" color="transparent">
     <v-container>
       <!-- <ProviderOrdersCardsOrderStatistics/> -->
-      <BaseTitleSection first="Why" second="TRIO....?" class="text-center" />
-      <p class="w-100 w-md-75 mx-auto text-center font-size-large font-weight-medium px-3 px-sm-16">
+      <BaseTitleSection :first="$t('why_snd_section.why')" :second="$t('why_snd_section.trio')" class="text-center" />
+      <!-- <p class="w-100 w-md-75 mx-auto text-center font-size-large font-weight-medium px-3 px-sm-16">
         Lorem ipsum dolor sit amet, consectetur adipiscing Nunc odio in et, lectus sit lorem id integer.
         Lorem ipsum dolor sit amet, consectetur 
-      </p>
+      </p> -->
       <v-row class="mt-16">
         <v-col md="12" lg="10" cols="12" class="mx-auto">
           <v-row>

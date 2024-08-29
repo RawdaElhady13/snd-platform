@@ -23,10 +23,10 @@ import { appInfo } from "~/core/config/app.config";
     <h2
       class="text-h3 text-md-h2 text-lg-h1 mt-0 mt-md-16 pt-16 mb-5 font-weight-bold"
     >
-      من اجل تواصلك معنا
+      {{ $t('for_contact') }}
     </h2>
 
-    <p class="text-h5 text-lg-h4 mb-5 mb-md-10">من اجل تواصلك معنا</p>
+    <!-- <p class="text-h5 text-lg-h4 mb-5 mb-md-10">من اجل تواصلك معنا</p> -->
 
     <BaseGradientBtn
       :href="`https://wa.me/${appInfo.contact.phone}`"
@@ -35,7 +35,7 @@ import { appInfo } from "~/core/config/app.config";
       class="my-16 px-7"
     >
       <img :src="icons.whatsappIcon" width="30" class="me-3" />
-      Contact us via Whatsapp
+      {{ $t('Contact us via Whatsapp') }}
     </BaseGradientBtn>
   </v-card>
 </template>

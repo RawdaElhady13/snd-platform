@@ -29,10 +29,12 @@ const setCountry = (country: Country) => {
   selectedCountry.value = country;
   emit("country-changed", selectedCountry.value);
 };
+
+const {t}=useI18n();
 const validationRules = ref({
-  required: (v: any) => !!v || "Phone Number is required",
-  min: (v: any) => (!!v && v.length >= 1 && v != 0) || "at least 1 character",
-  num: (v: any) => v >= 0 || "can't accept negative phone number",
+  required: (v: any) => !!v || t('phone_required'),
+  min: (v: any) => (!!v && v.length >= 5 ) || t('at_least_five_number'),
+  num: (v: any) => v >= 0 || t('negetive_number'),
 });
 watch(
   props,

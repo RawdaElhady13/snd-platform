@@ -7,14 +7,17 @@ import { heros, icons } from "~/core/manager/AssetsManager";
       <v-row>
         <v-col sm="8" md="6" cols="12">
           <div class="d-flex flex-column ga-3">
-            <BaseTitleSection first="About" class="text-center text-sm-start" second="TRIO....?" />
+            
+            <BaseTitleSection v-if="!$vuetify.locale.isRtl"  :first="$t('about_us_section.about')" class="text-center text-sm-start" :second="$t('about_us_section.us')" />
+            <BaseTitleSection v-if="$vuetify.locale.isRtl" :first="$t('about_us_section.us')" class="text-center text-sm-start" :second="$t('about_us_section.about')" />
             <p class="font-size-large font-weight-medium text-center text-sm-start" color="grey">
-              Lorem ipsum dolor sit amet consectetur
-              adipisicing elit.
-              Molestiae soluta optio laboriosam! Veniam delectus soluta
-              excepturi eveniet sunt blanditiis voluptas, ullam mollitia vitae
-              dignissimos, reprehenderit ipsa, maxime deserunt. Est, fuga.
-              dignissimos, reprehenderit ipsa, maxime deserunt. Est, fuga.
+              ● {{ $t('about_us_section.desc_1') }}
+             <br/>
+             <br/>
+             ● {{ $t('about_us_section.desc_2') }}
+             <br/>
+             <br/>
+             ● {{ $t('about_us_section.desc_3') }}
             </p>
             <!-- <p class="w-100 w-md-75 mx-auto text-center font-size-large font-weight-medium px-3 px-sm-16">
         Lorem ipsum dolor sit amet, consectetur adipiscing Nunc odio in et, lectus sit lorem id integer.

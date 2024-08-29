@@ -6,16 +6,16 @@
 
     <v-row>
       <v-col cols="12" sm="6">
-        <label for="password" class="font-weight-medium">New Password<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+        <label for="password" class="font-weight-medium">{{ $t('new_password') }}<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-text-field v-model="formData.newPassword" class="mt-1" id="password" variant="solo-filled"
-          placeholder="type your new password" :rules="[validationRules.required, validationRules.min]"
+          :placeholder="$t('new_password')" :rules="[validationRules.required, validationRules.min]"
           :append-inner-icon="visible1 ? 'mdi-eye-off' : 'mdi-eye'" :type="visible1 ? 'text' : 'password'"
           @click:append-inner="visible1 = !visible1"></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
-        <label for="password" class="font-weight-medium">Confirm New Password<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+        <label for="password" class="font-weight-medium">{{ $t('confirm_new_password') }}<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-text-field v-model="formData.confirmedPassword" class="mt-1" id="password" variant="solo-filled"
-          placeholder="confirm the new password" :rules="[validationRules.required, validationRules.match]"
+          :placeholder="$t('confirm_new_password')" :rules="[validationRules.required, validationRules.match]"
           :append-inner-icon="visible2 ? 'mdi-eye-off' : 'mdi-eye'" :type="visible2 ? 'text' : 'password'"
           @click:append-inner="visible2 = !visible2"></v-text-field>
       </v-col>
@@ -24,7 +24,7 @@
 
       <v-col cols="12" sm="6" class="mx-auto">
         <v-btn rounded="lg" :disabled="changeBtnloading" color="primary" type="submit" block class="text-surface mt-5"
-          height="55" :loading="changeBtnloading">save
+          height="55" :loading="changeBtnloading">{{ $t('save') }}
         </v-btn>
       </v-col>
     </v-row>

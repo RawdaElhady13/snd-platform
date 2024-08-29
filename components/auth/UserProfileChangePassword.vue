@@ -23,7 +23,7 @@
       <!-- BUTTON -->
 
       <v-col cols="12" sm="6" class="mx-auto">
-        <v-btn rounded="lg" :disabled="changeBtnloading" color="primary" type="submit" block class="text-surface mt-5"
+        <v-btn rounded="lg" :disabled="changeBtnloading" color="primary" type="submit" block class="text-white mt-5"
           height="55" :loading="changeBtnloading">{{ $t('save') }}
         </v-btn>
       </v-col>

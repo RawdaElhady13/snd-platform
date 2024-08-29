@@ -56,10 +56,10 @@ onMounted(() => {
         <div class="d-flex justify-center justify-md-end ps-5">
           <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" type="add">
             <template v-slot="activatorProps">
-              <v-btn v-if="$vuetify.display.mobile" icon class="text-surface" color="primary" v-bind="activatorProps" >
+              <v-btn v-if="$vuetify.display.mobile" icon class="text-white" color="primary" v-bind="activatorProps" >
                 <v-icon color="white" size="30">mdi-plus</v-icon>
               </v-btn>
-              <v-btn theme="light" v-else rounded="lg" color="primary" height="55" block class="text-surface" v-bind="activatorProps"
+              <v-btn theme="light" v-else rounded="lg" color="primary" height="55" block class="text-white" v-bind="activatorProps"
                 variant="flat">
                 <template v-slot:prepend>
                   <v-icon size="30"> mdi-plus-circle</v-icon>

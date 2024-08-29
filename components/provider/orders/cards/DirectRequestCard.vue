@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
             </div>
             <div class="d-flex ga-4">
                 <v-btn @click="handleProviderRequest" :loading="loading" :disabled="submitLoading" width="110" height="45"
-                    rounded="lg" color="primary" class="text-surface">{{$t('request')}}</v-btn>
+                    rounded="lg" color="primary" class="text-white">{{$t('request')}}</v-btn>
             </div>
         </v-card>
         <v-dialog v-model="timerDialog" persistent max-width="300">

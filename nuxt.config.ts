@@ -141,10 +141,11 @@ export default defineNuxtConfig({
     lazy: true,
     vueI18n: "./core/config/i18n.config.ts",
     baseUrl: process.env.BASE_URL,
-    // detectBrowserLanguage: {
-    //   useCookie: true,
-    //   cookieKey: 'i18n_redirected',
-    // }
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      alwaysRedirect: false,
+    }
   },
   /* For Nuxt 3.9.0+ */
   features: {

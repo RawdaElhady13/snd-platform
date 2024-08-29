@@ -40,7 +40,7 @@ const props = defineProps<{
         min-width="175"
         height="45px"
         color="primary"
-        class="text-surface"
+        class="text-white"
         rounded="lg"
         @click="goTo(RoutesManager.userOrderDetails.replace('__order_id__',$route.params.id.toString()))"
         >{{ $t('order_details') }}</v-btn

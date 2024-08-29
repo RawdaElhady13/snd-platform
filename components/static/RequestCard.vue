@@ -22,7 +22,7 @@ import {heros} from "~/core/manager/AssetsManager"
             <v-icon  size="25" icon="mdi-clock-outline" color="primary" class=""></v-icon>
             06-06-2024
         </div>
-        <v-btn  min-width="175" height="45px"  color="primary" class="text-surface" rounded="lg">تفاصيل الطلب</v-btn>
+        <v-btn  min-width="175" height="45px"  color="primary" class="text-white" rounded="lg">تفاصيل الطلب</v-btn>
     </v-card>
 </v-container>
 </template>

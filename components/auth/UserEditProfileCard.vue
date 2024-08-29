@@ -366,7 +366,7 @@ onMounted(() => {
           color="primary"
           type="submit"
           block
-          class="text-surface mt-5"
+          class="text-white mt-5"
           height="55"
           :loading="updateBtnLoading"
           >{{ $t('save') }}
@@ -380,7 +380,7 @@ onMounted(() => {
           color="primary"
           type="button"
           block
-          class="text-surface mt-5"
+          class="text-white mt-5"
           height="55"
           :loading="updateBtnLoading"
           >{{ $t('complete_data') }}

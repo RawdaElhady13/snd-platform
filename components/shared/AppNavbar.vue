@@ -5,12 +5,12 @@ import { ref } from "vue";
 import { heros, brand } from "~/core/manager/AssetsManager";
 import { useAuthStore } from "~/stores/auth";
 const notificationsStore = useNotificationsStore();
-const { notReadNotificationLength ,orderNotificationLength,publicNotificationLength} = storeToRefs(notificationsStore);
+const { notReadNotificationLength, orderNotificationLength, publicNotificationLength } = storeToRefs(notificationsStore);
 
 /*##########[ DEFINES ]##########*/
 const { logout } = useAuthStore();
 const authStore = useAuthStore();
-const {user, isLoggedIn} = storeToRefs(authStore)
+const { user, isLoggedIn } = storeToRefs(authStore)
 
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
@@ -22,7 +22,7 @@ const test = ref(0);
 const localePath = useLocalePath();
 const router = useRouter();
 
-const {t} = useI18n();
+const { t } = useI18n();
 
 /*##########[ COMPUTED ]##########*/
 const navDrawer = computed({
@@ -40,17 +40,21 @@ const handleSignOut = () => {
   logout();
 };
 
-const navlinks = {
-  1: { link: RoutesManager.home, name: t('home') },
-  2: { link: RoutesManager.about, name: t('how_we_are') },
-  3: { link: RoutesManager.orders, name: t('track_your_order') },
-  4: { link: RoutesManager.categories, name: t('our_services') },
-};
+const navlinks = computed(() => {
+  return {
+    1: { link: RoutesManager.home, name: t('home') },
+    2: { link: RoutesManager.about, name: t('how_we_are') },
+    3: { link: RoutesManager.orders, name: t('track_your_order') },
+    4: { link: RoutesManager.categories, name: t('our_services') },
+  }
+});
 
-const notifications = {
-  1: { link: RoutesManager.notifications, name: t('general_notifications') },
-  2: { link: RoutesManager.notificationsOrder, name: t('orders_notification')},
-};
+const notifications = computed(() => {
+  return {
+    1: { link: RoutesManager.notifications, name: t('general_notifications') },
+    2: { link: RoutesManager.notificationsOrder, name: t('orders_notification') },
+  }
+});
 const completeDataHandler = () => {
   router.push({
     path: localePath(RoutesManager.profile),
@@ -92,62 +96,62 @@ const completeDataHandler = () => {
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
           class="font-size-small font-weight-bold me-3">{{ $t('complete_data') }}</v-btn>
         <!-- <ClientOnly> -->
-          <v-menu v-if="isLoggedIn">
-            <template v-slot:activator="{ props }">
-              <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
-              <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
-              <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
-                <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                  :src="authStore.user?.avatar_path"></v-img>
-              </v-avatar>
-            </template>
+        <v-menu v-if="isLoggedIn">
+          <template v-slot:activator="{ props }">
+            <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
+            <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
+            <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
+              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                :src="authStore.user?.avatar_path"></v-img>
+            </v-avatar>
+          </template>
 
-            <v-list class="">
-              <v-list-item @click="goTo(RoutesManager.profile)">
-                <template v-slot:prepend>
-                  <v-avatar>
-                    <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                      :src="authStore.user?.avatar_path"></v-img>
-                  </v-avatar>
-                </template>
-                <v-list-item-title class="font-weight-bold">{{
-                  authStore.user?.name
-                }}</v-list-item-title>
-                <v-list-item-subtitle>{{
-                  authStore.user?.email
-                }}</v-list-item-subtitle>
-              </v-list-item>
-              <v-divider class="my-2"></v-divider>
+          <v-list class="">
+            <v-list-item @click="goTo(RoutesManager.profile)">
+              <template v-slot:prepend>
+                <v-avatar>
+                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                    :src="authStore.user?.avatar_path"></v-img>
+                </v-avatar>
+              </template>
+              <v-list-item-title class="font-weight-bold">{{
+                authStore.user?.name
+              }}</v-list-item-title>
+              <v-list-item-subtitle>{{
+                authStore.user?.email
+              }}</v-list-item-subtitle>
+            </v-list-item>
+            <v-divider class="my-2"></v-divider>
 
-              <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
-                <template v-slot="activatorProps">
-                  <v-list-item class="pointer" v-bind="activatorProps">
-                    <v-icon>mdi mdi-logout</v-icon>
-                    {{ $t('sign_out') }}
-                  </v-list-item>
-                </template>
-              </BaseConfirmActionDialog>
+            <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
+              <template v-slot="activatorProps">
+                <v-list-item class="pointer" v-bind="activatorProps">
+                  <v-icon>mdi mdi-logout</v-icon>
+                  {{ $t('sign_out') }}
+                </v-list-item>
+              </template>
+            </BaseConfirmActionDialog>
 
-            </v-list>
-          </v-menu>
+          </v-list>
+        </v-menu>
 
-          <template v-else>
-            <div class="ga-2 d-flex">
-              <!-- <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
+        <template v-else>
+          <div class="ga-2 d-flex">
+            <!-- <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
                 class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
                 سجل واشحن الان
               </BaseGradientBtn> -->
-              <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
-                class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.login)">
-                 {{ $t('login_in') }}
-              </BaseGradientBtn>
+            <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
+              class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.login)">
+              {{ $t('login_in') }}
+            </BaseGradientBtn>
 
-              <!-- <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
+            <!-- <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
                 class="font-size-small font-weigh-medium" @click="$router.push(`${RoutesManager.introLogin}`)">
                 تسجيل الدخول
               </v-btn> -->
-            </div>
-          </template>
+          </div>
+        </template>
         <!-- </ClientOnly> -->
 
         <BaseColorModeToggle />
@@ -167,7 +171,7 @@ const completeDataHandler = () => {
               </v-btn>
             </template>
             <v-list>
-              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notifications)" >
+              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notifications)">
                 <v-list-item-title class="cursor-pointer"> {{ $t('general_notifications') }}</v-list-item-title>
                 <template v-if="!!publicNotificationLength" v-slot:append>
                   <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
@@ -175,7 +179,7 @@ const completeDataHandler = () => {
                   </v-avatar>
                 </template>
               </v-list-item>
-              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notificationsOrder)" >
+              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notificationsOrder)">
                 <v-list-item-title class="cursor-pointer">{{ $t('orders_notification') }}</v-list-item-title>
                 <template v-if="!!orderNotificationLength" v-slot:append>
                   <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">

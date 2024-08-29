@@ -203,7 +203,7 @@ onMounted(() => {
         </NuxtLink>
 
         <v-btn :disabled="loading" :loading="loading" color="primary" type="submit"
-            class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50" rounded="lg">{{ $t('login_in') }}</v-btn>
+            class="text-white mb-5 mt-5  font-weight-bold" width="100%" height="50" rounded="lg">{{ $t('login_in') }}</v-btn>
 
 
         <p class="text-center text-primary mb-5">{{ $t('or_login_with') }}</p>

@@ -138,18 +138,18 @@ onMounted(() => {
                         </v-col>
                         <v-col v-if="props.type == 'add'" cols="12" sm="6" class="mx-auto">
                             <v-btn type="submit" height="45" rounded="lg" width="100%" color="primary"
-                                class="text-surface">
+                                class="text-white">
                                 {{$t('add')}}
                             </v-btn>
 
                         </v-col>
                         <v-col v-if="props.type == 'update'" cols="12" sm="6" class="mx-auto">
                             <v-btn v-if="city.is_active_user" type="submit" height="45" rounded="lg" width="100%"
-                                color="primary" variant="outlined" class="text-surface">
+                                color="primary" variant="outlined" class="text-white">
                                 {{ $t('deactivate') }}
                             </v-btn>
                             <v-btn v-else type="submit" height="45" rounded="lg" width="100%" color="primary"
-                                class="text-surface">
+                                class="text-white">
                                 {{$t('activate')}}
                             </v-btn>
 

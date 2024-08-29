@@ -1,12 +1,12 @@
 <script setup>
-import RoutesManager from '~/core/manager/RoutesManager';
+import RoutesManager from "~/core/manager/RoutesManager";
 
 const router = useRouter();
 const route = useRoute();
 const localPath = useLocalePath();
 const type = ref("");
 
-const {t} = useI18n();
+const { t } = useI18n();
 
 const changeOrderType = (ordertype) => {
   router.push({
@@ -18,33 +18,33 @@ const changeOrderType = (ordertype) => {
   const tabsWrap = document.querySelector(`.tabs-wrap`);
   tabsWrap.scrollTo({
     left: tabsWrap.scrollLeft + (tab.offsetLeft - tabsWrap.offsetLeft),
-    behavior: 'smooth'
-  })
+    behavior: "smooth",
+  });
 };
 
 const tabs = {
   1: {
-    name:t('in_progress_live'),
+    name: t("in_progress_live"),
     slug: "in_progress_live",
   },
   2: {
-    name: t('completed'),
+    name: t("completed"),
     slug: "completed",
   },
   3: {
-    name: t('canceled'),
+    name: t("canceled"),
     slug: "canceled",
   },
   4: {
-    name: t('in_progress'),
+    name: t("in_progress"),
     slug: "in_progress",
   },
   5: {
-    name: t('saved'),
+    name: t("saved"),
     slug: "saved",
   },
   6: {
-    name: t('pending'),
+    name: t("pending"),
     slug: "pending",
   },
 };
@@ -54,13 +54,13 @@ definePageMeta({
 });
 
 onMounted(() => {
-  type.value = route.query.type ? route.query.type : 'pending';
+  type.value = route.query.type ? route.query.type : "pending";
   const tab = document.querySelector(`#order-tab-${type.value}`);
   const tabsWrap = document.querySelector(`.tabs-wrap`);
   tabsWrap.scrollTo({
     left: tabsWrap.scrollLeft + (tab.offsetLeft - tabsWrap.offsetLeft - 50),
-    behavior: 'smooth'
-  })
+    behavior: "smooth",
+  });
 });
 </script>
 
@@ -69,16 +69,24 @@ onMounted(() => {
     <v-container class="mt-5">
       <v-row>
         <v-col cols="12" lg="10" class="mx-auto">
-          <v-card elevation="0" rounded="pill"
-            class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-around ga-2 pa-2">
+          <v-card
+            elevation="0"
+            rounded="pill"
+            class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-around ga-2 pa-2"
+          >
             <template v-for="tab in tabs">
-              <v-btn class="tabs-btn-width" rounded="pill" :id="`order-tab-${tab.slug}`" :class="type === `${tab.slug}`
-                  ? 'text-md-h6 text-white pb-1'
-                  : 'text-sm-h6'
-                " :color="type === `${tab.slug}`
-                    ? 'primary'
-                    : 'transparent'
-                  " @click="changeOrderType(`${tab.slug}`)">
+              <v-btn
+                class="tabs-btn-width"
+                rounded="pill"
+                :id="`order-tab-${tab.slug}`"
+                :class="
+                  type === `${tab.slug}`
+                    ? 'text-md-h6 text-white pb-1'
+                    : 'text-sm-h6'
+                "
+                :color="type === `${tab.slug}` ? 'primary' : 'transparent'"
+                @click="changeOrderType(`${tab.slug}`)"
+              >
                 {{ tab.name }}
               </v-btn>
             </template>
@@ -86,14 +94,38 @@ onMounted(() => {
         </v-col>
       </v-row>
 
-      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'in_progress_live'" :status="type" />
-      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'completed'" :status="type" />
-      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'canceled'" :status="type" />
+      <UserOrdersListingOrderListing
+        class="mt-16"
+        v-if="type === 'in_progress_live'"
+        :status="type"
+      />
+      <UserOrdersListingOrderListing
+        class="mt-16"
+        v-if="type === 'completed'"
+        :status="type"
+      />
+      <UserOrdersListingOrderListing
+        class="mt-16"
+        v-if="type === 'canceled'"
+        :status="type"
+      />
 
-      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'saved'" :status="type" />
-      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'in_progress'" :status="type" />
+      <UserOrdersListingOrderListing
+        class="mt-16"
+        v-if="type === 'saved'"
+        :status="type"
+      />
+      <UserOrdersListingOrderListing
+        class="mt-16"
+        v-if="type === 'in_progress'"
+        :status="type"
+      />
 
-      <UserOrdersListingOrderListing class="mt-16" v-if="type === 'pending'" :status="type" />
+      <UserOrdersListingOrderListing
+        class="mt-16"
+        v-if="type === 'pending'"
+        :status="type"
+      />
     </v-container>
   </v-sheet>
 </template>
@@ -103,26 +135,26 @@ onMounted(() => {
   box-shadow: 0 2px 5px #00000021 !important;
 
   .tabs-btn-width {
-    width: 150px;
+    // width: 150px;
     height: 52px;
 
     @include media-breakpoint-up(xs) {
-      width: 80px;
+      // width: 80px;
       height: 30px;
     }
 
     @include media-breakpoint-up(sm) {
-      width: 90px;
+      // width: 90px;
       height: 30px;
     }
 
     @include media-breakpoint-up(md) {
-      width: 100px;
+      // width: 100px;
       height: 52px;
     }
 
     @include media-breakpoint-up(lg) {
-      width: 150px;
+      // width: 150px;
       height: 52px;
     }
   }

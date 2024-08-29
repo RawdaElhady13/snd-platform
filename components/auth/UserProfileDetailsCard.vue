@@ -1,63 +1,63 @@
 <template>
-    <client-only>
-        <v-card color="blue-grey-lighten-5" class="pa-7 mt-5" rounded="xl" elevation="0">
-            <!-- <h4 class="text-primary text-h5 font-weight-bold mb-8 ">About</h4> -->
-    
-    
-            <div class="d-flex flex-column ga-7">
-                <!-- EMAIL -->
-                <div class="d-flex align-start ga-3">
-                    <div class="title-wrap d-flex ga-2 align-center">
-                        <v-icon color="primary" icon="mdi-email"></v-icon>
-                        <span class="font-weight-bold">Email:</span>
-                    </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.email }}</span>
-                </div>
-                <!-- PHONE -->
-                <div class="d-flex align-start ga-3">
-                    <div class="title-wrap d-flex ga-2 align-center">
-                        <v-icon color="primary" icon="mdi-phone"></v-icon>
-                        <span class="font-weight-bold">Phone:</span>
-                    </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.phone_number }}</span>
-                </div>
-                <!-- COUNTRY -->
-                <div class="d-flex align-start ga-3">
-                    <div class="title-wrap d-flex ga-2 align-center">
-                        <v-icon color="primary" icon="mdi-web"></v-icon>
-                        <span class="font-weight-bold">Country:</span>
-                    </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.country_code }}</span>
-                </div>
-                <!-- CITY -->
-                <div class="d-flex align-start ga-3">
-                    <div class="title-wrap d-flex ga-2 align-center">
-                        <v-icon color="primary"  icon="mdi-city-variant-outline"></v-icon>
-                        <span class="font-weight-bold">City:</span>
-                    </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.city?.name }}</span>
-                </div>
-    
-            </div>
-            
-        </v-card>
-    </client-only>
+  <client-only>
+    <v-card
+      color="blue-grey-lighten-5"
+      class="pa-7 mt-5"
+      rounded="xl"
+      elevation="0"
+    >
+      <!-- <h4 class="text-primary text-h5 font-weight-bold mb-8 ">About</h4> -->
+
+      <div class="d-flex flex-column ga-7">
+        <!-- EMAIL -->
+        <div class="d-flex align-center ga-1">
+          <v-icon color="primary" icon="mdi-email"></v-icon>
+
+          <span class="font-weight-bold">{{ $t("email") }}:</span>
+          <span class="value-wrap text-dark-grey">{{ user?.email }}</span>
+        </div>
+        <!-- PHONE -->
+        <div class="d-flex align-center ga-3">
+          <v-icon color="primary" icon="mdi-phone"></v-icon>
+          <span class="font-weight-bold">{{ $t("phone_number") }}:</span>
+
+          <span class="value-wrap text-dark-grey">{{
+            user?.phone_number
+          }}</span>
+        </div>
+        <!-- COUNTRY -->
+        <div class="d-flex align-center ga-3">
+          <v-icon color="primary" icon="mdi-web"></v-icon>
+          <span class="font-weight-bold">{{ $t("country") }}:</span>
+
+          <span class="value-wrap text-dark-grey">{{
+            user?.country_code
+          }}</span>
+        </div>
+        <!-- CITY -->
+        <div class="d-flex align-center ga-3">
+          <v-icon color="primary" icon="mdi-city-variant-outline"></v-icon>
+          <span class="font-weight-bold">{{ $t("city") }}:</span>
+
+          <span class="value-wrap text-dark-grey">{{ user?.city?.name }}</span>
+        </div>
+      </div>
+    </v-card>
+  </client-only>
 </template>
 
 <script setup lang="ts">
 const authStore = useAuthStore();
-const { user } = storeToRefs(authStore)
-
+const { user } = storeToRefs(authStore);
 </script>
 
 <style scoped>
-
 .title-wrap {
-    width: 100px;
-    flex-grow: 0;
-    flex-shrink: 0;
+  width: 100px;
+  flex-grow: 0;
+  flex-shrink: 0;
 }
 .value-wrap {
-    word-break: break-all;
+  word-break: break-all;
 }
 </style>

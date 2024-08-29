@@ -90,7 +90,7 @@ const completeDataHandler = () => {
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
         <v-btn @click="completeDataHandler" v-if="authStore.user && !authStore.user.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
-          class="font-size-small font-weight-bold me-3">Complete data</v-btn>
+          class="font-size-small font-weight-bold me-3">{{ $t('complete_data') }}</v-btn>
         <!-- <ClientOnly> -->
           <v-menu v-if="isLoggedIn">
             <template v-slot:activator="{ props }">
@@ -138,7 +138,7 @@ const completeDataHandler = () => {
                 سجل واشحن الان
               </BaseGradientBtn> -->
               <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
-                class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
+                class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.login)">
                  {{ $t('login_in') }}
               </BaseGradientBtn>
 

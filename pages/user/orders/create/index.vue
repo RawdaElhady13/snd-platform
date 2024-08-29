@@ -21,7 +21,7 @@ definePageMeta({ middleware: ['auth', 'make-order'] })
         <v-sheet color="transparent" width="100%" max-width="600" :height="$vuetify.display.smAndDown ? '400' : '600'">
           <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
         </v-sheet>
-        <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false"> الخدمه غير متاحه </BaseGradientBtn>
+        <BaseGradientBtn @click="goTo(RoutesManager.categories)" :ripple="false">{{ $t('unavailable_service') }}</BaseGradientBtn>
       </div>
       <UserOrdersFormsCreateOrderForm v-if="!makeOrderStore.optionsLoading" />
     </v-container>

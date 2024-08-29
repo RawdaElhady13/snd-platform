@@ -21,46 +21,55 @@ const uploadPhoto = computed({
   },
   async set(value) {
     if (!Array.isArray(value)) {
-
       emit("update:modelValue", [value]);
       return;
     }
     emit("update:modelValue", [...value]);
     return;
 
-    
     const ar = [];
 
     if (!Array.isArray(value)) {
-
-      ar.push(await fileToBase64(value))
+      ar.push(await fileToBase64(value));
       emit("update:modelValue", ar);
       return;
     }
 
-
-    value.forEach(async item => {
-      ar.push(await fileToBase64(item))
+    value.forEach(async (item) => {
+      ar.push(await fileToBase64(item));
     });
-
 
     emit("update:modelValue", ar);
   },
 });
+const { t } = useI18n();
 const requiredRule = () => {
   if (!props.required) return [];
 
-  return [(v) => !v || !v.length || "required"];
+  return [(v) => !v || !v.length || t("required")];
 };
 </script>
 
 <template>
-<label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
-  <v-file-input accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled" prepend-icon=""
-    :label="placeholder" v-model="uploadPhoto" :multiple="isMultiple" :readonly="disabled" :error-messages="invalidInputs.includes(orderOptionValue.id) && !uploadPhoto
-        ? 'required'
+  <label class="text-h6 font-weight-medium"
+    >{{ props.label }}
+    <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label
+  >
+  <v-file-input
+    accept="image/png, image/jpeg, image/jpg"
+    class="mt-1"
+    variant="solo-filled"
+    prepend-icon=""
+    :label="placeholder"
+    v-model="uploadPhoto"
+    :multiple="isMultiple"
+    :readonly="disabled"
+    :error-messages="
+      invalidInputs.includes(orderOptionValue.id) && !uploadPhoto
+        ? $t('required')
         : ''
-      ">
+    "
+  >
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
@@ -94,4 +103,5 @@ const requiredRule = () => {
 //     transition-duration: 150ms;
 //     color: rgb(var(--v-theme-error));
 //   }
-// }</style>
+// }
+</style>

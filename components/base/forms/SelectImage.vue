@@ -48,12 +48,15 @@ const uploadPhoto = computed({
     emit("update:modelValue", ar);
   },
 });
+
+const {t} = useI18n();
+
 const checkFileSizeValid = (fileSize) => {
 
   if (fileSize > 2) {
       // if file > 4mb show alert message max file size is 4mb
 
-      validErrorMessage.value = 'Max image size is 2MB'
+      validErrorMessage.value = t('max_image_size')
 
       
 
@@ -188,7 +191,7 @@ onMounted(() => {
   <v-file-input :error-messages="validErrorMessage" accept="image/png, image/jpeg, image/jpg" class="mt-1" variant="solo-filled"
     prepend-icon="" :label="placeholder" v-model="data" @update:model-value="uploadImage" :clearable="false"
     :multiple="isMultiple" :readonly="disabled"
-    :rules="required ? [(v) => (!!v && v.length) || base64.length || 'required'] : undefined">
+    :rules="required ? [(v) => (!!v && v.length) || base64.length || $t('required')] : undefined">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
@@ -248,11 +251,11 @@ onMounted(() => {
     z-index: 2;
   }
 }
-.preview-image-dialog-close-btn {
-  // position: absolute;
-  // right: 2%;
-  // top: -5%;
-}
+// .preview-image-dialog-close-btn {
+//   // position: absolute;
+//   // right: 2%;
+//   // top: -5%;
+// }
 
 // .error-msg {
 //   padding-inline: 16px;

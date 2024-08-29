@@ -23,10 +23,12 @@ const uploadFile = computed({
     emit("update:modelValue", value);
   },
 });
+
+const {t} = useI18n();
 const requiredRule = () => {
   if (!props.required) return [];
 
-  return [(v) => !!v || "required"];
+  return [(v) => !!v || t('required')];
 };
 </script>
 

@@ -85,7 +85,7 @@ const minTime = computed(() => {
   </vue-date-picker>
   <div class="error-msg">
     <p class="msg" v-if="invalidInputs.includes(orderOptionValue.id)">
-      requird
+      {{ $t('required') }}
     </p>
   </div>
 </template>

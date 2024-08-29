@@ -32,6 +32,7 @@ const confirmedPassword = ref(null);
 const deleteMessage = ref(null);
 const messageInput = ref(null);
 const { notify } = useNotification();
+const {t}= useI18n();
 
 const imageUrl = ref("");
 const file = ref<File | null>(null);
@@ -40,12 +41,12 @@ const loading = ref(false);
 const dialogActivation = ref(false);
 
 const validationRules = ref({
-  required: (v: any) => !!v || "required",
+  required: (v: any) => !!v || t('required'),
 });
 const userEditFormValidation = {
-  required: (v: any) => !!v || "required",
-  min: (v: any) => v.length >= 8 || "at least 8 character",
-  match: (v: any) => v == formData.value.password || "password not match",
+  required: (v: any) => !!v || t('required'),
+  min: (v: any) => v.length >= 4 || t('at_least_four_char'),
+  match: (v: any) => v == formData.value.password || t('password_match'),
 };
 
 const fetchCountries = async () => {
@@ -107,8 +108,8 @@ const editFormSubmit = async () => {
       return;
     }
     notify({
-      type: "success",
-      title: "Your Profile has been updated",
+      type: t('success'),
+      title: t('success_updated_notification'),
     });
   });
 };
@@ -135,8 +136,8 @@ const completeFormData = async () => {
       return;
     }
     notify({
-      type: "success",
-      title: "Your Profile has been updated",
+      type: t('success'),
+      title: t('success_updated_notification'),
     });
   });
 };
@@ -224,7 +225,7 @@ onMounted(() => {
             variant="solo-filled"
             density="compact"
             class="mb-4"
-            placeholder="Tell us why?"
+            :placeholder="$t('tell_us_why')"
           ></v-text-field>
         </template>
         <template v-slot="activatorProps">
@@ -234,7 +235,7 @@ onMounted(() => {
             rounded="lg"
             color="red"
             append-icon="mdi-trash-can-outline"
-            >Delete Account</v-btn
+            >{{$t('delete_account')}}</v-btn
           >
         </template>
       </BaseConfirmActionDialog>
@@ -244,7 +245,7 @@ onMounted(() => {
       <!-- Name -->
 
       <v-col cols="12" sm="12">
-        <label for="name" class="font-weight-medium">Name</label>
+        <label for="name" class="font-weight-medium">{{ $t('name') }}</label>
         <v-text-field
           :rules="[userEditFormValidation.required]"
           v-model="formData.name"
@@ -255,7 +256,7 @@ onMounted(() => {
         ></v-text-field>
       </v-col>
       <v-col cols="12" sm="6">
-        <label for="email" class="font-weight-medium">Email</label>
+        <label for="email" class="font-weight-medium">{{ $t('email') }}</label>
         <v-text-field
           v-model="formData.email"
           :disabled="!!user?.email"
@@ -270,7 +271,7 @@ onMounted(() => {
       <!-- Phone Number -->
       <v-col cols="12" sm="6">
         <label for="phone_number" class="font-weight-medium"
-          >Phone Number</label
+          >{{ $t('phone_number') }}</label
         >
         <BaseFormsPhoneField
           :required="false"
@@ -280,7 +281,7 @@ onMounted(() => {
           v-model="formData.phone_number"
           id="phone_number"
           variant="solo-filled"
-          placeholder="Type your phone number"
+          :placeholder="$t('phone_number')"
           class="mt-1"
         >
         </BaseFormsPhoneField>
@@ -289,7 +290,7 @@ onMounted(() => {
 
       <v-col cols="12" sm="6">
         <label for="country" class="font-weight-medium"
-          >Country Of residence*</label
+          >{{ $t('country') }}</label
         >
         <v-select
           :disabled="user?.complete_data"
@@ -300,7 +301,7 @@ onMounted(() => {
           class="mt-1"
           variant="solo-filled"
           item-title="name"
-          placeholder="type your country of residence"
+          :placeholder=" $t('country')"
           menu-icon="mdi-chevron-down"
           id="country"
         >
@@ -309,12 +310,12 @@ onMounted(() => {
       <!-- CITIES -->
 
       <v-col cols="12" sm="6">
-        <label for="city"> City</label>
+        <label for="city">{{ $t('city') }}</label>
         <v-select
           :disabled="user?.complete_data"
           v-model="formData.city_id"
           :items="selectedCountry?.cities"
-          placeholder="city"
+          :placeholder="$t('city') "
           class="mt-1"
           variant="solo-filled"
           item-title="name"
@@ -324,14 +325,14 @@ onMounted(() => {
       </v-col>
       <template v-if="!user?.complete_data">
         <v-col cols="12" sm="6">
-          <label for="password" class="font-weight-medium">Password*</label>
+          <label for="password" class="font-weight-medium">{{ $t('password') }}</label>
           <v-text-field
             v-model="formData.password"
             class="mt-1"
             type="password"
             id="password"
             variant="solo-filled"
-            placeholder="type your new password"
+            :placeholder="$t('password')"
             :rules="[
               userEditFormValidation.required,
               userEditFormValidation.min,
@@ -341,7 +342,7 @@ onMounted(() => {
 
         <v-col cols="12" sm="6">
           <label for="password" class="font-weight-medium"
-            >Confirm Password*</label
+            >{{ $t('confirm_password') }}</label
           >
           <v-text-field
             v-model="confirmedPassword"
@@ -349,7 +350,7 @@ onMounted(() => {
             type="password"
             id="password"
             variant="solo-filled"
-            placeholder="confirm the new password"
+            :placeholder="$t('confirm_password')"
             :rules="[
               userEditFormValidation.required,
               userEditFormValidation.match,
@@ -368,7 +369,7 @@ onMounted(() => {
           class="text-surface mt-5"
           height="55"
           :loading="updateBtnLoading"
-          >save
+          >{{ $t('save') }}
         </v-btn>
       </v-col>
       <v-col v-else cols="12" sm="7" class="mx-auto">
@@ -382,7 +383,7 @@ onMounted(() => {
           class="text-surface mt-5"
           height="55"
           :loading="updateBtnLoading"
-          >complete Data
+          >{{ $t('complete_data') }}
         </v-btn>
       </v-col>
     </v-row>

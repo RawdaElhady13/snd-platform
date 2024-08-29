@@ -95,7 +95,7 @@ onMounted(() => {
         rounded="lg"
         width="175px"
         height="50"
-        >Load More</v-btn
+        >{{ $t('load_more') }}</v-btn
       >
     </div>
   </v-sheet>

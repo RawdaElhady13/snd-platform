@@ -46,7 +46,7 @@ const showDistance=ref(false)
 
 
 
-
+const {t} = useI18n();
 
 const submit = async () => {
   //   if (!resetForm.value) return;
@@ -58,8 +58,8 @@ const submit = async () => {
   submitMakeOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
       notify({
-        type: "success",
-        title: "Your Order has been successfuly created",
+        type: t('success'),
+        title: t('success_created_notification'),
       });
       replaceTo(RoutesManager.orders);
     }
@@ -175,12 +175,12 @@ onMounted(() => {
       <v-btn color="primary" size="small" prepend-icon="mdi-clipboard-check-outline"
         class="font-size-small font-weight-bold text-white" @click="submitHandler('save')" :disabled="submitLoading"
         :loading="submitLoading && loadingType === 'save'">
-        حفظ الطلب
+         {{ $t('save_order') }}
       </v-btn>
     </div>
     <div v-if="!!distanceBetweenFromTo" class="w-100">
       <div class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
-        <span class="text-primary" >المسافه </span>
+        <span class="text-primary" >{{ $t('distance') }} </span>
         <span  class="">
           {{ distanceBetweenFromTo }}
           km
@@ -208,7 +208,7 @@ onMounted(() => {
               selectedChildService.type === 'all' ||
               selectedChildService.type === 'direct'
             ">
-            طلب مباشر
+             {{ $t('direct_order') }}
           </base-gradient-btn>
 
           <base-gradient-btn @click="submitHandler('bid')" type="submit" :disabled="submitLoading"
@@ -216,7 +216,7 @@ onMounted(() => {
               selectedChildService.type === 'all' ||
               selectedChildService.type === 'bid'
             ">
-            طلب عطاء
+             {{ $t('pending_order') }}
           </base-gradient-btn>
 
           <v-dialog v-if="selectedChildService.is_target_price" max-width="500">
@@ -224,7 +224,7 @@ onMounted(() => {
               <v-btn v-bind="activatorProps" :disabled="submitLoading"
                 :loading="submitLoading && loadingType === 'targetPrice'" width="400" color="primary" variant="outlined"
                 height="48" class="font-weight-bold" rounded="lg">
-                تحديد سعر
+                 {{ $t('target_price') }}
                 <template v-slot:prepend>
                   <v-icon color="primary">mdi-plus-circle</v-icon>
                 </template>
@@ -232,10 +232,10 @@ onMounted(() => {
             </template>
 
             <template v-slot:default="{ isActive }">
-              <v-card rounded="lg" title="تحديد سعر">
+              <v-card rounded="lg" :title="$t('target_price')">
                 <v-card-text>
                   <v-text-field type="number" v-model="targetPrice" :rules="[(v) => !!v || 'Required!']"
-                    variant="solo-filled" placeholder="Enter your target price">
+                    variant="solo-filled" :placeholder="$t('enter_your_target_price')">
                     <template v-slot:prepend-inner>
                       <v-menu>
                         <template v-slot:activator="{ props, isActive }">

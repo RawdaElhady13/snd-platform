@@ -100,6 +100,7 @@ const edit = () => {
             }
         })
 }
+const {t} = useI18n();
 
 const cancelOrder = async () => {
 
@@ -108,8 +109,8 @@ const cancelOrder = async () => {
     await useAppFetch().eventCancelOrder(latestSubmitOrder.value.id.toString())
         .then(respose => {
             notify({
-                type: 'success',
-                title: 'Your Order has been successfuly Canceled'
+                type: t('success'),
+                title: t('success_canceled_notification')
             })
             clearInterval(intervalId)
             timerDialog.value = false
@@ -170,7 +171,7 @@ onBeforeUnmount(() => {
                 <v-sheet width="200px" class="d-flex flex-column justify-center text-center text-md-start">
                     <p class="font-size-large-+ font-weight-bold ">{{ availableProvider.name }}</p>
                     <p v-if="availableProvider.company_name" class="text-primary">{{ availableProvider.company_name }}
-                        Company</p>
+                        {{ $t('company') }}</p>
                 </v-sheet>
             </div>
             <div class="d-flex flex-column align-center ga-2">
@@ -185,23 +186,23 @@ onBeforeUnmount(() => {
             </div>
             <div class="d-flex ga-4">
                 <v-btn @click="handleProviderRequest" :loading="loading" :disabled="submitLoading" width="110" height="45"
-                    rounded="lg" color="primary" class="text-surface">Request</v-btn>
+                    rounded="lg" color="primary" class="text-surface">{{$t('request')}}</v-btn>
             </div>
         </v-card>
         <v-dialog v-model="timerDialog" persistent max-width="300">
             <v-card>
                 <v-card-text class="text-center">
     
-                    <h6 class="text-h5 font-weight-bold text-brand-text-color-default">برجاء الانتظار</h6>
+                    <h6 class="text-h5 font-weight-bold text-brand-text-color-default">{{ $t('please_waititng') }}</h6>
                     <h3 class="text-h4 font-weight-medium text-primary d-flex align-center justify-center ga-2 my-4">
                         <v-icon size="35" color="primary">mdi-alarm-check</v-icon>
                         {{ timer }}
                     </h3>
                     <p class="font-weight-bold text-brand-text-color-default">
-                        في انتظار تأكيد مقدم الخدمه
+                    {{ $t('waiting_provider') }}
                     </p>
                     <v-btn @click="cancelOrder" :disabled="loading" :loading="loading" height="45" rounded="lg" block
-                        color="primary" class="mt-5 text-white" append-icon="mdi-close-circle-outline"> الغاء الطلب
+                        color="primary" class="mt-5 text-white" append-icon="mdi-close-circle-outline"> {{ $t('cancel_order') }}
                     </v-btn>
                 </v-card-text>
             </v-card>

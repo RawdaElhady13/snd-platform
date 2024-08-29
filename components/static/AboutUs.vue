@@ -7,7 +7,9 @@ import { heros, icons } from "~/core/manager/AssetsManager";
       <v-row>
         <v-col sm="8" md="6" cols="12">
           <div class="d-flex flex-column ga-3">
-            <BaseTitleSection :first="$t('about_us_section.us')" class="text-center text-sm-start" :second="$t('about_us_section.about')" />
+            
+            <BaseTitleSection v-if="!$vuetify.locale.isRtl"  :first="$t('about_us_section.about')" class="text-center text-sm-start" :second="$t('about_us_section.us')" />
+            <BaseTitleSection v-if="$vuetify.locale.isRtl" :first="$t('about_us_section.us')" class="text-center text-sm-start" :second="$t('about_us_section.about')" />
             <p class="font-size-large font-weight-medium text-center text-sm-start" color="grey">
               ● {{ $t('about_us_section.desc_1') }}
              <br/>

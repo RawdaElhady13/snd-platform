@@ -23,10 +23,11 @@ const formData = ref({
     device_token: '',
     device_version: 12,
 });
+const {t} = useI18n();
 const loading = ref(false);
 const validationRules = {
     required: (v: any) => !!v || 'Field is required',
-    min: (v: any) => v.length >= 8 || 'At leaset 8 character',
+    min: (v: any) => v.length >= 4 || t('at_least_four_char'),
 }
 
 const handleCountry = (country: Country) => {
@@ -185,27 +186,27 @@ onMounted(() => {
         <p v-if="authStore.authError && !authStore.authError.success"
             class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>
 
-        <label for="phone-number" class="font-weight-medium">Phone number</label>
-        <BaseFormsPhoneField @country-changed="handleCountry" id="phone-number" placeholder="Your phone number"
-            v-model="formData.phone_number" :rules="[ (v: any) => !!v || 'Phone Number is required']" />
+        <label for="phone-number" class="font-weight-medium">{{ $t('phone_number') }}</label>
+        <BaseFormsPhoneField @country-changed="handleCountry" id="phone-number" :placeholder="$t('phone_number')"
+            v-model="formData.phone_number"/>
 
 
-        <label for="password" class="font-weight-medium">Password</label>
+        <label for="password" class="font-weight-medium">{{ $t('password') }}</label>
         <v-text-field :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'" v-model="formData.password"
             @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
-            :type="showPassword ? 'text' : 'password'" :rules="[(v: any) => !!v || 'Password is required', validationRules.min]"
-            placeholder="Your password" class="mt-1"></v-text-field>
+            :type="showPassword ? 'text' : 'password'" :rules="[(v: any) => !!v || $t('password_required'), validationRules.min]"
+            :placeholder="$t('password')" class="mt-1"></v-text-field>
 
 
         <NuxtLink :to="localePath(RoutesManager.resetPassword)" class="text-primary">
-            Forgot password ?
+           {{ $t('forget_password') }}
         </NuxtLink>
 
         <v-btn :disabled="loading" :loading="loading" color="primary" type="submit"
-            class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50" rounded="lg">Login</v-btn>
+            class="text-surface mb-5 mt-5  font-weight-bold" width="100%" height="50" rounded="lg">{{ $t('login_in') }}</v-btn>
 
 
-        <p class="text-center text-primary mb-5">OR login with</p>
+        <p class="text-center text-primary mb-5">{{ $t('or_login_with') }}</p>
 
         <div class="d-flex align-start justify-center ga-5 mb-8">
             <v-avatar class="pointer" @click="loginWithGooglePopup" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
@@ -213,10 +214,8 @@ onMounted(() => {
         </div>
         <NuxtLink :to="localePath(RoutesManager.register)"
             class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">
-            Create your account?</NuxtLink>
+            {{ $t('create_your_account') }}</NuxtLink>
     </v-form>
 </template>
 
-
-a
 <style lang="scss" scoped></style>

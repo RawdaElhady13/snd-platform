@@ -119,7 +119,7 @@ onMounted(() => {
     <v-icon color="error" size="10" v-if="required">mdi-asterisk</v-icon></label>
   <v-file-input class="mt-1" variant="solo-filled" accept="application/pdf" prepend-icon=""
     :label="placeholder" v-model="data" @update:model-value="uploadImage" :clearable="false" :multiple="isMultiple"
-    :readonly="disabled" :rules="required ? [(v) => (!!v && v.length) || base64.length || 'required'] : undefined">
+    :readonly="disabled" :rules="required ? [(v) => (!!v && v.length) || base64.length || $t('required')] : undefined">
     <template v-slot:append-inner>
       <v-icon color="primary" icon="mdi mdi-upload"> </v-icon>
     </template>
@@ -134,7 +134,7 @@ onMounted(() => {
           <v-icon size="15">mdi-close</v-icon>
         </v-btn>
         <v-btn :href="image" target="_blank" prepend-icon="mdi-download" color="primary" width="100" variant="tonal"
-          rounded="pill">File</v-btn>
+          rounded="pill">{{ $t('file') }}</v-btn>
       </div>
     </template>
   </div>

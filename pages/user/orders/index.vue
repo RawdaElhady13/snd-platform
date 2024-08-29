@@ -6,6 +6,8 @@ const route = useRoute();
 const localPath = useLocalePath();
 const type = ref("");
 
+const {t} = useI18n();
+
 const changeOrderType = (ordertype) => {
   router.push({
     path: localPath(RoutesManager.orders),
@@ -22,27 +24,27 @@ const changeOrderType = (ordertype) => {
 
 const tabs = {
   1: {
-    name: "جاريه",
+    name:t('in_progress_live'),
     slug: "in_progress_live",
   },
   2: {
-    name: "مكتمله",
+    name: t('completed'),
     slug: "completed",
   },
   3: {
-    name: "ملغاه",
+    name: t('canceled'),
     slug: "canceled",
   },
   4: {
-    name: "مجدوله",
+    name: t('in_progress'),
     slug: "in_progress",
   },
   5: {
-    name: "محفوظه",
+    name: t('saved'),
     slug: "saved",
   },
   6: {
-    name: "عطاءات",
+    name: t('pending'),
     slug: "pending",
   },
 };
@@ -68,7 +70,7 @@ onMounted(() => {
       <v-row>
         <v-col cols="12" lg="10" class="mx-auto">
           <v-card elevation="0" rounded="pill"
-            class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-between ga-2 pa-2">
+            class="tabs-wrap custom-elevation overflow-auto d-flex align-center justify-space-around ga-2 pa-2">
             <template v-for="tab in tabs">
               <v-btn class="tabs-btn-width" rounded="pill" :id="`order-tab-${tab.slug}`" :class="type === `${tab.slug}`
                   ? 'text-md-h6 text-white pb-1'
@@ -101,7 +103,7 @@ onMounted(() => {
   box-shadow: 0 2px 5px #00000021 !important;
 
   .tabs-btn-width {
-    width: 125px;
+    width: 150px;
     height: 52px;
 
     @include media-breakpoint-up(xs) {
@@ -120,7 +122,7 @@ onMounted(() => {
     }
 
     @include media-breakpoint-up(lg) {
-      width: 125px;
+      width: 150px;
       height: 52px;
     }
   }

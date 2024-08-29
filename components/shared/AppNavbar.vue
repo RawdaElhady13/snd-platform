@@ -22,7 +22,7 @@ const test = ref(0);
 const localePath = useLocalePath();
 const router = useRouter();
 
-
+const {t} = useI18n();
 
 /*##########[ COMPUTED ]##########*/
 const navDrawer = computed({
@@ -41,15 +41,15 @@ const handleSignOut = () => {
 };
 
 const navlinks = {
-  1: { link: RoutesManager.home, name: "الرئيسيه" },
-  2: { link: RoutesManager.about, name: "من نحن" },
-  3: { link: RoutesManager.orders, name: "تتبع طلبك" },
-  4: { link: RoutesManager.categories, name: "خدماتنا" },
+  1: { link: RoutesManager.home, name: t('home') },
+  2: { link: RoutesManager.about, name: t('how_we_are') },
+  3: { link: RoutesManager.orders, name: t('track_your_order') },
+  4: { link: RoutesManager.categories, name: t('our_services') },
 };
 
 const notifications = {
-  1: { link: RoutesManager.notifications, name: "الاشعارات العامه" },
-  2: { link: RoutesManager.notificationsOrder, name: "اشعارات الطلبات" },
+  1: { link: RoutesManager.notifications, name: t('general_notifications') },
+  2: { link: RoutesManager.notificationsOrder, name: t('orders_notification')},
 };
 const completeDataHandler = () => {
   router.push({
@@ -123,7 +123,7 @@ const completeDataHandler = () => {
                 <template v-slot="activatorProps">
                   <v-list-item class="pointer" v-bind="activatorProps">
                     <v-icon>mdi mdi-logout</v-icon>
-                    Sign out
+                    {{ $t('sign_out') }}
                   </v-list-item>
                 </template>
               </BaseConfirmActionDialog>
@@ -139,7 +139,7 @@ const completeDataHandler = () => {
               </BaseGradientBtn> -->
               <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
                 class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
-                تسجيل الدخول
+                 {{ $t('login_in') }}
               </BaseGradientBtn>
 
               <!-- <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
@@ -168,7 +168,7 @@ const completeDataHandler = () => {
             </template>
             <v-list>
               <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notifications)" >
-                <v-list-item-title class="cursor-pointer"> الاشعارات العامه </v-list-item-title>
+                <v-list-item-title class="cursor-pointer"> {{ $t('general_notifications') }}</v-list-item-title>
                 <template v-if="!!publicNotificationLength" v-slot:append>
                   <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
                     {{ publicNotificationLength }}
@@ -176,7 +176,7 @@ const completeDataHandler = () => {
                 </template>
               </v-list-item>
               <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notificationsOrder)" >
-                <v-list-item-title class="cursor-pointer"> اشعارات الطلبات </v-list-item-title>
+                <v-list-item-title class="cursor-pointer">{{ $t('orders_notification') }}</v-list-item-title>
                 <template v-if="!!orderNotificationLength" v-slot:append>
                   <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
                     {{ orderNotificationLength }}

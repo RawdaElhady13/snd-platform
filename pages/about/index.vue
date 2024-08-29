@@ -9,7 +9,7 @@
           <v-img width="100%" height="100%" cover :src="bg.bg_1"></v-img>
         </template>
         <h1 class="text-h3 font-weight-bold ">
-          About us
+          {{$t('how_we_are')}}
         </h1>
       </v-card>
       <StaticAboutUs />

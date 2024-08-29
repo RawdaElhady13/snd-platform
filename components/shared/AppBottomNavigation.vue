@@ -11,26 +11,26 @@ const localepath = useLocalePath();
     <v-bottom-navigation color="primary" bg-color="secondary" class="d-flex d-md-none app-bottom-navigation" :elevation="0" grow>
         <v-btn :to="localepath(RoutesManager.orders)">
             <v-icon>mdi-border-all</v-icon>
-            <span>Orders</span>
+            <span>{{$t('track_your_order')}}</span>
         </v-btn>
         <v-btn :to="localepath(RoutesManager.categories)">
             <v-icon>mdi-car-multiple</v-icon>
-            <span>Services</span>
+            <span>{{$t('our_services')}}</span>
         </v-btn>
 
         <v-btn :to="localepath(RoutesManager.home)">
             <v-icon>mdi-home-outline</v-icon>
-            <span>Home</span>
+            <span>{{$t('home') }}</span>
         </v-btn>
         <v-btn :to="localepath(RoutesManager.profile)">
             <v-icon>mdi-account-outline</v-icon>
-            <span>Profile</span>
+            <span>{{ $t('profile') }}</span>
         </v-btn>
 
         <v-btn :to="localepath(RoutesManager.tickets)">
             <v-icon>mdi-message-text-outline</v-icon>
 
-            <span>Support</span>
+            <span>{{$t('support') }}</span>
         </v-btn>
     </v-bottom-navigation>
 </template>

@@ -34,22 +34,22 @@ const authStore = useAuthStore();
       class="d-flex flex-column align-center justify-center ga-7 pb-16" color="transparent">
 
       <div class="nav-wrap">
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.home)">الرئيسيه</NuxtLink>
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.about)">من نحن</NuxtLink>
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.orders)">تتبع طلبك</NuxtLink>
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.categories)">خدماتنا</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(RoutesManager.home)">{{$t('home')}}</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(RoutesManager.about)">{{ $t('how_we_are') }}</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(RoutesManager.orders)">{{$t('track_your_order') }}</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(RoutesManager.categories)">{{ $t('our_services') }}</NuxtLink>
       </div>
 
       <ClientOnly>
         <template v-if="!authStore.isLoggedIn">
-          <BaseGradientBtn color="primary"  variant="elevated" width="160px" height="35px" rounded="lg"
+          <!-- <BaseGradientBtn color="primary"  variant="elevated" width="160px" height="35px" rounded="lg"
             class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
             سجل واشحن الان
-          </BaseGradientBtn>
+          </BaseGradientBtn> -->
 
           <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" class="font-size-small font-weigh-medium"
             @click="$router.push(`${localePath(RoutesManager.introLogin)}`)">
-            تسجيل الدخول
+             {{ $t('login_in') }}
           </v-btn>
         </template>
       </ClientOnly>

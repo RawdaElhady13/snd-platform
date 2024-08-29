@@ -21,7 +21,7 @@ const props = defineProps<{
       </v-sheet>
 
       <div class="d-flex flex-column text-md-h5 text-h6 align-center">
-        <span class="font-weight-bold text-center">رقم الطلب</span>
+        <span class="font-weight-bold text-center"> {{ $t('order_number') }}</span>
         <v-card-subtitle class="text-primary text-h6 font-weight-bold mt-2">
           {{ userOffer.uid }}
         </v-card-subtitle>
@@ -43,7 +43,7 @@ const props = defineProps<{
         class="text-surface"
         rounded="lg"
         @click="goTo(RoutesManager.userOrderDetails.replace('__order_id__',$route.params.id.toString()))"
-        >تفاصيل الطلب</v-btn
+        >{{ $t('order_details') }}</v-btn
       >
     </v-card>
   </v-container>

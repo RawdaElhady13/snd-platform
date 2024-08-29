@@ -113,7 +113,7 @@ onMounted(() => {
       >
         <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
       </v-sheet>
-      <BaseGradientBtn :ripple="false"> لا توجد طلبات </BaseGradientBtn>
+      <BaseGradientBtn :ripple="false"> {{ $t('no_requests') }} </BaseGradientBtn>
     </div>
   </v-sheet>
 </template>

@@ -34,7 +34,7 @@ onMounted(() => {
   <v-sheet color="transparent" class="our-services-gallary py-16">
     <v-container>
       <h2 class="text-h3 text-lg-h2 text-center mb-16 font-weight-bold">
-        Our Services
+        {{ $t('our_services') }}
       </h2>
 
       <v-row v-if="serviceList.length >= 5">
@@ -135,7 +135,7 @@ onMounted(() => {
                   <NuxtLink
                     class="mt-3 text-center font-weight-bold text-decoration-none text-brand-color-text-default"
                     :to="localePath(RoutesManager.categories)"
-                    >Explore Now</NuxtLink
+                    >{{ $t('explore_now') }}</NuxtLink
                   >
                 </div>
               </v-sheet>

@@ -11,7 +11,7 @@
       </p>
       <v-divider width="100%" color="primary" class="mt-5 mb-4" thickness="2"></v-divider>
       <p class="text-center text-h6 font-weight-medium mb-1 text-brand-color-text-muted">
-        رقم الطلب
+         {{ $t('order_number') }}
       </p>
       <p class="text-primary text-h6 font-weight-medium mb-2">
         {{ userOrder.uid }}
@@ -30,20 +30,20 @@
       <div class="text-center mt-3 w-100">
         <base-gradient-btn @click="dialog = true" :loading="loading" :disabled="loading" height="40px" block
           width="100%">
-          تقييم
+          {{ $t('evaluation') }}
         </base-gradient-btn>
         <v-dialog v-model="dialog" width="auto">
           <v-card class="d-flex align-center flex-column pa-10" rounded="lg">
-            <h5 class="text-h5">التقييم</h5>
+            <h5 class="text-h5">{{ $t('evaluationn') }}</h5>
             <v-rating hover v-model="rating" active-color="primary" color="grey-lighten-1" class="mt-6 mb-6" size="30"
               empty-icon="mdi-star"></v-rating>
             <div class="d-flex flex-column">
-              <v-text-field placeholder="اضافه تعليق" v-model="textInput" class="mt-2" variant="solo-filled" type="text"
+              <v-text-field :placeholder="$t('add_comment')" v-model="textInput" class="mt-2" variant="solo-filled" type="text"
                 density="compact">
               </v-text-field>
               <base-gradient-btn @click="addRating" min-width="325px" height="40" :loading="loading"
                 :disabled="loading">
-                تاكيد
+                {{ $t('confirm') }}
               </base-gradient-btn>
             </div>
           </v-card>

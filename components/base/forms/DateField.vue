@@ -65,7 +65,7 @@ watch(orderFormData, (newValue) => {
 <template>
   <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
       v-if="required">mdi-asterisk</v-icon></label>
-  <vue-date-picker v-model="date" :format="format" :placeholder="props.placeholder" class="mt-1" :readonly="disabled"
+  <vue-date-picker v-model="date" :dark="$colorMode.value === 'dark' ? true : false" :format="format" :placeholder="props.placeholder" class="mt-1" :readonly="disabled"
     :enable-time-picker="false" :min-date="minDate">
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>

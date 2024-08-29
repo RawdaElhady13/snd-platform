@@ -14,14 +14,30 @@
 
 
 .dp__theme_dark {
-    --dp-background-color: #212121 !important;
-    --dp-text-color: #fff !important;
+    background-color: rgb(var(--v-theme-surface)) !important;
+    color: #fff !important;
     
 }
 .dp__theme_light {
-    --dp-background-color: #fff !important;
-    --dp-text-color: #212121 !important;
+    background-color: rgb(var(--v-theme-surface)) !important;
+    // color: #212121 !important;
 }
+.dp__input {
+    height: 56px;
+    border: none;
+    outline: none;
+    box-shadow: 0 0 0 1px rgb(var(--v-theme-primary));
+    background: transparent;
+    border-radius: 8px;
+    color: rgb(var(--v-theme-brand-color-text-default)) !important;
+    
+    &::placeholder {
+        color: rgb(var(--v-theme-brand-color-text-muted)) !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+
+    }
+  }
 
 * {
         

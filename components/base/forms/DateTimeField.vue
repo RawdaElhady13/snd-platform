@@ -50,6 +50,7 @@ const format = (dateValue: Date) => {
     :placeholder="props.placeholder"
     class="mt-1"
     :readonly='disabled'
+    :dark="$colorMode.value === 'dark' ? true : false"
   >
     <template #input-icon>
       <v-icon size="25" color="primary">mdi-calendar-range</v-icon>

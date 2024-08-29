@@ -16,12 +16,12 @@ import { accessories } from "~/core/manager/AssetsManager";
           <v-col cols="12" sm="10" md="7" class="mx-auto mx-md-0">
             <div class="track-section">
               <div class="position-relative d-flex">
-                <BaseTitleSection first="Track" second="the shipment" />
+                <BaseTitleSection :first="$t('track')" :second="$t('shipment')" />
                 <v-img :src="accessories.acc_4" class="track-arrow-img"></v-img>
               </div>
               <div class="input-wrap d-flex ga-2">
                 <v-text-field bg-color="rgba(var(--v-theme-primary),0.1) " class="text-input"
-                  placeholder="enter tracking number" variant="solo-filled"></v-text-field>
+                  :placeholder="$t('enter_tracking_number')" variant="solo-filled"></v-text-field>
                 <v-btn rounded="lg" :ripple="false" class="arrow-btn"> </v-btn>
               </div>
             </div>

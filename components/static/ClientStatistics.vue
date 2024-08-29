@@ -6,12 +6,10 @@ import type { StatisticsResponse } from "~/interfaces/shared/shared.interface";
 
 const display = useDisplay();
 
-const heightHandler = (screen) => {
-  console.log(screen);
-};
+
 const statistics = ref<StatisticsResponse | null>(null)
 
-
+const {t} =useI18n();
 
 
 
@@ -19,19 +17,19 @@ const info = ref({
   1: {
     icon: icons.icon_10,
     recycleNum: 14,
-    text: "نحن نعمل لخدمتك هنا",
+    text:t('user'),
     slug: 'orders_count'
   },
   2: {
     icon: icons.icon_11,
     recycleNum: "14k",
-    text: "نحن نعمل لخدمتك هنا",
+    text: t('provider'),
     slug: 'providers_count'
   },
   3: {
     icon: icons.icon_12,
     recycleNum: "768k",
-    text: "نحن نعمل لخدمتك هنا",
+    text:t('orders'),
     slug: 'users_count'
   },
 });
@@ -65,7 +63,7 @@ onMounted(() => {
       </template>
       <v-container>
         <h2 class="text-h3 text-sm-h2 text-lg-h1 mt-16  px-lg-16 font-weight-black text-center " :class="$vuetify.display.name">
-          مئات العملاء يثقون بنا
+           {{ $t('statics') }}
         </h2>
       </v-container>
     </v-card>

@@ -29,7 +29,7 @@ const props = defineProps<{
           <p
             class="text-md-h6 h6 font-weight-bold text-brand-color-text-default"
           >
-            رقم الطلب
+             {{ $t('order_number') }}
           </p>
           <p class="text-primary">
             {{ props.availableProvider.company_name }}
@@ -56,7 +56,7 @@ const props = defineProps<{
         <p
           class="text-brand-color-text-default font-weight-bold text-md-h5 h6 text-center"
         >
-          رقم الجوال
+          {{ $t('phone_number') }} 
         </p>
         <p class="text-primary font-weight-bold text-md-h5 h6 text-center">
           {{ props.availableProvider.full_phone_number }}

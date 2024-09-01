@@ -45,7 +45,7 @@ const fetchContries = () => {
 }
 const validationRules = {
     required: (v: any) => !!v || 'Field is required',
-    min: (v: any) => v.length >= 8 || t('at_least_four_char'),
+    min: (v: any) => v.length >= 4 || t('at_least_four_char'),
     email: (v: any) => v.match(emailRegex) || "invalid email" 
 }
 

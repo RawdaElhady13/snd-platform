@@ -72,6 +72,10 @@
     }
 }
 
+.v-bottom-navigation__content {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+}
 
 
 .gradient-bg {

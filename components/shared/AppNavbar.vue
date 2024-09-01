@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 /*##########[ IMPORTS ]##########*/
 import RoutesManager from "~/core/manager/RoutesManager";
 import { ref } from "vue";
@@ -68,7 +68,7 @@ const completeDataHandler = () => {
   <v-app-bar scroll-behavior="fully-hide elevate" class="app-navbar px-3">
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10" color="transparent">
       <NuxtLink :to="localePath(RoutesManager.home)">
-        <img src="@/assets/img/logo-light.png" height="30" alt="" v-if="$colorMode.value === 'dark'"/>
+        <img src="@/assets/img/logo-light.png" height="30" alt="" v-if="$vuetify.theme.name === 'dark'"/>
         <img src="@/assets/img/logo-dark.png" height="30" alt="" v-else/>
       </NuxtLink>
     </v-sheet>

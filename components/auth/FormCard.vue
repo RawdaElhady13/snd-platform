@@ -9,7 +9,7 @@ defineProps(['title'])
 
 
 <template>
-    <v-card class="py-12 px-16" rounded="xl" >
+    <v-card class="py-12 px-md-16 px-10" rounded="xl" >
         <div class="d-flex flex-column  ga-5">
             <NuxtLink @click="$router.back()" class="text-primary pointer px-0 text-decoration-none"
                 :ripple="false">

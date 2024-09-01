@@ -189,7 +189,7 @@ const validationRules = {
                                 <template v-slot:append-inner>
                                     <v-btn @click="send" size="x-small" :loading="isLoading" class="" variant="plain"
                                         icon :ripple="isLoading">
-                                        <v-icon color="primary">mdi mdi-send</v-icon>
+                                        <v-icon :class="{'rotation':$vuetify.locale.isRtl}" color="primary">mdi mdi-send</v-icon>
                                     </v-btn>
                                 </template>
                             </v-text-field>
@@ -212,6 +212,9 @@ const validationRules = {
 
 
 <style scoped lang="scss">
+.rotation{
+    transform: rotate(180deg) !important;
+}
 .ticket-datails-card {
     height: auto;
     border: 1px solid rgb(var(--v-theme-secondary)) !important;

@@ -85,25 +85,13 @@ export const getDeviceToken = async () => {
 
             if (currentToken) {
                 // Send the token to your server and update the UI if necessary
-                // ...
-
+                
                 token = currentToken;
-                // console.log('currentToken', currentToken)
+                
             } else {
                 // // Show permission request UI
                 // console.log('No registration token available. Request permission to generate one.');
-                // // ...
-
-                // Notification.requestPermission()
-                //     .then(function () {
-
-                //         console.log('Notification permission granted.');
-                //         // TODO(developer): Retrieve a Instance ID token for use with FCM.
-                //         // ...
-                //     })
-                //     .catch(function (err) {
-                //         console.log('Unable to get permission to notify. ', err);
-                //     });
+                
             }
         }).catch((err) => {
             console.log('An error occurred while retrieving token. ', err);

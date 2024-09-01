@@ -20,13 +20,13 @@ const fetchUpdatedCities = (city: City) => {
   fetchCities()
 }
 const deleteCity = (id: any, index: any) => {
-dialog.value=true
+  dialog.value = true
   const fd = new FormData();
   fd.append('city_id', id);
-  
+
   useAppFetch<ResponseWithValue<City>>().eventdDeleteCity(fd).then((response) => {
     fetchCities()
-    dialog.value=false
+    dialog.value = false
     notifyAlert('success', response.meta.message)
   }).catch((error) => {
     SET_ERROR(error)
@@ -56,15 +56,15 @@ onMounted(() => {
         <div class="d-flex justify-center justify-md-end ps-5">
           <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" type="add">
             <template v-slot="activatorProps">
-              <v-btn v-if="$vuetify.display.mobile" icon class="text-white" color="primary" v-bind="activatorProps" >
+              <v-btn v-if="$vuetify.display.mobile" icon class="text-white" color="primary" v-bind="activatorProps">
                 <v-icon color="white" size="30">mdi-plus</v-icon>
               </v-btn>
-              <v-btn theme="light" v-else rounded="lg" color="primary" height="55" block class="text-white" v-bind="activatorProps"
-                variant="flat">
+              <v-btn theme="light" v-else rounded="lg" color="primary" height="55" block class="text-white"
+                v-bind="activatorProps" variant="flat">
                 <template v-slot:prepend>
                   <v-icon size="30"> mdi-plus-circle</v-icon>
                 </template>
-                  {{ $t('add_new_address') }}</v-btn>
+                {{ $t('add_new_address') }}</v-btn>
             </template>
           </UserOrdersFormsAddAddressForm>
         </div>
@@ -84,8 +84,8 @@ onMounted(() => {
 
               <v-list rounded="lg" class="pa-0">
                 <v-list-item class="pa-0">
-                  <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" :country-id="item.country_id" :readonly="true" :city="item"
-                    type="update">
+                  <UserOrdersFormsAddAddressForm @update-cities="fetchUpdatedCities" :country-id="item.country_id"
+                    :readonly="true" :city="item" type="update">
                     <template v-slot="activatorProps">
                       <v-btn v-bind="activatorProps" width="125" append-icon="mdi-pencil" variant="text" height="30">
                         {{ $t('edit') }}
@@ -97,8 +97,8 @@ onMounted(() => {
                 <v-divider></v-divider>
                 <v-list-item class="pa-0">
                   <BaseConfirmActionDialog @confirm="deleteCity(item.id, index)" :loading="loading" v-model="dialog">
-                    <template v-slot="activatorProps" >
-                      <v-btn  v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
+                    <template v-slot="activatorProps">
+                      <v-btn v-bind="activatorProps" width="125" append-icon="mdi-trash-can-outline" color="error"
                         variant="text" height="30">
                         {{ $t('delete') }}
                       </v-btn>
@@ -163,11 +163,26 @@ onMounted(() => {
   .custom-table-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    background-color:rgb(var(--v-theme-secondary));
+    background-color: rgb(var(--v-theme-secondary));
     margin-bottom: 20px;
     padding: 1rem 2rem;
-    font-size: 1rem;
+    font-size: 0.8rem;
     border-radius: 10px;
+
+    @include media-breakpoint-up(sm) {
+      font-size: 1rem;
+
+    }
+
+    @include media-breakpoint-up(md) {
+      font-size: 1.1rem;
+
+    }
+
+    @include media-breakpoint-up(lg) {
+      font-size: 1.2rem;
+
+    }
 
     .option {
       display: flex;

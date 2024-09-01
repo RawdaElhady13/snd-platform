@@ -1,7 +1,7 @@
 <template>
-  <v-card class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3 pointer" variant="elevated"
+  <v-card @click="handleOpenCardDetails" class="order-card mx-auto d-flex flex-column align-center text-center mb-1 pa-3 pointer" variant="elevated"
     rounded="lg">
-    <div @click="handleOpenCardDetails">
+    <div>
       <div v-if="status === 'pending' && userOrder.bids_count > 0" class="d-flex align-center justify-end w-100">
         <v-badge color="primary" :content="userOrder.bids_count" text-color="white">
         </v-badge>

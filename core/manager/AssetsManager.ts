@@ -45,7 +45,7 @@ export const icons = {
   icon_17,
   icon_18,
   icon_19,
-  icon_download_white
+  icon_download_white,
 };
 
 /*##########[ HEROS ]##########*/
@@ -81,7 +81,7 @@ export const heros = {
   hero_13,
   hero_14,
   hero_15,
-  hero_16
+  hero_16,
 };
 
 /*##########[ BG ]##########*/
@@ -110,18 +110,21 @@ export const bg = {
   // bg_10
 };
 
-
 /*##########[ Accessories ]##########*/
 import acc_4 from "@/assets/img/accessories/acc-4.png";
 export const accessories = {
-  acc_4
-}
+  acc_4,
+};
 
 /*##########[ BRAND ]##########*/
 import BrandLogo from "@/assets/img/logo.png";
+import BrandLogoLight from "@/assets/img/logo-light.png";
+import BrandLogoDark from "@/assets/img/logo-dark.png";
 import BrandAvatar from "@/assets/img/avatar.png";
 
 export const brand = {
   logo: BrandLogo,
-  avatar: BrandAvatar
+  avatar: BrandAvatar,
+  logoLight: BrandLogoLight,
+  logoDark: BrandLogoDark,
 };

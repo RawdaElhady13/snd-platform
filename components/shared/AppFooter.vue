@@ -5,7 +5,7 @@
                 <v-row>
                     <v-col cols="12" md="9">
                         <div class="">
-                            <img :src="brand.logo" alt="" class="brand-logo-img">
+                            <img :src="brand.logoLight" alt="" class="brand-logo-img">
                             <p class="font-size-large font-weight-medium mt-10 pe-5">
                                 {{ $t('shared.app_footer.description') }}
                             </p>
@@ -20,7 +20,10 @@
                                 <v-icon color="success">mdi-whatsapp</v-icon>
                                 <a :href="`https://wa.me/+13059002026`"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"> +1 (305) 900-2026 </a>
+                                    target="_blank"  v-if="$vuetify.locale.isRtl"> 2026 900 305 1+ </a>
+                                <a :href="`https://wa.me/+13059002026`"
+                                    class="text-brand-color-text-default font-size-large font-weight-medium"
+                                    target="_blank"  v-if="!$vuetify.locale.isRtl"> +1 305 900 2026 </a>
                             </div>
                             <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="primary">mdi-email</v-icon>

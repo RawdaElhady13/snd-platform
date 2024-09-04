@@ -6,10 +6,10 @@
     
             <div class="d-flex flex-column ga-7">
                 <!-- EMAIL -->
-                <div class="d-flex align-start ga-3">
+                <div class="d-flex align-start ga-2">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary" icon="mdi-email"></v-icon>
-                        <span class="font-weight-bold">{{ $t("email") }}:</span>
+                        <span class="font-weight-bold text-body-2">{{ $t("email") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.email }}</span>
                 </div>
@@ -51,7 +51,7 @@ const { user } = storeToRefs(authStore);
 
 <style scoped>
 .title-wrap {
-  width: 100px;
+  width: 150px;
   flex-grow: 0;
   flex-shrink: 0;
 }

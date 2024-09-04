@@ -43,7 +43,7 @@ onMounted(() => {
 <template>
   <v-sheet color="transparent" width="100%" min-height="100vh" class="py-16">
     <v-container>
-      <span class="text-primary font-weight-bold">اضافه عنوان </span>
+      <span class="text-primary font-weight-bold"> {{ $t('add_address') }} </span>
 
       <div class="custom-table-head mt-16">
         <div class="custom-table-row-title">

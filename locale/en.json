@@ -144,6 +144,7 @@
     "account_verification":"Account Verification",
     "add_address":"Add address",
     "my_orders":"My orders",
+    "rejected_verfication":"Authentication rejected, try again",
 
 
     "shared": {

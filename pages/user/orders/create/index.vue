@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { heros } from '~/core/manager/AssetsManager';
 import RoutesManager from "~/core/manager/RoutesManager";
+import orderDetails from '~/middleware/orderDetails';
 const makeOrderStore = useMakeOrderStore();
 
 
@@ -12,7 +13,7 @@ definePageMeta({ middleware: ['auth', 'make-order'] })
 <template>
   <v-sheet color="transparent" class="py-16">
     <v-container>
-      <div v-if="makeOrderStore.optionsLoading" class="d-flex justify-center align-center my-16">
+      <div v-if="makeOrderStore.optionsLoading  && !makeOrderStore.orderOptions?.data.length && !orderDetails" class="d-flex justify-center align-center my-16">
         <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
       </div>
       <div

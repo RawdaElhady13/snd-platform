@@ -43,12 +43,12 @@ const data = ref({
         <v-col md="12" lg="10" cols="12" class="mx-auto">
           <v-row>
             <v-col sm="6" cols="12" v-for="item in data">
-              <div class="card-box d-flex flex-column-reverse flex-md-row align-center ga-5 pa-5 mb-1 rounded-lg">
+              <div class="card-box d-flex flex-column-reverse flex-md-row align-center ga-5 pa-5 mb-1 pb-5 rounded-lg">
                 <div class="w-100 info text-center text-md-start">
-                  <h2 class="font-weight-reguler mb-3 truncate">
+                  <h3 class="font-weight-reguler mb-4 truncate">
                     {{ item.title }}
-                  </h2>
-                  <p class="info-card-subtitle truncate line-3 px-5 px-md-0">
+                  </h3>
+                  <p class="info-card-subtitle text-body-2 line-3 px-5 px-md-0">
                     {{ item.subtitle }}
                   </p>
                 </div>

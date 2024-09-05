@@ -68,8 +68,8 @@ const completeDataHandler = () => {
   <v-app-bar scroll-behavior="fully-hide elevate" class="app-navbar px-3">
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10" color="transparent">
       <NuxtLink :to="localePath(RoutesManager.home)">
-        <img src="@/assets/img/logo-light.png" height="30" alt="" v-if="$vuetify.theme.name === 'dark'"/>
-        <img src="@/assets/img/logo-dark.png" height="30" alt="" v-else/>
+        <img src="@/assets/img/logo-light.png" height="30" alt="" v-if="$vuetify.theme.name === 'dark'" />
+        <img src="@/assets/img/logo-dark.png" height="30" alt="" v-else />
       </NuxtLink>
     </v-sheet>
 
@@ -97,6 +97,7 @@ const completeDataHandler = () => {
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
           class="font-size-small font-weight-bold me-3">{{ $t('complete_data') }}</v-btn>
         <!-- <ClientOnly> -->
+
       
           <v-menu v-if="isLoggedIn" >
             <template v-slot:activator="{ props }">
@@ -137,23 +138,27 @@ const completeDataHandler = () => {
             </v-list>
           </v-menu>
 
+
         <template v-else>
           <div class="ga-2 d-flex">
             <!-- <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
-                class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
-                سجل واشحن الان
-              </BaseGradientBtn> -->
+            class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
+            سجل واشحن الان
+          </BaseGradientBtn> -->
             <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
               class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.login)">
               {{ $t('login_in') }}
             </BaseGradientBtn>
 
             <!-- <v-btn color="primary" variant="outlined" rounded="lg" height="35px"
-                class="font-size-small font-weigh-medium" @click="$router.push(`${RoutesManager.introLogin}`)">
-                تسجيل الدخول
-              </v-btn> -->
+        class="font-size-small font-weigh-medium" @click="$router.push(`${RoutesManager.introLogin}`)">
+        تسجيل الدخول
+      </v-btn> -->
           </div>
         </template>
+        <v-img @click="goTo(RoutesManager.notificationBubble)" width="35" height="35"
+          src="~/assets/img/bubble-gift.png"></v-img>
+
         <!-- </ClientOnly> -->
 
         <BaseColorModeToggle />

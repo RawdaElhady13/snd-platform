@@ -97,44 +97,45 @@ const completeDataHandler = () => {
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
           class="font-size-small font-weight-bold me-3">{{ $t('complete_data') }}</v-btn>
         <!-- <ClientOnly> -->
-        <v-menu v-if="isLoggedIn">
-          <template v-slot:activator="{ props }">
-            <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
-            <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
-            <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
-              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                :src="authStore.user?.avatar_path"></v-img>
-            </v-avatar>
-          </template>
-
-          <v-list class="">
-            <v-list-item @click="goTo(RoutesManager.profile)">
-              <template v-slot:prepend>
-                <v-avatar>
-                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                    :src="authStore.user?.avatar_path"></v-img>
-                </v-avatar>
-              </template>
-              <v-list-item-title class="font-weight-bold">{{
-                authStore.user?.name
-              }}</v-list-item-title>
-              <v-list-item-subtitle>{{
-                authStore.user?.email
-              }}</v-list-item-subtitle>
-            </v-list-item>
-            <v-divider class="my-2"></v-divider>
-
-            <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
-              <template v-slot="activatorProps">
-                <v-list-item class="pointer" v-bind="activatorProps">
-                  <v-icon>mdi mdi-logout</v-icon>
-                  {{ $t('sign_out') }}
-                </v-list-item>
-              </template>
-            </BaseConfirmActionDialog>
-
-          </v-list>
-        </v-menu>
+      
+          <v-menu v-if="isLoggedIn" >
+            <template v-slot:activator="{ props }">
+              <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
+              <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
+              <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
+                <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                  :src="authStore.user?.avatar_path"></v-img>
+              </v-avatar>
+            </template>
+  
+            <v-list class="rounded-xl border-menue" >
+              <v-list-item @click="goTo(RoutesManager.profile)" >
+                <template v-slot:prepend>
+                  <v-avatar>
+                    <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                      :src="authStore.user?.avatar_path"></v-img>
+                  </v-avatar>
+                </template>
+                <v-list-item-title class="font-weight-bold ">{{
+                  authStore.user?.name
+                }}</v-list-item-title>
+                <v-list-item-subtitle >{{
+                  authStore.user?.email
+                }}</v-list-item-subtitle>
+              </v-list-item>
+              <v-divider class="my-2 text-primary" thickness="2"></v-divider>
+  
+              <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
+                <template v-slot="activatorProps">
+                  <v-list-item class="pointer" v-bind="activatorProps" base-color="primary" >
+                    <v-icon>mdi mdi-logout</v-icon>
+                    {{ $t('sign_out') }}
+                  </v-list-item>
+                </template>
+              </BaseConfirmActionDialog>
+  
+            </v-list>
+          </v-menu>
 
         <template v-else>
           <div class="ga-2 d-flex">
@@ -204,6 +205,11 @@ const completeDataHandler = () => {
 .app-navbar {
   border-bottom: 1px solid rgb(var(--v-theme-primary));
 
+
+  
+}
+.border-menue{
+  border: 1px solid rgb(var(--v-theme-primary));
 }
 
 .nav-wrap {

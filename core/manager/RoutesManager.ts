@@ -20,6 +20,7 @@ const register = '/auth/register'
 
 const notifications = '/notifications'
 const notificationsOrder = '/notifications/order'
+const notificationBubble='/notifications/bubble'
 const profile='/auth/profile'
 const tickets='/tickets'
 const addTicket='/tickets/add'
@@ -52,6 +53,7 @@ export default {
     DirectRequest,
     userOrderDetails,
     notificationsOrder,
+    notificationBubble,
     profile,
     editOrderForm,
     tickets,

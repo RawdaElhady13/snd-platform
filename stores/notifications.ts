@@ -16,6 +16,8 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const makeOrderStore = useMakeOrderStore();
   const { isDirectOrderAccepted, isDirectOrderRejected } =
     storeToRefs(makeOrderStore);
+  const showBubbleDialog = ref(false)
+
 
   /*##########[ STATE ]##########*/
   const notifications = ref<Notification[]>([]);
@@ -50,6 +52,10 @@ export const useNotificationsStore = defineStore("notifications", () => {
           console.log("test");
           isDirectOrderRejected.value = true;
         }
+        if (payload.data.type === "BUBBLE") {
+          console.log('bubble')
+          showBubbleDialog.value = true
+        }
 
 
 
@@ -61,7 +67,11 @@ export const useNotificationsStore = defineStore("notifications", () => {
           data.type = payload.data.type
           data.subject_id = payload.data.subject_id
 
-        } else {
+        }
+        else if (payload.data.type == "BUBBLE") {
+          data.type = payload.data.type
+        }
+        else {
 
           data.type = "public"
           data.subject_id = ''
@@ -75,7 +85,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
         title: payload.notification?.title,
         text: payload.notification?.body,
         data: JSON.stringify(data).toString(),
-        duration:10000
+        duration: 10000
       });
     });
   };
@@ -85,8 +95,14 @@ export const useNotificationsStore = defineStore("notifications", () => {
     return notifications.value.filter((item) => item.type.includes("ORDER"));
   });
   const publicNotifications = computed(() => {
-    return notifications.value.filter((item) => !item.type.includes("ORDER"));
+    return notifications.value.filter((item) => {
+      if (!item.type.includes("ORDER") && !item.type.includes("BUBBLE")) return item
+
+    })
   });
+  const bubbleNotification = computed(() => {
+    return notifications.value.filter((item) => item.type.includes('BUBBLE'))
+  })
   const notReadNotification = computed(() => {
     return notifications.value.filter((item) => !item.is_read);
   });
@@ -165,6 +181,8 @@ export const useNotificationsStore = defineStore("notifications", () => {
     notificationType,
     orderNotifications,
     publicNotifications,
+    bubbleNotification,
+    showBubbleDialog,
     loading,
     notReadNotification,
     notReadNotificationLength,

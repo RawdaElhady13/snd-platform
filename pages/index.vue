@@ -4,7 +4,7 @@
 
 <template>
   <v-sheet color="transparent" class="py-16">
-    <StaticLandingPageHeader  />
+    <StaticLandingPageHeader />
     <StaticLandingPageHeaderMobile />
     <StaticWhyTrio />
     <StaticAboutUs />

@@ -109,7 +109,10 @@ const notificationActionHandler = (props) => {
                     </div> -->
                 </ClientOnly>
 
+                
+                <BaseBubbleDialog/>
                 <BaseDownloadBtn />
+
             </v-main>
 
             <!--##########[ APP FOOTER ]##########-->

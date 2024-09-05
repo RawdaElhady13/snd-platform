@@ -17,7 +17,7 @@
                 <div class="d-flex align-start ga-3">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary" icon="mdi-phone"></v-icon>
-                        <span class="font-weight-bold">{{ $t("phone_number") }}:</span>
+                        <span class="font-weight-bold text-body-2">{{ $t("phone_number") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.phone_number }}</span>
                 </div>
@@ -25,7 +25,7 @@
                 <div class="d-flex align-start ga-3">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary" icon="mdi-web"></v-icon>
-                        <span class="font-weight-bold">{{ $t("country") }}:</span>
+                        <span class="font-weight-bold text-body-2">{{ $t("country") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.country_code }}</span>
                 </div>
@@ -33,7 +33,7 @@
                 <div class="d-flex align-start ga-3">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary"  icon="mdi-city-variant-outline"></v-icon>
-                        <span class="font-weight-bold">{{ $t("city") }}:</span>
+                        <span class="font-weight-bold text-body-2">{{ $t("city") }}:</span>
                     </div>
                     <span class="value-wrap text-dark-grey">{{ user?.city?.name }}</span>
                 </div>

@@ -74,7 +74,7 @@ const completeDataHandler = () => {
     </v-sheet>
 
     <div class="nav-wrap d-none d-md-flex ms-5 ms-xl-16">
-      <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2" :to="localePath(item.link)">
+      <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2 font-size-medium" :to="localePath(item.link)">
         {{ item.name }}
       </NuxtLink>
     </div>

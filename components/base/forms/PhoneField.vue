@@ -30,11 +30,11 @@ const setCountry = (country: Country) => {
   emit("country-changed", selectedCountry.value);
 };
 
-const {t}=useI18n();
+const { t } = useI18n();
 const validationRules = ref({
-  required: (v: any) => !!v || t('phone_required'),
-  min: (v: any) => (!!v && v.length >= 5 ) || t('at_least_five_number'),
-  num: (v: any) => v >= 0 || t('negetive_number'),
+  required: (v: any) => !!v || t("phone_required"),
+  min: (v: any) => (!!v && v.length >= 5) || t("at_least_five_number"),
+  num: (v: any) => v >= 0 || t("negetive_number"),
 });
 watch(
   props,
@@ -56,17 +56,32 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-text-field autocomplete="off"  variant="solo-filled" type="number" placeholder="text"
-    class="input-no-elevation mt-1" :rules="[
+  <v-text-field
+    autocomplete="off"
+    variant="solo-filled"
+    type="number"
+    placeholder="text"
+    class="input-no-elevation mt-1"
+    :rules="[
       validationRules.required,
       validationRules.num,
-      validationRules.min
-    ]" :readonly="disabled" hide-spin-buttons>
+      validationRules.min,
+    ]"
+    :readonly="disabled"
+    :disabled="disabled"
+    hide-spin-buttons
+  >
     <template v-slot:prepend-inner>
       <v-menu>
         <template v-slot:activator="{ props, isActive }">
-          <v-btn :disabled="countryNoChange" size="small" color="transpernt" variant="plain" :ripple="false"
-            v-bind="props">
+          <v-btn
+            :disabled="countryNoChange"
+            size="small"
+            color="transpernt"
+            variant="plain"
+            :ripple="false"
+            v-bind="props"
+          >
             {{ selectedCountry?.country_code }}
             <template v-slot:append>
               <v-icon v-if="isActive">mdi-chevron-up</v-icon>
@@ -75,7 +90,11 @@ onMounted(() => {
           </v-btn>
         </template>
         <v-list>
-          <v-list-item v-for="(item, i) in countries" :key="i" @click="setCountry(item)">
+          <v-list-item
+            v-for="(item, i) in countries"
+            :key="i"
+            @click="setCountry(item)"
+          >
             <v-list-item-title>
               {{ item.country_code }}
             </v-list-item-title>

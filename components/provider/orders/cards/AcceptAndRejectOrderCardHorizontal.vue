@@ -9,7 +9,6 @@ const localePath = useLocalePath();
 
 
 const actionBtnLoading = ref(false);
-
 const userRate = ref(2)
 const props = defineProps<{
     availableProvider: orderBids
@@ -80,8 +79,8 @@ const declineOffer = () => {
 
             </div>
             <div class="d-flex ga-4">
-                <v-btn @click="acceptOffer" width="100" height="40" rounded="lg" color="green-darken-1">{{ $t('approve') }}</v-btn>
-                <v-btn @click="declineOffer" width="100" height="40" rounded="lg" color="red-accent-4">{{ $t('decline') }}</v-btn>
+                <v-btn @click="acceptOffer" :disabled="actionBtnLoading" width="100" height="40" rounded="lg" color="green-darken-1">{{ $t('approve') }}</v-btn>
+                <v-btn @click="declineOffer" :disabled="actionBtnLoading" width="100" height="40" rounded="lg" color="red-accent-4">{{ $t('decline') }}</v-btn>
             </div>
         </div>
     </v-container>

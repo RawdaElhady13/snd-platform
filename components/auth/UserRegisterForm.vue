@@ -46,7 +46,8 @@ const fetchContries = () => {
 const validationRules = {
     required: (v: any) => !!v || 'Field is required',
     min: (v: any) => v.length >= 4 || t('at_least_four_char'),
-    email: (v: any) => v.match(emailRegex) || "invalid email" 
+    email: (v: any) => v.match(emailRegex) || "invalid email" ,
+    name:(v:any) => v.length >=2 || t('name_condition')
 }
 
 const countryChanged = (value: string | null) => {
@@ -136,7 +137,7 @@ onMounted(() => {
             <v-col cols="12" md="6">
                 <label for="first-name" class="font-weight-medium">{{ $t('name') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field id="first-name" v-model="formData.name" autocomplete="off" variant="solo-filled" type="text"
-                    :rules="[(v: any) => !!v || $t('required_name')]" :placeholder="$t('name')" class="mt-1"></v-text-field>
+                    :rules="[(v: any) => !!v || $t('required_name') , validationRules.name]" :placeholder="$t('name')" class="mt-1"></v-text-field>
             </v-col>
 
             <!-- EMAIL -->

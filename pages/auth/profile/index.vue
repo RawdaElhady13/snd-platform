@@ -57,17 +57,17 @@ onMounted(() => {
         <v-container>
             <div class="d-flex ga-5 ga-sm-7 ga-md-10 pt-16 text-brand-color-text-default overflow-auto pb-3 tabs-wrap">
                 <span @click="handleChangeType(item.type)" :id="`profile-tab-${item.type}`"
-                    :class="{ 'text-primary': item.type == selectedType }" v-for="(item, index) in profileLinks"
-                    :key="index" class="cursor-pointer font-weight-bold profile-tab-item   ">
+                    :class="{ 'text-primary': item.type == selectedType }"  v-for="(item, index) in profileLinks"
+                    :key="index" class="cursor-pointer font-size-medium font-weight-bold profile-tab-item   ">
                     {{ item.name }}
                 </span>
 
-                <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
+                <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.addcity)">
                     {{ $t('add_address') }} 
                 </NuxtLink>
 
-                <NuxtLink class="cursor-pointer  profile-tab-item font-weight-bold text-brand-color-text-default "
+                <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium  font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(RoutesManager.orders)">
                     {{ $t('my_orders') }} 
                 </NuxtLink>

@@ -36,8 +36,8 @@
     "cancel":"Cancel",
     "add_comment":"Add Comment",
     "order_details":"Order details",
-    "in_progress":"In progress",
-    "in_progress_live":"In progress live",
+    "in_progress":"Scheduled",
+    "in_progress_live":"Ongoing",
     "completed":"Completed",
     "saved":"Saved",
     "canceled":"Canceled",
@@ -146,6 +146,7 @@
     "add_address":"Add address",
     "my_orders":"My orders",
     "rejected_verfication":"Authentication rejected, try again",
+    "name_condition":"The name must be at least two letters long",
 
 
     "shared": {

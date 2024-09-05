@@ -86,7 +86,7 @@ const serviceCard = ref({
                 <v-icon color="primary" size="30" class="ms-3 me-2"
                   >mdi-circle-small</v-icon
                 >
-                <p>
+                <p class="text-body-2">
                   {{ item }}
                 </p>
               </div>

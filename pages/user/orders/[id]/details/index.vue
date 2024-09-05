@@ -86,7 +86,7 @@ onMounted(() => {
   <v-sheet color="transparent" class="py-16">
     <v-container>
       <div
-        v-if="makeOrderStore.optionsLoading"
+        v-if="makeOrderStore.optionsLoading && !makeOrderStore.orderOptions && !orderDetails"
         class="d-flex justify-center align-center my-16"
       >
         <v-progress-circular

@@ -95,7 +95,7 @@ const selectedQuantity = (id: number) => {
     <v-menu :close-on-content-click="false">
         <template v-slot:activator="{ props, isActive }">
             <button :disabled="disabled" type="button" v-bind="props"
-                class="input-field mt-1 rounded-lg d-flex align-center justify-space-between pa-4 ">
+                class="input-field mt-1 bg-surface rounded-lg d-flex align-center justify-space-between pa-4 ">
                 <!-- DISPLAY NAME -->
                 <p v-if="selectedItems.length" class="display-name  font-weight-semibold font-size-regular">
                     <template v-for="(item, index) in selectedItems">
@@ -151,7 +151,6 @@ const selectedQuantity = (id: number) => {
 .input-field {
     width: 100%;
     border: 1px solid rgba(var(--v-theme-primary));
-    background: #efefef;
     height: 56px;
     cursor: pointer;
 

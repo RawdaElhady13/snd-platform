@@ -1,9 +1,8 @@
 <template>
-    <!-- <client-only> -->
-        <div class="color-mode-toggle">
-            <v-btn :icon="modes[selectedModeIndex].icon" color="primary" variant="outlined" size="small" @click="themeToggleHandlar"></v-btn>
-        </div>
-    <!-- </client-only> -->
+    <div class="color-mode-toggle">
+        <v-btn :icon="modes[selectedModeIndex].icon" color="primary" variant="outlined" size="small"
+            @click="themeToggleHandlar"></v-btn>
+    </div>
 </template>
 
 <script setup>
@@ -25,6 +24,8 @@ const modes = Object.values({
 });
 const selectedModeIndex = ref(1);
 const config = useRuntimeConfig();
+const colorModeCookie = useCookie('colorModeCookie');
+
 
 const themeToggleHandlar = () => {
 
@@ -35,7 +36,7 @@ const themeToggleHandlar = () => {
 
 }
 const setPreference = (mode) => {
-    
+
     modes.forEach((item, index) => {
         if (item.slug === colorMode.preference) {
             selectedModeIndex.value = index;
@@ -46,6 +47,7 @@ const setPreference = (mode) => {
 watch(colorMode, (newValue) => {
     // setPreference(colorMode.preference);
     theme.global.name.value = newValue.value;
+    colorModeCookie.value = theme.global.name.value;
 
     modes.forEach((item, index) => {
         if (item.slug === colorMode.preference) {
@@ -53,7 +55,7 @@ watch(colorMode, (newValue) => {
         }
     })
 
-}, {deep: true})
+}, { deep: true })
 
 onMounted(() => {
 

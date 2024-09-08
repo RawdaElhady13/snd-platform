@@ -4,6 +4,7 @@ export const useAppFetch = <T>() => {
     let token: string = "";
 
     const tokenCookie = useCookie('tokenCookie');
+    const localeCookie = useCookieLocale()
 
     token = tokenCookie.value || "";
 
@@ -14,7 +15,7 @@ export const useAppFetch = <T>() => {
     const headers: HeadersInit = {
         Accept: "application/json",
         'Client-Type': 'web',
-        'lang': 'ar',
+        'lang': localeCookie.value,
         // 'Content-Type': "multipart/form-data",
         Authorization: `Bearer ${token || ""}`,
     };

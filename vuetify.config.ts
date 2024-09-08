@@ -47,10 +47,10 @@ const dark = {
 
 export default {
     /* vuetify options */
-    locale: {
-        messages: { en, ar },
-    },
-    localeMessages: ["ar", 'en'],
+    // locale: {
+    //     messages: { en, ar },
+    // },
+    // localeMessages: ["ar", 'en'],
     theme: {
         defaultTheme: "light",
         themes: {

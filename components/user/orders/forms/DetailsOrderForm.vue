@@ -235,7 +235,7 @@ onMounted(() => {
     <v-form ref="createOrderForm" @submit.prevent="submit" class="mt-10">
       <v-row>
         <template v-for="(orderOption, index) in orderOptions?.data">
-          <v-col cols="12" sm="6">
+          <v-col v-if="orderFormData[index].value" cols="12" sm="6">
             <component
               :disabled="true"
               :is="dynamicTextFieldComponent(orderOption)"

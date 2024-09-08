@@ -74,7 +74,8 @@ const completeDataHandler = () => {
     </v-sheet>
 
     <div class="nav-wrap d-none d-md-flex ms-5 ms-xl-16">
-      <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2 font-size-medium" :to="localePath(item.link)">
+      <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2 font-size-medium"
+        :to="localePath(item.link)">
         {{ item.name }}
       </NuxtLink>
     </div>
@@ -98,45 +99,45 @@ const completeDataHandler = () => {
           class="font-size-small font-weight-bold me-3">{{ $t('complete_data') }}</v-btn>
         <!-- <ClientOnly> -->
 
-      
-          <v-menu v-if="isLoggedIn" >
-            <template v-slot:activator="{ props }">
-              <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
-              <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
-              <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
-                <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                  :src="authStore.user?.avatar_path"></v-img>
-              </v-avatar>
-            </template>
-  
-            <v-list class="rounded-xl border-menue" >
-              <v-list-item @click="goTo(RoutesManager.profile)" >
-                <template v-slot:prepend>
-                  <v-avatar>
-                    <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                      :src="authStore.user?.avatar_path"></v-img>
-                  </v-avatar>
-                </template>
-                <v-list-item-title class="font-weight-bold ">{{
-                  authStore.user?.name
-                }}</v-list-item-title>
-                <v-list-item-subtitle >{{
-                  authStore.user?.email
-                }}</v-list-item-subtitle>
-              </v-list-item>
-              <v-divider class="my-2 text-primary" thickness="2"></v-divider>
-  
-              <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
-                <template v-slot="activatorProps">
-                  <v-list-item class="pointer" v-bind="activatorProps" base-color="primary" >
-                    <v-icon>mdi mdi-logout</v-icon>
-                    {{ $t('sign_out') }}
-                  </v-list-item>
-                </template>
-              </BaseConfirmActionDialog>
-  
-            </v-list>
-          </v-menu>
+
+        <v-menu v-if="isLoggedIn">
+          <template v-slot:activator="{ props }">
+            <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
+            <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
+            <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
+              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                :src="authStore.user?.avatar_path"></v-img>
+            </v-avatar>
+          </template>
+
+          <v-list class="rounded-xl border-menue">
+            <v-list-item @click="goTo(RoutesManager.profile)">
+              <template v-slot:prepend>
+                <v-avatar>
+                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                    :src="authStore.user?.avatar_path"></v-img>
+                </v-avatar>
+              </template>
+              <v-list-item-title class="font-weight-bold ">{{
+                authStore.user?.name
+              }}</v-list-item-title>
+              <v-list-item-subtitle>{{
+                authStore.user?.email
+              }}</v-list-item-subtitle>
+            </v-list-item>
+            <v-divider class="my-2 text-primary" thickness="2"></v-divider>
+
+            <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
+              <template v-slot="activatorProps">
+                <v-list-item class="pointer" v-bind="activatorProps" base-color="primary">
+                  <v-icon>mdi mdi-logout</v-icon>
+                  {{ $t('sign_out') }}
+                </v-list-item>
+              </template>
+            </BaseConfirmActionDialog>
+
+          </v-list>
+        </v-menu>
 
 
         <template v-else>
@@ -156,15 +157,15 @@ const completeDataHandler = () => {
       </v-btn> -->
           </div>
         </template>
-        <v-img @click="goTo(RoutesManager.notificationBubble)" width="35" height="35"
-          src="~/assets/img/bubble-gift.png"></v-img>
+        <v-btn icon>
+          <v-img @click="goTo(RoutesManager.notificationBubble)" width="35" height="35"
+            src="~/assets/img/bubble-gift.png"></v-img>
+        </v-btn>
 
-        <!-- </ClientOnly> -->
 
         <BaseColorModeToggle />
         <BaseLocaleDropdown />
 
-        <ClientOnly>
           <v-menu v-if="isLoggedIn">
             <template v-slot:activator="{ props }">
               <v-btn color="primary" size="small" variant="outlined" v-bind="props" icon=" mdi mdi-bell">
@@ -196,7 +197,6 @@ const completeDataHandler = () => {
               </v-list-item>
             </v-list>
           </v-menu>
-        </ClientOnly>
 
         <!-- <v-btn @click="navDrawer = !navDrawer" color="primary" rounded="circlur" class="d-md-none"
           icon="mdi-menu"></v-btn> -->
@@ -211,9 +211,10 @@ const completeDataHandler = () => {
   border-bottom: 1px solid rgb(var(--v-theme-primary));
 
 
-  
+
 }
-.border-menue{
+
+.border-menue {
   border: 1px solid rgb(var(--v-theme-primary));
 }
 

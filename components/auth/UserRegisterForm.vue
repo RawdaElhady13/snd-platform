@@ -152,7 +152,7 @@ onMounted(() => {
             <!-- COUNTRY -->
             <v-col cols="12" md="4">
                 <label for="country" class="font-weight-medium">{{ $t('country') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
+                <v-select autocomplete="off" v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
                     item-value="country_code" item-title="name" id="country" variant="solo-filled"
                     :rules="[(v: any) => !!v || $t('required_country')]" :placeholder="$t('select_country')"
                     class="mt-1"></v-select>
@@ -161,7 +161,7 @@ onMounted(() => {
             <!-- CITY -->
             <v-col cols="12" md="4">
                 <label for="city" class="font-weight-medium">{{ $t('city') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select v-model="formData.city_id" :no-data-text="$t('select_country')"   :items="selectedCountry?.cities" item-value="id" item-title="name"
+                <v-select autocomplete="off" v-model="formData.city_id" :no-data-text="$t('select_country')"   :items="selectedCountry?.cities" item-value="id" item-title="name"
                     id="city" variant="solo-filled" :rules="[(v: any) => !!v || $t('select_city')]" :placeholder="$t('city')"
                     class="mt-1"></v-select>
             </v-col>

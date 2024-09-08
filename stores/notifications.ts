@@ -17,6 +17,10 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const { isDirectOrderAccepted, isDirectOrderRejected } =
     storeToRefs(makeOrderStore);
   const showBubbleDialog = ref(false)
+  const bubbleNotificationDialog = ref({
+    title: '',
+    body: ''
+  })
 
 
   /*##########[ STATE ]##########*/
@@ -29,8 +33,8 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const isInitialized = ref(false);
 
   const init = async () => {
-    if (isInitialized.value) return;
-    isInitialized.value = true;
+    // if (isInitialized.value) return;
+    // isInitialized.value = true;
 
     await fetchNotifications();
 
@@ -55,6 +59,9 @@ export const useNotificationsStore = defineStore("notifications", () => {
         if (payload.data.type === "BUBBLE") {
           console.log('bubble')
           showBubbleDialog.value = true
+          bubbleNotificationDialog.value.title = payload.notification?.title || ''
+          bubbleNotificationDialog.value.body = payload.notification?.body || ''
+          return;
         }
 
 
@@ -70,6 +77,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
         }
         else if (payload.data.type == "BUBBLE") {
           data.type = payload.data.type
+          
         }
         else {
 
@@ -78,6 +86,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
         }
       }
 
+      
 
 
       notify({
@@ -182,6 +191,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
     orderNotifications,
     publicNotifications,
     bubbleNotification,
+    bubbleNotificationDialog,
     showBubbleDialog,
     loading,
     notReadNotification,

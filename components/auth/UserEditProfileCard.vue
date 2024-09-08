@@ -9,7 +9,7 @@ const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>(null);
 const authStore = useAuthStore();
 const { user, authError } = storeToRefs(authStore);
-const { update, completeData } = useAuthStore();
+const { update, completeData, logout } = useAuthStore();
 const updateBtnLoading = ref(false);
 interface EditUserFormData {
   email: null | string;
@@ -166,10 +166,17 @@ const deleteProfile = async () => {
       notifyAlert("success", response.meta.message);
       loading.value = false;
       dialogActivation.value = false;
+
+      setTimeout(() => {
+        logout()
+      }, 300);
+
     })
-    .catch(() => {
+    .catch((error) => {
       loading.value = false;
       dialogActivation.value = false;
+      SET_ERROR(error)
+
     });
 };
 onMounted(() => {

@@ -275,7 +275,7 @@ onMounted(() => {
         >
         <BaseFormsPhoneField
           :required="false"
-          :disabled="true"
+          :disabled="user?.complete_data"
           :country-no-change="true"
           :country="selectedCountry"
           v-model="formData.phone_number"

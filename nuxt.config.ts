@@ -1,12 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
+const description = "Seamlessly connecting shippers with carriers. SND is your go-to platform for direct, commission-free logistics. Whether you're a shipper, carrier, or shipping agent, we streamline your operations with efficiency and transparency.";
+
 export default defineNuxtConfig({
   devtools: { enabled: false },
   app: {
     head: {
-      title: "Trio SND",
+      title: "SND",
       htmlAttrs: { lang: "en", dir: 'ltr', translate: 'no' },
-      meta: [{ name: "description", content: "Trio SND" }],
+      meta: [{ name: "description", content: description }],
       link: [
         { rel: "icon", type: "image/png", href: "./logo.png" },
         {
@@ -69,8 +71,8 @@ export default defineNuxtConfig({
     // includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
     includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
     manifest: {
-      name: 'Trio-SND',
-      short_name: 'Trio-SND',
+      name: 'SND',
+      short_name: 'SND',
       theme_color: '#ffffff',
       icons: [
         {
@@ -153,7 +155,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      apiBaseURL: "https://triodj.com/",
+      apiBaseURL: "",
       googleMapsApiKey: "",
     },
   },

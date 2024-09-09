@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { heros } from "~/core/manager/AssetsManager";
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { UserRoutes } from "~/core/manager/RoutesManager";
 import type { UserOffer } from "~/interfaces/user/orders/order.interface";
 
 const props = defineProps<{
@@ -42,7 +42,7 @@ const props = defineProps<{
         color="primary"
         class="text-white"
         rounded="lg"
-        @click="goTo(RoutesManager.userOrderDetails.replace('__order_id__',$route.params.id.toString()))"
+        @click="goTo(UserRoutes.orderDetails.replace('__order_id__',$route.params.id.toString()))"
         >{{ $t('order_details') }}</v-btn
       >
     </v-card>

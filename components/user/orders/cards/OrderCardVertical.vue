@@ -60,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import RoutesManager from "~/core/manager/RoutesManager";
+import { UserRoutes } from "~/core/manager/RoutesManager";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 
@@ -78,10 +78,10 @@ const loading = ref(false);
 
 const handleOpenCardDetails = () => {
   if (props.status === "pending") {
-    goTo(RoutesManager.userOrderOffers + props.userOrder.id);
+    goTo(UserRoutes.orderOffers + props.userOrder.id);
   } else {
     goTo(
-      RoutesManager.userOrderDetails.replace(
+      UserRoutes.orderDetails.replace(
         "__order_id__",
         props.userOrder.id.toString()
       )

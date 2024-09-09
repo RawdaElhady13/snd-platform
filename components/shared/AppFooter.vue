@@ -40,7 +40,7 @@
                             <div class="d-flex align-center ga-3 mb-3">
 
                                 <v-icon color="primary">mdi-message-text-outline</v-icon>
-                                <NuxtLink :to="localePath(RoutesManager.tickets)"
+                                <NuxtLink :to="localePath(SharedRoutes.tickets)"
                                     class="text-brand-color-text-default font-size-large font-weight-medium ">{{ $t('support') }}
                                 </NuxtLink>
                             </div>
@@ -59,7 +59,7 @@
 import { brand } from '~/core/manager/AssetsManager';
 import { useLayoutStore } from '~/stores/layout';
 import { appInfo } from '~/core/config/app.config';
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { SharedRoutes } from '~/core/manager/RoutesManager';
 
 
 const layoutStore = useLayoutStore()

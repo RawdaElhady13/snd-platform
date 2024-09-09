@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { heros } from "~/core/manager/AssetsManager";
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { SharedRoutes } from "~/core/manager/RoutesManager";
 import orderDetails from "~/middleware/orderDetails";
 const makeOrderStore = useMakeOrderStore();
 
@@ -38,7 +38,7 @@ definePageMeta({ middleware: ["auth","make-order", "reorder"] });
           </v-img>
         </v-sheet>
         <BaseGradientBtn
-          @click="goTo(RoutesManager.categories)"
+          @click="goTo(SharedRoutes.services)"
           :ripple="false"
         >
           {{ $t('unavailable_service') }}  

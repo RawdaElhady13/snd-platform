@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { SharedRoutes } from '~/core/manager/RoutesManager';
 import type { ResponseData } from '~/interfaces/response/response.interface';
 import type { Country } from '~/interfaces/shared/shared.interface';
 
@@ -92,7 +92,7 @@ const onSubmit = async () => {
         .then(() => {
 
             if (authStore.isLoggedIn) {
-                replaceTo(RoutesManager.home)
+                replaceTo(SharedRoutes.home)
             }
             loading.value = false;
         })

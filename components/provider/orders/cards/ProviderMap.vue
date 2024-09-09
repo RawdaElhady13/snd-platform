@@ -67,9 +67,9 @@ onMounted(() => {
 
 <template>
   <v-card
-    class="direct-request-header-map-card"
+    class="direct-request-header-map-card mt-14"
     width="100%"
-    height="350px"
+    height="600px"
     elevation="0"
     rounded="lg"
   >

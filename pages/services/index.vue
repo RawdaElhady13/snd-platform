@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { bg, heros } from "~/core/manager/AssetsManager";
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { UserRoutes } from "~/core/manager/RoutesManager";
 import type {
   Parent,
   UserServicesList,
@@ -108,7 +108,7 @@ const selectChild = (childService: UserServicesList) => {
   } catch (error) {
     console.log("save selectedChildService To Localestorage error ", error);
   }
-  goTo(RoutesManager.createOrder);
+  goTo(UserRoutes.createOrder);
 };
 onMounted(() => {
   fetchUserServices();

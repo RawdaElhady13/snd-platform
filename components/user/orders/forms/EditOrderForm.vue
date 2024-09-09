@@ -5,7 +5,7 @@ import type {
 } from "~/interfaces/user/orders/orderOptions.interface";
 import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
 import { heros } from "~/core/manager/AssetsManager";
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { currency } from "~/interfaces/shared/shared.interface";
 import type { ResponseData } from "~/interfaces/response/response.interface";
@@ -59,7 +59,7 @@ const submit = async () => {
         type: t('success'),
         title: t('success_created_notification'),
       });
-      replaceTo(RoutesManager.orders);
+      replaceTo(UserRoutes.orders);
     }
   });
 };
@@ -77,7 +77,7 @@ const submitSave = async () => {
         type: "success",
         title: "Your Order has been successfuly saved",
       });
-      replaceTo(RoutesManager.orders);
+      replaceTo(UserRoutes.orders);
     }
   });
   return;
@@ -92,7 +92,7 @@ const submitHandler = async (type: string) => {
 
   if (type === "direct") {
     orderType.value = "direct";
-    goTo(RoutesManager.DirectRequest);
+    goTo(UserRoutes.orderDirectRequestProviders);
     return;
   }
   if (type === "save") {
@@ -171,7 +171,7 @@ onMounted(() => {
       !!orderOptions.data.length
     " class="d-flex align-start align-sm-end justify-space-between flex-column flex-sm-row ga-5">
       <div class="routes font-weight-bold mt-5 d-flex align-center ga-1">
-        <NuxtLink class="text-brand-color-text-default" :to="localePath(RoutesManager.categories)">
+        <NuxtLink class="text-brand-color-text-default" :to="localePath(SharedRoutes.services)">
           {{ selectedParentService.name }}
         </NuxtLink>
         <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>

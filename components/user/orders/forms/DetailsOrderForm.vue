@@ -5,7 +5,7 @@ import type {
 } from "~/interfaces/user/orders/orderOptions.interface";
 import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
 import { heros } from "~/core/manager/AssetsManager";
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { currency } from "~/interfaces/shared/shared.interface";
 import type { ResponseData } from "~/interfaces/response/response.interface";
@@ -57,7 +57,7 @@ const removeOrder = () => {
     .finally(() => {
       loading.value = false;
       router.push({
-        path: localePath(RoutesManager.orders),
+        path: localePath(UserRoutes.orders),
         query: { type: "canceled" },
       });
     });
@@ -75,7 +75,7 @@ const submit = async () => {
         type: "success",
         title: "Your Order has been successfuly created",
       });
-      replaceTo(RoutesManager.orders);
+      replaceTo(UserRoutes.orders);
     }
   });
 };
@@ -95,7 +95,7 @@ const submitSave = async () => {
         type: t('success'),
         title: t('success_saved_notification'),
       });
-      replaceTo(RoutesManager.orders);
+      replaceTo(UserRoutes.orders);
     }
   });
   return;
@@ -110,7 +110,7 @@ const submitHandler = async (type: string) => {
 
   if (type === "direct") {
     orderType.value = "direct";
-    goTo(RoutesManager.DirectRequest);
+    goTo(UserRoutes.orderDirectRequestProviders);
     return;
   }
   if (type === "save") {
@@ -154,7 +154,7 @@ const getItemFiles = (orderOption: OrderOption, value: string[]) => {
 };
 const reorder = () => {
   goTo(
-    RoutesManager.editOrderForm.replace(
+    UserRoutes.editOrder.replace(
       "__order_id__",
       route.params.id.toString()
     )
@@ -195,7 +195,7 @@ onMounted(() => {
       <div class="routes font-weight-bold mt-5 d-flex align-center ga-1">
         <NuxtLink
           class="text-brand-color-text-default"
-          :to="localePath(RoutesManager.categories)"
+          :to="localePath(SharedRoutes.services)"
         >
           {{ selectedParentService.name }}
         </NuxtLink>

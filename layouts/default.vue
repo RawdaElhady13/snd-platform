@@ -1,5 +1,5 @@
 <script setup>
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { SharedRoutes, UserRoutes } from '~/core/manager/RoutesManager';
 
 
 
@@ -26,10 +26,10 @@ const notificationActionHandler = (props) => {
     const data = JSON.parse(props.item.data)
     if (data.type.includes('ORDER')) {
         if (data.subject_id) {
-            goTo(RoutesManager.userOrderDetails.replace('__order_id__', data.subject_id))
+            goTo(UserRoutes.orderDetails.replace('__order_id__', data.subject_id))
         }
     } else {
-        goTo(RoutesManager.notifications)
+        goTo(SharedRoutes.notifications)
     }
     const timeOut = setTimeout(() => {
         props.close();
@@ -111,7 +111,7 @@ const notificationActionHandler = (props) => {
 
                 
                 <BaseBubbleDialog/>
-                <BaseDownloadBtn />
+                <!-- <BaseDownloadBtn /> -->
 
             </v-main>
 

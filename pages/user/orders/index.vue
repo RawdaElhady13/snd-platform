@@ -1,5 +1,5 @@
 <script setup>
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { UserRoutes } from "~/core/manager/RoutesManager";
 
 const router = useRouter();
 const route = useRoute();
@@ -10,7 +10,7 @@ const { t } = useI18n();
 
 const changeOrderType = (ordertype) => {
   router.push({
-    path: localPath(RoutesManager.orders),
+    path: localPath(UserRoutes.orders),
     query: { type: ordertype },
   });
   type.value = ordertype;

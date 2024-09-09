@@ -1,4 +1,4 @@
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { UserRoutes } from "~/core/manager/RoutesManager";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import { useAuthStore } from "~/stores/auth";
@@ -95,7 +95,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     if (latestSubmitOrder.value.status == 'saved' || latestSubmitOrder.value.status == 'canceled') {
 
     } else {
-        return navigateTo(localePath(RoutesManager.orders));
+        return navigateTo(localePath(UserRoutes.orders));
     }
 
 

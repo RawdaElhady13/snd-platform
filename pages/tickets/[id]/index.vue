@@ -3,7 +3,7 @@ import type { ResponseWithValue } from '~/interfaces/response/response.interface
 import type { TicketMessage, Ticket } from '~/interfaces/tickets/tickets.interface';
 
 import { brand } from '~/core/manager/AssetsManager';
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { SharedRoutes } from '~/core/manager/RoutesManager';
 
 const authStore = useAuthStore();
 const localPath = useLocalePath();
@@ -105,7 +105,7 @@ const validationRules = {
     <v-sheet width="100%" class="py-16" color="transparent">
         <v-container>
             <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-                <NuxtLink class="text-brand-color-text-default" :to="localPath(RoutesManager.tickets)">
+                <NuxtLink class="text-brand-color-text-default" :to="localPath(SharedRoutes.tickets)">
                      {{ $t('support') }}
                 </NuxtLink>
                 <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>

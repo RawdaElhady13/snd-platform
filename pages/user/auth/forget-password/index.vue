@@ -17,9 +17,9 @@ const resetPassword=ref(t('reset_password'))
     <v-container >
       <v-row>
         <v-col cols="12" md="6" class="mx-auto">
-          <AuthFormCard :title="resetPassword" max-width="480px" class="mx-auto">
-            <AuthResetPasswordForm />
-          </AuthFormCard>
+          <UserAuthFormCard :title="resetPassword" max-width="480px" class="mx-auto">
+            <UserAuthResetPasswordForm />
+          </UserAuthFormCard>
         </v-col>
       </v-row>
     </v-container>

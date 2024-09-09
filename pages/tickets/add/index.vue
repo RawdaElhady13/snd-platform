@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { SharedRoutes } from '~/core/manager/RoutesManager';
 import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { Ticket } from '~/interfaces/tickets/tickets.interface';
 import type { Parent, UserServicesList } from '~/interfaces/user/services-list/servicesList.interface';
@@ -64,7 +64,7 @@ const sendComplaints = async () => {
     .then((response)=>{
         // console.log(response)
         notifyAlert('success', response.meta.message)
-        replaceTo(RoutesManager.tickets)
+        replaceTo(SharedRoutes.tickets)
         formData.value.body=null
         formData.value.phone_number=null
         formData.value.service_id=null
@@ -97,7 +97,7 @@ definePageMeta({middleware:'auth'})
         <v-container>
          
             <div class="routes font-weight-bold mt-5 mb-15 d-flex align-center ga-1">
-                <NuxtLink class="text-brand-color-text-default" :to="localPath(RoutesManager.tickets)">
+                <NuxtLink class="text-brand-color-text-default" :to="localPath(SharedRoutes.tickets)">
                      {{ $t('support') }}
                 </NuxtLink>
                 <v-icon :icon="$vuetify.locale.isRtl ? 'mdi-chevron-left' : 'mdi-chevron-right'"></v-icon>

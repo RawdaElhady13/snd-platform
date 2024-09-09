@@ -1,4 +1,4 @@
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { useMakeOrderStore } from "./../stores/makeOrder";
 import type {
   UserServicesList,
@@ -27,7 +27,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
         selectedParentService.value = JSON.parse(parent);
       } else {
 
-        return goTo(RoutesManager.categories);
+        return goTo(SharedRoutes.services);
         // return navigateTo(localePath(RoutesManager.categories));
       }
 
@@ -39,7 +39,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
   orderType.value = '';
 
-  if (localePath(from.path) === localePath(RoutesManager.DirectRequest)) {
+  if (localePath(from.path) === localePath(UserRoutes.orderDirectRequestProviders)) {
   } else {
     fetchOrderOptions()
   }

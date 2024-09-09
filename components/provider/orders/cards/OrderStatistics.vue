@@ -5,7 +5,7 @@ import type {
   ProviderOrderStatisticsResponse,
 } from "~/interfaces/provider/orderStatistics/orderStatistics";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
-import { appInfo } from "~/core/config/app.config";
+
 const orderStatistics = ref({
   1: { icon: icons.icon_13, title: "العروض المرسله", slug: "sent" },
   2: { icon: icons.icon_14, title: "الطلبات الجديده", slug: "fresh" },
@@ -33,9 +33,6 @@ onMounted(() => {
 <template>
   <v-sheet color="transparent" class="py-16">
     <v-container>
-      <ProviderOrdersCardsNewOrderCards/>
-      
-<ProviderOrdersCardsProviderMap/>
       <v-row>
         <v-col
           cols="12"
@@ -43,14 +40,15 @@ onMounted(() => {
           v-for="(item, index) in orderStatistics"
           :key="index"
         >
-          <v-card
+          <v-card @click=""
             class="d-flex flex-column align-center justify-center py-5 ga-1 mx-auto"
-            max-width="300"
+            max-width="350"
+            min-height="200"
             variant="outlined"
             color="primary"
             rounded="lg"
           >
-            <v-sheet width="45" height="45">
+            <v-sheet width="45" height="45" class="mb-3">
               <v-img
                 width="100%"
                 height="100%"
@@ -67,22 +65,7 @@ onMounted(() => {
           </v-card>
         </v-col>
       </v-row>
-      <div class="d-flex justify-center align-center">
-        <v-btn
-          :href="`https://wa.me/${appInfo.contact.phone}`"
-          class="px-8"
-          rounded="lg"
-          height="45"
-          color="green"
-          >Connect us via Whatsapp
-          <v-img
-            class="mx-8"
-            width="30"
-            height="30"
-            :src="icons.whatsappIcon"
-          ></v-img>
-        </v-btn>
-      </div>
+     
     </v-container>
   </v-sheet>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { brand } from '~/core/manager/AssetsManager';
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { UserRoutes } from '~/core/manager/RoutesManager';
 
 const {t}=useI18n();
 const profileLinks = {
@@ -22,7 +22,7 @@ const localePath = useLocalePath();
 const handleChangeType = (type: string) => {
     selectedType.value = type;
     router.push({
-        path: localePath(RoutesManager.profile),
+        path: localePath(UserRoutes.profile),
         query: { type },
     });
     scrollToTab()
@@ -63,12 +63,12 @@ onMounted(() => {
                 </span>
 
                 <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium font-weight-bold text-brand-color-text-default "
-                    :to="LocalePath(RoutesManager.addcity)">
+                    :to="LocalePath(UserRoutes.addAddress)">
                     {{ $t('add_address') }} 
                 </NuxtLink>
 
                 <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium  font-weight-bold text-brand-color-text-default "
-                    :to="LocalePath(RoutesManager.orders)">
+                    :to="LocalePath(UserRoutes.orders)">
                     {{ $t('my_orders') }} 
                 </NuxtLink>
 
@@ -88,10 +88,10 @@ onMounted(() => {
                 <span>{{ user?.name }}</span>
             </div>
 
-            <AuthUserProfileDetailsCard v-if="selectedType == 'data'" />
-            <AuthUserEditProfileCard v-if="selectedType == 'edit'" />
-            <AuthUserProfileChangePassword v-if="selectedType == 'change-password'" />
-            <AuthUserVerificationAccount v-if="selectedType == 'account-verification'" />
+            <ProviderAuthProfileDetailsCard v-if="selectedType == 'data'" />
+            <ProviderAuthEditProfileCard v-if="selectedType == 'edit'" />
+            <ProviderAuthProfileChangePassword v-if="selectedType == 'change-password'" />
+            <ProviderAuthVerificationAccount v-if="selectedType == 'account-verification'" />
 
         </v-container>
 

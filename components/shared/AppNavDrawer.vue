@@ -1,6 +1,6 @@
 <script setup>
 /*##########[ IMPORTS ]##########*/
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 
 /*##########[ DEFINES ]##########*/
 const props = defineProps(["modelValue"]);
@@ -34,10 +34,10 @@ const authStore = useAuthStore();
       class="d-flex flex-column align-center justify-center ga-7 pb-16" color="transparent">
 
       <div class="nav-wrap">
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.home)">{{$t('home')}}</NuxtLink>
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.about)">{{ $t('how_we_are') }}</NuxtLink>
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.orders)">{{$t('track_your_order') }}</NuxtLink>
-        <NuxtLink class="link-item" :to="localePath(RoutesManager.categories)">{{ $t('our_services') }}</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(SharedRoutes.home)">{{$t('home')}}</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(SharedRoutes.about)">{{ $t('how_we_are') }}</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(UserRoutes.orders)">{{$t('track_your_order') }}</NuxtLink>
+        <NuxtLink class="link-item" :to="localePath(SharedRoutes.categories)">{{ $t('our_services') }}</NuxtLink>
       </div>
 
       <ClientOnly>
@@ -47,10 +47,10 @@ const authStore = useAuthStore();
             سجل واشحن الان
           </BaseGradientBtn> -->
 
-          <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" class="font-size-small font-weigh-medium"
+          <!-- <v-btn color="primary" variant="outlined" rounded="lg" width="160px" height="35px" class="font-size-small font-weigh-medium"
             @click="$router.push(`${localePath(RoutesManager.introLogin)}`)">
              {{ $t('login_in') }}
-          </v-btn>
+          </v-btn> -->
         </template>
       </ClientOnly>
     </v-sheet>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import { brand } from '~/core/manager/AssetsManager'
-import RoutesManager from "~/core/manager/RoutesManager";
+import { UserRoutes } from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
 
 
@@ -133,7 +133,7 @@ watch(isDirectOrderAccepted, (newValue) => {
         // replaceTo(RoutesManager.orders);
 
         router.push({
-            path: localePath(RoutesManager.orders),
+            path: localePath(UserRoutes.orders),
             query: { type: 'in_progress' }
         })
 

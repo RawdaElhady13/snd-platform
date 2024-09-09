@@ -1,6 +1,6 @@
 <script setup>
 import { bg, icons } from "~/core/manager/AssetsManager";
-import RoutesManager from "~/core/manager/RoutesManager";
+import { SharedRoutes } from "~/core/manager/RoutesManager";
 
 const {t} = useI18n();
 
@@ -32,7 +32,7 @@ const localPath = useLocalePath();
                         </div>
                         <p class="text-body-1 font-weight-bold" >{{item.text}}</p>
                     </div>
-                    <v-btn class="mt-7" block :color="$vuetify.theme.name === 'dark' ? 'white' : 'black'" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'" :to="localPath(RoutesManager.categories)">{{ $t('show_services') }}</v-btn>
+                    <v-btn class="mt-7" block :color="$vuetify.theme.name === 'dark' ? 'white' : 'black'" :append-icon=" $vuetify.locale.isRtl ? 'mdi-arrow-left' : 'mdi-arrow-right'" :to="localPath(SharedRoutes.services)">{{ $t('show_services') }}</v-btn>
 
                 </v-card>
           

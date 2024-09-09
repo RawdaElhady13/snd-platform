@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { SharedRoutes } from "~/core/manager/RoutesManager";
 import { bg } from "~/core/manager/AssetsManager";
 import type {
   Parent,
@@ -125,7 +125,7 @@ onMounted(() => {
                     class="gradient-bg"
                     rounded="lg"
                     size="small"
-                    :to="localePath(RoutesManager.categories)"
+                    :to="localePath(SharedRoutes.services)"
                     :icon="
                       $vuetify.locale.isRtl
                         ? 'mdi-arrow-left'
@@ -134,7 +134,7 @@ onMounted(() => {
                   ></v-btn>
                   <NuxtLink
                     class="mt-3 text-center font-weight-bold text-decoration-none text-brand-color-text-default"
-                    :to="localePath(RoutesManager.categories)"
+                    :to="localePath(SharedRoutes.services)"
                     >{{ $t('explore_now') }}</NuxtLink
                   >
                 </div>

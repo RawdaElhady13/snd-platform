@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { heros } from "~/core/manager/AssetsManager"
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { UserRoutes } from "~/core/manager/RoutesManager";
 import type { orderBids } from "~/interfaces/user/orders/orderBids.interface";
 
 
@@ -22,7 +22,7 @@ const acceptOffer = () => {
     actionBtnLoading.value = true;
     useAppFetch().eventOrderBidsAccept(props.availableProvider.id.toString())
         .then(() => {
-            replaceTo(RoutesManager.userOrderOffers);
+            replaceTo(UserRoutes.orderOffers);
         })
         .catch((error) => {
             sharedStore.SET_ERROR(error);

@@ -116,7 +116,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
     return notifications.value.filter((item) => !item.is_read);
   });
   const notReadNotificationLength = computed(
-    () => notReadNotification.value.length
+    () => notReadNotification.value.filter(item=>item.type!='BUBBLE').length
   );
   const publicNotificationLength = computed(
     () => publicNotifications.value.filter((item) => !item.is_read).length

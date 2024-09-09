@@ -13,11 +13,11 @@
 </template>
 
 <script setup lang="ts">
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { SharedRoutes } from '~/core/manager/RoutesManager';
 const notificationStore = useNotificationsStore()
 const { showBubbleDialog, bubbleNotificationDialog } = storeToRefs(notificationStore)
 const handleOpenDialog = () => {
-    goTo(RoutesManager.notificationBubble)
+    goTo(SharedRoutes.notificationBubble)
     showBubbleDialog.value = false
 }
 </script>

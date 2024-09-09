@@ -19,7 +19,7 @@
                                     </v-img>
                                 </v-sheet>
                                 <p class="text-h5 font-weight-bold text-center"> {{ error?.statusMessage }} </p>
-                                <v-btn @click="goTo(RoutesManager.home)" :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-white mb-16" width="150" height="50">Back To Home</v-btn>
+                                <v-btn @click="goTo(SharedRoutes.home)" :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-white mb-16" width="150" height="50">Back To Home</v-btn>
                             </v-sheet>
                         </v-col>
                         <v-col v-else cols="12" >
@@ -29,7 +29,7 @@
                                     </v-img>
                                 </v-sheet>
                                 <p class="text-h5 font-weight-bold text-center"> {{ error?.statusMessage }} </p>
-                          <v-btn @click="goTo(RoutesManager.home)" :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-white mt-10" width="150" height="50">Back To Home</v-btn>
+                          <v-btn @click="goTo(SharedRoutes.home)" :prepend-icon="$vuetify.locale.isRtl ? 'mdi-arrow-right' : 'mdi-arrow-left'" color="primary" class="text-white mt-10" width="150" height="50">Back To Home</v-btn>
                             </v-sheet>
                         </v-col>
                     </v-row>
@@ -43,7 +43,7 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 import { heros } from './core/manager/AssetsManager';
-import RoutesManager from './core/manager/RoutesManager';
+import { SharedRoutes } from './core/manager/RoutesManager';
 
 const props = defineProps({
     error: Object as () => NuxtError

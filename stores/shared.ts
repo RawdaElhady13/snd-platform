@@ -1,7 +1,7 @@
 /*##########[ IMPORTS ]##########*/
 import { useNotification } from "@kyvg/vue3-notification";
 import { defineStore } from "pinia";
-import RoutesManager from "~/core/manager/RoutesManager";
+import  { UserRoutes } from "~/core/manager/RoutesManager";
 import type { ResponseError } from "~/interfaces/response/response.interface";
 
 
@@ -26,7 +26,7 @@ export const useSharedStore = defineStore("shared", () => {
                 if(responseError.value?.error.status_code == 401) {
                     // unauthorized redirect
 
-                    goTo(RoutesManager.login)
+                    goTo(UserRoutes.login)
                 }
 
                 notify({

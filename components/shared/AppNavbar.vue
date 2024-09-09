@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*##########[ IMPORTS ]##########*/
-import RoutesManager from "~/core/manager/RoutesManager";
+import { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { ref } from "vue";
 import { heros, brand } from "~/core/manager/AssetsManager";
 import { useAuthStore } from "~/stores/auth";
@@ -42,22 +42,22 @@ const handleSignOut = () => {
 
 const navlinks = computed(() => {
   return {
-    1: { link: RoutesManager.home, name: t('home') },
-    2: { link: RoutesManager.about, name: t('how_we_are') },
-    3: { link: RoutesManager.orders, name: t('track_your_order') },
-    4: { link: RoutesManager.categories, name: t('our_services') },
+    1: { link: SharedRoutes.home, name: t('home') },
+    2: { link: SharedRoutes.about, name: t('how_we_are') },
+    3: { link: UserRoutes.orders, name: t('track_your_order') },
+    4: { link: SharedRoutes.services, name: t('our_services') },
   }
 });
 
 const notifications = computed(() => {
   return {
-    1: { link: RoutesManager.notifications, name: t('general_notifications') },
-    2: { link: RoutesManager.notificationsOrder, name: t('orders_notification') },
+    1: { link: SharedRoutes.notifications, name: t('general_notifications') },
+    2: { link: SharedRoutes.notificationsOrder, name: t('orders_notification') },
   }
 });
 const completeDataHandler = () => {
   router.push({
-    path: localePath(RoutesManager.profile),
+    path: localePath(UserRoutes.profile),
     query: { section: 'edit' }
   })
 }
@@ -67,7 +67,7 @@ const completeDataHandler = () => {
   <!-- <v-app-bar scroll-behavior="elevate" class="app-navbar px-3"> -->
   <v-app-bar scroll-behavior="fully-hide elevate" class="app-navbar px-3">
     <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10" color="transparent">
-      <NuxtLink :to="localePath(RoutesManager.home)">
+      <NuxtLink :to="localePath(SharedRoutes.home)">
         <img src="@/assets/img/logo-light.png" height="30" alt="" v-if="$vuetify.theme.name === 'dark'" />
         <img src="@/assets/img/logo-dark.png" height="30" alt="" v-else />
       </NuxtLink>
@@ -111,7 +111,7 @@ const completeDataHandler = () => {
           </template>
 
           <v-list class="rounded-xl border-menue">
-            <v-list-item @click="goTo(RoutesManager.profile)">
+            <v-list-item @click="goTo(UserRoutes.profile)">
               <template v-slot:prepend>
                 <v-avatar>
                   <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
@@ -147,7 +147,7 @@ const completeDataHandler = () => {
             سجل واشحن الان
           </BaseGradientBtn> -->
             <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
-              class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.login)">
+              class="font-size-small font-weigh-medium text-white" @click="goTo(UserRoutes.login)">
               {{ $t('login_in') }}
             </BaseGradientBtn>
 
@@ -158,7 +158,7 @@ const completeDataHandler = () => {
           </div>
         </template>
         <v-btn icon>
-          <v-img @click="goTo(RoutesManager.notificationBubble)" width="35" height="35"
+          <v-img @click="goTo(SharedRoutes.notificationBubble)" width="35" height="35"
             src="~/assets/img/bubble-gift.png"></v-img>
         </v-btn>
 
@@ -179,7 +179,7 @@ const completeDataHandler = () => {
               </v-btn>
             </template>
             <v-list>
-              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notifications)">
+              <v-list-item color="primary" width="250" :to="localePath(SharedRoutes.notifications)">
                 <v-list-item-title class="cursor-pointer"> {{ $t('general_notifications') }}</v-list-item-title>
                 <template v-if="!!publicNotificationLength" v-slot:append>
                   <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
@@ -187,7 +187,7 @@ const completeDataHandler = () => {
                   </v-avatar>
                 </template>
               </v-list-item>
-              <v-list-item color="primary" width="250" :to="localePath(RoutesManager.notificationsOrder)">
+              <v-list-item color="primary" width="250" :to="localePath(SharedRoutes.notificationsOrder)">
                 <v-list-item-title class="cursor-pointer">{{ $t('orders_notification') }}</v-list-item-title>
                 <template v-if="!!orderNotificationLength" v-slot:append>
                   <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">

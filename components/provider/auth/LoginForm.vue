@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { icons } from '~/core/manager/AssetsManager';
-import RoutesManager from '~/core/manager/RoutesManager';
+import  { SharedRoutes, UserRoutes } from '~/core/manager/RoutesManager';
 import type { Country } from '~/interfaces/shared/shared.interface';
 import type { AuthResponse } from '~/interfaces/auth/auth.interface';
 import * as jose from 'jose'
@@ -68,7 +68,7 @@ const onSubmit = async () => {
         .then(() => {
 
             if (authStore.isLoggedIn) {
-                router.push(localePath(RoutesManager.home))
+                router.push(localePath(SharedRoutes.home))
             }
         })
         .finally(() => {
@@ -98,7 +98,7 @@ const googleSocialSubmit = async (payload: UserInfo) => {
         .then(() => {
             
             if (authStore.isLoggedIn) {
-                replaceTo(RoutesManager.home)
+                replaceTo(SharedRoutes.home)
             }
         })
         .finally(() => {
@@ -124,7 +124,7 @@ const appleSocialSubmit = async (payload: UserInfo) => {
         .then(() => {
 
             if (authStore.isLoggedIn) {
-                router.push(localePath(RoutesManager.home))
+                router.push(localePath(SharedRoutes.home))
             }
         })
         .finally(() => {
@@ -198,7 +198,7 @@ onMounted(() => {
             :placeholder="$t('password')" class="mt-1"></v-text-field>
 
 
-        <NuxtLink :to="localePath(RoutesManager.resetPassword)" class="text-primary">
+        <NuxtLink :to="localePath(UserRoutes.resetPassword)" class="text-primary">
            {{ $t('forget_password') }}
         </NuxtLink>
 
@@ -212,7 +212,7 @@ onMounted(() => {
             <v-avatar class="pointer" @click="loginWithGooglePopup" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
             <!-- <v-avatar size="25" @click="loginWithApplePopup" :image="icons.icon_9"></v-avatar> -->
         </div>
-        <NuxtLink :to="localePath(RoutesManager.register)"
+        <NuxtLink :to="localePath(UserRoutes.register)"
             class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">
             {{ $t('create_your_account') }}</NuxtLink>
     </v-form>

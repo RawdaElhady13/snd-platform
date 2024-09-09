@@ -5,7 +5,7 @@
 
             <v-row>
                 <v-col cols="12" md="4" sm="6">
-                    <v-card theme="light" elevation="0" @click="goTo(RoutesManager.addTicket)" min-height="140" height="100%"
+                    <v-card theme="light" elevation="0" @click="goTo(SharedRoutes.createTicket)" min-height="140" height="100%"
                         rounded="lg" color="primary" class="d-flex flex-column align-center justify-center">
                         <v-icon size="35" color="white">mdi-file-plus</v-icon>
                         <p class="text-white">{{ $t('add_support') }}</p>
@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import RoutesManager from '~/core/manager/RoutesManager';
+import { SharedRoutes } from '~/core/manager/RoutesManager';
 import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { Ticket } from '~/interfaces/tickets/tickets.interface';
 const tickets = ref<Ticket[]>([])
@@ -98,7 +98,7 @@ const deleteTicket = (id: string, index: number) => {
 }
 
 const openTicketDetails = (id: number) => {
-    goTo(RoutesManager.ticketDetails.replace('__ticket_id__', id.toString()))
+    goTo(SharedRoutes.ticketDetails.replace('__ticket_id__', id.toString()))
 }
 
 

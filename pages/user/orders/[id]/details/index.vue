@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import RoutesManager from "~/core/manager/RoutesManager";
+import { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { heros } from "~/core/manager/AssetsManager";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 import type {
@@ -70,7 +70,7 @@ const fetchOrderOffer = () => {
 
 const reorder = () => {
   goTo(
-    RoutesManager.editOrderForm.replace(
+    UserRoutes.editOrder.replace(
       "__order_id__",
       route.params.id.toString()
     )
@@ -113,7 +113,7 @@ onMounted(() => {
           </v-img>
         </v-sheet>
         <BaseGradientBtn
-          @click="goTo(RoutesManager.categories)"
+          @click="goTo(SharedRoutes.services)"
           :ripple="false"
         >
           {{ $t('unavailable_service') }}  

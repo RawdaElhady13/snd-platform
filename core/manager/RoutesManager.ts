@@ -29,7 +29,7 @@ export const UserRoutes = {
 
 /*##########[ PROVIDER ]##########*/
 const provider_orders = '/provider/orders';
-const provider_ordersType = '/provider/orders/__type__';
+const provider_ordersType = '/provider/orders/__status__';
 const provider_orderTypeDetails = '/provider/orders/__type__/__id__';
 const provider_login = '/provider/auth/login'
 const provider_resetPassword = '/provider/auth/forget-password'

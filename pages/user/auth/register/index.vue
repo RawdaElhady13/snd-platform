@@ -17,7 +17,7 @@ definePageMeta({
             <v-row>
                 <v-col cols="12" md="10" class="mx-auto">
                     <UserAuthFormCard :title="$t('welcom_snd')">
-                        <UserAuthUserRegisterForm />
+                        <UserAuthRegisterForm />
                     </UserAuthFormCard>
                 </v-col>
             </v-row>

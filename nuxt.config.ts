@@ -39,7 +39,7 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
     "nuxt-swiper",
-    "@vite-pwa/nuxt",
+    // "@vite-pwa/nuxt",
     "nuxt-delay-hydration"
   ],
   colorMode: {
@@ -62,51 +62,51 @@ export default defineNuxtConfig({
     // debug: process.env.NODE_ENV === 'development'
     mode: "manual"
   },
-  pwa: {
-    mode: 'development',
-    strategies: 'generateSW',
-    registerType: 'autoUpdate',
-    // includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
-    includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
-    manifest: {
-      name: 'Trio-SND',
-      short_name: 'Trio-SND',
-      theme_color: '#ffffff',
-      icons: [
-        {
-          src: 'pwa-192x192.png',
-          sizes: '192x192',
-          type: 'image/png',
-        },
-        {
-          src: 'pwa-512x512.png',
-          sizes: '512x512',
-          type: 'image/png',
-        },
-        {
-          src: 'pwa-512x512.png',
-          sizes: '512x512',
-          type: 'image/png',
-          purpose: 'any maskable',
-        },
-      ],
-    },
-    pwaAssets: {
-      config: true,
-    },
-    workbox: {
-      globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
-    },
-    client: {
-      installPrompt: true,
-    },
-    devOptions: {
-      enabled: true,
-      suppressWarnings: true,
-      navigateFallback: '/',
-      navigateFallbackAllowlist: [/^\/$/],
-    },
-  },
+  // pwa: {
+  //   // mode: "production",
+  //   strategies: 'generateSW',
+  //   registerType: 'autoUpdate',
+  //   // includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
+  //   includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+  //   manifest: {
+  //     name: 'Trio-SND',
+  //     short_name: 'Trio-SND',
+  //     theme_color: '#ffffff',
+  //     icons: [
+  //       {
+  //         src: 'pwa-192x192.png',
+  //         sizes: '192x192',
+  //         type: 'image/png',
+  //       },
+  //       {
+  //         src: 'pwa-512x512.png',
+  //         sizes: '512x512',
+  //         type: 'image/png',
+  //       },
+  //       {
+  //         src: 'pwa-512x512.png',
+  //         sizes: '512x512',
+  //         type: 'image/png',
+  //         purpose: 'any maskable',
+  //       },
+  //     ],
+  //   },
+  //   pwaAssets: {
+  //     config: true,
+  //   },
+  //   workbox: {
+  //     globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+  //   },
+  //   client: {
+  //     installPrompt: true,
+  //   },
+  //   // devOptions: {
+  //   //   enabled: false,
+  //   //   suppressWarnings: true,
+  //   //   navigateFallback: '/',
+  //   //   navigateFallbackAllowlist: [/^\/$/],
+  //   // },
+  // },
   pinia: {
     storesDirs: ["./stores/**"],
   },

@@ -10,6 +10,7 @@ const makeOrderStore = useMakeOrderStore();
 const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
+const loading=ref(true)
 
 const mulitImage = computed(() => {
   if (!orderDetails.value) return;
@@ -61,11 +62,16 @@ const unRepeatedOptions = computed(() => {
 });
 const localePath = useLocalePath();
 const fetchOrderOffer = () => {
+  loading.value=true
   useAppFetch<ResponseWithValue<UserOffer>>()
     .eventGetUserOrder(route.params.id.toString())
     .then((response) => {
+      
       orderDetails.value = response.data;
-    });
+    }).finally(()=>{
+      loading.value=false
+    })
+    
 };
 
 const reorder = () => {
@@ -119,7 +125,7 @@ onMounted(() => {
           {{ $t('unavailable_service') }}  
         </BaseGradientBtn>
       </div>
-      <UserOrdersFormsDetailsOrderForm />
+      <UserOrdersFormsDetailsOrderForm v-if="!loading" />
     </v-container>
   </v-sheet>
 </template>

@@ -98,6 +98,7 @@ export const useAppFetch = <T>() => {
 
 
         //provider
-        eventGetOrderStatistics:()=>apiCall.get(`/auth/providers/stats`)
+        eventGetOrderStatistics:()=>apiCall.get(`/auth/providers/stats`),
+        eventGetOrder:(status:string)=>apiCall.get(`/providers/service-orders?status=${status}`)
     };
 };

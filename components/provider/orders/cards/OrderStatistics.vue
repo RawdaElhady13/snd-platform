@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { icons } from "~/core/manager/AssetsManager";
+import { ProviderRoutes } from "~/core/manager/RoutesManager";
 import type {
   ProviderOrderStatistics,
   ProviderOrderStatisticsResponse,
@@ -40,7 +41,7 @@ onMounted(() => {
           v-for="(item, index) in orderStatistics"
           :key="index"
         >
-          <v-card @click=""
+          <v-card @click="goTo(ProviderRoutes.ordersType.replace('__type__',item.slug))"
             class="d-flex flex-column align-center justify-center py-5 ga-1 mx-auto"
             max-width="350"
             min-height="200"

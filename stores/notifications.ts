@@ -129,7 +129,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const fetchNotifications = async () => {
     loading.value = true;
     await useAppFetch<ResponseData<Notification>>()
-      .eventGetUserNotifications(page.value)
+      .user.eventGetUserNotifications(page.value)
       .then((response) => {
         notifications.value = response.data;
         meta.value = response.meta;

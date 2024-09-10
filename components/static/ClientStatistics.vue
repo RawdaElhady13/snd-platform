@@ -37,7 +37,7 @@ const info = computed(() => {
 })
 
 const fetchStatistics = () => {
-  useAppFetch<StatisticsResponse>().eventGetStatistics()
+  useAppFetch<StatisticsResponse>().shared.eventGetStatistics()
     .then((response) => {
       statistics.value = response;
     })

@@ -7,8 +7,8 @@ const authStore = useAuthStore();
 const { userType } = storeToRefs(authStore);
 const localePath = useLocalePath();
 const changeUserTypeHandling = (type: string) => {
-  userType.value = type;
-  goTo(UserRoutes.login)
+  // userType.value = type;
+  // goTo(UserRoutes.login)
 };
 </script>
 

@@ -15,7 +15,7 @@ const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>(null);
 
 const fetchContries = () => {
-  useAppFetch<ResponseData<Country>>()
+  useAppFetch<ResponseData<Country>>().shared
     .eventGetCountries()
     .then((response) => {
       countries.value = response.data;

@@ -1,5 +1,4 @@
 <script setup>
-import RoutesManager from "~/core/manager/RoutesManager";
 const localePath = useLocalePath();
 const route = useRoute();
 const router = useRouter();

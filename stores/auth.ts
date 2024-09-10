@@ -7,7 +7,8 @@ import { Meta } from "#build/components";
 
 export const useAuthStore = defineStore("auth", () => {
   // /*##########[ DEFINES ]##########*/
-  const userType = ref("user");
+  type UserType = 'user' | 'provider';
+  const userType = ref<UserType>("provider");
   const sharedStore = useSharedStore();
   const { notify } = useNotification()
   const userCookie = useCookie<User | null>('userCookie')
@@ -88,8 +89,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const profile = async () => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()
-      .meEvent()
+    await useAppFetch<AuthResponse>()[userType.value].eventMe()
       .then((response) => {
         SET_AUTH(response);
       })
@@ -101,8 +101,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const login = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()
-      .loginEvent(formData)
+    await useAppFetch<AuthResponse>()[userType.value].eventLogin(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -115,8 +114,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const loginWithSocial = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()
-      .loginWithSocialEvent(formData)
+    await useAppFetch<AuthResponse>()[userType.value].eventLoginWithSocial(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -129,8 +127,8 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const resetPassword = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()
-      .resetPasswordEvent(formData)
+    await useAppFetch<AuthResponse>()[userType.value]
+      .eventResetPassword(formData)
       .then((response) => {
         resetPasswordSuccessMessage.value = response.meta.message;
       })
@@ -141,8 +139,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const register = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()
-      .registerEvent(formData)
+    await useAppFetch<AuthResponse>()[userType.value].eventRegister(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -155,8 +152,8 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const logout = async () => {
     authError.value = undefined;
-    await useAppFetch<string>()
-      .logoutEvent()
+    await useAppFetch<string>()[userType.value]
+      .eventLogout()
       .then((response) => {
         // DISTROY_TOKEN();
       })
@@ -170,8 +167,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const update = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()
-      .updateEvent(formData)
+    await useAppFetch<AuthResponse>()[userType.value].eventUpdate(formData)
       .then((response) => {
         SET_AUTH(response);
       })
@@ -182,7 +178,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const completeData = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>().eventCompleteData(formData).then((response) => {
+    await useAppFetch<AuthResponse>()[userType.value].eventCompleteData(formData).then((response) => {
       SET_AUTH(response);
     }).catch((error) => {
       SET_ERROR(error);
@@ -193,7 +189,7 @@ export const useAuthStore = defineStore("auth", () => {
     authError.value = undefined
 
     isPasswordChange.value = false
-    await useAppFetch<AuthResponse>().changePassword(formData).then((response) => {
+    await useAppFetch<AuthResponse>()[userType.value].eventChangePassword(formData).then((response) => {
 
       isPasswordChange.value = true
       notify({

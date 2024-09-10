@@ -1,10 +1,15 @@
 <template>
     <v-sheet class="provider-orders py-16">
-<v-card v-for="item in orderList">
-    <p>{{ item.accepted_currency }}</p>
-    <p>{{ item.bids_count }}</p>
+        <div v-for="item in orderList">
 
-</v-card>
+
+            <v-card  variant="outlined">
+                <p>{{ item.accepted_currency }}</p>
+                <p>{{ item.bids_count }}</p>
+            
+            </v-card>
+
+        </div>
     </v-sheet>
 </template>
 
@@ -14,7 +19,8 @@ import type { ResponseData } from '~/interfaces/response/response.interface';
 const route = useRoute()
 const orderList = ref<ProviderOrder[]>([])
 const fetchOrder =async () => {
-   await useAppFetch<ResponseData<ProviderOrder>>().eventGetOrder(route.params.status.toString()).then((response) => {
+    console.log('hh')
+   await useAppFetch<ResponseData<ProviderOrder>>().provider.eventGetOrder(route.params.type.toString(),'all').then((response) => {
         orderList.value = response.data
     })
 }

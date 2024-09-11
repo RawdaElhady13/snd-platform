@@ -1,5 +1,6 @@
 <script setup>
 import * as gmaps from "@googlemaps/js-api-loader";
+import { icons } from "~/core/manager/AssetsManager";
 const { Loader } = gmaps;
 
 const config = useRuntimeConfig();
@@ -40,7 +41,7 @@ const initializeGoogleMap = async () => {
     /*==| INITIAL MAP |==*/
     map.value = new google.maps.Map(mapEl, mapOptions);
 
-   
+
   });
 };
 const getLocation = () => {
@@ -52,7 +53,7 @@ const getLocation = () => {
       center.value.lat = position.coords.latitude;
       center.value.lng = position.coords.longitude;
       initializeGoogleMap();
-     
+
     });
   } else {
   }
@@ -66,14 +67,11 @@ onMounted(() => {
 
 
 <template>
-  <v-card
-    class="direct-request-header-map-card mt-14"
-    width="100%"
-    height="600px"
-    elevation="0"
-    rounded="lg"
-  >
+  <v-card class="direct-request-header-map-card mt-14" width="100%" height="600px" elevation="0" rounded="lg">
     <div id="direct-request-header-map"></div>
+    <div class="overlay">
+      <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
+    </div>
   </v-card>
 </template>
 
@@ -82,9 +80,32 @@ onMounted(() => {
 <style lang="scss" scoped>
 .direct-request-header-map-card {
   position: relative;
+
   #direct-request-header-map {
     width: 100%;
     height: 100%;
+  }
+
+  .overlay {
+    width: 100%;
+    height: 100%;
+    background-color: #0000004c;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 999 !important;
+
+
+    .marker-img {
+      width: 25px;
+      height: 50px;
+      object-fit: contain;
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
   }
 }
 </style>

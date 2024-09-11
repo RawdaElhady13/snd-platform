@@ -16,7 +16,7 @@ const userBanners = ref<UserBannerResponse | null>(null);
 
 const fetchUserBanner = () => {
   useAppFetch<UserBannerResponse>()
-    .eventGetUserBanners()
+    .shared.eventGetLandingBanners()
     .then((response) => {
       userBanners.value = response;
     });

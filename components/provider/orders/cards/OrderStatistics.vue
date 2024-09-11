@@ -21,7 +21,7 @@ const statistcs = ref<ProviderOrderStatisticsResponse | null>(null);
 
 const fetchOrderStatistics = () => {
   useAppFetch<ResponseWithValue<ProviderOrderStatistics>>()
-    .eventGetOrderStatistics()
+    .provider.eventGetOrderStatistics()
     .then((response) => {
       statistcs.value = response;
     });
@@ -44,12 +44,12 @@ onMounted(() => {
           <v-card @click="goTo(ProviderRoutes.ordersType.replace('__status__',item.slug))"
             class="d-flex flex-column align-center justify-center py-5 ga-1 mx-auto"
             max-width="350"
-            min-height="200"
+            min-height="150"
             variant="outlined"
             color="primary"
             rounded="lg"
           >
-            <v-sheet width="45" height="45" class="mb-3">
+            <v-sheet width="50" height="50" class="mb-3">
               <v-img
                 width="100%"
                 height="100%"
@@ -60,7 +60,7 @@ onMounted(() => {
             <p class="text-primary font-weight-bold">
               {{ statistcs ? statistcs.data[item.slug] : 0 }}
             </p>
-            <p class="text-black font-weight-bold text-md-h5 h6">
+            <p class="text-black font-weight-bold text-md-h6 h6">
               {{ item.title }}
             </p>
           </v-card>

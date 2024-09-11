@@ -12,7 +12,7 @@ const localePath = useLocalePath();
 
 const fetchUserServices = () => {
   useAppFetch<UserServicesListResponse>()
-    .eventGetUserServices()
+    .shared.eventGetServicesParents()
     .then((response) => {
       response.data.forEach((item) => {
         const ar = serviceList.value.filter(

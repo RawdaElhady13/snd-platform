@@ -47,7 +47,7 @@ const removeOrder = () => {
   if (!latestSubmitOrder.value) return;
   loading.value = true;
   useAppFetch()
-    .eventCancelOrder(latestSubmitOrder.value.id.toString())
+    .user.eventCancelOrder(latestSubmitOrder.value.id.toString())
     .then((response) => {
       notifyAlert("success", "Your Order has been successfuly Canceled");
     })
@@ -163,7 +163,7 @@ const reorder = () => {
 
 const fetchCurrencies = () => {
   useAppFetch<ResponseData<currency>>()
-    .eventGetCurrencies()
+    .shared.eventGetCurrencies()
     .then((response) => {
       currencies.value = response.data;
       if (currencies.value.length) {

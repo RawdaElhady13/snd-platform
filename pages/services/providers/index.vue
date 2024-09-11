@@ -20,7 +20,7 @@ const fetchProviders = () => {
     if (!selectedChildService.value) return;
     loading.value = true;
     useAppFetch<ResponseData<Provider>>()
-        .eventGetUserServiceProviders(selectedChildService.value.id.toString())
+        .user.eventGetUserServiceProviders(selectedChildService.value.id.toString())
         .then((response) => {
 
             providers.value = response.data

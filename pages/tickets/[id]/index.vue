@@ -12,6 +12,8 @@ interface CustomMessages {
     type: string;
     messages: TicketMessage[]
 }
+type UserType='user' |'provider'
+const userType=ref<UserType>('provider')
 const route = useRoute();
 const ticketItem = ref<Ticket | null>()
 const messages = ref<CustomMessages[]>([])
@@ -26,14 +28,14 @@ const ticketTypes: {[key: string]: string} = {
 }
 
 const fetchTicketItem = () => {
-    useAppFetch<ResponseWithValue<Ticket>>().eventGetUserTicketItem(route.params.id.toString()).then((response) => {
+    useAppFetch<ResponseWithValue<Ticket>>()[userType.value].eventGetTicketItem(route.params.id.toString()).then((response) => {
         ticketItem.value = response.data
 
         let ar: TicketMessage[] = []
         let type = '';
         let currentIndex = -1;
 
-        ticketItem.value.messages.forEach((item, index) => {
+        ticketItem.value?.messages.forEach((item, index) => {
 
             if (item.owner === 'admin') {
                 if (type != 'admin') {
@@ -73,7 +75,7 @@ const send = async () => {
     fd.append('message', messageData.value.toString())
     fd.append('ticket_id', route.params.id.toString())
     isLoading.value = true;
-    useAppFetch<ResponseWithValue<TicketMessage>>().eventAddMessage(fd).then((response) => {
+    useAppFetch<ResponseWithValue<TicketMessage>>()[userType.value].eventAddMessage(fd).then((response) => {
         // notifyAlert('success', response.meta.message)
         isLoading.value = false;
 

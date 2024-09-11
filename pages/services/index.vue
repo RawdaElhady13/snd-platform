@@ -7,6 +7,9 @@ import type {
   UserServicesListResponse,
 } from "~/interfaces/user/services-list/servicesList.interface.ts";
 
+
+type UserType='user' | 'provider'
+const userType=ref<UserType>('provider')
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
 const { selectedChildService, selectedParentService } =
@@ -40,7 +43,7 @@ const fetchUserServices = () => {
   loading.value = true;
 
   useAppFetch<UserServicesListResponse>()
-    .eventGetUserServices()
+    .shared.eventGetServicesParents()
     .then((response) => {
       response.data.forEach((item) => {
         const ar = serviceList.value.filter(
@@ -87,7 +90,7 @@ const fetchUserSubService = () => {
   subServiceLoading.value = true;
   subServiceList.value = [];
   useAppFetch<UserServicesListResponse>()
-    .eventGetUserService(selectedParentService.value.id.toString())
+    .shared.eventGetServicesChildOfParent(selectedParentService.value.id.toString())
     .then((response) => {
       subServiceList.value = response.data;
     })

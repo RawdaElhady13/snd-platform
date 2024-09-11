@@ -51,7 +51,7 @@ const userEditFormValidation = {
 
 const fetchCountries = async () => {
   await useAppFetch<ResponseData<Country>>()
-    .eventGetCountries()
+    .shared.eventGetCountries()
     .then((response) => {
       countries.value = response.data;
     });
@@ -161,7 +161,7 @@ const deleteProfile = async () => {
 
   loading.value = true;
   useAppFetch<AuthResponse>()
-    .deleteProfile(fd)
+    .user.eventDeleteProfile(fd)
     .then((response) => {
       notifyAlert("success", response.meta.message);
       loading.value = false;

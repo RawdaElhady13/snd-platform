@@ -134,7 +134,7 @@ const formDate = ref({
 
 const fetchCurrencies = () => {
   useAppFetch<ResponseData<currency>>()
-    .eventGetCurrencies()
+    .shared.eventGetCurrencies()
     .then((response) => {
       currencies.value = response.data;
       if (currencies.value.length) {

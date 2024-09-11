@@ -21,6 +21,8 @@ export const useNotificationsStore = defineStore("notifications", () => {
     title: '',
     body: ''
   })
+  type UserType = 'user' | 'provider';
+  const userType = ref<UserType>("provider");
 
 
   /*##########[ STATE ]##########*/
@@ -129,7 +131,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
   const fetchNotifications = async () => {
     loading.value = true;
     await useAppFetch<ResponseData<Notification>>()
-      .user.eventGetUserNotifications(page.value)
+      [userType.value].eventGetNotifications(page.value)
       .then((response) => {
         notifications.value = response.data;
         meta.value = response.meta;
@@ -165,7 +167,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
   };
   const markAsRead = (id: number, index: number) => {
     useAppFetch()
-      .eventMarkOneNotificationAsRead(id.toString())
+      [userType.value].eventMarkOneNotificationAsRead(id.toString())
       .then(() => {
         notifications.value[index].is_read = true;
       })
@@ -175,7 +177,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
   };
   const markAllRead = () => {
     useAppFetch()
-      .eventMarkAllNotificationAsRead()
+     [userType.value].eventMarkAllNotificationAsRead()
       .then(() => {
         notifications.value.forEach((item) => {
           item.is_read = true;

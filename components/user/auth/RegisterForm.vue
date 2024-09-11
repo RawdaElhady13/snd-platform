@@ -38,7 +38,7 @@ const {t} = useI18n();
 
 const fetchContries = () => {
 
-    useAppFetch<ResponseData<Country>>().eventGetCountries()
+    useAppFetch<ResponseData<Country>>().shared.eventGetCountries()
         .then(response => {
             countries.value = response.data;
         })

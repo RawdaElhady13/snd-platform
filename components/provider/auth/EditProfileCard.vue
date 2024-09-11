@@ -106,7 +106,9 @@ const editFormSubmit = async () => {
       notifyAlert("error", authError.value.error.message);
       return;
     }
+
     notifyAlert("success" , t('success_updated_notification'))
+
   });
 };
 const completeFormData = async () => {

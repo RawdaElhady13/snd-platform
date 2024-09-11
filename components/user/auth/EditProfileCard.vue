@@ -252,7 +252,7 @@ onMounted(() => {
 
       <v-col cols="12" sm="6">
         <label for="city">{{ $t('city') }}</label>
-        <v-select :disabled="user?.complete_data" v-model="formData.city_id" :items="selectedCountry?.cities"
+        <v-select :disabled="!!user?.city" v-model="formData.city_id" :items="selectedCountry?.cities"
           :placeholder="$t('city')" class="mt-1" variant="solo-filled" item-title="name"
           :rules="[userEditFormValidation.required]" item-value="id"></v-select>
       </v-col>

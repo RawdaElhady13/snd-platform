@@ -2,12 +2,12 @@
     <div>
         <v-row>
             <v-col cols="12" sm="6">
-                <AuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' || user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_front : undefined"
+                <UserAuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' || user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_front : undefined"
                     :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" @sendFile="receiveFront"
                     :label="$t('enter_front_card')" />
             </v-col>
             <v-col cols="12" sm="6">
-                <AuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_back : undefined"
+                <UserAuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_back : undefined"
                     :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" @sendFile="receiveBack"
                     :label="$t('enter_back_card')" />
             </v-col>

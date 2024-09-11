@@ -4,7 +4,16 @@ import { useAuthStore } from "~/stores/auth"
 export default defineNuxtRouteMiddleware( async (to, from) => {
     
     const authStore = useAuthStore();
+    
 
+    type UserType = 'user' | 'provider';
+    const { userType } = storeToRefs(authStore);
+    const userTypeCookie = useCookie<UserType | null>('userTypeCookie')
+
+    if (userTypeCookie.value) {
+        userType.value = userTypeCookie.value;
+    }
+    
     await authStore.profile();
 
     if (authStore.authError && !authStore.authError.success) {

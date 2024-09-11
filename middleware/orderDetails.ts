@@ -1,4 +1,4 @@
-import RoutesManager from "~/core/manager/RoutesManager";
+// import RoutesManager from "~/core/manager/RoutesManager";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 import type { UserOrder } from "~/interfaces/user/orders/order.interface";
 import { useAuthStore } from "~/stores/auth";
@@ -18,13 +18,14 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     const makeOrderStore = useMakeOrderStore();
     const { latestSubmitOrder, selectedChildService, orderFormData } = storeToRefs(makeOrderStore)
     const { fetchOrderOptions } = useMakeOrderStore()
-
+    const authStore = useAuthStore()
+    const {userType}=storeToRefs(authStore)
     const route = useRoute()
 
 
     const fetchOrderDetails = async () => {
         await useAppFetch<ResponseWithValue<UserOrder>>()
-            .eventGetUserOrder(to.params.id.toString())
+        [userType.value].eventGetOrder(to.params.id.toString())
             .then((response) => {
                 console.log(response.data.options);
                 latestSubmitOrder.value = response.data

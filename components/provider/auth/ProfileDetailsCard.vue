@@ -5,6 +5,16 @@
     
     
             <div class="d-flex flex-column ga-7">
+
+
+                <!-- COMPANY_NAME -->
+                <div class="d-flex align-start ga-2">
+                    <div class="title-wrap d-flex ga-2 align-center">
+                        <v-icon color="primary" icon="mdi-email"></v-icon>
+                        <span class="font-weight-bold text-body-2">{{ $t("company_name") }}:</span>
+                    </div>
+                    <span class="value-wrap text-dark-grey">{{ user?.company_name }}</span>
+                </div>
                 <!-- EMAIL -->
                 <div class="d-flex align-start ga-2">
                     <div class="title-wrap d-flex ga-2 align-center">

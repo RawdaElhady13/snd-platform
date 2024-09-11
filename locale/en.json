@@ -89,6 +89,7 @@
     "or_login_with":"Or login with",
     "create_your_account":"Create your account ?",
     "email":"Email",
+    "company_name":"Company Name",
     "reset":"Reset",
     "reset_desc":"Add your registered email address and we will send an email to reset your password",
     "email_required":"Email is required.",

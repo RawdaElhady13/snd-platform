@@ -17,7 +17,7 @@ const props = defineProps<{
 }>()
 
 
-const { notify } = useNotification()
+
 const sharedStore = useSharedStore();
 const timer = ref(60);
 const timerDialog = ref(false);
@@ -106,12 +106,10 @@ const cancelOrder = async () => {
 
     if (!latestSubmitOrder.value) return;
     loading.value = true;
-    await useAppFetch().eventCancelOrder(latestSubmitOrder.value.id.toString())
+    await useAppFetch().user.eventCancelOrder(latestSubmitOrder.value.id.toString())
         .then(respose => {
-            notify({
-                type: t('success'),
-                title: t('success_canceled_notification')
-            })
+         
+            notifyAlert('success', t('success_canceled_notification'))
             clearInterval(intervalId)
             timerDialog.value = false
             // replaceTo(RoutesManager.orders)

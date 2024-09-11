@@ -11,7 +11,6 @@ import type { currency } from "~/interfaces/shared/shared.interface";
 import type { ResponseData } from "~/interfaces/response/response.interface";
 
 const router = useRouter()
-const { notify } = useNotification();
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
@@ -57,10 +56,9 @@ const submit = async () => {
 
   submitMakeOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
-      notify({
-        type: t('success'),
-        title: t('success_created_notification'),
-      });
+
+      notifyAlert('success',t('success_created_notification'))
+    
       replaceTo(UserRoutes.orders);
     }
   });
@@ -77,10 +75,9 @@ const submitSave = async () => {
   .finally(() => {
     if (isOrderCompletedSuccessfully.value) {
 
-      notify({
-        type: "success",
-        title: "Your Order has been successfuly saved",
-      });
+      notifyAlert('success', t('success_saved_notification'))
+
+
       router.replace({
         path: localePath(UserRoutes.orders),
         query: {type: "saved"}

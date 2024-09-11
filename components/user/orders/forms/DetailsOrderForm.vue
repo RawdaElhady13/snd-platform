@@ -5,12 +5,12 @@ import type {
 } from "~/interfaces/user/orders/orderOptions.interface";
 import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
 import { heros } from "~/core/manager/AssetsManager";
-import  { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
+import { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { currency } from "~/interfaces/shared/shared.interface";
 import type { ResponseData } from "~/interfaces/response/response.interface";
 
-const { notify } = useNotification();
+
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
@@ -49,7 +49,7 @@ const removeOrder = () => {
   useAppFetch()
     .user.eventCancelOrder(latestSubmitOrder.value.id.toString())
     .then((response) => {
-      notifyAlert("success", "Your Order has been successfuly Canceled");
+      notifyAlert("success", t("success_canceled_notification"));
     })
     .catch((error) => {
       SET_ERROR(error);
@@ -71,16 +71,14 @@ const submit = async () => {
 
   submitRelistOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
-      notify({
-        type: "success",
-        title: "Your Order has been successfuly created",
-      });
+      notifyAlert("success", t("success_created_notification"));
+
       replaceTo(UserRoutes.orders);
     }
   });
 };
 
-const {t} = useI18n();
+const { t } = useI18n();
 
 const submitSave = async () => {
   //   if (!resetForm.value) return;
@@ -91,10 +89,7 @@ const submitSave = async () => {
 
   saveOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
-      notify({
-        type: t('success'),
-        title: t('success_saved_notification'),
-      });
+      notifyAlert('success', t("success_saved_notification"))
       replaceTo(UserRoutes.orders);
     }
   });
@@ -154,10 +149,7 @@ const getItemFiles = (orderOption: OrderOption, value: string[]) => {
 };
 const reorder = () => {
   goTo(
-    UserRoutes.editOrder.replace(
-      "__order_id__",
-      route.params.id.toString()
-    )
+    UserRoutes.editOrder.replace("__order_id__", route.params.id.toString())
   );
 };
 
@@ -210,7 +202,7 @@ onMounted(() => {
       <div
         class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1"
       >
-        <span class="text-primary">{{ $t('distance') }} </span>
+        <span class="text-primary">{{ $t("distance") }} </span>
         <span class="">
           {{ distanceBetweenFromTo }}
           km
@@ -223,7 +215,7 @@ onMounted(() => {
         "
         class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1"
       >
-        <span class="text-primary">{{ $t('price') }}</span>
+        <span class="text-primary">{{ $t("price") }}</span>
         <span class="">
           {{
             latestSubmitOrder.accepted_price || latestSubmitOrder.target_price
@@ -263,11 +255,16 @@ onMounted(() => {
         v-if="orderOptions && orderOptions.data.length && selectedChildService"
       >
         <div class="d-flex align-center justify-center flex-column mt-10">
-          <base-gradient-btn @click="reorder" class="mb-5" width="400"   v-if="
+          <base-gradient-btn
+            @click="reorder"
+            class="mb-5"
+            width="400"
+            v-if="
               latestSubmitOrder?.status == 'saved' ||
               latestSubmitOrder?.status == 'canceled'
-            ">
-            {{ $t('reorder') }}
+            "
+          >
+            {{ $t("reorder") }}
           </base-gradient-btn>
           <base-gradient-btn
             v-if="
@@ -278,7 +275,7 @@ onMounted(() => {
             class="mb-5"
             width="400"
           >
-          {{ $t('cancel_order') }}
+            {{ $t("cancel_order") }}
           </base-gradient-btn>
         </div>
       </template>

@@ -10,7 +10,7 @@ import type { ResponseError } from "~/interfaces/response/response.interface";
 
 export const useSharedStore = defineStore("shared", () => {
 
-    const {  notify } = useNotification()
+ 
     /*##########[ DEFINES ]##########*/
     /*##########[ STATE ]##########*/
     const responseError = ref<ResponseError>()
@@ -28,11 +28,9 @@ export const useSharedStore = defineStore("shared", () => {
 
                     goTo(UserRoutes.login)
                 }
+                notifyAlert('error',  responseError.value?.error.message)
 
-                notify({
-                    title: responseError.value?.error.message,
-                    type: "error"
-                })
+            
 
             }
 

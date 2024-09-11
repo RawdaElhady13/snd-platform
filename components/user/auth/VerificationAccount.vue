@@ -32,7 +32,6 @@ import type { ResponseWithValue } from '~/interfaces/response/response.interface
 
 const frontImg = ref<string | null>(null)
 const backImg = ref<File | null>(null)
-const { notify } = useNotification()
 const loading = ref(false);
 
 
@@ -60,10 +59,8 @@ const sendUserVerification = () => {
     }
 
     useAppFetch<ResponseWithValue<User>>().user.eventVerificationAccount(fd).then((response) => {
-        notify({
-            type: 'success',
-            title: response.meta.message
-        })
+
+        notifyAlert('success', response.meta.message)
 
         profile().then(() => {
             loading.value = false

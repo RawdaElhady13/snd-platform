@@ -111,6 +111,7 @@ const editFormSubmit = async () => {
       type: t('success'),
       title: t('success_updated_notification'),
     });
+    
   });
 };
 const completeFormData = async () => {

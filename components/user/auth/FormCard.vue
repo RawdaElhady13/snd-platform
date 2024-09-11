@@ -31,6 +31,7 @@ const backHandler = () => {
                     {{ $t('back') }}
             </div>
             <h2 class="text-primary text-h4 mb-5 font-weight-black"> {{ title }} </h2>
+            <BaseUserTypeToggle></BaseUserTypeToggle>
         </div>
 
         <slot />

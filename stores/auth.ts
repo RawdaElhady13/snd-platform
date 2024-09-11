@@ -1,20 +1,20 @@
 import { defineStore } from "pinia";
 import { useSharedStore } from "~/stores/shared";
-import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
-import type { ResponseError } from "~/interfaces/response/response.interface";
-import { useNotification } from "@kyvg/vue3-notification";
-import { Meta } from "#build/components";
+// import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
+import type { SNDUser, SNDProvider, UserType } from "~/interfaces/auth/auth.interface";
+import type { ResponseError, AuthResponse } from "~/interfaces/response/response.interface";
 
 export const useAuthStore = defineStore("auth", () => {
   // /*##########[ DEFINES ]##########*/
-  type UserType = 'user' | 'provider';
+
   const userType = ref<UserType>("user");
   const sharedStore = useSharedStore();
-  const userCookie = useCookie<User | null>('userCookie')
+  const userCookie = useCookie<SNDUser | SNDProvider | null>('userCookie')
   const isLoggedInCookie = useCookie<boolean>('isLoggedInCookie')
   const tokenCookie = useCookie<string | null>('tokenCookie')
+  const userTypeCookie = useCookie<UserType | null>('userTypeCookie')
   // /*##########[ STATE ]##########*/
-  const user = ref<User | null>(null);
+  const user = ref<SNDUser | SNDProvider | null>(null);
   const isLoggedIn = ref<boolean>(false);
   const token = ref<string>("");
   const authError = ref<ResponseError>();
@@ -46,7 +46,7 @@ export const useAuthStore = defineStore("auth", () => {
     tokenCookie.value = null;
     token.value = "";
   };
-  const SET_AUTH = (response: AuthResponse) => {
+  const SET_AUTH = (response: AuthResponse<SNDUser | SNDProvider>) => {
     user.value = response.data;
     isLoggedIn.value = response.success;
     // SET COOKIES
@@ -63,6 +63,10 @@ export const useAuthStore = defineStore("auth", () => {
     isLoggedInCookie.value = false;
     userCookie.value = null;
   };
+  const CHANGE_USER_TYPE = (type: UserType) => {
+    userType.value = type;
+    userTypeCookie.value = type;
+  }
 
   const enter = () => {
     try {
@@ -88,7 +92,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const profile = async () => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()[userType.value].eventMe()
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventMe()
       .then((response) => {
         SET_AUTH(response);
       })
@@ -100,7 +104,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const login = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()[userType.value].eventLogin(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventLogin(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -113,7 +117,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const loginWithSocial = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()[userType.value].eventLoginWithSocial(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventLoginWithSocial(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -126,7 +130,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const resetPassword = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()[userType.value]
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value]
       .eventResetPassword(formData)
       .then((response) => {
         resetPasswordSuccessMessage.value = response.meta.message;
@@ -138,7 +142,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const register = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()[userType.value].eventRegister(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventRegister(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -166,7 +170,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const update = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()[userType.value].eventUpdate(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventUpdate(formData)
       .then((response) => {
         SET_AUTH(response);
       })
@@ -177,7 +181,7 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const completeData = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse>()[userType.value].eventCompleteData(formData).then((response) => {
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventCompleteData(formData).then((response) => {
       SET_AUTH(response);
     }).catch((error) => {
       SET_ERROR(error);
@@ -188,7 +192,7 @@ export const useAuthStore = defineStore("auth", () => {
     authError.value = undefined
 
     isPasswordChange.value = false
-    await useAppFetch<AuthResponse>()[userType.value].eventChangePassword(formData).then((response) => {
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventChangePassword(formData).then((response) => {
 
       isPasswordChange.value = true
 
@@ -211,13 +215,13 @@ export const useAuthStore = defineStore("auth", () => {
     isPasswordChange,
     DISTROY_AUTH,
     SET_AUTH,
+    CHANGE_USER_TYPE,
     enter,
     profile,
     login,
     loginWithSocial,
     register,
     logout,
-
     update,
     changePassword,
     resetPassword,

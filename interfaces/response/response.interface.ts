@@ -61,3 +61,16 @@ export interface Link {
     label: string
     active: boolean
 }
+
+
+
+export interface AuthResponse<T> {
+    data: T
+    success: boolean
+    meta: AuthMeta
+}
+export interface AuthMeta {
+    message: string
+    token: string
+    expires_at: string
+}

@@ -31,7 +31,6 @@ const formData = ref<EditUserFormData>({
 const confirmedPassword = ref(null);
 const deleteMessage = ref(null);
 const messageInput = ref(null);
-const { notify } = useNotification();
 const {t}= useI18n();
 
 const imageUrl = ref("");
@@ -107,10 +106,7 @@ const editFormSubmit = async () => {
       notifyAlert("error", authError.value.error.message);
       return;
     }
-    notify({
-      type: t('success'),
-      title: t('success_updated_notification'),
-    });
+    notifyAlert("success" , t('success_updated_notification'))
   });
 };
 const completeFormData = async () => {
@@ -135,10 +131,8 @@ const completeFormData = async () => {
       notifyAlert("error", authError.value.error.message);
       return;
     }
-    notify({
-      type: t('success'),
-      title: t('success_updated_notification'),
-    });
+    notifyAlert('success' ,t('success_updated_notification') )
+
   });
 };
 const handleFileUpload = async (event: Event) => {

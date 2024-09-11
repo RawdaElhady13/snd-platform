@@ -10,7 +10,7 @@ import { useNotification } from "@kyvg/vue3-notification";
 import type { currency } from "~/interfaces/shared/shared.interface";
 import type { ResponseData } from "~/interfaces/response/response.interface";
 
-const { notify } = useNotification();
+
 const localePath = useLocalePath();
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
@@ -55,10 +55,8 @@ const submit = async () => {
 
   submitRelistOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
-      notify({
-        type: t('success'),
-        title: t('success_created_notification'),
-      });
+      notifyAlert('success',  t('success_created_notification'))
+    
       replaceTo(UserRoutes.orders);
     }
   });
@@ -73,10 +71,9 @@ const submitSave = async () => {
 
   saveOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
-      notify({
-        type: "success",
-        title: "Your Order has been successfuly saved",
-      });
+
+      notifyAlert('success' , t('success_saved_notification'))
+  
       replaceTo(UserRoutes.orders);
     }
   });

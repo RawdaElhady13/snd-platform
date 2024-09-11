@@ -39,6 +39,8 @@ const loading = ref(false);
 const authStore = useAuthStore();
 const { profile } = useAuthStore();
 const { user } = storeToRefs(authStore);
+type UserType = 'user' | 'provider';
+const userType = ref<UserType>("provider");
 
 const receiveFront = (file: string) => {
     frontImg.value = file
@@ -57,7 +59,7 @@ const sendUserVerification = () => {
         fd.append('card_id_back', backImg.value)
     }
 
-    useAppFetch<ResponseWithValue<User>>().eventUserVerificationAccount(fd).then((response) => {
+    useAppFetch<ResponseWithValue<User>>().user.eventVerificationAccount(fd).then((response) => {
         notify({
             type: 'success',
             title: response.meta.message

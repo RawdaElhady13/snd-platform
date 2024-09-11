@@ -39,6 +39,8 @@ const file = ref<File | null>(null);
 const userEditFormRef = ref(null);
 const loading = ref(false);
 const dialogActivation = ref(false);
+type UserType = 'user' | 'provider';
+const userType = ref<UserType>("provider");
 
 const validationRules = ref({
   required: (v: any) => !!v || t('required'),
@@ -51,7 +53,7 @@ const userEditFormValidation = {
 
 const fetchCountries = async () => {
   await useAppFetch<ResponseData<Country>>()
-    .eventGetCountries()
+    .shared.eventGetCountries()
     .then((response) => {
       countries.value = response.data;
     });
@@ -160,8 +162,8 @@ const deleteProfile = async () => {
   }
 
   loading.value = true;
-  useAppFetch<AuthResponse>()
-    .deleteProfile(fd)
+  useAppFetch<AuthResponse>().
+    user.eventDeleteProfile(fd)
     .then((response) => {
       notifyAlert("success", response.meta.message);
       loading.value = false;

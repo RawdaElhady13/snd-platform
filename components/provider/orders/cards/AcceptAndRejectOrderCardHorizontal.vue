@@ -20,7 +20,7 @@ const emit = defineEmits(['remove-item']);
 const acceptOffer = () => {
 
     actionBtnLoading.value = true;
-    useAppFetch().eventOrderBidsAccept(props.availableProvider.id.toString())
+    useAppFetch().user.eventOrderBidsAccept(props.availableProvider.id.toString())
         .then(() => {
             replaceTo(UserRoutes.orderOffers);
         })
@@ -34,7 +34,7 @@ const acceptOffer = () => {
 const declineOffer = () => {
 
     actionBtnLoading.value = true;
-    useAppFetch().eventOrderBidsReject(props.availableProvider.id.toString())
+    useAppFetch().user.eventOrderBidsReject(props.availableProvider.id.toString())
         .then(() => {
             emit('remove-item');
         })

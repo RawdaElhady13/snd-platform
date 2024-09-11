@@ -17,12 +17,14 @@ const authStore = useAuthStore();
 const { user } = storeToRefs(authStore);
 const emit = defineEmits(["update-cities"]);
 const isActivated = ref(false);
+type UserType = 'user' | 'provider';
+const userType = ref<UserType>("provider");
 
 //#################### METHODS ############
 const fetchCountries = async () => {
   console.log("hi");
   await useAppFetch<ResponseData<Country>>()
-    .eventGetCountries()
+    .shared.eventGetCountries()
     .then((response) => {
       countries.value = response.data;
 
@@ -56,7 +58,7 @@ const onsubmit = async () => {
 
   if (props.type == "add") {
     useAppFetch<ResponseWithValue<City>>()
-      .eventAddCity(fd)
+      [userType.value].eventAddCity(fd)
       .then((response) => {
         notifyAlert("success", response.meta.message);
         emit("update-cities", response.data);
@@ -69,7 +71,7 @@ const onsubmit = async () => {
   if (props.type == "update") {
     // console.log(selectedCity.value)
     useAppFetch<ResponseWithValue<City>>()
-      .eventActivateCity(fd)
+      [userType.value].eventActivateCity(fd)
       .then((response) => {
         props.city.is_active_user = !props.city.is_active_user;
         notifyAlert("success", response.meta.message);

@@ -66,10 +66,12 @@ const tickets = ref<Ticket[]>([])
 const loading = ref(true);
 const route = useRoute()
 const dialog = ref<boolean[]>([])
+type UserType='user' |'provider'
+const userType=ref<UserType>('provider')
 
 const fetchTickets = () => {
     loading.value = true
-    useAppFetch<ResponseData<Ticket>>().eventGetUserTickets().then((response) => {
+    useAppFetch<ResponseData<Ticket>>()[userType.value].eventGetTickets().then((response) => {
         tickets.value = response.data
         response.data.forEach((ticketItem,index) => {
            dialog.value.push(false) 
@@ -85,7 +87,7 @@ definePageMeta({ middleware: 'auth' })
 
 
 const deleteTicket = (id: string, index: number) => {
-    useAppFetch<ResponseWithValue<Ticket>>().eventDeleteUserTicket(id).then((response) => {
+    useAppFetch<ResponseWithValue<Ticket>>()[userType.value].eventDeleteTicket(id).then((response) => {
         console.log(response)
         notifyAlert('success', response.meta.message)
         tickets.value.splice(index, 1)

@@ -28,8 +28,10 @@ const formData = ref({
 const localPath = useLocalePath();
 const mainService = ref<Parent[]>([])
 const loading=ref(false);
+type UserType='user' |'provider'
+const userType=ref<UserType>('provider')
 const fetchServices = () => {
-    useAppFetch<ResponseData<UserServicesList>>().eventGetUserServices().then((response) => {
+    useAppFetch<ResponseData<UserServicesList>>().shared.eventGetServicesParents().then((response) => {
         response.data.forEach((childItem) => {
             
             const arr = mainService.value.filter((item) => item.id == childItem.parent.id)
@@ -60,7 +62,7 @@ const sendComplaints = async () => {
     
     loading.value=true
     
-    useAppFetch<ResponseWithValue<Ticket>>().eventAddComplaints(fd)
+    useAppFetch<ResponseWithValue<Ticket>>()[userType.value].eventAddComplaints(fd)
     .then((response)=>{
         // console.log(response)
         notifyAlert('success', response.meta.message)

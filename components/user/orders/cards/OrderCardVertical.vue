@@ -98,7 +98,7 @@ const addRating = () => {
   }
 
   useAppFetch<ResponseWithValue<string>>()
-    .eventAddRating(props.userOrder.id.toString(), fd)
+    .user.eventAddRating(props.userOrder.id.toString(), fd)
     .then((response) => {
       notifyAlert("success", response.meta.message);
     })

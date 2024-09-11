@@ -1,6 +1,6 @@
 /*##########[ IMPORTS ]##########*/
 import { defineStore } from "pinia";
-import RoutesManager from "~/core/manager/RoutesManager";
+// import RoutesManager from "~/core/manager/RoutesManager";
 import type {
   ResponseData,
   ResponseWithValue,
@@ -49,6 +49,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const isIndexToSet = ref(false);
   const savedSelectImageComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
   const savedSelectFileComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
+  type UserType = 'user' | 'provider';
+  const userType = ref<UserType>("provider");
 
   // const locationFrom=ref<number[]>([])
   /*##########[ COMPUTED ]##########*/
@@ -103,7 +105,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (!selectedChildService.value) return;
     optionsLoading.value = true;
     await useAppFetch<OrderOptionsResponse>()
-      .eventGetOrderOptions(selectedChildService.value.id.toString())
+      [userType.value].eventGetOrderOptions(selectedChildService.value.id.toString())
       .then((response) => {
         orderOptions.value = response;
         orderFormData.value = [];
@@ -111,7 +113,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         isIndexToSet.value = false;
         savedSelectImageComponentsData.value = {};
         savedSelectFileComponentsData.value = {};
-        orderOptions.value.data.forEach((item, index) => {
+        orderOptions.value?.data.forEach((item, index) => {
 
           orderFormData.value.push({
             id: item.id,
@@ -218,7 +220,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
-      .eventSaveOrder(fd)
+      .user.eventSaveOrder(fd)
       .then((response) => {
         isOrderCompletedSuccessfully.value = true;
         latestSubmitOrder.value = response.data;
@@ -325,7 +327,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
-      .eventMakeOrder(fd)
+      .user.eventMakeOrder(fd)
       .then((response) => {
         isOrderCompletedSuccessfully.value = true;
         // to cancel order
@@ -432,7 +434,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
-      .eventRelistOrder(latestSubmitOrder.value.id.toString(), fd)
+      .user.eventRelistOrder(latestSubmitOrder.value.id.toString(), fd)
       .then((response) => {
         isOrderCompletedSuccessfully.value = true;
         // to cancel order

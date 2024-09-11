@@ -4,10 +4,13 @@ import type { City } from '~/interfaces/shared/shared.interface';
 const loading = ref(true);
 const cities = ref<City[]>([])
 const dialog = ref(false)
+type UserType='user' | 'provider'
+const userType=ref<UserType>('provider')
+
 // const dialogActivation=ref(false)
 const fetchCities = () => {
   loading.value = true;
-  useAppFetch<ResponseData<City>>().eventGetCity().then((response) => {
+  useAppFetch<ResponseData<City>>().shared.eventGetCity().then((response) => {
     cities.value = response.data
     console.log(cities)
   }).finally(() => {
@@ -24,7 +27,7 @@ const deleteCity = (id: any, index: any) => {
   const fd = new FormData();
   fd.append('city_id', id);
 
-  useAppFetch<ResponseWithValue<City>>().eventdDeleteCity(fd).then((response) => {
+  useAppFetch<ResponseWithValue<City>>().provider.eventdDeleteCity(fd).then((response) => {
     fetchCities()
     dialog.value = false
     notifyAlert('success', response.meta.message)

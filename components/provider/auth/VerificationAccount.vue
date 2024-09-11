@@ -57,7 +57,7 @@ const sendUserVerification = () => {
         fd.append('card_id_back', backImg.value)
     }
 
-    useAppFetch<ResponseWithValue<User>>().eventUserVerificationAccount(fd).then((response) => {
+    useAppFetch<ResponseWithValue<User>>().user.eventVerificationAccount(fd).then((response) => {
         notify({
             type: 'success',
             title: response.meta.message

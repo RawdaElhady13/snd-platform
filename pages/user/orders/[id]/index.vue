@@ -19,19 +19,21 @@ import type { orderBids } from "~/interfaces/user/orders/orderBids.interface";
 
 const userOffer = ref<UserOffer | null>(null)
 const userBids=ref<orderBids[] |null> (null)
+  type UserType = 'user' | 'provider';
+  const userType = ref<UserType>("provider");
  
 const route = useRoute();
 
 definePageMeta({middleware:'auth'})
 const fetchOrderOffer = () => {
-  useAppFetch<ResponseWithValue<UserOffer>>().eventGetUserOrder(route.params.id.toString())
+  useAppFetch<ResponseWithValue<UserOffer>>()[userType.value].eventGetOrder(route.params.id.toString())
   .then((response) => {
     userOffer.value = response.data;
   })
 }
 
 const fetchAvailableProvider=()=>{
-  useAppFetch<ResponseData<orderBids>>().eventGetUserOrderBids(route.params.id.toString())
+  useAppFetch<ResponseData<orderBids>>().user.eventGetUserOrderBids(route.params.id.toString())
   .then((response)=>{
       userBids.value=response.data;
   })

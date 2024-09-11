@@ -11,6 +11,8 @@ const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
 const loading=ref(true)
+type UserType = 'user' | 'provider';
+const userType = ref<UserType>("provider");
 
 const mulitImage = computed(() => {
   if (!orderDetails.value) return;
@@ -64,7 +66,7 @@ const localePath = useLocalePath();
 const fetchOrderOffer = () => {
   loading.value=true
   useAppFetch<ResponseWithValue<UserOffer>>()
-    .eventGetUserOrder(route.params.id.toString())
+    [userType.value].eventGetOrder(route.params.id.toString())
     .then((response) => {
       
       orderDetails.value = response.data;

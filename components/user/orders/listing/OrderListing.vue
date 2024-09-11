@@ -19,7 +19,7 @@ const textInput = ref(null);
 const fetchOrdersListing = () => {
   loading.value = true;
   useAppFetch<ResponseData<UserOrder>>()
-    .eventGetUserOrders(props.status, "all", page.value)
+    .user.eventGetOrders(props.status, "all", page.value)
     .then((response) => {
       // has list
       if (orders.value) {
@@ -51,7 +51,7 @@ const addRating = (id: string) => {
   }
 
   useAppFetch<ResponseWithValue<string>>()
-    .eventAddRating(id.toString(), fd)
+    .user.eventAddRating(id.toString(), fd)
     .then((response) => {
       notifyAlert("success", response.meta.message);
     })

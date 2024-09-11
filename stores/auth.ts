@@ -10,7 +10,6 @@ export const useAuthStore = defineStore("auth", () => {
   type UserType = 'user' | 'provider';
   const userType = ref<UserType>("user");
   const sharedStore = useSharedStore();
-  const { notify } = useNotification()
   const userCookie = useCookie<User | null>('userCookie')
   const isLoggedInCookie = useCookie<boolean>('isLoggedInCookie')
   const tokenCookie = useCookie<string | null>('tokenCookie')
@@ -192,11 +191,9 @@ export const useAuthStore = defineStore("auth", () => {
     await useAppFetch<AuthResponse>()[userType.value].eventChangePassword(formData).then((response) => {
 
       isPasswordChange.value = true
-      notify({
-        type: 'success',
-        title: response.meta.message
 
-      })
+      notifyAlert('success', response.meta.message)
+     
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {

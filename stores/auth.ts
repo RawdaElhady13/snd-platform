@@ -8,7 +8,7 @@ import { Meta } from "#build/components";
 export const useAuthStore = defineStore("auth", () => {
   // /*##########[ DEFINES ]##########*/
   type UserType = 'user' | 'provider';
-  const userType = ref<UserType>("provider");
+  const userType = ref<UserType>("user");
   const sharedStore = useSharedStore();
   const { notify } = useNotification()
   const userCookie = useCookie<User | null>('userCookie')

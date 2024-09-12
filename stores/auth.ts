@@ -1,26 +1,33 @@
 import { defineStore } from "pinia";
 import { useSharedStore } from "~/stores/shared";
 // import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
-import type { SNDUser, SNDProvider, UserType, UserSchema } from "~/interfaces/auth/auth.interface";
-import type { ResponseError, AuthResponse } from "~/interfaces/response/response.interface";
+import type {
+  SNDUser,
+  SNDProvider,
+  UserType,
+  UserSchema,
+} from "~/interfaces/auth/auth.interface";
+import type {
+  ResponseError,
+  AuthResponse,
+} from "~/interfaces/response/response.interface";
 
 export const useAuthStore = defineStore("auth", () => {
   // /*##########[ DEFINES ]##########*/
 
   const userType = ref<UserType>("user");
-  const isLoggedInCookie = useCookie<boolean>('isLoggedInCookie')
-  const tokenCookie = useCookie<string | null>('tokenCookie')
-  const userCookie = useCookie<UserSchema | null>('userCookie')
-  const userTypeCookie = useCookie<UserType | null>('userTypeCookie')
+  const isLoggedInCookie = useCookie<boolean>("isLoggedInCookie");
+  const tokenCookie = useCookie<string | null>("tokenCookie");
+  const userCookie = useCookie<UserSchema | null>("userCookie");
+  const userTypeCookie = useCookie<UserType | null>("userTypeCookie");
   // /*##########[ STATE ]##########*/
   const user = ref<UserSchema | null>(null);
-  const fullUser = ref<SNDUser | SNDProvider | null>(null)
+  const fullUser = ref<SNDUser | SNDProvider | null>(null);
   const isLoggedIn = ref<boolean>(false);
   const token = ref<string>("");
   const authError = ref<ResponseError>();
   const resetPasswordSuccessMessage = ref("");
   const isPasswordChange = ref(false);
-
 
   // /*##########[ COMPUTED ]##########*/
 
@@ -34,19 +41,19 @@ export const useAuthStore = defineStore("auth", () => {
 
         console.log(authError.value);
       }
-    } catch (error) { }
+    } catch (error) {}
   };
   const SET_TOKEN = (t: string) => {
     token.value = t;
     // SET COOKIE
-    tokenCookie.value = t
+    tokenCookie.value = t;
   };
   const DISTROY_TOKEN = () => {
-
     tokenCookie.value = null;
     token.value = "";
   };
   const SET_AUTH = (response: AuthResponse<SNDUser | SNDProvider>) => {
+    fullUser.value = response.data;
     user.value = {
       avatar_path: response.data.avatar_path,
       complete_data: response.data.complete_data,
@@ -55,7 +62,7 @@ export const useAuthStore = defineStore("auth", () => {
       id: response.data.id,
       is_active: response.data.is_active,
       name: response.data.name,
-      phone_number: response.data.phone_number
+      phone_number: response.data.phone_number,
     };
     isLoggedIn.value = response.success;
     // SET COOKIES
@@ -63,7 +70,7 @@ export const useAuthStore = defineStore("auth", () => {
     userCookie.value = user.value;
   };
   const DISTROY_AUTH = () => {
-
+    fullUser.value = null;
     user.value = null;
     isLoggedIn.value = false;
     authError.value = undefined;
@@ -75,7 +82,7 @@ export const useAuthStore = defineStore("auth", () => {
   const CHANGE_USER_TYPE = (type: UserType) => {
     userType.value = type;
     userTypeCookie.value = type;
-  }
+  };
 
   const enter = () => {
     try {
@@ -84,11 +91,7 @@ export const useAuthStore = defineStore("auth", () => {
       const storedToken = tokenCookie.value;
       const storedUser = userCookie.value;
       const storedIsLoggedIn = isLoggedInCookie.value;
-      if (
-        !!storedToken &&
-        !!storedUser &&
-        !!storedIsLoggedIn
-      ) {
+      if (!!storedToken && !!storedUser && !!storedIsLoggedIn) {
         token.value = storedToken;
         user.value = storedUser;
         isLoggedIn.value = storedIsLoggedIn ? true : false;
@@ -101,7 +104,8 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const profile = async () => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventMe()
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventMe()
       .then((response) => {
         SET_AUTH(response);
       })
@@ -109,11 +113,12 @@ export const useAuthStore = defineStore("auth", () => {
         DISTROY_AUTH();
         SET_ERROR(error);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
   const login = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventLogin(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventLogin(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -122,11 +127,12 @@ export const useAuthStore = defineStore("auth", () => {
         DISTROY_AUTH();
         SET_ERROR(error);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
   const loginWithSocial = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventLoginWithSocial(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventLoginWithSocial(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -135,23 +141,24 @@ export const useAuthStore = defineStore("auth", () => {
         SET_ERROR(error);
         DISTROY_AUTH();
       })
-      .finally(() => { });
+      .finally(() => {});
   };
   const resetPassword = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value]
-      .eventResetPassword(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventResetPassword(formData)
       .then((response) => {
         resetPasswordSuccessMessage.value = response.meta.message;
       })
       .catch((error) => {
         SET_ERROR(error);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
   const register = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventRegister(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventRegister(formData)
       .then((response) => {
         SET_AUTH(response);
         SET_TOKEN(response.meta.token);
@@ -160,12 +167,12 @@ export const useAuthStore = defineStore("auth", () => {
         DISTROY_AUTH();
         SET_ERROR(error);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
   const logout = async () => {
     authError.value = undefined;
-    await useAppFetch<string>()[userType.value]
-      .eventLogout()
+    await useAppFetch<string>()
+      [userType.value].eventLogout()
       .then((response) => {
         // DISTROY_TOKEN();
       })
@@ -179,40 +186,44 @@ export const useAuthStore = defineStore("auth", () => {
   };
   const update = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventUpdate(formData)
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventUpdate(formData)
       .then((response) => {
         SET_AUTH(response);
       })
       .catch((error) => {
         SET_ERROR(error);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
   const completeData = async (formData: FormData) => {
     authError.value = undefined;
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventCompleteData(formData).then((response) => {
-      SET_AUTH(response);
-    }).catch((error) => {
-      SET_ERROR(error);
-    })
-  }
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventCompleteData(formData)
+      .then((response) => {
+        SET_AUTH(response);
+      })
+      .catch((error) => {
+        SET_ERROR(error);
+      });
+  };
 
   const changePassword = async (formData: FormData) => {
-    authError.value = undefined
+    authError.value = undefined;
 
-    isPasswordChange.value = false
-    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()[userType.value].eventChangePassword(formData).then((response) => {
+    isPasswordChange.value = false;
+    await useAppFetch<AuthResponse<SNDUser | SNDProvider>>()
+      [userType.value].eventChangePassword(formData)
+      .then((response) => {
+        isPasswordChange.value = true;
 
-      isPasswordChange.value = true
-
-      notifyAlert('success', response.meta.message)
-     
-    }).catch((error) => {
-      SET_ERROR(error)
-    }).finally(() => {
-
-    })
-  }
+        notifyAlert("success", response.meta.message);
+      })
+      .catch((error) => {
+        SET_ERROR(error);
+      })
+      .finally(() => {});
+  };
 
   return {
     userType,
@@ -234,7 +245,7 @@ export const useAuthStore = defineStore("auth", () => {
     update,
     changePassword,
     resetPassword,
-    completeData
+    completeData,
     // // updateProfile,
   };
 });

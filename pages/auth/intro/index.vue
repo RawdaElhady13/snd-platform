@@ -9,7 +9,7 @@ definePageMeta({
     <v-container>
       <v-row >
         <v-col cols="12" md="6">
-          <ProviderAuthIntroCard />
+          <AuthIntroCard />
         </v-col>
       </v-row>
     </v-container>

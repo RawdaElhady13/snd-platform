@@ -6,11 +6,11 @@ const user_orderOffers = '/user/orders/';
 const user_orderDetails= '/user/orders/__order_id__/details'
 const user_createOrder = '/user/orders/create'
 const user_orderDirectRequestProviders = '/services/providers'
-const user_login = '/user/auth/login'
-const user_resetPassword = '/user/auth/forget-password'
-const user_register = '/user/auth/register'
-const user_profile='/user/auth/profile'
-const user_addAddress='/user/auth/profile/address'
+const user_login = '/auth/login'
+const user_resetPassword = '/auth/forget-password'
+const user_register = '/auth/register'
+const user_profile='/auth/profile'
+const user_addAddress='/auth/profile/address'
 const user_editOrder='/user/orders/__order_id__/details/edit'
 
 export const UserRoutes = {
@@ -31,10 +31,10 @@ export const UserRoutes = {
 const provider_orders = '/provider/orders';
 const provider_ordersType = '/provider/orders/__status__';
 const provider_orderTypeDetails = '/provider/orders/__type__/__id__';
-const provider_login = '/provider/auth/login'
-const provider_resetPassword = '/provider/auth/forget-password'
-const provider_register = '/provider/auth/register'
-const provider_profile='/provider/auth/profile'
+const provider_login = '/auth/login'
+const provider_resetPassword = '/auth/forget-password'
+const provider_register = '/auth/register'
+const provider_profile='/auth/profile'
 export const ProviderRoutes = {
     orders: provider_orders,
     ordersType: provider_ordersType,

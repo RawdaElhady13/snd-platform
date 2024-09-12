@@ -20,15 +20,14 @@ const router = useRouter();
 
 const switchHandler = (type: UserType) => {
     CHANGE_USER_TYPE(type)
-    console.log(route.fullPath)
 
-    if (type === 'user') {
+    // if (type === 'user') {
 
-        router.replace(route.fullPath.replace('provider', type))
-    } else {
+    //     router.replace(route.fullPath.replace('provider', type))
+    // } else {
         
-        router.replace(route.fullPath.replace('user', type))
-    }
+    //     router.replace(route.fullPath.replace('user', type))
+    // }
 
 
 }

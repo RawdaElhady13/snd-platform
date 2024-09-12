@@ -1,20 +1,20 @@
 import { defineStore } from "pinia";
 import { useSharedStore } from "~/stores/shared";
 // import type { AuthResponse, User } from "~/interfaces/auth/auth.interface";
-import type { SNDUser, SNDProvider, UserType } from "~/interfaces/auth/auth.interface";
+import type { SNDUser, SNDProvider, UserType, UserSchema } from "~/interfaces/auth/auth.interface";
 import type { ResponseError, AuthResponse } from "~/interfaces/response/response.interface";
 
 export const useAuthStore = defineStore("auth", () => {
   // /*##########[ DEFINES ]##########*/
 
   const userType = ref<UserType>("user");
-  const sharedStore = useSharedStore();
-  const userCookie = useCookie<SNDUser | SNDProvider | null>('userCookie')
   const isLoggedInCookie = useCookie<boolean>('isLoggedInCookie')
   const tokenCookie = useCookie<string | null>('tokenCookie')
+  const userCookie = useCookie<UserSchema | null>('userCookie')
   const userTypeCookie = useCookie<UserType | null>('userTypeCookie')
   // /*##########[ STATE ]##########*/
-  const user = ref<SNDUser | SNDProvider | null>(null);
+  const user = ref<UserSchema | null>(null);
+  const fullUser = ref<SNDUser | SNDProvider | null>(null)
   const isLoggedIn = ref<boolean>(false);
   const token = ref<string>("");
   const authError = ref<ResponseError>();
@@ -47,11 +47,20 @@ export const useAuthStore = defineStore("auth", () => {
     token.value = "";
   };
   const SET_AUTH = (response: AuthResponse<SNDUser | SNDProvider>) => {
-    user.value = response.data;
+    user.value = {
+      avatar_path: response.data.avatar_path,
+      complete_data: response.data.complete_data,
+      country_code: response.data.country_code,
+      email: response.data.email,
+      id: response.data.id,
+      is_active: response.data.is_active,
+      name: response.data.name,
+      phone_number: response.data.phone_number
+    };
     isLoggedIn.value = response.success;
     // SET COOKIES
     isLoggedInCookie.value = response.success;
-    userCookie.value = response.data;
+    userCookie.value = user.value;
   };
   const DISTROY_AUTH = () => {
 

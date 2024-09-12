@@ -2,6 +2,17 @@
 
 export type UserType = 'user' | 'provider';
 
+export interface UserSchema {
+    id: number
+    name: string
+    phone_number: string | null;
+    country_code: string
+    email: string
+    is_active: boolean
+    complete_data: boolean
+    avatar_path: string | null;
+}
+
 export interface SNDUser {
     id: number
     name: string
@@ -13,6 +24,36 @@ export interface SNDUser {
     avatar_path: string | null;
     city: City | null;
     verification_cards: SNDUserVerficationCards | null;
+}
+export interface SNDProvider {
+    id: number
+    name: string
+    phone_number: string
+    full_phone_number: string
+    avatar_path: string
+    business_type: string
+    company_name: any
+    avg_rate: number
+    lat: string
+    lng: string
+    recieve_orders: boolean
+    appear_in_direct_orders: boolean
+    joined_at: string
+    services: SNDProviderService[]
+    cities: SNDProviderCity[]
+    Truck: any
+    email: string
+    is_active: boolean
+    complete_data: boolean
+    f_name: any
+    l_name: any
+    account_name: any
+    account_number: any
+    bank_name: any
+    iban_number: any
+    account_type: any
+    country_code: string
+    documents: any[]
 }
 export interface SNDUserVerficationCards {
     card_id_front: string

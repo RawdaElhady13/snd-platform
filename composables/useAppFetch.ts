@@ -96,7 +96,7 @@ export const useAppFetch = <T>() => {
         },
         provider: {
             // PROVIDER AUTH
-            eventMe: () => apiCall.get(`/auth/providers/me`),
+            eventMe: () => apiCall.get(`/auth/providers//me`),
             eventLogin: (formData: FormData) => apiCall.post(`/auth/providers/login`, formData),
             eventLogout: () => apiCall.post(`/auth/providers/logout`),
             eventLoginWithSocial: (formData: FormData) => apiCall.post(`/auth/login_with_social`, formData),

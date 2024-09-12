@@ -1,6 +1,8 @@
 <script setup lang="ts">
 
+const authStore = useAuthStore();
 
+const { userType } = storeToRefs(authStore)
 
 definePageMeta({
     layout: "auth-blank"
@@ -16,9 +18,10 @@ definePageMeta({
         <v-container>
             <v-row>
                 <v-col cols="12" md="10" class="mx-auto">
-                    <ProviderAuthFormCard :title="$t('welcom_snd')">
-                        <ProviderAuthRegisterForm />
-                    </ProviderAuthFormCard>
+                    <AuthFormCard :title="$t('welcom_snd')">
+                        <AuthUserRegisterForm v-if="userType === 'user'" />
+                        <AuthProviderRegisterForm v-if="userType === 'provider'" />
+                    </AuthFormCard>
                 </v-col>
             </v-row>
         </v-container>

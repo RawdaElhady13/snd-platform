@@ -42,7 +42,7 @@ const scrollToTab = () => {
 
 
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ middleware: ['auth'] })
 onMounted(() => {
 
     selectedType.value = route.query.type ? route.query.type.toString() : 'data'
@@ -88,10 +88,10 @@ onMounted(() => {
                 <span>{{ user?.name }}</span>
             </div>
 
-            <ProviderAuthProfileDetailsCard v-if="selectedType == 'data'" />
-            <ProviderAuthEditProfileCard v-if="selectedType == 'edit'" />
-            <ProviderAuthProfileChangePassword v-if="selectedType == 'change-password'" />
-            <ProviderAuthVerificationAccount v-if="selectedType == 'account-verification'" />
+            <AuthProfileDetailsCard v-if="selectedType == 'data'" />
+            <AuthEditProfileCard v-if="selectedType == 'edit'" />
+            <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
+            <AuthVerificationAccount v-if="selectedType == 'account-verification'" />
 
         </v-container>
 

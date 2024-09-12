@@ -1,11 +1,11 @@
 <script setup lang="ts">
 
 
-
+const {t}= useI18n();
 definePageMeta({
     layout: "auth-blank"
 })
-
+const cardName=ref(t('login_snd'))
 
 </script>
 
@@ -15,10 +15,10 @@ definePageMeta({
 
         <v-container>
             <v-row>
-                <v-col cols="12" md="10" class="mx-auto">
-                    <UserAuthFormCard :title="$t('welcom_snd')">
-                        <UserAuthRegisterForm />
-                    </UserAuthFormCard>
+                <v-col cols="12" md="9" xl="6" class="mx-auto">
+                    <AuthFormCard :title="cardName">
+                        <AuthLoginForm />
+                    </AuthFormCard>
                 </v-col>
             </v-row>
         </v-container>

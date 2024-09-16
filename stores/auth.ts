@@ -21,8 +21,16 @@ export const useAuthStore = defineStore("auth", () => {
   const userCookie = useCookie<UserSchema | null>("userCookie");
   const userTypeCookie = useCookie<UserType | null>("userTypeCookie");
   // /*##########[ STATE ]##########*/
-  const user = ref<UserSchema | null>(null);
-  const fullUser = ref<SNDUser | SNDProvider | null>(null);
+  type CustomUser = {
+    shortUser: UserSchema | null,
+    sndProvider: SNDProvider | null,
+    sndUser: SNDUser | null,
+  }
+  const user = ref<CustomUser>({
+    shortUser: null,
+    sndProvider: null,
+    sndUser: null,
+  });
   const isLoggedIn = ref<boolean>(false);
   const token = ref<string>("");
   const authError = ref<ResponseError>();
@@ -30,7 +38,7 @@ export const useAuthStore = defineStore("auth", () => {
   const isPasswordChange = ref(false);
 
   // /*##########[ COMPUTED ]##########*/
-
+  
   // /*##########[ MUTATIONS ]##########*/
   const SET_ERROR = (error: any) => {
     try {
@@ -53,7 +61,14 @@ export const useAuthStore = defineStore("auth", () => {
     token.value = "";
   };
   const SET_AUTH = (response: AuthResponse<SNDUser | SNDProvider>) => {
-    fullUser.value = response.data;
+    if (userType.value === 'provider') {
+      
+      user.value.sndProvider = response.data as SNDProvider;
+    }
+    if (userType.value === 'user') {
+      
+      user.value.sndUser = response.data as SNDUser;
+    }
     user.value = {
       avatar_path: response.data.avatar_path,
       complete_data: response.data.complete_data,
@@ -67,7 +82,7 @@ export const useAuthStore = defineStore("auth", () => {
     isLoggedIn.value = response.success;
     // SET COOKIES
     isLoggedInCookie.value = response.success;
-    userCookie.value = user.value;
+    userCookie.value = user.value.shortUser;
   };
   const DISTROY_AUTH = () => {
     fullUser.value = null;
@@ -233,7 +248,6 @@ export const useAuthStore = defineStore("auth", () => {
     authError,
     resetPasswordSuccessMessage,
     isPasswordChange,
-    fullUser,
     DISTROY_AUTH,
     SET_AUTH,
     CHANGE_USER_TYPE,

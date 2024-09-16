@@ -20,7 +20,7 @@ const route = useRoute()
 const orderList = ref<ProviderOrder[]>([])
 const fetchOrder =async () => {
     console.log('hh')
-   await useAppFetch<ResponseData<ProviderOrder>>().provider.eventGetOrder(route.params.type.toString(),'all').then((response) => {
+   await useAppFetch<ResponseData<ProviderOrder>>().provider.eventGetOrders(route.params.type.toString(),'all').then((response) => {
         orderList.value = response.data
     })
 }

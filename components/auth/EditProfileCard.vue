@@ -8,7 +8,7 @@ import type { AuthResponse } from "~/interfaces/auth/auth.interface";
 const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>(null);
 const authStore = useAuthStore();
-const { user, authError } = storeToRefs(authStore);
+const { fullUser, authError } = storeToRefs(authStore);
 const { update, completeData, logout } = useAuthStore();
 const updateBtnLoading = ref(false);
 interface EditUserFormData {

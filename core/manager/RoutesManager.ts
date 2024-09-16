@@ -6,12 +6,9 @@ const user_orderOffers = '/user/orders/';
 const user_orderDetails= '/user/orders/__order_id__/details'
 const user_createOrder = '/user/orders/create'
 const user_orderDirectRequestProviders = '/services/providers'
-const user_login = '/auth/login'
-const user_resetPassword = '/auth/forget-password'
-const user_register = '/auth/register'
-const user_profile='/auth/profile'
-const user_addAddress='/auth/profile/address'
 const user_editOrder='/user/orders/__order_id__/details/edit'
+const user_profile='/user/profile'
+const user_addAddress='/user/profile/address'
 
 export const UserRoutes = {
     orders: user_orders,
@@ -20,9 +17,6 @@ export const UserRoutes = {
     createOrder: user_createOrder,
     orderDirectRequestProviders: user_orderDirectRequestProviders,
     editOrder: user_editOrder,
-    login: user_login,
-    register: user_register,
-    resetPassword: user_resetPassword,
     profile: user_profile,
     addAddress: user_addAddress,
 }
@@ -31,17 +25,12 @@ export const UserRoutes = {
 const provider_orders = '/provider/orders';
 const provider_ordersType = '/provider/orders/__status__';
 const provider_orderTypeDetails = '/provider/orders/__type__/__id__';
-const provider_login = '/auth/login'
-const provider_resetPassword = '/auth/forget-password'
-const provider_register = '/auth/register'
-const provider_profile='/auth/profile'
+const provider_profile='/provider/profile'
+
 export const ProviderRoutes = {
     orders: provider_orders,
     ordersType: provider_ordersType,
     orderTypeDetails: provider_orderTypeDetails,
-    login: provider_login,
-    register: provider_register,
-    resetPassword: provider_resetPassword,
     profile: provider_profile,
 }
 
@@ -56,7 +45,9 @@ const shared_category = '/services/'
 const shared_tickets='/tickets'
 const shared_addTicket='/tickets/add'
 const shared_ticketDetails='/tickets/__ticket_id__'
-
+const shared_login = '/auth/login'
+const shared_resetPassword = '/auth/forget-password'
+const shared_register = '/auth/register'
  
 export const SharedRoutes = {
     home: shared_home,
@@ -68,5 +59,8 @@ export const SharedRoutes = {
     service: shared_category,
     tickets: shared_tickets,
     createTicket: shared_addTicket,
-    ticketDetails: shared_ticketDetails
+    ticketDetails: shared_ticketDetails,
+    login: shared_login,
+    register: shared_register,
+    resetPassword: shared_resetPassword,
 }

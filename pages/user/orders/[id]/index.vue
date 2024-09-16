@@ -2,10 +2,11 @@
   <v-sheet class="py-16" color="transparent">
     <v-container>
       <UserOrdersCardsOrderOfferCardHorizontalWithDetailsBtn v-if="userOffer" :user-offer="userOffer" />
-      <template v-for="(item ,index) in userBids">
-        <ProviderOrdersCardsAcceptAndRejectOrderCardHorizontal v-if="item.status !== 'rejected'" :availableProvider="item"    @remove-item="removeItemFromList(index)" />
+      <template v-for="(item, index) in userBids">
+        <ProviderOrdersCardsAcceptAndRejectOrderCardHorizontal v-if="item.status !== 'rejected'"
+          :availableProvider="item" @remove-item="removeItemFromList(index)" />
       </template>
-     
+
     </v-container>
   </v-sheet>
 </template>
@@ -18,38 +19,36 @@ import type { orderBids } from "~/interfaces/user/orders/orderBids.interface";
 
 
 const userOffer = ref<UserOffer | null>(null)
-const userBids=ref<orderBids[] |null> (null)
-  type UserType = 'user' | 'provider';
-  const userType = ref<UserType>("provider");
- 
+const userBids = ref<orderBids[] | null>(null)
+
 const route = useRoute();
 
-definePageMeta({middleware:'auth'})
+definePageMeta({ middleware: 'auth' })
 const fetchOrderOffer = () => {
-  useAppFetch<ResponseWithValue<UserOffer>>()[userType.value].eventGetOrder(route.params.id.toString())
-  .then((response) => {
-    userOffer.value = response.data;
-  })
+  useAppFetch<ResponseWithValue<UserOffer>>().user.eventGetOrder(route.params.id.toString())
+    .then((response) => {
+      userOffer.value = response.data;
+    })
 }
 
-const fetchAvailableProvider=()=>{
+const fetchAvailableProvider = () => {
   useAppFetch<ResponseData<orderBids>>().user.eventGetUserOrderBids(route.params.id.toString())
-  .then((response)=>{
-      userBids.value=response.data;
-  })
-  
+    .then((response) => {
+      userBids.value = response.data;
+    })
+
 }
 
 
 
-const removeItemFromList = (index:number) => {
-  userBids.value?.splice(index,1)
+const removeItemFromList = (index: number) => {
+  userBids.value?.splice(index, 1)
 }
 
 onMounted(() => {
   fetchOrderOffer();
   fetchAvailableProvider();
- 
+
 })
 
 

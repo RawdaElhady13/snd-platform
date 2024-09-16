@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*##########[ IMPORTS ]##########*/
-import { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
+import { SharedRoutes, UserRoutes, ProviderRoutes } from "~/core/manager/RoutesManager";
 
 import { ref } from "vue";
 import { heros, brand } from "~/core/manager/AssetsManager";
@@ -11,7 +11,7 @@ const { notReadNotificationLength, orderNotificationLength, publicNotificationLe
 /*##########[ DEFINES ]##########*/
 const { logout } = useAuthStore();
 const authStore = useAuthStore();
-const { user, isLoggedIn } = storeToRefs(authStore)
+const { user, isLoggedIn, userType } = storeToRefs(authStore)
 
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
@@ -33,6 +33,10 @@ const navDrawer = computed({
   set(value) {
     emit("update:modelValue", value);
   },
+});
+const profilePath = computed(() => {
+  return userType.value === 'user' ? UserRoutes.profile : ProviderRoutes.profile
+    
 });
 
 /*#########[METHODS]#########*/
@@ -58,7 +62,7 @@ const notifications = computed(() => {
 });
 const completeDataHandler = () => {
   router.push({
-    path: localePath(UserRoutes.profile),
+    path: localePath(profilePath.value),
     query: { section: 'edit' }
   })
 }
@@ -148,7 +152,7 @@ const completeDataHandler = () => {
             سجل واشحن الان
           </BaseGradientBtn> -->
             <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
-              class="font-size-small font-weigh-medium text-white" @click="goTo(UserRoutes.login)">
+              class="font-size-small font-weigh-medium text-white" @click="goTo(profilePath)">
               {{ $t('login_in') }}
             </BaseGradientBtn>
 

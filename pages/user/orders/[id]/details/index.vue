@@ -10,9 +10,7 @@ const makeOrderStore = useMakeOrderStore();
 const route = useRoute();
 
 const orderDetails = ref<UserOffer | null>(null);
-const loading=ref(true)
-type UserType = 'user' | 'provider';
-const userType = ref<UserType>("provider");
+const loading = ref(true)
 
 const mulitImage = computed(() => {
   if (!orderDetails.value) return;
@@ -64,16 +62,15 @@ const unRepeatedOptions = computed(() => {
 });
 const localePath = useLocalePath();
 const fetchOrderOffer = () => {
-  loading.value=true
-  useAppFetch<ResponseWithValue<UserOffer>>()
-    [userType.value].eventGetOrder(route.params.id.toString())
+  loading.value = true
+  useAppFetch<ResponseWithValue<UserOffer>>().user.eventGetOrder(route.params.id.toString())
     .then((response) => {
-      
+
       orderDetails.value = response.data;
-    }).finally(()=>{
-      loading.value=false
+    }).finally(() => {
+      loading.value = false
     })
-    
+
 };
 
 const reorder = () => {
@@ -93,38 +90,21 @@ onMounted(() => {
 <template>
   <v-sheet color="transparent" class="py-16">
     <v-container>
-      <div
-        v-if="makeOrderStore.optionsLoading && !makeOrderStore.orderOptions && !orderDetails"
-        class="d-flex justify-center align-center my-16"
-      >
-        <v-progress-circular
-          :size="50"
-          color="primary"
-          indeterminate
-        ></v-progress-circular>
+      <div v-if="makeOrderStore.optionsLoading && !makeOrderStore.orderOptions && !orderDetails"
+        class="d-flex justify-center align-center my-16">
+        <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
       </div>
-      <div
-        v-if="
-          !makeOrderStore.optionsLoading &&
-          makeOrderStore.orderOptions &&
-          !!!makeOrderStore.orderOptions.data.length
-        "
-        class="d-flex align-center justify-center flex-column"
-      >
-        <v-sheet
-          color="transparent"
-          width="100%"
-          max-width="600"
-          :height="$vuetify.display.smAndDown ? '400' : '600'"
-        >
+      <div v-if="
+        !makeOrderStore.optionsLoading &&
+        makeOrderStore.orderOptions &&
+        !!!makeOrderStore.orderOptions.data.length
+      " class="d-flex align-center justify-center flex-column">
+        <v-sheet color="transparent" width="100%" max-width="600" :height="$vuetify.display.smAndDown ? '400' : '600'">
           <v-img :src="heros.hero_11" width="100%" height="100%" contain>
           </v-img>
         </v-sheet>
-        <BaseGradientBtn
-          @click="goTo(SharedRoutes.services)"
-          :ripple="false"
-        >
-          {{ $t('unavailable_service') }}  
+        <BaseGradientBtn @click="goTo(SharedRoutes.services)" :ripple="false">
+          {{ $t('unavailable_service') }}
         </BaseGradientBtn>
       </div>
       <UserOrdersFormsDetailsOrderForm v-if="!loading" />

@@ -88,10 +88,10 @@ onMounted(() => {
                 <span>{{ user?.name }}</span>
             </div>
 
-            <AuthProfileDetailsCard v-if="selectedType == 'data'" />
+            <AuthProviderProfileDetailsCard v-if="selectedType == 'data'" />
             <AuthEditProfileCard v-if="selectedType == 'edit'" />
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
-            <AuthVerificationAccount v-if="selectedType == 'account-verification'" />
+            <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" />
 
         </v-container>
 

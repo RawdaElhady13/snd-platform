@@ -11,7 +11,7 @@
                         <v-icon color="primary" icon="mdi-email"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("email") }}:</span>
                     </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.email }}</span>
+                    <span class="value-wrap text-dark-grey">{{ fullUser?.email }}</span>
                 </div>
                 <!-- PHONE -->
                 <div class="d-flex align-start ga-3">
@@ -19,7 +19,7 @@
                         <v-icon color="primary" icon="mdi-phone"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("phone_number") }}:</span>
                     </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.phone_number }}</span>
+                    <span class="value-wrap text-dark-grey">{{ fullUser?.phone_number }}</span>
                 </div>
                 <!-- COUNTRY -->
                 <div class="d-flex align-start ga-3">
@@ -27,7 +27,7 @@
                         <v-icon color="primary" icon="mdi-web"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("country") }}:</span>
                     </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.country_code }}</span>
+                    <span class="value-wrap text-dark-grey">{{ fullUser?.country_code }}</span>
                 </div>
                 <!-- CITY -->
                 <div class="d-flex align-start ga-3">
@@ -35,7 +35,7 @@
                         <v-icon color="primary"  icon="mdi-city-variant-outline"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("city") }}:</span>
                     </div>
-                    <span class="value-wrap text-dark-grey">{{ user?.city?.name }}</span>
+                    <span class="value-wrap text-dark-grey">{{ fullUser?.city?.name }}</span>
                 </div>
     
             </div>
@@ -46,7 +46,7 @@
 
 <script setup lang="ts">
 const authStore = useAuthStore();
-const { user } = storeToRefs(authStore);
+const { fullUser } = storeToRefs(authStore);
 </script>
 
 <style scoped>

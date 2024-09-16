@@ -141,6 +141,10 @@ export const useAppFetch = <T>() => {
             eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`),
 
 
+            //PROVIDER SERVICES
+            eventGetServices:()=>apiCall.get(`/services/provider/list`),
+            
+
             
         },
         shared: {

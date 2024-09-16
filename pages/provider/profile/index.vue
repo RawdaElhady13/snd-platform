@@ -62,10 +62,10 @@ onMounted(() => {
                     {{ item.name }}
                 </span>
 
-                <!-- <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium font-weight-bold text-brand-color-text-default "
-                    :to="LocalePath(UserRoutes.addAddress)">
-                    {{ $t('add_address') }} 
-                </NuxtLink> -->
+                <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium font-weight-bold text-brand-color-text-default "
+                    :to="LocalePath(ProviderRoutes.addService)">
+                    {{ $t('services') }} 
+                </NuxtLink>
 
                 <!-- <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium  font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(UserRoutes.orders)">

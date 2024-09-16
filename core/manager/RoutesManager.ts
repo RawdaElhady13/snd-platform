@@ -26,12 +26,14 @@ const provider_orders = '/provider/orders';
 const provider_ordersType = '/provider/orders/__status__';
 const provider_orderTypeDetails = '/provider/orders/__type__/__id__';
 const provider_profile='/provider/profile'
+const provider_addService='/provider/addService';
 
 export const ProviderRoutes = {
     orders: provider_orders,
     ordersType: provider_ordersType,
     orderTypeDetails: provider_orderTypeDetails,
     profile: provider_profile,
+    addService:provider_addService,
 }
 
 /*##########[ SHARED ]##########*/

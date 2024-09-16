@@ -4,6 +4,7 @@ const description = "Seamlessly connecting shippers with carriers. SND is your g
 
 export default defineNuxtConfig({
   devtools: { enabled: false },
+
   app: {
     head: {
       title: "SND",
@@ -34,7 +35,9 @@ export default defineNuxtConfig({
       ],
     },
   },
+
   css: ["~/assets/sass/main.scss"],
+
   modules: [
     "@pinia/nuxt",
     "vuetify-nuxt-module",
@@ -44,6 +47,7 @@ export default defineNuxtConfig({
     // "@vite-pwa/nuxt",
     "nuxt-delay-hydration"
   ],
+
   colorMode: {
     preference: 'light', // default value of $colorMode.preference
     fallback: 'light', // fallback value if not system preference found
@@ -54,10 +58,12 @@ export default defineNuxtConfig({
     classSuffix: '-mode',
     storageKey: 'nuxt-color-mode'
   },
+
   appConfig: {
     // you don't need to include this: only for testing purposes
     buildDate: new Date().toISOString(),
   },
+
   delayHydration: {
     // enables nuxt-delay-hydration in dev mode for testing
     // NOTE: you should disable this once you've finished testing, it will break HMR
@@ -113,12 +119,14 @@ export default defineNuxtConfig({
   pinia: {
     storesDirs: ["./stores/**"],
   },
+
   vuetify: {
     moduleOptions: {
       /* module specific options */
     },
     vuetifyOptions: "./vuetify.config.ts",
   },
+
   i18n: {
     locales: [
       {
@@ -150,16 +158,19 @@ export default defineNuxtConfig({
       alwaysRedirect: false,
     }
   },
+
   /* For Nuxt 3.9.0+ */
   features: {
     inlineStyles: false,
   },
+
   runtimeConfig: {
     public: {
       apiBaseURL: "",
       googleMapsApiKey: "",
     },
   },
+
   vite: {
     vue: {
       // template: {
@@ -182,8 +193,11 @@ export default defineNuxtConfig({
       },
     },
   },
+
   devServer: {
     // host: "host",
     port: 3000,
   },
+
+  compatibilityDate: "2024-09-16",
 });

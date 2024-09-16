@@ -69,7 +69,7 @@ export const useAuthStore = defineStore("auth", () => {
       
       user.value.sndUser = response.data as SNDUser;
     }
-    user.value = {
+    user.value.shortUser = {
       avatar_path: response.data.avatar_path,
       complete_data: response.data.complete_data,
       country_code: response.data.country_code,
@@ -85,8 +85,9 @@ export const useAuthStore = defineStore("auth", () => {
     userCookie.value = user.value.shortUser;
   };
   const DISTROY_AUTH = () => {
-    fullUser.value = null;
-    user.value = null;
+    user.value.shortUser = null;
+    user.value.sndUser = null;
+    user.value.sndProvider = null;
     isLoggedIn.value = false;
     authError.value = undefined;
 
@@ -108,7 +109,7 @@ export const useAuthStore = defineStore("auth", () => {
       const storedIsLoggedIn = isLoggedInCookie.value;
       if (!!storedToken && !!storedUser && !!storedIsLoggedIn) {
         token.value = storedToken;
-        user.value = storedUser;
+        user.value.shortUser = storedUser;
         isLoggedIn.value = storedIsLoggedIn ? true : false;
       } else {
         DISTROY_AUTH();

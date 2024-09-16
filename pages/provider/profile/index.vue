@@ -81,15 +81,15 @@ onMounted(() => {
                 <div class="user-profile">
                     <v-avatar class=" d-flex align-end" size="80">
 
-                        <v-img :lazy-src="brand.avatar" :src="user?.avatar_path || ''">
+                        <v-img :lazy-src="brand.avatar" :src="user.shortUser?.avatar_path || ''">
                         </v-img>
                     </v-avatar>
                 </div>
-                <span>{{ user?.name }}</span>
+                <span>{{ user.shortUser?.name }}</span>
             </div>
 
             <AuthProviderProfileDetailsCard v-if="selectedType == 'data'" />
-            <AuthEditProfileCard v-if="selectedType == 'edit'" />
+            <AuthProviderEditProfileCard v-if="selectedType == 'edit'" />
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
 
             <!-- <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" /> -->

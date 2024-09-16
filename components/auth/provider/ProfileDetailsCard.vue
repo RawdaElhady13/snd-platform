@@ -46,7 +46,7 @@
 
 <script setup lang="ts">
 const authStore = useAuthStore();
-const { user,fullUser } = storeToRefs(authStore);
+const { user } = storeToRefs(authStore);
 </script>
 
 <style scoped>

@@ -1,10 +1,10 @@
-import  { UserRoutes } from "~/core/manager/RoutesManager";
+import { SharedRoutes } from "~/core/manager/RoutesManager";
 import { useAuthStore } from "~/stores/auth"
 
-export default defineNuxtRouteMiddleware( async (to, from) => {
-    
+export default defineNuxtRouteMiddleware(async (to, from) => {
+
     const authStore = useAuthStore();
-    
+
 
     type UserType = 'user' | 'provider';
     const { userType } = storeToRefs(authStore);
@@ -16,6 +16,10 @@ export default defineNuxtRouteMiddleware( async (to, from) => {
     
     await authStore.profile();
 
-    
-    
+    if (authStore.authError && !authStore.authError.success) {
+        // return navigateTo(localePath(RoutesManager.login));
+        replaceTo(SharedRoutes.login)
+
+    }
+
 })

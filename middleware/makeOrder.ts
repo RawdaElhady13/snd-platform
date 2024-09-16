@@ -1,16 +1,12 @@
 import  { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { useMakeOrderStore } from "./../stores/makeOrder";
-import type {
-  UserServicesList,
-  Parent,
-} from "~/interfaces/user/services-list/servicesList.interface";
+
 
 export default defineNuxtRouteMiddleware(async (to, from) => {
   if (process.server) return;
 
   const localePath = useLocalePath();
   const makeOrderStore = useMakeOrderStore();
-  const router = useRouter();
 
   const { fetchOrderOptions } = useMakeOrderStore();
   const { selectedParentService, selectedChildService, orderType } = storeToRefs(makeOrderStore);

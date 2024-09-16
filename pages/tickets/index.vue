@@ -8,7 +8,7 @@
                     <v-card theme="light" elevation="0" @click="goTo(SharedRoutes.createTicket)" min-height="140" height="100%"
                         rounded="lg" color="primary" class="d-flex flex-column align-center justify-center">
                         <v-icon size="35" color="white">mdi-file-plus</v-icon>
-                        <p class="text-white">{{ $t('add_support') }}</p>
+                        <p class="text-white">{{ $t('add_service') }}</p>
                     </v-card>
                 </v-col>
                 <v-col cols="12" md="4" sm="6" v-for="(item, index) in tickets">

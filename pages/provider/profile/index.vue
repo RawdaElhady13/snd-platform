@@ -91,7 +91,9 @@ onMounted(() => {
             <AuthProviderProfileDetailsCard v-if="selectedType == 'data'" />
             <AuthEditProfileCard v-if="selectedType == 'edit'" />
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
+
             <!-- <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" /> -->
+
 
         </v-container>
 

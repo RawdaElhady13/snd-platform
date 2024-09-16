@@ -143,7 +143,8 @@ export const useAppFetch = <T>() => {
 
             //PROVIDER SERVICES
             eventGetServices:()=>apiCall.get(`/services/provider/list`),
-            
+            eventDeleteService:(id:string)=>apiCall.post(`/auth/providers/remove-services/${id}`),
+            eventShowChildServices:(id:string)=>apiCall.get(`/services/${id}`)
 
             
         },

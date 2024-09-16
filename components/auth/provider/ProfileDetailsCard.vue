@@ -5,13 +5,21 @@
     
     
             <div class="d-flex flex-column ga-7">
+                <!-- COMPANY_NAME -->
+                <div class="d-flex align-start ga-2" v-if="user.sndProvider?.company_name">
+                    <div class="title-wrap d-flex ga-2 align-center">
+                        <v-icon color="primary" icon="mdi-email"></v-icon>
+                        <span class="font-weight-bold text-body-2">{{ $t("company_name") }}:</span>
+                    </div>
+                    <span class="value-wrap text-dark-grey">{{ user.sndProvider?.company_name }}</span>
+                </div>
                 <!-- EMAIL -->
                 <div class="d-flex align-start ga-2">
                     <div class="title-wrap d-flex ga-2 align-center">
                         <v-icon color="primary" icon="mdi-email"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("email") }}:</span>
                     </div>
-                    <span class="value-wrap text-dark-grey">{{ fullUser?.email }}</span>
+                    <span class="value-wrap text-dark-grey">{{ user.sndProvider?.email }}</span>
                 </div>
                 <!-- PHONE -->
                 <div class="d-flex align-start ga-3">
@@ -19,7 +27,7 @@
                         <v-icon color="primary" icon="mdi-phone"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("phone_number") }}:</span>
                     </div>
-                    <span class="value-wrap text-dark-grey">{{ fullUser?.phone_number }}</span>
+                    <span class="value-wrap text-dark-grey">{{ user.sndProvider?.phone_number }}</span>
                 </div>
                 <!-- COUNTRY -->
                 <div class="d-flex align-start ga-3">
@@ -27,7 +35,7 @@
                         <v-icon color="primary" icon="mdi-web"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("country") }}:</span>
                     </div>
-                    <span class="value-wrap text-dark-grey">{{ fullUser?.country_code }}</span>
+                    <span class="value-wrap text-dark-grey">{{ user.sndProvider?.country_code }}</span>
                 </div>
                 <!-- CITY -->
                 <div class="d-flex align-start ga-3">
@@ -35,7 +43,7 @@
                         <v-icon color="primary"  icon="mdi-city-variant-outline"></v-icon>
                         <span class="font-weight-bold text-body-2">{{ $t("city") }}:</span>
                     </div>
-                    <!-- <span class="value-wrap text-dark-grey">{{ fullUser?.city?.name }}</span> -->
+                    <span class="value-wrap text-dark-grey">{{ city }}</span>
                 </div>
     
             </div>
@@ -47,6 +55,17 @@
 <script setup lang="ts">
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore);
+
+const city = computed(() => {
+
+    if (!user.value.sndProvider) return '';
+    if (!user.value.sndProvider.cities) return '' 
+    if (!user.value.sndProvider.cities.length) return ''
+    
+    
+    return user.value.sndProvider.cities[0].name;
+})
+
 </script>
 
 <style scoped>

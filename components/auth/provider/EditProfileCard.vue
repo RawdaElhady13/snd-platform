@@ -17,6 +17,7 @@ const updateBtnLoading = ref(false);
 interface EditUserFormData {
   email: null | string;
   name: null | string;
+  company_name: null | string;
   phone_number: null | string;
   country_code: null | string;
   city_id: null | number;
@@ -26,6 +27,7 @@ interface EditUserFormData {
 const formData = ref<EditUserFormData>({
   email: null,
   name: null,
+  company_name: null,
   phone_number: null,
   country_code: null,
   city_id: null,
@@ -64,12 +66,13 @@ const setData = () => {
   if (user.value.sndProvider) {
     formData.value.email = user.value.sndProvider.email;
     formData.value.name = user.value.sndProvider.name;
+    formData.value.company_name = user.value.sndProvider.company_name;
     formData.value.phone_number = user.value.sndProvider.phone_number;
     formData.value.country_code = user.value.sndProvider.country_code;
 
-    // if (user.value.sndProvider.city) {
-    //   formData.value.city_id = fullUser.value.city.id;
-    // }
+    if (user.value.sndProvider.cities && user.value.sndProvider.cities.length) {
+      formData.value.city_id = user.value.sndProvider.cities[0].id;
+    }
   }
   countryChanged(formData.value.country_code);
 };
@@ -95,10 +98,21 @@ const editFormSubmit = async () => {
   console.log("ee");
   const fd = new FormData();
   for (const name in formData.value) {
-    if (name != "password") {
+
+    if (name == 'password') continue;
+    if (name == 'company_name') {
+      
+      if (user.value.sndProvider?.company_name) {
+
+        // @ts-ignore
+        fd.append(name, formData.value[name]);
+      }
+
+      continue;
+    };
+    
       // @ts-ignore
-      fd.append(name, formData.value[name].toString());
-    }
+      fd.append(name, formData.value[name]);
   }
   if (file.value) {
     fd.append("avatar_path", file.value);
@@ -201,11 +215,11 @@ onMounted(() => {
             <input class="file" accept="image/png, image/jpeg, image/jpg" type="file" @change="handleFileUpload" />
           </v-avatar>
         </div>
-        <div class="d-flex align-center ga-3">
+        <!-- <div class="d-flex align-center ga-3">
           {{ user.sndProvider?.name }}
           <v-icon v-if="user.sndProvider?.verification_cards?.status == 'approved'" size="20"
             color="blue">mdi-check-decagram</v-icon>
-        </div>
+        </div> -->
       </div>
 
       <BaseConfirmActionDialog @confirm="deleteProfile" :loading="loading" v-model="dialogActivation">
@@ -223,11 +237,20 @@ onMounted(() => {
     <v-row>
       <!-- Name -->
 
-      <v-col cols="12" sm="12">
+      <v-col cols="12" sm="6">
         <label for="name" class="font-weight-medium">{{ $t('name') }}</label>
         <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.name" type="text" id="name"
           variant="solo-filled" class="mt-1"></v-text-field>
       </v-col>
+
+      <!-- COMPANY_NAME -->
+      <v-col cols="12" sm="6" v-if="user.sndProvider?.company_name" >
+        <label for="company" class="font-weight-medium">{{ $t('company_name') }}</label>
+        <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.company_name" type="text" id="company"
+          variant="solo-filled" class="mt-1"></v-text-field>
+      </v-col>
+  
+      <!-- EMAIL -->
       <v-col cols="12" sm="6">
         <label for="email" class="font-weight-medium">{{ $t('email') }}</label>
         <v-text-field v-model="formData.email" :disabled="!!user.sndProvider?.email" class="mt-1" type="email" width="100%"
@@ -254,7 +277,7 @@ onMounted(() => {
 
       <v-col cols="12" sm="6">
         <label for="city">{{ $t('city') }}</label>
-        <v-select :disabled="!!user.sndProvider?.city" v-model="formData.city_id" :items="selectedCountry?.cities"
+        <v-select :disabled="!!user.sndProvider?.cities.length" v-model="formData.city_id" :items="selectedCountry?.cities"
           :placeholder="$t('city')" class="mt-1" variant="solo-filled" item-title="name"
           :rules="[userEditFormValidation.required]" item-value="id"></v-select>
       </v-col>

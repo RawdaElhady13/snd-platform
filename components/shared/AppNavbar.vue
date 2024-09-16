@@ -35,9 +35,12 @@ const navDrawer = computed({
   },
 });
 const profilePath = computed(() => {
+
   return userType.value === 'user' ? UserRoutes.profile : ProviderRoutes.profile
     
 });
+
+
 
 /*#########[METHODS]#########*/
 const handleSignOut = () => {
@@ -116,7 +119,7 @@ const completeDataHandler = () => {
           </template>
 
           <v-list class="rounded-xl border-menue">
-            <v-list-item @click="goTo(UserRoutes.profile)">
+            <v-list-item @click="goTo(profilePath)">
               <template v-slot:prepend>
                 <v-avatar>
                   <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"

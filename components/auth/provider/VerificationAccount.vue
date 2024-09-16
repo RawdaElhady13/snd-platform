@@ -2,21 +2,21 @@
     <div>
         <v-row>
             <v-col cols="12" sm="6">
-                <UserAuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' || user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_front : undefined"
-                    :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" @sendFile="receiveFront"
+                <UserAuthUploadPhotoCard :image="fullUser?.verification_cards?.status == 'pending' || fullUser?.verification_cards?.status == 'verified' ? fullUser?.verification_cards?.card_id_front : undefined"
+                    :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" @sendFile="receiveFront"
                     :label="$t('enter_front_card')" />
             </v-col>
             <v-col cols="12" sm="6">
-                <UserAuthUploadPhotoCard :image="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified' ? user?.verification_cards?.card_id_back : undefined"
-                    :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" @sendFile="receiveBack"
+                <UserAuthUploadPhotoCard :image="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified' ? fullUser?.verification_cards?.card_id_back : undefined"
+                    :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" @sendFile="receiveBack"
                     :label="$t('enter_back_card')" />
             </v-col>
             <v-col cols="12" sm="6" class="mx-auto mt-5">
-                <v-btn :loading="loading" :disabled="user?.verification_cards?.status == 'pending' ||user?.verification_cards?.status == 'verified'" rounded="lg"
+                <v-btn :loading="loading" :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" rounded="lg"
                     @click="sendUserVerification" block color="primary" class=" text-white" height="50">
-                    <span v-if="user?.verification_cards?.status == 'pending'">{{ $t('review') }}</span>
-                    <span v-else-if="user?.verification_cards?.status == 'verified'">{{ $t('accept') }}</span>
-                    <span v-else-if="user?.verification_cards?.status != null"> {{ $t('rejected_verfication') }} </span>
+                    <span v-if="fullUser?.verification_cards?.status == 'pending'">{{ $t('review') }}</span>
+                    <span v-else-if="fullUser?.verification_cards?.status == 'verified'">{{ $t('accept') }}</span>
+                    <span v-else-if="fullUser?.verification_cards?.status != null"> {{ $t('rejected_verfication') }} </span>
                     <span v-else>{{ $t('send') }}</span>
                 </v-btn>
 
@@ -37,7 +37,7 @@ const loading = ref(false);
 
 const authStore = useAuthStore();
 const { profile } = useAuthStore();
-const { user } = storeToRefs(authStore);
+const { user,fullUser } = storeToRefs(authStore);
 type UserType = 'user' | 'provider';
 const userType = ref<UserType>("provider");
 

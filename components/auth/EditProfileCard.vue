@@ -8,7 +8,9 @@ import type { AuthResponse } from "~/interfaces/auth/auth.interface";
 const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>(null);
 const authStore = useAuthStore();
+
 const { fullUser, authError } = storeToRefs(authStore);
+
 const { update, completeData, logout } = useAuthStore();
 const updateBtnLoading = ref(false);
 interface EditUserFormData {
@@ -58,14 +60,14 @@ const fetchCountries = async () => {
     });
 };
 const setData = () => {
-  if (user.value) {
-    formData.value.email = user.value.email;
-    formData.value.name = user.value.name;
-    formData.value.phone_number = user.value.phone_number;
-    formData.value.country_code = user.value.country_code;
+  if (fullUser.value) {
+    formData.value.email = fullUser.value.email;
+    formData.value.name = fullUser.value.name;
+    formData.value.phone_number = fullUser.value.phone_number;
+    formData.value.country_code = fullUser.value.country_code;
 
-    if (user.value.city) {
-      formData.value.city_id = user.value.city.id;
+    if (fullUser.value.city) {
+      formData.value.city_id = fullUser.value.city.id;
     }
   }
   countryChanged(formData.value.country_code);
@@ -78,7 +80,7 @@ const countryChanged = (value: string | null) => {
   if (country) {
     selectedCountry.value = country;
   }
-  if (!user.value?.complete_data) {
+  if (!fullUser.value?.complete_data) {
     formData.value.city_id = null;
   }
 };
@@ -157,8 +159,7 @@ const deleteProfile = async () => {
   }
 
   loading.value = true;
-  useAppFetch<AuthResponse>().
-    user.eventDeleteProfile(fd)
+  useAppFetch<AuthResponse>()[userType.value].eventDeleteProfile(fd)
     .then((response) => {
       notifyAlert("success", response.meta.message);
       loading.value = false;
@@ -200,8 +201,8 @@ onMounted(() => {
           </v-avatar>
         </div>
         <div class="d-flex align-center ga-3">
-          {{ user?.name }}
-          <v-icon v-if="user?.verification_cards?.status == 'approved'" size="20"
+          {{ fullUser?.name }}
+          <v-icon v-if="usefullUserr?.verification_cards?.status == 'approved'" size="20"
             color="blue">mdi-check-decagram</v-icon>
         </div>
       </div>
@@ -228,13 +229,13 @@ onMounted(() => {
       </v-col>
       <v-col cols="12" sm="6">
         <label for="email" class="font-weight-medium">{{ $t('email') }}</label>
-        <v-text-field v-model="formData.email" :disabled="!!user?.email" class="mt-1" type="email" width="100%"
+        <v-text-field v-model="formData.email" :disabled="!!fullUser?.email" class="mt-1" type="email" width="100%"
           placeholder="triosnd@gmail.com" variant="solo-filled" id="email"></v-text-field>
       </v-col>
       <!-- Phone Number -->
       <v-col cols="12" sm="6">
         <label for="phone_number" class="font-weight-medium">{{ $t('phone_number') }}</label>
-        <BaseFormsPhoneField :required="false" :disabled="!!user?.phone_number" :country-no-change="true"
+        <BaseFormsPhoneField :required="false" :disabled="!!fullUser?.phone_number" :country-no-change="true"
           :country="selectedCountry" v-model="formData.phone_number" id="phone_number" variant="solo-filled"
           :placeholder="$t('phone_number')" class="mt-1">
         </BaseFormsPhoneField>
@@ -243,7 +244,7 @@ onMounted(() => {
 
       <v-col cols="12" sm="6">
         <label for="country" class="font-weight-medium">{{ $t('country') }}</label>
-        <v-select :disabled="user?.complete_data" @update:model-value="countryChanged" v-model="formData.country_code"
+        <v-select :disabled="fullUser?.complete_data" @update:model-value="countryChanged" v-model="formData.country_code"
           :items="countries" item-value="country_code" class="mt-1" variant="solo-filled" item-title="name"
           :placeholder="$t('country')" menu-icon="mdi-chevron-down" id="country">
         </v-select>
@@ -252,11 +253,11 @@ onMounted(() => {
 
       <v-col cols="12" sm="6">
         <label for="city">{{ $t('city') }}</label>
-        <v-select :disabled="!!user?.city" v-model="formData.city_id" :items="selectedCountry?.cities"
+        <v-select :disabled="!!fullUser?.city" v-model="formData.city_id" :items="selectedCountry?.cities"
           :placeholder="$t('city')" class="mt-1" variant="solo-filled" item-title="name"
           :rules="[userEditFormValidation.required]" item-value="id"></v-select>
       </v-col>
-      <template v-if="!user?.complete_data">
+      <template v-if="!fullUser?.complete_data">
         <v-col cols="12" sm="6">
           <label for="password" class="font-weight-medium">{{ $t('password') }}</label>
           <v-text-field v-model="formData.password" class="mt-1" type="password" id="password" variant="solo-filled"
@@ -276,7 +277,7 @@ onMounted(() => {
         </v-col>
       </template>
       <!-- BUTTON -->
-      <v-col v-if="user?.complete_data" cols="12" sm="7" class="mx-auto">
+      <v-col v-if="fullUser?.complete_data" cols="12" sm="7" class="mx-auto">
         <v-btn rounded="lg" :disabled="updateBtnLoading" color="primary" type="submit" block class="text-white mt-5"
           height="55" :loading="updateBtnLoading">{{ $t('save') }}
         </v-btn>

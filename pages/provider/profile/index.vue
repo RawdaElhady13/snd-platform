@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { brand } from '~/core/manager/AssetsManager';
-import  { UserRoutes } from '~/core/manager/RoutesManager';
+import  { ProviderRoutes } from '~/core/manager/RoutesManager';
 
 const {t}=useI18n();
 const profileLinks = {
     1: { name: t('my_data'), type: 'data' },
     2: { name: t('edit'), type: 'edit' },
     3: { name: t('change_password'), type: 'change-password' },
-    4: { name: t('account_verification'), type: 'account-verification' },
+    // 4: { name: t('account_verification'), type: 'account-verification' },
 }
 
 const LocalePath = useLocalePath();
@@ -22,7 +22,7 @@ const localePath = useLocalePath();
 const handleChangeType = (type: string) => {
     selectedType.value = type;
     router.push({
-        path: localePath(UserRoutes.profile),
+        path: localePath(ProviderRoutes.profile),
         query: { type },
     });
     scrollToTab()
@@ -62,15 +62,15 @@ onMounted(() => {
                     {{ item.name }}
                 </span>
 
-                <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium font-weight-bold text-brand-color-text-default "
+                <!-- <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(UserRoutes.addAddress)">
                     {{ $t('add_address') }} 
-                </NuxtLink>
+                </NuxtLink> -->
 
-                <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium  font-weight-bold text-brand-color-text-default "
+                <!-- <NuxtLink class="cursor-pointer  profile-tab-item  font-size-medium  font-weight-bold text-brand-color-text-default "
                     :to="LocalePath(UserRoutes.orders)">
                     {{ $t('my_orders') }} 
-                </NuxtLink>
+                </NuxtLink> -->
 
 
 
@@ -91,7 +91,9 @@ onMounted(() => {
             <AuthProviderProfileDetailsCard v-if="selectedType == 'data'" />
             <AuthEditProfileCard v-if="selectedType == 'edit'" />
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
-            <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" />
+
+            <!-- <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" /> -->
+
 
         </v-container>
 

@@ -233,6 +233,7 @@ export const useAuthStore = defineStore("auth", () => {
     authError,
     resetPasswordSuccessMessage,
     isPasswordChange,
+    fullUser,
     DISTROY_AUTH,
     SET_AUTH,
     CHANGE_USER_TYPE,

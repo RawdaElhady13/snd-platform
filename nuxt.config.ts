@@ -140,7 +140,7 @@ export default defineNuxtConfig({
     ],
     langDir: "locale",
     strategy: "prefix_except_default",
-    defaultLocale: "en",
+    defaultLocale: "ar",
     lazy: true,
     vueI18n: "./core/config/i18n.config.ts",
     baseUrl: process.env.BASE_URL,

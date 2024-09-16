@@ -1,8 +1,8 @@
 <template>
     <div class="type-switcher">
         <span :class="userType" class="filled-bg elevation-5"></span>
-        <button @click="switchHandler('provider')" :class="{active: userType === 'provider'}">Provider</button>
-        <button @click="switchHandler('user')" :class="{active: userType === 'user'}">User</button>
+        <button @click="switchHandler('provider')" :class="{ active: userType === 'provider' }">Provider</button>
+        <button @click="switchHandler('user')" :class="{ active: userType === 'user' }">User</button>
     </div>
 </template>
 
@@ -12,8 +12,8 @@ import type { UserType } from '~/interfaces/auth/auth.interface';
 
 
 const authStore = useAuthStore();
-const { CHANGE_USER_TYPE } =  useAuthStore()
-const { userType } =  storeToRefs(authStore)
+const { CHANGE_USER_TYPE } = useAuthStore()
+const { userType } = storeToRefs(authStore)
 const route = useRoute();
 const router = useRouter();
 
@@ -25,7 +25,7 @@ const switchHandler = (type: UserType) => {
 
     //     router.replace(route.fullPath.replace('provider', type))
     // } else {
-        
+
     //     router.replace(route.fullPath.replace('user', type))
     // }
 
@@ -34,10 +34,9 @@ const switchHandler = (type: UserType) => {
 </script>
 
 <style scoped lang="scss">
-
 .type-switcher {
     width: 250px;
-    height:40px;
+    height: 40px;
     background-color: rgb(var(--v-theme-secondary));
     border-radius: 2em;
     // overflow: hidden;
@@ -47,7 +46,7 @@ const switchHandler = (type: UserType) => {
 
     @include media-breakpoint-up(sm) {
         width: 300px;
-        height:50px;
+        height: 50px;
     }
 
     button {
@@ -62,6 +61,7 @@ const switchHandler = (type: UserType) => {
             color: white;
         }
     }
+
     .filled-bg {
         width: 50%;
         height: 100%;
@@ -80,4 +80,18 @@ const switchHandler = (type: UserType) => {
     }
 }
 
+.v-locale--is-ltr {
+    .type-switcher {
+    
+        .filled-bg {
+            right: 0;
+            left: unset;
+
+            &.provider {
+                transform: translateX(-100%);
+            }
+
+        }
+    }
+}
 </style>

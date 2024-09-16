@@ -102,7 +102,7 @@ const completeDataHandler = () => {
 
 
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
-        <v-btn @click="completeDataHandler" v-if="authStore.user && !authStore.user.complete_data"
+        <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
           class="font-size-small font-weight-bold me-3">{{ $t('complete_data') }}</v-btn>
         <!-- <ClientOnly> -->
@@ -111,10 +111,10 @@ const completeDataHandler = () => {
         <v-menu v-if="isLoggedIn">
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
-            <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="authStore.user.avatar_path" class="pointer"></v-img> -->
+            <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="user.shortUser.avatar_path" class="pointer"></v-img> -->
             <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
               <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                :src="authStore.user?.avatar_path"></v-img>
+                :src="user.shortUser?.avatar_path"></v-img>
             </v-avatar>
           </template>
 
@@ -123,14 +123,14 @@ const completeDataHandler = () => {
               <template v-slot:prepend>
                 <v-avatar>
                   <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
-                    :src="authStore.user?.avatar_path"></v-img>
+                    :src="user.shortUser?.avatar_path"></v-img>
                 </v-avatar>
               </template>
               <v-list-item-title class="font-weight-bold ">{{
-                authStore.user?.name
+                user.shortUser?.name
               }}</v-list-item-title>
               <v-list-item-subtitle>{{
-                authStore.user?.email
+                user.shortUser?.email
               }}</v-list-item-subtitle>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>

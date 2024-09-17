@@ -91,6 +91,7 @@
     "create_your_account":"Create your account ?",
     "email":"Email",
     "company_name":"Company Name",
+    "company_name_check":"Are you a company?",
     "reset":"Reset",
     "reset_desc":"Add your registered email address and we will send an email to reset your password",
     "email_required":"Email is required.",
@@ -149,6 +150,16 @@
     "my_orders":"My orders",
     "rejected_verfication":"Authentication rejected, try again",
     "name_condition":"The name must be at least two letters long",
+    "required_comapny_name":"comapny name is required",
+    "provider_name":"Provider Name",
+    "provider_name_condition":"provider name is required",
+    "provider_service":"Provider Service",
+    "provider_sub_service":"Provider Sub Service",
+    "provider_service_required":"Provider Service is required",
+    "provider_sub_service_required":"Provider Sub Service is required",
+    "provider_service_msg":"Please Select Provider Service",
+    "provider_country":"Provider Country",
+    "provider_city":"Provider City ",
 
 
     "shared": {

@@ -1,10 +1,10 @@
-export interface ServiceListResponse {
-    data: ProviderService[]
+export interface childServiceListResponse {
+    data: ProviderChildService[]
     success: boolean
     meta: Meta
   }
   
-  export interface ProviderService {
+  export interface ProviderChildService {
     id: number
     name: string
     description?: string

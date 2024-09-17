@@ -212,7 +212,7 @@ onMounted(() => {
             <v-avatar class="pointer" @click="loginWithGooglePopup" id="google-login-btn" size="30" :image="icons.icon_8"></v-avatar>
             <!-- <v-avatar size="25" @click="loginWithApplePopup" :image="icons.icon_9"></v-avatar> -->
         </div>
-        <NuxtLink :to="localePath(UserRoutes.register)"
+        <NuxtLink :to="localePath(SharedRoutes.register)"
             class="text-brand-color-text-default font-weight-medium d-flex justify-center text-decoration-underline">
             {{ $t('create_your_account') }}</NuxtLink>
     </v-form>

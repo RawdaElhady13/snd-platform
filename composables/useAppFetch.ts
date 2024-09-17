@@ -107,6 +107,7 @@ export const useAppFetch = <T>() => {
             eventCompleteData: (fd: FormData) => apiCall.post(`/auth/providers/complete_data`, fd),
             eventDeleteProfile: (fd: FormData) => apiCall.post(`/auth/providers/delete_account`, fd),
             eventVerificationAccount: (formData: FormData) => apiCall.post(`/auth/add-card`, formData),
+            eventDocuments: () => apiCall.get('/auth/providers/documents'),
 
 
 

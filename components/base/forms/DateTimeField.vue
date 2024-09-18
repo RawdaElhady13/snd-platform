@@ -16,13 +16,15 @@ const props = defineProps([
   'orderOptionValue'
 ]);
 const emit = defineEmits(["update:modelValue"]);
+const DATE_FORMAT = 'YYYY/MM/DD';
+
 
 const date = computed({
   get() {
     return props.modelValue;
   },
   set(value) {
-    const d = moment(value).format("L");
+    const d = moment(value).format(DATE_FORMAT);
     if (d === "Invalid date") {
       emit("update:modelValue", '');
       date.value = "";

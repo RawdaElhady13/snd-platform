@@ -125,6 +125,7 @@ const changeSelectedParentService = (id: number) => {
 
     useAppFetch<childServiceListResponse>().provider.eventGetChildOfParent(id.toString()).then((response) => {
         childOfParent.value = response.data.children
+        selectedChildServices.value=null
     })
 
 }

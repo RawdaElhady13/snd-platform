@@ -87,6 +87,12 @@ const selectedQuantity = (id: number) => {
 
     return quantity ? quantity : undefined;
 }
+onMounted(()=>{
+    if (props.modelValue && !isDataSet.value) {
+    isDataSet.value = true;
+    selectedItems.value = [...props.modelValue];
+  }
+})
 </script>
 <template>
     <label class="text-h6 font-weight-medium">{{ props.label }}

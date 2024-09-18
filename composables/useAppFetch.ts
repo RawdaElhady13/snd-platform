@@ -112,10 +112,10 @@ export const useAppFetch = <T>() => {
 
             //PROVIDER ORDER
             eventGetOrderStatistics: () => apiCall.get(`/auth/providers/stats`),
-            // eventGetOrder: (id: string) => apiCall.get(`/service-orders/${id}`),
             eventGetOrderOptions: (service_id: string) => apiCall.get(`/service-options?service_id=${service_id}`),
             eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
             eventGetOrders: (status: string, type: OrderType) => apiCall.get(`/providers/service-orders?status=${status}&type=${type}`),
+            eventGetOrder:(id:string)=>apiCall.get(`/providers/service-orders/${id}?status=canceled&type=all`),
 
 
 

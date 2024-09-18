@@ -24,7 +24,7 @@ export const UserRoutes = {
 /*##########[ PROVIDER ]##########*/
 const provider_orders = '/provider/orders';
 const provider_ordersType = '/provider/orders/__status__';
-const provider_orderTypeDetails = '/provider/orders/__type__/__id__';
+const provider_orderTypeDetails = '/provider/orders/__status__/__id__';
 const provider_profile='/provider/profile'
 const provider_addService='/provider/addService';
 

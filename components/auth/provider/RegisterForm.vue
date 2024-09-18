@@ -44,11 +44,14 @@ const formData = ref({
   country_code: null,
   password: null,
   email: null,
+  lat: "0",
+  lng: "0",
 });
 const confirmPassword = ref(null);
 const selectedCountry = ref<Country | null>(null);
 const loading = ref(false);
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 
 const { t } = useI18n();
 
@@ -173,10 +176,12 @@ const onSubmit = async () => {
 
   if (documentList.value.length) {
     documentsData.value.forEach((item, index) => {
-      //@ts-ignore
-      fd.append(`document_id[${index}]`, item.document.id);
-      //@ts-ignore
-      fd.append(`native_value[${index}]`, item.value);
+      if(item.value){
+        //@ts-ignore
+        fd.append(`document_id[${index}]`, item.document.id);
+        //@ts-ignore
+        fd.append(`native_value[${index}]`, item.value);
+      }
     });
   }
 
@@ -193,8 +198,8 @@ const getLocation = () => {
     navigator.geolocation.getCurrentPosition((position) => {
       // console.log('lat', position.coords.latitude)
       // console.log('lng', position.coords.longitude)
-      // formData.value.current_user_lat = position.coords.latitude.toString();
-      // formData.value.current_user_lng = position.coords.longitude.toString();
+      formData.value.lat = position.coords.latitude.toString();
+      formData.value.lng = position.coords.longitude.toString();
     });
   } else {
     // Geolocation is not supported by this browser.
@@ -203,6 +208,15 @@ const getLocation = () => {
 const addUploadedFile = (file: File, index: number) => {
   documentsData.value[index].value = file;
 };
+
+const stepValue = ref(0);
+
+const setStepValue = ()=>{
+  if(stepValue.value < 2){
+    stepValue.value +=1
+  }
+  
+}
 
 onMounted(() => {
   fetchContries();
@@ -213,275 +227,328 @@ onMounted(() => {
 </script>
 
 <template>
-  <v-checkbox
-    density="compact"
-    :hide-details="true"
-    color="primary"
-    v-model="companyNameCheck"
-    :label="$t('company_name_check')"
-    :rules="[(v) => !!v || '']"
-    required
-    class="font-weight-bold text-on-surface"
-  ></v-checkbox>
-  <v-divider
-    length="130"
-    color="primary"
-    thickness="1"
-    opacity="25"
-  ></v-divider>
   <v-form ref="formRef" @submit.prevent="onSubmit">
-    <!-- <h6 class="text-h6 font-weight-bold mt-2 mb-3">
-      {{ $t("finish_sign_up") }} Provider
-    </h6> -->
-
     <p
       v-if="authStore.authError && !authStore.authError.success"
       class="text-body-2 font-weight-bold text-error mb-2"
     >
       {{ authStore.authError.error.message }}
     </p>
+    <v-stepper show-action   elevation="0">
+      <template v-slot:default="{ prev, next }">
+        
+        <v-stepper-header class="px-16 mx-16"  >  
+            <v-stepper-item  v-if="stepValue == 1 || stepValue > 1" complete-icon="mdi-check" complete  color="primary"></v-stepper-item>
+            <v-stepper-item  v-else color="primary" ></v-stepper-item>
+            <v-divider></v-divider>
+            <v-stepper-item  v-if="stepValue == 2" complete-icon="mdi-check" complete  color="primary"></v-stepper-item>
+            <v-stepper-item  v-else color="primary" ></v-stepper-item>
+            <v-divider ></v-divider>
+            <v-stepper-item  color="primary" ></v-stepper-item>      
+        </v-stepper-header>
 
-    <v-row>
-      <!-- COMPANT_NAME -->
-      <v-col cols="12" md="6" v-if="companyNameCheck === true">
-        <label for="comapny-name" class="font-weight-medium"
-          >{{ $t("company_name") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-text-field
-          id="comapny-name"
-          v-model="formData.company_name"
-          autocomplete="off"
-          variant="solo-filled"
-          type="text"
-          :rules="[(v: any) => !!v || $t('required_comapny_name') , validationRules.name]"
-          :placeholder="$t('company_name')"
-          class="mt-1"
-        ></v-text-field>
-      </v-col>
-      <!-- provider_NAME -->
-      <v-col cols="12" md="6">
-        <label for="provider-name" class="font-weight-medium"
-          >{{ $t("provider_name") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-text-field
-          id="provider-name"
-          v-model="formData.name"
-          autocomplete="off"
-          variant="solo-filled"
-          type="text"
-          :rules="[(v: any) => !!v || $t('provider_name_condition') , validationRules.name]"
-          :placeholder="$t('provider_name')"
-          class="mt-1"
-        ></v-text-field>
-      </v-col>
-      <!-- PHONE NUMBER -->
-      <v-col cols="12" md="6">
-        <label for="phone_number" class="font-weight-medium"
-          >{{ $t("phone_number")
-          }}<v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <BaseFormsPhoneField
-          :country-no-change="true"
-          :country="selectedCountry"
-          v-model="formData.phone_number"
-          id="phone_number"
-          variant="solo-filled"
-          :placeholder="$t('phone_number')"
-          class="mt-1"
-        >
-        </BaseFormsPhoneField>
-      </v-col>
-      <!-- EMAIL -->
-      <v-col cols="12" md="6">
-        <label for="email" class="font-weight-medium"
-          >{{ $t("email") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-text-field
-          style="display: none"
-          autocomplete="new-email"
-          name="dummy-email"
-        ></v-text-field>
-        <v-text-field
-          id="email"
-          v-model="formData.email"
-          autocomplete="off"
-          variant="solo-filled"
-          type="email"
-          :rules="[(v: any) => !!v || $t('email_required'), validationRules.email]"
-          :placeholder="$t('email')"
-          class="mt-1"
-        ></v-text-field>
-      </v-col>
+        <v-stepper-window class="pa-5">
+          <v-stepper-window-item>
+            <v-row>
+              <!-- COMPANY_NAME_CHECK -->
+              <v-col cols="12">      
+                <v-checkbox
+                  density="compact"
+                  :hide-details="true"
+                  color="primary"
+                  v-model="companyNameCheck"
+                  :label="$t('company_name_check')"
+                  :rules="[(v) => !!v || '']"
+                  required
+                  class="font-weight-bold text-on-surface"
+                ></v-checkbox>
+                <v-divider
+                  length="140"
+                  color="primary"
+                  thickness="1"
+                  opacity="25"
+                ></v-divider>
+              </v-col>
+              <!-- COMPANT_NAME -->
+              <v-col cols="12" md="6" v-if="companyNameCheck === true">
+                <label for="comapny-name" class="font-weight-medium"
+                  >{{ $t("company_name") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-text-field
+                  id="comapny-name"
+                  v-model="formData.company_name"
+                  autocomplete="off"
+                  variant="solo-filled"
+                  type="text"
+                  :rules="[(v: any) => !!v || $t('required_comapny_name') , validationRules.name]"
+                  :placeholder="$t('company_name')"
+                  class="mt-1"
+                ></v-text-field>
+              </v-col>
+              <!-- provider_NAME -->
+              <v-col cols="12" md="6">
+                <label for="provider-name" class="font-weight-medium"
+                  >{{ $t("provider_name") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-text-field
+                  id="provider-name"
+                  v-model="formData.name"
+                  autocomplete="off"
+                  variant="solo-filled"
+                  type="text"
+                  :rules="[(v: any) => !!v || $t('provider_name_condition') , validationRules.name]"
+                  :placeholder="$t('provider_name')"
+                  class="mt-1"
+                ></v-text-field>
+              </v-col>
+              <!-- PHONE NUMBER -->
+              <v-col cols="12" md="6">
+                <label for="phone_number" class="font-weight-medium"
+                  >{{ $t("phone_number")
+                  }}<v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <BaseFormsPhoneField
+                  :country-no-change="true"
+                  :country="selectedCountry"
+                  v-model="formData.phone_number"
+                  id="phone_number"
+                  variant="solo-filled"
+                  :placeholder="$t('phone_number')"
+                  class="mt-1"
+                >
+                </BaseFormsPhoneField>
+              </v-col>
+              <!-- EMAIL -->
+              <v-col cols="12" md="6">
+                <label for="email" class="font-weight-medium"
+                  >{{ $t("email") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-text-field
+                  style="display: none"
+                  autocomplete="new-email"
+                  name="dummy-email"
+                ></v-text-field>
+                <v-text-field
+                  id="email"
+                  v-model="formData.email"
+                  autocomplete="off"
+                  variant="solo-filled"
+                  type="email"
+                  :rules="[(v: any) => !!v || $t('email_required'), validationRules.email]"
+                  :placeholder="$t('email')"
+                  class="mt-1"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12"></v-col>
 
-      <!-- PASSWORD -->
-      <v-col cols="12" md="6">
-        <label for="password" class="font-weight-medium"
-          >{{ $t("password") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-text-field
-          v-model="formData.password"
-          :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
-          @click:append-inner="showPassword = !showPassword"
-          id="password"
-          variant="solo-filled"
-          :type="showPassword ? 'text' : 'password'"
-          :rules="[(v: any) => !!v || $t('password_required'), validationRules.min]"
-          :placeholder="$t('password')"
-          class="mt-1"
-        ></v-text-field>
-      </v-col>
-      <!-- CONFIRM PASSWORD -->
-      <v-col cols="12" md="6">
-        <label for="confirm-password" class="font-weight-medium"
-          >{{ $t("confirm_password") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-text-field
-          v-model="confirmPassword"
-          :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
-          @click:append-inner="showConfirmPassword = !showConfirmPassword"
-          id="confirm-password"
-          variant="solo-filled"
-          :type="showConfirmPassword ? 'text' : 'password'"
-          :rules="[(v: any) => !!v || $t('required_confirm_password'), v => v == formData.password || $t('password_match')]"
-          :placeholder="$t('confirm_password')"
-          class="mt-1"
-        ></v-text-field>
-      </v-col>
-      <!-- PROVIDER_SERVICE -->
-      <v-col cols="12" md="6">
-        <label for="provider-service" class="font-weight-medium"
-          >{{ $t("provider_service") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-select
-          autocomplete="off"
-          v-model="provider_service_id"
-          @update:model-value="changeService"
-          :items="serviceList"
-          item-value="id"
-          item-title="name"
-          variant="solo-filled"
-          :placeholder="$t('provider_service')"
-          class="mt-1"
-          :rules="[(v:any)=> !!v || $t('provider_service_required')]"
-        ></v-select>
-      </v-col>
-      <!-- PROVIDER_SUB_SERVICE -->
-      <v-col cols="12" md="6">
-        <label for="provider-service" class="font-weight-medium"
-          >{{ $t("provider_sub_service") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-select
-          autocomplete="off"
-          v-model="formData.service_id"
-          :items="subServiceList"
-          item-value="id"
-          item-title="name"
-          variant="solo-filled"
-          :placeholder="$t('provider_sub_service')"
-          class="mt-1"
-          :rules="[(v:any)=> !!v || $t('provider_sub_service_required')]"
-          :no-data-text="$t('provider_service_msg')"
-        ></v-select>
-      </v-col>
+              <!-- PASSWORD -->
+              <v-col cols="12" md="6">
+                <label for="password" class="font-weight-medium"
+                  >{{ $t("password") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-text-field
+                  v-model="formData.password"
+                  :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
+                  @click:append-inner="showPassword = !showPassword"
+                  id="password"
+                  variant="solo-filled"
+                  :type="showPassword ? 'text' : 'password'"
+                  :rules="[(v: any) => !!v || $t('password_required'), validationRules.min]"
+                  :placeholder="$t('password')"
+                  class="mt-1"
+                ></v-text-field>
+              </v-col>
+              <!-- CONFIRM PASSWORD -->
+              <v-col cols="12" md="6">
+                <label for="confirm-password" class="font-weight-medium"
+                  >{{ $t("confirm_password") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-text-field
+                  v-model="confirmPassword"
+                  :append-inner-icon="
+                    showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'
+                  "
+                  @click:append-inner="
+                    showConfirmPassword = !showConfirmPassword
+                  "
+                  id="confirm-password"
+                  variant="solo-filled"
+                  :type="showConfirmPassword ? 'text' : 'password'"
+                  :rules="[(v: any) => !!v || $t('required_confirm_password'), v => v == formData.password || $t('password_match')]"
+                  :placeholder="$t('confirm_password')"
+                  class="mt-1"
+                ></v-text-field>
+              </v-col>
+            </v-row>
+          </v-stepper-window-item>
+          <v-stepper-window-item>
+            <v-row>
+              <!-- PROVIDER_SERVICE -->
+              <v-col cols="12" md="6">
+                <label for="provider-service" class="font-weight-medium"
+                  >{{ $t("provider_service") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-select
+                  autocomplete="off"
+                  v-model="provider_service_id"
+                  @update:model-value="changeService"
+                  :items="serviceList"
+                  item-value="id"
+                  item-title="name"
+                  variant="solo-filled"
+                  :placeholder="$t('provider_service')"
+                  class="mt-1"
+                  :rules="[(v:any)=> !!v || $t('provider_service_required')]"
+                ></v-select>
+              </v-col>
+              <!-- PROVIDER_SUB_SERVICE -->
+              <v-col cols="12" md="6">
+                <label for="provider-service" class="font-weight-medium"
+                  >{{ $t("provider_sub_service") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-select
+                  autocomplete="off"
+                  v-model="formData.service_id"
+                  :items="subServiceList"
+                  item-value="id"
+                  item-title="name"
+                  variant="solo-filled"
+                  :placeholder="$t('provider_sub_service')"
+                  class="mt-1"
+                  :rules="[(v:any)=> !!v || $t('provider_sub_service_required')]"
+                  :no-data-text="$t('provider_service_msg')"
+                ></v-select>
+              </v-col>
 
-      <!-- COUNTRY -->
-      <v-col cols="12" md="6">
-        <label for="country" class="font-weight-medium"
-          >{{ $t("provider_country") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-select
-          autocomplete="off"
-          v-model="formData.country_code"
-          @update:model-value="countryChanged"
-          :items="countries"
-          item-value="country_code"
-          item-title="name"
-          id="country"
-          variant="solo-filled"
-          :rules="[(v: any) => !!v || $t('required_country')]"
-          :placeholder="$t('provider_country')"
-          class="mt-1"
-        ></v-select>
-      </v-col>
+              <!-- COUNTRY -->
+              <v-col cols="12" md="6">
+                <label for="country" class="font-weight-medium"
+                  >{{ $t("provider_country") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-select
+                  autocomplete="off"
+                  v-model="formData.country_code"
+                  @update:model-value="countryChanged"
+                  :items="countries"
+                  item-value="country_code"
+                  item-title="name"
+                  id="country"
+                  variant="solo-filled"
+                  :rules="[(v: any) => !!v || $t('required_country')]"
+                  :placeholder="$t('provider_country')"
+                  class="mt-1"
+                ></v-select>
+              </v-col>
 
-      <!-- CITY -->
-      <v-col cols="12" md="6">
-        <label for="city" class="font-weight-medium"
-          >{{ $t("provider_city") }}
-          <v-icon color="error" size="10">mdi-asterisk</v-icon></label
-        >
-        <v-select
-          autocomplete="off"
-          v-model="formData.city_id"
-          :no-data-text="$t('select_country')"
-          :items="selectedCountry?.cities"
-          item-value="id"
-          item-title="name"
-          id="city"
-          variant="solo-filled"
-          :rules="[(v: any) => !!v || $t('select_city')]"
-          :placeholder="$t('provider_city')"
-          class="mt-1"
-        ></v-select>
-      </v-col>
-      <template v-for="(doc, index) in documentList">
-        <v-col cols="12" md="6">
-          <AuthUploadPhotoCard
-            @send-file="(file) => addUploadedFile(file, index)"
-            :label="doc.name"
-          ></AuthUploadPhotoCard>
-        </v-col>
-      </template>
+              <!-- CITY -->
+              <v-col cols="12" md="6">
+                <label for="city" class="font-weight-medium"
+                  >{{ $t("provider_city") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label
+                >
+                <v-select
+                  autocomplete="off"
+                  v-model="formData.city_id"
+                  :no-data-text="$t('select_country')"
+                  :items="selectedCountry?.cities"
+                  item-value="id"
+                  item-title="name"
+                  id="city"
+                  variant="solo-filled"
+                  :rules="[(v: any) => !!v || $t('select_city')]"
+                  :placeholder="$t('provider_city')"
+                  class="mt-1"
+                ></v-select>
+              </v-col>
+            </v-row>
+          </v-stepper-window-item>
+          <v-stepper-window-item>
+            <v-row>
+              <template v-for="(doc, index) in documentList">
+                <v-col cols="12" md="6">
+                  <AuthUploadPhotoCard
+                  v-if="doc.type === 'image'"
+                    @send-file="(file) => addUploadedFile(file, index)"
+                    :label="doc.name"
+                    :required="doc.is_required">
+                   </AuthUploadPhotoCard>
+                  <AuthUploadFileCard 
+                  v-if="doc.type==='file'" 
+                  @send-file="(file) => addUploadedFile(file, index)"
+                  :label="doc.name"
+                  :required="doc.is_required"
+                  />
+                </v-col>
+              </template>
+            
+              <v-col cols="12">
+                <div class="d-flex flex-column no-details text-primary">
+                  <!-- CHECK TERMS -->
+                  <v-checkbox
+                    density="compact"
+                    :hide-details="true"
+                    v-model="termsCheck"
+                    color="primary"
+                    :rules="[(v) => !!v || '']"
+                    :label="$t('agree_conditions_1')"
+                    required
+                  ></v-checkbox>
+                  <!-- CHECK TIPS -->
+                  <v-checkbox
+                    density="compact"
+                    :hide-details="true"
+                    v-model="tipsCheck"
+                    color="primary"
+                    :rules="[(v) => !!v || '']"
+                    :label="$t('agree_condition_2')"
+                    required
+                    class="mt-4"
+                  ></v-checkbox>
+                </div>
+              </v-col>
+              <!-- SUBMIT BTN -->
+              <v-col cols="12" md="7" class="mx-auto mt-5">
+                <v-btn
+                  :disabled="loading"
+                  :loading="loading"
+                  color="primary"
+                  type="submit"
+                  height="50"
+                  rounded="lg"
+                  class="text-white"
+                  block
+                >
+                  {{ $t("confirm_register") }}
+                </v-btn>
+              </v-col>
+            </v-row>
+          </v-stepper-window-item>
+        </v-stepper-window>
 
-      <v-col cols="12">
-        <div class="d-flex flex-column no-details text-primary">
-          <!-- CHECK TERMS -->
-          <v-checkbox
-            density="compact"
-            :hide-details="true"
-            v-model="termsCheck"
-            color="primary"
-            :rules="[(v) => !!v || '']"
-            :label="$t('agree_conditions_1')"
-            required
-          ></v-checkbox>
-          <!-- CHECK TIPS -->
-          <v-checkbox
-            density="compact"
-            :hide-details="true"
-            v-model="tipsCheck"
-            color="primary"
-            :rules="[(v) => !!v || '']"
-            :label="$t('agree_condition_2')"
-            required
-          ></v-checkbox>
-        </div>
-      </v-col>
-      <!-- SUBMIT BTN -->
-      <v-col cols="12" md="7" class="mx-auto mt-5">
-        <v-btn
-          :disabled="loading"
-          :loading="loading"
+        <v-stepper-actions
+          @click:next="next"
+          @click:prev="prev"
+          @click="setStepValue"
+          :next-text="$t('next')"
+          :prev-text="$t('prev')"
           color="primary"
-          type="submit"
-          height="50"
-          rounded="lg"
-          class="text-white"
-          block
         >
-          {{ $t("agree_continue") }}
-        </v-btn>
-      </v-col>
-    </v-row>
+        </v-stepper-actions>
+      </template>
+    </v-stepper>
   </v-form>
 </template>
 
-<style scoped></style>
+<style>
+.v-stepper-header {
+  box-shadow: none !important;
+}
+</style>

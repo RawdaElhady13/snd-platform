@@ -208,7 +208,7 @@ onMounted(() => {
             <v-col cols="12" md="7" class="mx-auto mt-5">
                 <v-btn :disabled="loading" :loading="loading" color="primary" type="submit" height="50" rounded="lg"
                     class="text-white" block>
-                    {{ $t('agree_continue') }}
+                    {{ $t('confirm_register') }}
                 </v-btn>
             </v-col>
         </v-row>

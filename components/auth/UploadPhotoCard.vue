@@ -1,18 +1,19 @@
 <template>
     <div>
-        <p class="font-weight-bold  mb-1 ">{{ label }}</p>
+        <p class="font-weight-bold  mb-1 ">{{ label }}  <v-icon v-if="required" color="error" size="10">mdi-asterisk</v-icon></p>
         <v-card class="mb-5 d-flex align-center justify-center position-relative" variant="outlined" height="200"
             color="primary" rounded="lg">
-            <v-icon v-if="showIcon" class="" size="40"  color="grey">mdi-card-account-details</v-icon>
+            <v-icon v-if="showIcon" class="" size="40"  color="grey">mdi-image-plus</v-icon>
             <img v-if="imageUrl" class="identity-image" width="100" height="100" :src=imageUrl alt="">
             <input :disabled="props.disabled" class="file" type="file" accept="image/png, image/jpeg, image/jpg" name="" id="" @change="handleFileUpload" >
         </v-card>
+        <p v-if="required" class="error-style"> required</p>
     </div>
 </template>
 
 <script setup lang="ts">
 
-const props  = defineProps(['label','image','disabled'])
+const props  = defineProps(['label','image','disabled','required'])
 const emit = defineEmits(['sendFile'])
 const imageUrl=ref('') 
 const showIcon=ref(true);
@@ -59,5 +60,9 @@ onMounted(()=>{
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+.error-style{
+  color: red;
 }
 </style>

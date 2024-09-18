@@ -1,16 +1,16 @@
 <template>
     <div>
         <v-row>
-            <v-col cols="12" sm="6">
+            <v-col cols="12" sm="6" v-for="(doc,index) in documentsList">
                 <UserAuthUploadPhotoCard :image="fullUser?.verification_cards?.status == 'pending' || fullUser?.verification_cards?.status == 'verified' ? fullUser?.verification_cards?.card_id_front : undefined"
                     :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" @sendFile="receiveFront"
                     :label="$t('enter_front_card')" />
             </v-col>
-            <v-col cols="12" sm="6">
+            <!-- <v-col cols="12" sm="6">
                 <UserAuthUploadPhotoCard :image="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified' ? fullUser?.verification_cards?.card_id_back : undefined"
                     :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" @sendFile="receiveBack"
                     :label="$t('enter_back_card')" />
-            </v-col>
+            </v-col> -->
             <v-col cols="12" sm="6" class="mx-auto mt-5">
                 <v-btn :loading="loading" :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" rounded="lg"
                     @click="sendUserVerification" block color="primary" class=" text-white" height="50">
@@ -28,18 +28,28 @@
 <script setup lang="ts">
 import { useNotification } from '@kyvg/vue3-notification';
 import type { User } from '~/interfaces/auth/auth.interface';
-import type { ResponseWithValue } from '~/interfaces/response/response.interface';
+import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 
 const frontImg = ref<string | null>(null)
 const backImg = ref<File | null>(null)
 const loading = ref(false);
+const documentsList = ref<Document[]>([]);
 
 
 const authStore = useAuthStore();
 const { profile } = useAuthStore();
-const { user,fullUser } = storeToRefs(authStore);
+const { user} = storeToRefs(authStore);
 type UserType = 'user' | 'provider';
 const userType = ref<UserType>("provider");
+
+
+const fetchDocuments = ()=>{
+    useAppFetch<ResponseData<Document>>().provider.eventDocuments()
+        .then((response)=>{
+            documentsList.value=response.data;
+
+        })
+}
 
 const receiveFront = (file: string) => {
     frontImg.value = file
@@ -75,6 +85,10 @@ const sendUserVerification = () => {
     })
 
 }
+
+onMounted(()=>{
+    fetchDocuments()
+})
 </script>
 
 <style scoped></style>

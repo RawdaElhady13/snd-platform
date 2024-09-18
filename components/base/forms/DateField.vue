@@ -4,7 +4,7 @@ import moment from "moment";
 
 const makeOrderStore = useMakeOrderStore();
 const { invalidInputs, orderFormData } = storeToRefs(makeOrderStore);
-
+const DATE_FORMAT = 'YYYY/MM/DD';
 const props = defineProps([
   "modelValue",
   "required",
@@ -22,7 +22,8 @@ const date = computed({
     return props.modelValue;
   },
   set(value) {
-    const d = moment(value).format("L");
+    const d = moment(value).format(DATE_FORMAT);
+    console.log('custom date', d);
     if (d === "Invalid date") {
       emit("update:modelValue", '');
       date.value = "";
@@ -34,7 +35,7 @@ const date = computed({
 const minDate = ref(new Date())
 
 const format = (dateValue: Date) => {
-  const d = moment(dateValue).format("L");
+  const d = moment(dateValue).format(DATE_FORMAT);
 
   return (date.value = d);
 };

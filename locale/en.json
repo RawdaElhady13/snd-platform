@@ -162,6 +162,9 @@
     "provider_service_msg":"Please Select Provider Service",
     "provider_country":"Provider Country",
     "provider_city":"Provider City ",
+    "next":"Next",
+    "prev":"Previous",
+    "confirm_register":"Confirm account creation",
 
 
     "shared": {

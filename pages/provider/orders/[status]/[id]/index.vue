@@ -3,6 +3,7 @@
         <v-container>
             <v-card variant="outlined" color="primary" class="px-10 py-16">
                 <h3 class="text-primary text-center">تفاصيل الطلب</h3>
+               
                 <v-row>
                     <template v-for="(item, index) in unRepeatedOptions" :key="index">
                         <v-col cols="12" md="6">
@@ -28,6 +29,10 @@ const route = useRoute()
 const orderDetails = ref<ProviderOrder | null>(null)
 const optionValuesList = ref<any[]>([])
 const unRepeatedOptions = ref<Option[]>([])
+// const obj=ref({
+//     1:{'route':route.params.status,'name':'الطلبات الجديده'},
+//     2:{},
+// })
 definePageMeta({
 
 })
@@ -49,8 +54,8 @@ const fetchOrderDetails = () => {
         }
         for (const [index, item] of unRepeatedOptions.value.entries()) {
 
-             // START SETTING THE UNREPEATED VALUES
-             if (item.type == 'select' || item.type == 'multicheckbox') {
+            // START SETTING THE UNREPEATED VALUES
+            if (item.type == 'select' || item.type == 'multicheckbox') {
                 optionValuesList.value.push(item.values.map((optionItem) => optionItem.id))
                 continue;
             }
@@ -98,7 +103,7 @@ const fetchOrderDetails = () => {
             }
             // END SETTING THE REPEATED VALUES
         }
-        
+
     })
 }
 

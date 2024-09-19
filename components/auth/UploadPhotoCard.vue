@@ -1,13 +1,13 @@
 <template>
     <div>
         <p class="font-weight-bold  mb-1 ">{{ label }}  <v-icon v-if="required" color="error" size="10">mdi-asterisk</v-icon></p>
-        <v-card class="mb-5 d-flex align-center justify-center position-relative" variant="outlined" height="200"
+        <v-card class="pointer mb-1 d-flex align-center justify-center position-relative" variant="outlined" height="200"
             color="primary" rounded="lg">
             <v-icon v-if="showIcon" class="" size="40"  color="grey">mdi-image-plus</v-icon>
-            <img v-if="imageUrl" class="identity-image" width="100" height="100" :src=imageUrl alt="">
-            <input :disabled="props.disabled" class="file" type="file" accept="image/png, image/jpeg, image/jpg" name="" id="" @change="handleFileUpload" >
+            <img v-if="imageUrl" class="pointer identity-image" width="100" height="100" :src=imageUrl alt="">
+            <input :disabled="props.disabled" :required="required" class="file pointer" type="file" accept="image/png, image/jpeg, image/jpg" name="" id="" @change="handleFileUpload" >
         </v-card>
-        <p v-if="required" class="error-style"> required</p>
+        <p v-if="!file && required" class="text-error text-body-2 font-weight-light"> required</p>
     </div>
 </template>
 

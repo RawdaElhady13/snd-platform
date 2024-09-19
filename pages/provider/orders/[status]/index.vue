@@ -1,9 +1,17 @@
 <template>
     <v-sheet color="transparent" class="provider-orders py-16">
         <v-container>
+           
+                <p class="text-primary">
+                    {{ route.params.status }}
+                </p>
+           
             <v-row>
-                <v-col cols="12" md="4" lg="3" sm="6" v-for="(item,index) in orderList" :key="index">
-                    <BaseOrderVerticalCard @card-action="goTo(ProviderRoutes.orderTypeDetails.replace('__status__',route.params.status.toString()).replace('__id__',item.id.toString()))" :status="route.params.status.toString()" :bids_count="item.bids_count"  :date="item.created_at" :image="item.service.icon_path" :name="item.service.name" :id="item.uid">
+                <v-col cols="12" md="4" lg="3" sm="6" v-for="(item, index) in orderList" :key="index">
+                    <BaseOrderVerticalCard
+                        @card-action="goTo(ProviderRoutes.orderTypeDetails.replace('__status__', route.params.status.toString()).replace('__id__', item.id.toString()))"
+                        :status="route.params.status.toString()" :bids_count="item.bids_count" :date="item.created_at"
+                        :image="item.service.icon_path" :name="item.service.name" :id="item.uid">
                     </BaseOrderVerticalCard>
                 </v-col>
             </v-row>

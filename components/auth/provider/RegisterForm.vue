@@ -213,11 +213,17 @@ const stepValue = ref(0);
 const setStepValue = async (next: Function) => {
   if (!formRef.value) return;
   //@ts-ignore
-  const { valid } = await formRef.value.validate();
+  const {valid, errors } = await formRef.value.validate();
+  console.log(errors)
 
   // if (!valid) return;
 
   if (stepValue.value >= 0) {
+
+    for(const [index, data] of errors.entries()) {
+      console.log(data.id)
+    }
+    // if
     if (!formData.value.name) return;
     if (!formData.value.phone_number) return;
     if (!formData.value.email) return;
@@ -298,12 +304,12 @@ onMounted(() => {
               </v-col>
               <!-- COMPANT_NAME -->
               <v-col cols="12" md="6" v-if="companyNameCheck === true">
-                <label for="comapny-name" class="font-weight-medium"
+                <label for="comapny_name" class="font-weight-medium"
                   >{{ $t("company_name") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label
                 >
                 <v-text-field
-                  id="comapny-name"
+                  id="comapny_name"
                   v-model="formData.company_name"
                   autocomplete="off"
                   variant="solo-filled"

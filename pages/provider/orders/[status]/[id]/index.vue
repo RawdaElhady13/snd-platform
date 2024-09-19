@@ -61,7 +61,12 @@ const fetchOrderDetails = () => {
             }
             if (item.type == 'image') {
                 console.log(item)
-                optionValuesList.value.push([item.values])
+                optionValuesList.value.push([item.native_value])
+                continue;
+            }
+            if (item.type == 'file') {
+                console.log(item)
+                optionValuesList.value.push([item.native_value])
                 continue;
             }
             optionValuesList.value.push(item.native_value)
@@ -72,7 +77,7 @@ const fetchOrderDetails = () => {
             // START SETTING THE REPEATED VALUES
             if (item.type == 'multi_image') {
 
-                const ar = [];
+                const ar:any = [];
                 response.data.options.forEach(option => {
                     if (option.id == item.id) {
                         ar.push(option.native_value)
@@ -82,7 +87,7 @@ const fetchOrderDetails = () => {
                 continue;
             }
             if (item.type == 'multi_file') {
-                const ar = [];
+                const ar:any = [];
                 response.data.options.forEach(option => {
                     if (option.id == item.id) {
                         ar.push(option.native_value)

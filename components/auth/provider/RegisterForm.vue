@@ -52,7 +52,6 @@ const selectedCountry = ref<Country | null>(null);
 const loading = ref(false);
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-
 const { t } = useI18n();
 
 const fetchContries = () => {
@@ -176,7 +175,7 @@ const onSubmit = async () => {
 
   if (documentList.value.length) {
     documentsData.value.forEach((item, index) => {
-      if(item.value){
+      if (item.value) {
         //@ts-ignore
         fd.append(`document_id[${index}]`, item.document.id);
         //@ts-ignore
@@ -211,12 +210,33 @@ const addUploadedFile = (file: File, index: number) => {
 
 const stepValue = ref(0);
 
-const setStepValue = ()=>{
-  if(stepValue.value < 2){
-    stepValue.value +=1
+const setStepValue = async (next: Function) => {
+  if (!formRef.value) return;
+  //@ts-ignore
+  const { valid } = await formRef.value.validate();
+
+  // if (!valid) return;
+
+  if (stepValue.value >= 0) {
+    if (!formData.value.name) return;
+    if (!formData.value.phone_number) return;
+    if (!formData.value.email) return;
+    if (!formData.value.password) return;
   }
-  
-}
+
+  next();
+
+  if (stepValue.value < 2) {
+    if (!formRef.value) return;
+  //@ts-ignore
+  const { valid } = await formRef.value.validate();
+
+  if (!valid) return;
+
+  next();
+    stepValue.value += 1;
+  }
+};
 
 onMounted(() => {
   fetchContries();
@@ -234,32 +254,39 @@ onMounted(() => {
     >
       {{ authStore.authError.error.message }}
     </p>
-    <v-stepper show-action   elevation="0">
+    <v-stepper show-action elevation="0">
       <template v-slot:default="{ prev, next }">
-        
-        <v-stepper-header class="px-16 mx-16"  >  
-            <v-stepper-item  v-if="stepValue >= 1" complete-icon="mdi-check" complete  color="primary"></v-stepper-item>
-            <v-stepper-item  v-else color="primary" ></v-stepper-item>
-            <v-divider></v-divider>
-            <v-stepper-item  v-if="stepValue == 2" complete-icon="mdi-check" complete  color="primary"></v-stepper-item>
-            <v-stepper-item  v-else color="primary" ></v-stepper-item>
-            <v-divider ></v-divider>
-            <v-stepper-item  color="primary" ></v-stepper-item>      
+        <v-stepper-header class="px-16 mx-16">
+          <v-stepper-item
+            v-if="stepValue >= 1"
+            complete-icon="mdi-check"
+            complete
+            color="primary"
+          ></v-stepper-item>
+          <v-stepper-item v-else color="primary"></v-stepper-item>
+          <v-divider></v-divider>
+          <v-stepper-item
+            v-if="stepValue == 2"
+            complete-icon="mdi-check"
+            complete
+            color="primary"
+          ></v-stepper-item>
+          <v-stepper-item v-else color="primary"></v-stepper-item>
+          <v-divider></v-divider>
+          <v-stepper-item color="primary"></v-stepper-item>
         </v-stepper-header>
 
         <v-stepper-window class="pa-5">
           <v-stepper-window-item>
             <v-row>
               <!-- COMPANY_NAME_CHECK -->
-              <v-col cols="12">      
+              <v-col cols="12">
                 <v-checkbox
                   density="compact"
                   :hide-details="true"
                   color="primary"
                   v-model="companyNameCheck"
                   :label="$t('company_name_check')"
-                  :rules="[(v) => !!v || '']"
-                  required
                   class="font-weight-bold text-on-surface"
                 ></v-checkbox>
                 <v-divider
@@ -303,6 +330,7 @@ onMounted(() => {
                   class="mt-1"
                 ></v-text-field>
               </v-col>
+              <v-col cols="12"></v-col>
               <!-- PHONE NUMBER -->
               <v-col cols="12" md="6">
                 <label for="phone_number" class="font-weight-medium"
@@ -342,7 +370,6 @@ onMounted(() => {
                   class="mt-1"
                 ></v-text-field>
               </v-col>
-              <v-col cols="12"></v-col>
 
               <!-- PASSWORD -->
               <v-col cols="12" md="6">
@@ -475,20 +502,21 @@ onMounted(() => {
               <template v-for="(doc, index) in documentList">
                 <v-col cols="12" md="6">
                   <AuthUploadPhotoCard
-                  v-if="doc.type === 'image'"
+                    v-if="doc.type === 'image'"
                     @send-file="(file) => addUploadedFile(file, index)"
                     :label="doc.name"
-                    :required="doc.is_required">
-                   </AuthUploadPhotoCard>
-                  <AuthUploadFileCard 
-                  v-if="doc.type==='file'" 
-                  @send-file="(file) => addUploadedFile(file, index)"
-                  :label="doc.name"
-                  :required="doc.is_required"
+                    :required="doc.is_required"
+                  >
+                  </AuthUploadPhotoCard>
+                  <AuthUploadFileCard
+                    v-if="doc.type === 'file'"
+                    @send-file="(file) => addUploadedFile(file, index)"
+                    :label="doc.name"
+                    :required="doc.is_required"
                   />
                 </v-col>
               </template>
-            
+
               <v-col cols="12">
                 <div class="d-flex flex-column no-details text-primary">
                   <!-- CHECK TERMS -->
@@ -533,14 +561,13 @@ onMounted(() => {
           </v-stepper-window-item>
         </v-stepper-window>
 
-        <v-stepper-actions
-          @click:next="next"
-          @click:prev="prev"
-          @click="setStepValue"
-          :next-text="$t('next')"
-          :prev-text="$t('prev')"
-          color="primary"
-        >
+        <v-stepper-actions color="primary">
+          <template v-slot:next>
+            <v-btn @click="setStepValue(next)"> {{ $t("next") }} </v-btn>
+          </template>
+          <template v-slot:prev>
+            <v-btn @click="prev"> {{ $t("prev") }} </v-btn>
+          </template>
         </v-stepper-actions>
       </template>
     </v-stepper>

@@ -40,6 +40,9 @@ const profilePath = computed(() => {
     
 });
 
+const orderPath = computed(()=>{
+  return userType.value === 'provider' ? ProviderRoutes.orders : UserRoutes.orders
+})
 
 
 /*#########[METHODS]#########*/
@@ -52,7 +55,7 @@ const navlinks = computed(() => {
   return {
     1: { link: SharedRoutes.home, name: t('home') },
     2: { link: SharedRoutes.about, name: t('how_we_are') },
-    3: { link: UserRoutes.orders, name: t('track_your_order') },
+    3: { link: orderPath.value, name: t('track_your_order') },
     4: { link: SharedRoutes.services, name: t('our_services') },
   }
 });
@@ -126,7 +129,7 @@ const completeDataHandler = () => {
                     :src="user.shortUser?.avatar_path"></v-img>
                 </v-avatar>
               </template>
-              <v-list-item-title class="font-weight-bold ">{{
+              <v-list-item-title class="font-weight-bold mb-1">{{
                 user.shortUser?.name
               }}</v-list-item-title>
               <v-list-item-subtitle>{{
@@ -134,11 +137,24 @@ const completeDataHandler = () => {
               }}</v-list-item-subtitle>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
+            <v-list-item>
+              <template v-slot:prepend>
+                <v-icon color="primary" size="35" class="px-7" >mdi-swap-horizontal</v-icon>
+                <v-list-item-title class="font-weight-bold pointer" @click="handleSignOut" v-if="userType === 'provider'">
+                  الدخول كمستخدم
+                </v-list-item-title>
+             
+                <v-list-item-title class="font-weight-bold  pointer"  @click="handleSignOut" v-if="userType === 'user'">
+                   الدخول كمزود خدمه
+                </v-list-item-title>
+              </template>
+            </v-list-item>
+            <v-divider class="my-2 text-primary" thickness="2"></v-divider>
 
             <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
               <template v-slot="activatorProps">
-                <v-list-item class="pointer" v-bind="activatorProps" base-color="primary">
-                  <v-icon>mdi mdi-logout</v-icon>
+                <v-list-item class="pointer font-weight-bold " v-bind="activatorProps" base-color="error">
+                  <v-icon class="px-5" >mdi mdi-logout</v-icon>
                   {{ $t('sign_out') }}
                 </v-list-item>
               </template>

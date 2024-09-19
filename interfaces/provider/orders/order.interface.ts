@@ -1,7 +1,6 @@
-import type { Provider } from "~/interfaces/user/orders/order.interface"
 
 export interface ProviderOrderResponse {
-    data: Provider[]
+    data: ProviderOrder
     links: Links
     meta: Meta
     success: boolean

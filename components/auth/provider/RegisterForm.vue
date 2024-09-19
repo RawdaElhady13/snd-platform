@@ -238,7 +238,7 @@ onMounted(() => {
       <template v-slot:default="{ prev, next }">
         
         <v-stepper-header class="px-16 mx-16"  >  
-            <v-stepper-item  v-if="stepValue == 1 || stepValue > 1" complete-icon="mdi-check" complete  color="primary"></v-stepper-item>
+            <v-stepper-item  v-if="stepValue >= 1" complete-icon="mdi-check" complete  color="primary"></v-stepper-item>
             <v-stepper-item  v-else color="primary" ></v-stepper-item>
             <v-divider></v-divider>
             <v-stepper-item  v-if="stepValue == 2" complete-icon="mdi-check" complete  color="primary"></v-stepper-item>

@@ -66,8 +66,8 @@ const tickets = ref<Ticket[]>([])
 const loading = ref(true);
 const route = useRoute()
 const dialog = ref<boolean[]>([])
-type UserType='user' |'provider'
-const userType=ref<UserType>('provider')
+    const authStore = useAuthStore();
+    const {userType} = storeToRefs(authStore)
 
 const fetchTickets = () => {
     loading.value = true

@@ -138,8 +138,8 @@ const loginWithGooglePopup = async () => {
 
     await googleLoginPopup()
         .then(async response => {
-            const credential = googleCredentialResult(response)
-            const token = credential?.accessToken;
+            // const credential = googleCredentialResult(response)
+            // const token = credential?.accessToken;
             const [user] = response.user.providerData;
             
 

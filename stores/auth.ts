@@ -155,7 +155,7 @@ export const useAuthStore = defineStore("auth", () => {
       })
       .catch((error) => {
         SET_ERROR(error);
-        DISTROY_AUTH();
+        // DISTROY_AUTH();
       })
       .finally(() => {});
   };

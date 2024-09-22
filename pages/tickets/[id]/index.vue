@@ -12,8 +12,8 @@ interface CustomMessages {
     type: string;
     messages: TicketMessage[]
 }
-type UserType='user' |'provider'
-const userType=ref<UserType>('provider')
+
+const {userType} = storeToRefs(authStore)
 const route = useRoute();
 const ticketItem = ref<Ticket | null>()
 const messages = ref<CustomMessages[]>([])

@@ -9,7 +9,7 @@ const notificationsStore = useNotificationsStore();
 const { notReadNotificationLength, orderNotificationLength, publicNotificationLength } = storeToRefs(notificationsStore);
 
 /*##########[ DEFINES ]##########*/
-const { logout } = useAuthStore();
+const { logout ,CHANGE_USER_TYPE ,profile} = useAuthStore();
 const authStore = useAuthStore();
 const { user, isLoggedIn, userType } = storeToRefs(authStore)
 
@@ -19,6 +19,16 @@ const emit = defineEmits(["update:modelValue"]);
 const dialog = ref(false);
 const loading = ref(false)
 const test = ref(0);
+const receiveOrders = ref(true);
+
+const receiveOrdersChange = computed(()=>{
+if(user.value.sndProvider?.recieve_orders)
+{
+   return receiveOrders.value === true;
+}else{
+  return receiveOrders.value === false
+}
+})
 
 const localePath = useLocalePath();
 const router = useRouter();
@@ -47,9 +57,22 @@ const orderPath = computed(()=>{
 
 /*#########[METHODS]#########*/
 const handleSignOut = () => {
+  if(userType.value === 'user'){
+
+    CHANGE_USER_TYPE('provider')
+  }else{   
+    CHANGE_USER_TYPE('user')
+  }
   loading.value = true
   logout();
 };
+
+const receive_orders_handling =()=>{
+  if(user.value.sndProvider?.recieve_orders)
+  {
+    receiveOrders.value === true
+  } else receiveOrders.value === false
+}
 
 const navlinks = computed(() => {
   return {
@@ -72,6 +95,10 @@ const completeDataHandler = () => {
     query: { section: 'edit' }
   })
 }
+
+onMounted(()=>{
+profile();
+})
 
 </script>
 <template>
@@ -139,7 +166,18 @@ const completeDataHandler = () => {
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
             <v-list-item>
               <template v-slot:prepend>
-                <v-icon color="primary" size="35" class="px-7" >mdi-swap-horizontal</v-icon>
+                <v-icon color="primary" size="42" class="px-7" @click="receive_orders_handling" v-if="receiveOrdersChange ">mdi-toggle-switch</v-icon>
+                <v-icon  size="42" class="px-7"  @click="receive_orders_handling" v-if="!receiveOrdersChange">mdi-toggle-switch-off</v-icon>
+                <v-list-item-title class="font-weight-bold pointer">
+                  استقبال الطلبات
+                </v-list-item-title>
+
+              </template>
+            </v-list-item>
+            <v-divider class="my-2 text-primary" thickness="2"></v-divider>
+            <v-list-item>
+              <template v-slot:prepend>
+                <v-icon color="primary" size="38" class="px-7" >mdi-swap-horizontal</v-icon>
                 <v-list-item-title class="font-weight-bold pointer" @click="handleSignOut" v-if="userType === 'provider'">
                   الدخول كمستخدم
                 </v-list-item-title>
@@ -150,11 +188,10 @@ const completeDataHandler = () => {
               </template>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
-
             <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
               <template v-slot="activatorProps">
                 <v-list-item class="pointer font-weight-bold " v-bind="activatorProps" base-color="error">
-                  <v-icon class="px-5" >mdi mdi-logout</v-icon>
+                  <v-icon class="px-7" size="30">mdi mdi-logout</v-icon>
                   {{ $t('sign_out') }}
                 </v-list-item>
               </template>
@@ -240,6 +277,7 @@ const completeDataHandler = () => {
 
 .border-menue {
   border: 1px solid rgb(var(--v-theme-primary));
+  width: 260px;
 }
 
 .nav-wrap {

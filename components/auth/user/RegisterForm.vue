@@ -126,8 +126,9 @@ onMounted(() => {
 
 <template>
     <v-form ref="formRef" @submit.prevent="onSubmit">
-        <h6 class="text-h6 font-weight-bold mt-2 mb-3">{{ $t('finish_sign_up') }}</h6>
-
+        <!-- <h6 class="text-h6 font-weight-bold mt-2 mb-3">{{ $t('finish_sign_up') }}</h6> -->
+        <input autocomplete="on"  type="email" class="dummy-input">
+        <input autocomplete="on" type="password" class="dummy-input">
         <p v-if="authStore.authError && !authStore.authError.success"
             class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>
 
@@ -135,60 +136,60 @@ onMounted(() => {
 
             <!-- NAME -->
             <v-col cols="12" md="6">
-                <label for="first-name" class="font-weight-medium">{{ $t('name') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="first-name" v-model="formData.name" autocomplete="off" variant="solo-filled" type="text"
+                <label  class="font-weight-medium">{{ $t('name') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <v-text-field  v-model="formData.name" variant="solo-filled" type="text"
                     :rules="[(v: any) => !!v || $t('required_name') , validationRules.name]" :placeholder="$t('name')" class="mt-1"></v-text-field>
             </v-col>
 
             <!-- EMAIL -->
             <v-col cols="12" md="6">
-                <label for="email" class="font-weight-medium">{{ $t('email') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field style="display:none;" autocomplete="new-email" name="dummy-email"></v-text-field>
-                <v-text-field id="email" v-model="formData.email" autocomplete="off" variant="solo-filled" type="email"
+                <label  class="font-weight-medium">{{ $t('email') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+               
+                <v-text-field  v-model="formData.email"  variant="solo-filled" type="email"
                     :rules="[(v: any) => !!v || $t('email_required'), validationRules.email]" :placeholder="$t('email')" class="mt-1"></v-text-field>
 
             </v-col>
 
             <!-- COUNTRY -->
             <v-col cols="12" md="4">
-                <label for="country" class="font-weight-medium">{{ $t('country') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select autocomplete="off" v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
-                    item-value="country_code" item-title="name" id="country" variant="solo-filled"
+                <label  class="font-weight-medium">{{ $t('country') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <v-select  v-model="formData.country_code" @update:model-value="countryChanged" :items="countries"
+                    item-value="country_code" item-title="name"  variant="solo-filled"
                     :rules="[(v: any) => !!v || $t('required_country')]" :placeholder="$t('select_country')"
                     class="mt-1"></v-select>
             </v-col>
 
             <!-- CITY -->
             <v-col cols="12" md="4">
-                <label for="city" class="font-weight-medium">{{ $t('city') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select autocomplete="off" v-model="formData.city_id" :no-data-text="$t('select_country')"   :items="selectedCountry?.cities" item-value="id" item-title="name"
-                    id="city" variant="solo-filled" :rules="[(v: any) => !!v || $t('select_city')]" :placeholder="$t('city')"
+                <label  class="font-weight-medium">{{ $t('city') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <v-select  v-model="formData.city_id" :no-data-text="$t('select_country')"   :items="selectedCountry?.cities" item-value="id" item-title="name"
+                     variant="solo-filled" :rules="[(v: any) => !!v || $t('select_city')]" :placeholder="$t('city')"
                     class="mt-1"></v-select>
             </v-col>
 
             <!-- PHONE NUMBER -->
             <v-col cols="12" md="4">
-                <label for="phone_number" class="font-weight-medium">{{$t('phone_number') }}<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <label  class="font-weight-medium">{{$t('phone_number') }}<v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <BaseFormsPhoneField :country-no-change="true" :country="selectedCountry"
-                    v-model="formData.phone_number" id="phone_number" variant="solo-filled"
+                    v-model="formData.phone_number"  variant="solo-filled"
                     :placeholder="$t('phone_number')" class="mt-1">
                 </BaseFormsPhoneField>
             </v-col>
 
             <!-- PASSWORD -->
             <v-col cols="12" md="6">
-                <label for="password" class="font-weight-medium">{{ $t('password') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <label  class="font-weight-medium">{{ $t('password') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field v-model="formData.password" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
-                    @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
+                    @click:append-inner="showPassword = !showPassword"  variant="solo-filled"
                     :type="showPassword ? 'text' : 'password'" :rules="[(v: any) => !!v || $t('password_required'), validationRules.min]"
                     :placeholder="$t('password') " class="mt-1"></v-text-field>
             </v-col>
             <!-- CONFIRM PASSWORD -->
             <v-col cols="12" md="6">
-                <label for="confirm-password" class="font-weight-medium">{{ $t('confirm_password') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <label  class="font-weight-medium">{{ $t('confirm_password') }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
                 <v-text-field v-model="confirmPassword"
                     :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
-                    @click:append-inner="showConfirmPassword = !showConfirmPassword" id="confirm-password"
+                    @click:append-inner="showConfirmPassword = !showConfirmPassword" 
                     variant="solo-filled" :type="showConfirmPassword ? 'text' : 'password'"
                     :rules="[(v: any) => !!v || $t('required_confirm_password'), v => v == formData.password || $t('password_match')]"
                     :placeholder="$t('confirm_password') " class="mt-1"></v-text-field>

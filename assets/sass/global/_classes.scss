@@ -2,6 +2,12 @@
 
 
 
+.dummy-input {
+    width: 0px !important;
+    height: 0px !important;
+    opacity: 0;
+}
+
 .text-gradient {
     background: -webkit-linear-gradient(#fff, #000) !important;
     -webkit-background-clip: text !important;

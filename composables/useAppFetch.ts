@@ -116,7 +116,7 @@ export const useAppFetch = <T>() => {
             eventGetOrderOptions: (service_id: string) => apiCall.get(`/service-options?service_id=${service_id}`),
             eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
             eventGetOrders: (status: string, type: OrderType) => apiCall.get(`/providers/service-orders?status=${status}&type=${type}`),
-            eventGetOrder:(id:string)=>apiCall.get(`/providers/service-orders/${id}?status=canceled&type=all`),
+            eventGetOrder:(id:string , status:string)=>apiCall.get(`/providers/service-orders/${id}?status=${status}&type=all`),
 
 
 
@@ -128,18 +128,18 @@ export const useAppFetch = <T>() => {
 
 
             //PROVIDER TICKETS
-            eventGetTickets: () => apiCall.get(`/tickets`),
-            eventGetTicketItem: (id: string) => apiCall.get(`/tickets/${id}/show`),
-            eventDeleteTicket: (id: string) => apiCall.delete(`/tickets/${id}/delete`),
-            eventAddMessage: (formData: FormData) => apiCall.post(`/tickets/add_message`, formData),
-            eventAddComplaints: (formData: FormData) => apiCall.post(`/tickets/store`, formData),
+            eventGetTickets: () => apiCall.get(`/providers/tickets`),
+            eventGetTicketItem: (id: string) => apiCall.get(`/providers/tickets/${id}/show`),
+            eventDeleteTicket: (id: string) => apiCall.delete(`/providers/tickets/${id}/delete`),
+            eventAddMessage: (formData: FormData) => apiCall.post(`/providers/tickets/add_message`, formData),
+            eventAddComplaints: (formData: FormData) => apiCall.post(`/providers/tickets/store`, formData),
 
 
 
             //PROVIDER NOTIFICATION
-            eventGetNotifications: (page: number) => apiCall.get(`/notifications?page=${page}`),
-            eventMarkOneNotificationAsRead: (id: string) => apiCall.post(`/notifications/mark-as-read/${id}`),
-            eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`),
+            eventGetNotifications: (page: number) => apiCall.get(`/providers/notifications?page=${page}`),
+            eventMarkOneNotificationAsRead: (id: string) => apiCall.post(`/providers/notifications/mark-as-read/${id}`),
+            eventMarkAllNotificationAsRead: () => apiCall.post(`/providers/notifications/mark-as-read`),
 
 
             //PROVIDER SERVICES

@@ -49,8 +49,8 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const isIndexToSet = ref(false);
   const savedSelectImageComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
   const savedSelectFileComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
-  type UserType = 'user' | 'provider';
-  const userType = ref<UserType>("provider");
+  const authStore = useAuthStore();
+  const {userType} = storeToRefs(authStore)
 
   // const locationFrom=ref<number[]>([])
   /*##########[ COMPUTED ]##########*/

@@ -229,6 +229,11 @@ const addUploadedFile = (file: File, index: number) => {
   documentsData.value[index].value = file;
 };
 
+const generateRandomInputName = () => {
+
+  return 'random-name-' + (Math.floor(Math.random() * 10000000) + 1)
+}
+
 
 
 const goNextStep = async (next: Function) => {
@@ -292,7 +297,9 @@ onMounted(() => {
 
 <template>
   <v-form ref="formRef" autocomplete="false" @submit.prevent="onSubmit">
-    <input autocomplete="false" name="hidden" type="text" style="display:none;">
+    <input autocomplete="on" :name="generateRandomInputName()" type="email" style="display:block;">
+    <input autocomplete="on" name="email" type="email" style="display:block;">
+    <input autocomplete="on" :name="generateRandomInputName()" type="password" style="display:block;">
     <p v-if="authStore.authError && !authStore.authError.success" class="text-body-2 font-weight-bold text-error mb-2">
       {{ authStore.authError.error.message }}
     </p>
@@ -324,7 +331,7 @@ onMounted(() => {
               <v-col cols="12" md="6" v-if="companyNameCheck === true">
                 <label for="company_name" class="font-weight-medium">{{ $t("company_name") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="company_name" name="company_name" v-model="formData.company_name" autocomplete="off" variant="solo-filled"
+                <v-text-field id="company_name" :name="generateRandomInputName()" v-model="formData.company_name" autocomplete="on" variant="solo-filled"
                   type="text" :rules="[(v: any) => !!v || $t('required_comapny_name'), validationRules.name]"
                   :placeholder="$t('company_name')" class="mt-1"></v-text-field>
               </v-col>
@@ -332,7 +339,7 @@ onMounted(() => {
               <v-col cols="12" md="6">
                 <label for="provider_name" class="font-weight-medium">{{ $t("provider_name") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="provider_name" name="provider_name" v-model="formData.name" autocomplete="off" variant="solo-filled"
+                <v-text-field id="provider_name" :name="generateRandomInputName()" v-model="formData.name" autocomplete="on" variant="solo-filled"
                   type="text" :rules="[(v: any) => !!v || $t('provider_name_condition'), validationRules.name]"
                   :placeholder="$t('provider_name')" class="mt-1"></v-text-field>
               </v-col>
@@ -350,7 +357,7 @@ onMounted(() => {
               <v-col cols="12" md="6">
                 <label for="email" class="font-weight-medium">{{ $t("email") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="email" name="email" v-model="formData.email" autocomplete="off" variant="solo-filled" type="email"
+                <v-text-field id="email" :name="generateRandomInputName()" v-model="formData.email" autocomplete="on" variant="solo-filled" type="email"
                   :rules="[(v: any) => !!v || $t('email_required'), validationRules.email]" :placeholder="$t('email')"
                   class="mt-1"></v-text-field>
               </v-col>
@@ -359,7 +366,7 @@ onMounted(() => {
               <v-col cols="12" md="6">
                 <label for="password" class="font-weight-medium">{{ $t("password") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field v-model="formData.password" name="password" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
+                <v-text-field v-model="formData.password" :name="generateRandomInputName()" autocomplate="on" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
                   @click:append-inner="showPassword = !showPassword" id="password" variant="solo-filled"
                   :type="showPassword ? 'text' : 'password'"
                   :rules="[(v: any) => !!v || $t('password_required'), validationRules.min]"
@@ -369,10 +376,10 @@ onMounted(() => {
               <v-col cols="12" md="6">
                 <label for="confirm_password" class="font-weight-medium">{{ $t("confirm_password") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field v-model="confirmPassword" name="confirm_password" :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'
+                <v-text-field v-model="confirmPassword" :name="generateRandomInputName()" :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'
                   " @click:append-inner="
                     showConfirmPassword = !showConfirmPassword
-                    " id="confirm_password" variant="solo-filled" :type="showConfirmPassword ? 'text' : 'password'"
+                    " id="confirm_password" variant="solo-filled" autocomplate="on" :type="showConfirmPassword ? 'text' : 'password'"
                   :rules="[(v: any) => !!v || $t('required_confirm_password'), v => v == formData.password || $t('password_match')]"
                   :placeholder="$t('confirm_password')" class="mt-1"></v-text-field>
               </v-col>

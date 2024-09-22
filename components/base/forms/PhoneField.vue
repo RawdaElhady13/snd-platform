@@ -68,7 +68,7 @@ onMounted(() => {
       validationRules.min,
     ]"
     :readonly="disabled"
-    :disabled="disabled"
+    :disabled="disabled || !countries.length"
     hide-spin-buttons
   >
     <template v-slot:prepend-inner>

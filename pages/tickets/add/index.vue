@@ -28,8 +28,8 @@ const formData = ref({
 const localPath = useLocalePath();
 const mainService = ref<Parent[]>([])
 const loading=ref(false);
-type UserType='user' |'provider'
-const userType=ref<UserType>('provider')
+const authStore = useAuthStore();
+const {userType} = storeToRefs(authStore)
 const fetchServices = () => {
     useAppFetch<ResponseData<UserServicesList>>().shared.eventGetServicesParents().then((response) => {
         response.data.forEach((childItem) => {

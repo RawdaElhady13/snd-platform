@@ -21,8 +21,9 @@ export const useNotificationsStore = defineStore("notifications", () => {
     title: '',
     body: ''
   })
-  type UserType = 'user' | 'provider';
-  const userType = ref<UserType>("provider");
+
+  const authStore = useAuthStore();
+  const {userType} = storeToRefs(authStore)
 
 
   /*##########[ STATE ]##########*/
@@ -130,8 +131,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
   /*##########[ ACTIONS ]##########*/
   const fetchNotifications = async () => {
     loading.value = true;
-    await useAppFetch<ResponseData<Notification>>()
-      [userType.value].eventGetNotifications(page.value)
+    await useAppFetch<ResponseData<Notification>>()[userType.value].eventGetNotifications(page.value)
       .then((response) => {
         notifications.value = response.data;
         meta.value = response.meta;

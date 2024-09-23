@@ -47,6 +47,7 @@
 <script setup lang="ts">
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore);
+definePageMeta({middleware:['auth' ,'snd-user']});
 </script>
 
 <style scoped>

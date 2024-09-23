@@ -23,7 +23,7 @@ const userBids = ref<orderBids[] | null>(null)
 
 const route = useRoute();
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ middleware: ['auth' ,'snd-user'] })
 const fetchOrderOffer = () => {
   useAppFetch<ResponseWithValue<UserOffer>>().user.eventGetOrder(route.params.id.toString())
     .then((response) => {

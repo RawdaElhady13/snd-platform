@@ -122,9 +122,7 @@ const unRepeatedOptions = ref<Option[]>([])
 //     1:{'route':route.params.status,'name':'الطلبات الجديده'},
 //     2:{},
 // })
-definePageMeta({
-
-})
+definePageMeta({middleware:['auth','snd-provider']})
 const fetchOrderDetails = () => {
     useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString() , route.params.status.toString()).then((response) => {
         orderDetails.value = response.data

@@ -82,7 +82,7 @@ const reorder = () => {
   );
 };
 
-definePageMeta({ middleware: ["auth", "order-details"] });
+definePageMeta({ middleware: ["auth", "order-details" ,'snd-user'] });
 onMounted(() => {
   fetchOrderOffer();
 });

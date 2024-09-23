@@ -183,6 +183,7 @@ const deleteProfile = async () => {
       }, 300);
     })
 };
+definePageMeta({middleware:['auth' ,'snd-user']});
 onMounted(() => {
   fetchCountries().then(() => {
     setData();

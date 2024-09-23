@@ -38,7 +38,8 @@ const deleteCity = (id: any, index: any) => {
 const closeDialog = () => {
   dialog.value = false
 }
-definePageMeta({ middleware: 'auth' })
+
+definePageMeta({ middleware: ['auth' ,'snd-user'] })
 onMounted(() => {
   fetchCities()
 })

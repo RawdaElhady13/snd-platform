@@ -50,6 +50,8 @@ const fetchOrder = async () => {
       orderList.value = response.data;
     });
 };
+definePageMeta({middleware : ['auth','snd-provider']})
+
 onMounted(() => {
   fetchOrder();
 });

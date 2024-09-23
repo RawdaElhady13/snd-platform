@@ -49,9 +49,7 @@ const tabs = {
   },
 };
 
-definePageMeta({
-  middleware: "auth",
-});
+definePageMeta({middleware: ["auth", 'snd-user']});
 
 onMounted(() => {
   type.value = route.query.type ? route.query.type : "pending";

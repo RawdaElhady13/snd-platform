@@ -4,7 +4,7 @@ import  { SharedRoutes } from "~/core/manager/RoutesManager";
 import orderDetails from "~/middleware/orderDetails";
 const makeOrderStore = useMakeOrderStore();
 
-definePageMeta({ middleware: ["auth","make-order", "reorder"] });
+definePageMeta({ middleware: ["auth","make-order", "reorder" ,'snd-user'] });
 </script>
 
 <template>

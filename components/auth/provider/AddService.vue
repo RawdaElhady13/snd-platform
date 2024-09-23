@@ -99,7 +99,7 @@ const childOfParent = ref<ProviderChildService[]>([])
 const selectedParentService = ref<null | number>(null)
 const selectedChildServices = ref<null | number>(null)
 
-
+definePageMeta({middleware:['auth','snd-provider']});
 
 const fetchChildServices = () => {
     loading.value = true;

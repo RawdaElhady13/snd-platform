@@ -116,7 +116,7 @@ const getLocation = () => {
         // Geolocation is not supported by this browser.
     }
 }
-
+definePageMeta({middleware:['snd-user']});
 onMounted(() => {
     fetchContries();
     getLocation()

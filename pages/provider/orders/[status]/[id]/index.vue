@@ -35,31 +35,53 @@
                         </v-col>
                     </template>
 
+
+
+
+                </v-row>
+
+                <v-row>
+
                     <template v-if="route.params.status == 'fresh'">
                         <v-col class="fresh_order mx-auto" cols="12" md="6">
                             <v-btn block v-if="!orderDetails?.service.is_target_price" color="primary">قبول</v-btn>
-                            <!-- <v-btn color="primary" block v-if="orderDetails?.service.is_target_price">تقديم
-                                سعر
-                            </v-btn> -->
                             <base-gradient-btn v-if="orderDetails?.service.is_target_price" @click="dialog = true"
                                 :loading="ratingLoading" :disabled="ratingLoading" height="40px" block width="100%">
                                 تقديم سعر
                             </base-gradient-btn>
                             <v-dialog v-model="dialog" width="auto">
-                                <v-card class="d-flex align-center flex-column pa-10" rounded="lg">
-                                    <h5 class="text-h5">{{ $t('evaluationn') }}</h5>
-                                    <v-rating hover v-model="rating" active-color="primary" color="grey-lighten-1"
-                                        class="mt-6 mb-6" size="30" empty-icon="mdi-star"></v-rating>
-                                    <div class="d-flex flex-column" v-if="orderDetails">
-                                        <v-text-field :placeholder="$t('add_comment')" v-model="textInput" class="mt-2"
-                                            variant="solo-filled" type="text" density="compact">
+                                <v-card rounded="lg" :title="$t('target_price')">
+                                    <v-card-text>
+                                        <v-text-field type="number" v-model="targetPrice"
+                                            :rules="[(v) => !!v || 'Required!']" variant="solo-filled"
+                                            :placeholder="$t('enter_your_target_price')">
+                                            <template v-slot:prepend-inner>
+                                                <v-menu>
+                                                    <template v-slot:activator="{ props, isActive }">
+                                                        <v-btn size="small" color="transpernt" variant="plain"
+                                                            :ripple="false" v-bind="props">
+                                                            {{ selectedCurrency?.slug }}
+                                                            <template v-slot:append>
+                                                                <v-icon v-if="isActive">mdi-chevron-up</v-icon>
+                                                                <v-icon v-else>mdi-chevron-down</v-icon>
+                                                            </template>
+                                                        </v-btn>
+                                                    </template>
+                                                    <v-list>
+                                                        <v-list-item v-for="(item, i) in currencies" :key="i"
+                                                            @click="selectedCurrencyHandling(item)">
+                                                            <v-list-item-title>
+                                                                {{ item.slug }}
+                                                            </v-list-item-title>
+                                                        </v-list-item>
+                                                    </v-list>
+                                                </v-menu>
+                                            </template>
                                         </v-text-field>
-                                        <base-gradient-btn @click="addRating(orderDetails.id.toString())"
-                                            min-width="325px" height="40" :loading="ratingLoading"
-                                            :disabled="ratingLoading">
-                                            {{ $t('confirm') }}
-                                        </base-gradient-btn>
-                                    </div>
+                                        <v-btn text="Send" height="45" block @click="submitHandler()" variant="elevated"
+                                            rounded="lg" class="text-white mt-3" color="primary"
+                                            :loading="loading"></v-btn>
+                                    </v-card-text>
                                 </v-card>
                             </v-dialog>
                         </v-col>
@@ -70,18 +92,20 @@
 
                     <template v-if="route.params.status == 'direct'">
                         <v-col class="direct_order mx-auto" cols="12" md="6">
-                            <v-btn block> قبول</v-btn>
+                            <v-btn block color="primary"> قبول</v-btn>
                         </v-col>
                         <v-col cols="12" md="6">
-                            <v-btn block>رفض</v-btn>
+                            <v-btn color="grey-lighten-1" block>رفض</v-btn>
                         </v-col>
 
                     </template>
 
                     <template v-if="route.params.status == 'scheduled'">
-                        <v-btn color="primary" block class="mx-auto">
-                            ابدأ الطلب
-                        </v-btn>
+                        <v-col cols="12" md="6" class="mx-auto">
+                            <BaseGradientBtn block>
+                                ابدأ الطلب
+                            </BaseGradientBtn>
+                        </v-col>
 
                     </template>
 
@@ -129,8 +153,6 @@
 
                     </template>
 
-
-
                 </v-row>
 
 
@@ -143,7 +165,8 @@
 <script setup lang="ts">
 import { ProviderRoutes } from '~/core/manager/RoutesManager';
 import type { ProviderOrder, ProviderOrderResponse, Option } from '~/interfaces/provider/orders/order.interface';
-import type { ResponseWithValue } from '~/interfaces/response/response.interface';
+import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
+import type { currency } from '~/interfaces/shared/shared.interface';
 import type { OrderOption } from '~/interfaces/user/orders/orderOptions.interface';
 const route = useRoute()
 const orderDetails = ref<ProviderOrder | null>(null)
@@ -153,6 +176,7 @@ const dialog = ref(false);
 const rating = ref(1);
 const ratingLoading = ref(false)
 const textInput = ref(null);
+const loading = ref(false)
 
 const orderTitle = computed(() => {
     if (route.params.status == 'direct') {
@@ -179,12 +203,39 @@ const orderTitle = computed(() => {
 
 })
 
+const currencies = ref<currency[]>([]);
+const selectedCurrency = ref<currency | null>(null);
+const makeOrderStore = useMakeOrderStore();
+const { currencyId, targetPrice } = storeToRefs(makeOrderStore)
+
+const submitHandler = () => {
+
+}
+const fetchCurrencies = () => {
+    useAppFetch<ResponseData<currency>>()
+        .shared.eventGetCurrencies()
+        .then((response) => {
+            currencies.value = response.data;
+            if (currencies.value.length) {
+                selectedCurrency.value = response.data[0];
+                currencyId.value = response.data[0].id
+            }
+        });
+};
+const selectedCurrencyHandling = (currency: currency) => {
+    selectedCurrency.value = currency;
+    currencyId.value = currency.id
+};
+onMounted(() => {
+    fetchCurrencies()
+});
+
 // const obj=ref({
 //     1:{'route':route.params.status,'name':'الطلبات الجديده'},
 //     2:{},
 // })
 
-definePageMeta({middleware:['auth','snd-provider']})
+definePageMeta({ middleware: ['auth', 'snd-provider'] })
 
 
 const addRating = (id: string) => {
@@ -210,7 +261,7 @@ const addRating = (id: string) => {
 
 
 const fetchOrderDetails = () => {
-    useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString()).then((response) => {
+    useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString(), route.params.status.toString()).then((response) => {
         orderDetails.value = response.data
         const ar: number[] = []
         const repeatedId: number[] = []

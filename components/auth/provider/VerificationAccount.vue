@@ -41,7 +41,7 @@ const { profile } = useAuthStore();
 const { user} = storeToRefs(authStore);
 type UserType = 'user' | 'provider';
 const userType = ref<UserType>("provider");
-
+    definePageMeta({middleware:['auth','snd-provider']});
 
 const fetchDocuments = ()=>{
     useAppFetch<ResponseData<Document>>().provider.eventDocuments()

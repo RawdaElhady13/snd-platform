@@ -32,6 +32,7 @@ const step_2_Ids = [
   'service_id',
   'provider_service_sub',
 ]
+definePageMeta({middleware:['snd-provider']});
 
 const stepValue = ref(0);
 const serviceList = ref<Parent[]>([]);

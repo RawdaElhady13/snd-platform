@@ -38,6 +38,7 @@ const authStore = useAuthStore();
 const { profile } = useAuthStore();
 const { user } = storeToRefs(authStore);
 
+definePageMeta({middleware:['auth' ,'snd-user']});
 
 const receiveFront = (file: string) => {
     frontImg.value = file

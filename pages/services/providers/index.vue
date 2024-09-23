@@ -33,7 +33,7 @@ const fetchProviders = () => {
         });
 };
 
-definePageMeta({ middleware: ['service-providers', 'auth'] })
+definePageMeta({ middleware: ['service-providers', 'auth' ,'snd-user'] })
 
 onMounted(() => {
     fetchProviders();

@@ -43,7 +43,7 @@ const scrollToTab = () => {
 
 
 
-definePageMeta({ middleware: ['auth'] })
+definePageMeta({ middleware: ['auth' ,'snd-provider'] })
 onMounted(() => {
 
     selectedType.value = route.query.type ? route.query.type.toString() : 'data'

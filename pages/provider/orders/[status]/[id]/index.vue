@@ -183,9 +183,9 @@ const orderTitle = computed(() => {
 //     1:{'route':route.params.status,'name':'الطلبات الجديده'},
 //     2:{},
 // })
-definePageMeta({
 
-})
+definePageMeta({middleware:['auth','snd-provider']})
+
 
 const addRating = (id: string) => {
     ratingLoading.value = true;
@@ -207,6 +207,7 @@ const addRating = (id: string) => {
             dialog.value = false;
         });
 };
+
 
 const fetchOrderDetails = () => {
     useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString()).then((response) => {

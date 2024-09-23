@@ -14,6 +14,9 @@
 <script setup lang="ts">
 import { icons } from "~/core/manager/AssetsManager";
 import { appInfo } from "~/core/config/app.config";
+
+definePageMeta({middleware : ['auth' ,'snd-provider']})
+
 </script>
 
 <style scoped></style>

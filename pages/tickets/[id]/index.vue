@@ -87,7 +87,7 @@ const send = async () => {
         isLoading.value = false
     })
 }
-
+definePageMeta({middleware : 'auth'});
 
 onMounted(() => {
     fetchTicketItem()

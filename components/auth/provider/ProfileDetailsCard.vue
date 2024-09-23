@@ -56,6 +56,8 @@
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore);
 
+
+definePageMeta({middleware:['auth','snd-provider']});
 const city = computed(() => {
 
     if (!user.value.sndProvider) return '';

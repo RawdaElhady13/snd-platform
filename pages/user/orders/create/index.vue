@@ -5,7 +5,7 @@ import orderDetails from '~/middleware/orderDetails';
 const makeOrderStore = useMakeOrderStore();
 
 
-definePageMeta({ middleware: ['auth', 'make-order'] })
+definePageMeta({ middleware: ['auth', 'make-order' ,'snd-user'] })
 
 
 </script>

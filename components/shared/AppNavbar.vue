@@ -20,7 +20,7 @@ const {
 /*##########[ DEFINES ]##########*/
 const { logout, CHANGE_USER_TYPE, update } = useAuthStore();
 const authStore = useAuthStore();
-const { user, isLoggedIn, userType } = storeToRefs(authStore);
+const { user, isLoggedIn, userType, authError } = storeToRefs(authStore);
 
 const props = defineProps(["modelValue"]);
 const emit = defineEmits(["update:modelValue"]);
@@ -80,12 +80,17 @@ const editReceiveOrders = () => {
   if (user.value.shortUser?.phone_number)
     fd.append("phone_number", user.value.shortUser?.phone_number);
 
-  update(fd);
+  update(fd).then(() => {
+    if (authError.value && !authError.value.success) {
+      notifyAlert("error", authError.value.error.message);
+      return;
+    }
+    receiveOrders.value = !receiveOrders.value;
+  });
 };
 
 const receiveOrdersHandling = () => {
-  receiveOrders.value = !receiveOrders.value;
-  editReceiveOrders();
+    editReceiveOrders();
 };
 
 const navlinks = computed(() => {
@@ -208,50 +213,50 @@ const completeDataHandler = () => {
               }}</v-list-item-subtitle>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
-            <v-list-item>
+            <v-list-item v-if="userType === 'provider'">
               <template v-slot:prepend>
                 <v-icon
                   color="primary"
                   size="42"
-                  class="px-7"
+                  class="pr-4"
                   v-if="receiveOrders"
                   @click="receiveOrdersHandling"
                   >mdi-toggle-switch</v-icon
                 >
                 <v-icon
                   size="42"
-                  class="px-7"
+                  class="pr-4"
                   v-if="!receiveOrders"
                   @click="receiveOrdersHandling"
                   >mdi-toggle-switch-off</v-icon
                 >
-                <v-list-item-title class="font-weight-bold pointer">
-                  استقبال الطلبات
-                </v-list-item-title>
               </template>
+              <v-list-item-title class="font-weight-bold pointer">
+                استقبال الطلبات
+              </v-list-item-title>
             </v-list-item>
-            <v-divider class="my-2 text-primary" thickness="2"></v-divider>
+            <v-divider class="my-2 text-primary" thickness="2" v-if="userType === 'provider'"></v-divider>
             <v-list-item>
               <template v-slot:prepend>
-                <v-icon color="primary" size="38" class="px-7"
+                <v-icon color="primary" size="38" class="pr-4"
                   >mdi-swap-horizontal</v-icon
                 >
-                <v-list-item-title
-                  class="font-weight-bold pointer"
-                  @click="handleSignOut"
-                  v-if="userType === 'provider'"
-                >
-                  الدخول كمستخدم
-                </v-list-item-title>
-
-                <v-list-item-title
-                  class="font-weight-bold pointer"
-                  @click="handleSignOut"
-                  v-if="userType === 'user'"
-                >
-                  الدخول كمزود خدمه
-                </v-list-item-title>
               </template>
+              <v-list-item-title
+                class="font-weight-bold pointer"
+                @click="handleSignOut"
+                v-if="userType === 'provider'"
+              >
+                الدخول كمستخدم
+              </v-list-item-title>
+
+              <v-list-item-title
+                class="font-weight-bold pointer"
+                @click="handleSignOut"
+                v-if="userType === 'user'"
+              >
+                الدخول كمزود خدمه
+              </v-list-item-title>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
             <BaseConfirmActionDialog

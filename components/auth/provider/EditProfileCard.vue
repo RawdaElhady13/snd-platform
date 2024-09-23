@@ -4,7 +4,13 @@ import type { ResponseData } from "~/interfaces/response/response.interface";
 import type { Country } from "~/interfaces/shared/shared.interface";
 import { brand } from "~/core/manager/AssetsManager";
 import type { AuthResponse } from "~/interfaces/response/response.interface";
+import type { Document } from "~/interfaces/provider/documents.interface";
 import type { SNDProvider } from "~/interfaces/auth/auth.interface";
+import type {
+  Parent,
+  UserServicesList,
+  UserServicesListResponse,
+} from "~/interfaces/user/services-list/servicesList.interface";
 
 const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>(null);
@@ -14,28 +20,34 @@ const { user, authError } = storeToRefs(authStore);
 
 const { update, completeData, logout } = useAuthStore();
 const updateBtnLoading = ref(false);
-interface EditUserFormData {
-  email: null | string;
-  name: null | string;
-  company_name: null | string;
-  phone_number: null | string;
-  country_code: null | string;
-  city_id: null | number;
-  password: null | string;
-}
+// interface EditUserFormData {
+//   email: null | string;
+//   name: null | string;
+//   company_name: null | string;
+//   business_type:null | string,
+//   service_id: null | string;
+//   phone_number: null | string;
+//   country_code: null | string;
+//   city_id: null | number;
+//   password: null | string;
+// }
 
-const formData = ref<EditUserFormData>({
+const formData = ref({
   email: null,
   name: null,
   company_name: null,
+  business_type: "individual",
+  service_id: null,
   phone_number: null,
   country_code: null,
   city_id: null,
   password: null,
+  device_token: "",
 });
 const confirmedPassword = ref(null);
 const deleteMessage = ref(null);
 const messageInput = ref(null);
+const companyNameCheck = ref(false);
 
 const showPassword = ref(false);
 const showConfirmPassword = ref(false);
@@ -48,6 +60,16 @@ const loading = ref(false);
 const dialogActivation = ref(false);
 type UserType = "user" | "provider";
 const userType = ref<UserType>("provider");
+const provider_service_id = ref(null);
+const serviceList = ref<Parent[]>([]);
+const subServiceList = ref<UserServicesList[]>([]);
+  const documentList = ref<Document[]>([]);
+
+  interface DocumentInput {
+  document: Document;
+  value: File | null;
+}
+const documentsData = ref<DocumentInput[]>([]);
 
 const validationRules = ref({
   required: (v: any) => !!v || t("required"),
@@ -56,6 +78,7 @@ const userEditFormValidation = {
   required: (v: any) => !!v || t("required"),
   min: (v: any) => v.length >= 4 || t("at_least_four_char"),
   match: (v: any) => v == formData.value.password || t("password_match"),
+  name: (v: any) => v.length >= 2 || t("name_condition"),
 };
 
 const fetchCountries = async () => {
@@ -98,19 +121,21 @@ const editFormSubmit = async () => {
   const { valid } = await userEditFormRef.value?.validate();
   if (!valid) return;
 
-  console.log("ee");
   const fd = new FormData();
   for (const name in formData.value) {
     if (name == "password") continue;
+    if (name == "email") continue;
+    if (name === "service_id") continue;
+    if (name === "device_token") continue;
+    if (name === "business_type") continue;
+
     if (name == "company_name") {
       if (user.value.sndProvider?.company_name) {
         // @ts-ignore
         fd.append(name, formData.value[name]);
       }
-
       continue;
     }
-
     // @ts-ignore
     fd.append(name, formData.value[name]);
   }
@@ -134,12 +159,58 @@ const completeFormData = async () => {
   const { valid } = await userEditFormRef.value?.validate();
   if (!valid) return;
 
-  console.log("ee");
+  const deviceToken = await getDeviceToken();
   const fd = new FormData();
   for (const name in formData.value) {
+    if (name == "email") continue;
+    if (name === "device_token") {
+      fd.append(name, deviceToken);
+      continue;
+    }
+    if (name == "company_name") {
+      if (
+        user.value.sndProvider?.company_name ||
+        formData.value["company_name"]
+      ) {
+        // @ts-ignore
+        fd.append(name, formData.value[name]);
+      }
+      continue;
+    }
+    if (name === "business_type") {
+      if (companyNameCheck.value) {
+        fd.append("business_type", "company");
+      } else {
+        fd.append("business_type", "individual");
+      }
+      continue;
+    }
+    if (name === "city_id") {
+      if (formData.value["city_id"]) {
+        fd.append("city_id[]", formData.value.city_id);
+      }
+      continue;
+    }
+    if (name === "service_id") {
+      if (formData.value["service_id"]) {
+        fd.append("service_id[]", formData.value.service_id);
+      }
+      continue;
+    }
     // @ts-ignore
     fd.append(name, formData.value[name].toString());
   }
+  if (documentList.value.length) {
+    documentsData.value.forEach((item, index) => {
+      if (item.value) {
+        //@ts-ignore
+        fd.append(`document_id[${index}]`, item.document.id);
+        //@ts-ignore
+        fd.append(`native_value[${index}]`, item.value);
+      }
+    });
+  }
+
   if (file.value) {
     fd.append("avatar_path", file.value);
   }
@@ -191,17 +262,69 @@ const deleteProfile = async () => {
       }, 300);
     });
 };
+
+const fetchServices = () => {
+  useAppFetch<UserServicesListResponse>()
+    .shared.eventGetServicesParents()
+    .then((response) => {
+      response.data.forEach((item) => {
+        const ar = serviceList.value.filter(
+          (storedItem) => storedItem.id == item.parent.id
+        );
+        if (!ar.length) {
+          serviceList.value.push(item.parent);
+        }
+      });
+    });
+};
+
+const fetchSubServices = () => {
+  if (!provider_service_id.value) return;
+  subServiceList.value = [];
+  useAppFetch<UserServicesListResponse>()
+    .shared.eventGetServicesChildOfParent(provider_service_id.value)
+    .then((response) => {
+      subServiceList.value = response.data;
+    });
+};
+const changeService = (value: string | null) => {
+  formData.value.service_id = null;
+  fetchSubServices();
+};
+const fetchDocuments = () => {
+  useAppFetch<ResponseData<Document>>()
+    .provider.eventDocuments()
+    .then((response) => {
+      documentList.value = response.data;
+
+      response.data.forEach((doc) => {
+        const ob: DocumentInput = {
+          document: doc,
+          value: null,
+        };
+
+        documentsData.value.push(ob);
+      });
+    });
+};
+const addUploadedFile = (file: File, index: number) => {
+  documentsData.value[index].value = file;
+};
+
 onMounted(() => {
   fetchCountries().then(() => {
     setData();
   });
+
+  fetchServices();
+  fetchDocuments();
 });
 </script>
 
 <template>
   <v-form ref="userEditFormRef" @submit.prevent="editFormSubmit">
-    <input autocomplete="on"  type="email" class="dummy-input">
-    <input autocomplete="on" type="password" class="dummy-input">
+    <input autocomplete="on" type="email" class="dummy-input" />
+    <input autocomplete="on" type="password" class="dummy-input" />
     <div
       class="d-flex flex-column flex-md-row align-md-center py-10 ga-6 justify-space-between align-start"
     >
@@ -259,8 +382,40 @@ onMounted(() => {
     </div>
 
     <v-row>
-      <!-- Name -->
+      <!-- COMPANY_NAME_CHECK -->
+      <v-col cols="12" v-if="!user.sndProvider?.complete_data">
+        <v-checkbox
+          density="compact"
+          :hide-details="true"
+          color="primary"
+          v-model="companyNameCheck"
+          :label="$t('company_name_check')"
+          class="font-weight-bold text-on-surface"
+        ></v-checkbox>
+        <v-divider
+          length="140"
+          color="primary"
+          thickness="1"
+          opacity="25"
+        ></v-divider>
+      </v-col>
+      <!-- COMPANY_NAME -->
+      <v-col
+        cols="12"
+        sm="6"
+        v-if="user.sndProvider?.company_name || companyNameCheck"
+      >
+        <label class="font-weight-medium">{{ $t("company_name") }}</label>
+        <v-text-field
+          :rules="[userEditFormValidation.required]"
+          v-model="formData.company_name"
+          type="text"
+          variant="solo-filled"
+          class="mt-1"
+        ></v-text-field>
+      </v-col>
 
+      <!-- Name -->
       <v-col cols="12" sm="6">
         <label class="font-weight-medium">{{ $t("name") }}</label>
         <v-text-field
@@ -271,24 +426,10 @@ onMounted(() => {
           class="mt-1"
         ></v-text-field>
       </v-col>
-
-      <!-- COMPANY_NAME -->
-      <v-col cols="12" sm="6" v-if="user.sndProvider?.company_name">
-        <label  class="font-weight-medium">{{
-          $t("company_name")
-        }}</label>
-        <v-text-field
-          :rules="[userEditFormValidation.required]"
-          v-model="formData.company_name"
-          type="text" 
-          variant="solo-filled"
-          class="mt-1"
-        ></v-text-field>
-      </v-col>
-
+      <v-col cols="12" ></v-col>  
       <!-- EMAIL -->
       <v-col cols="12" sm="6">
-        <label  class="font-weight-medium">{{ $t("email") }}</label>
+        <label class="font-weight-medium">{{ $t("email") }}</label>
         <v-text-field
           v-model="formData.email"
           :disabled="!!user.sndProvider?.email"
@@ -297,16 +438,12 @@ onMounted(() => {
           width="100%"
           placeholder="triosnd@gmail.com"
           variant="solo-filled"
-          
         ></v-text-field>
       </v-col>
-  
-      <!-- COUNTRY -->
 
+      <!-- COUNTRY -->
       <v-col cols="12" sm="6">
-        <label  class="font-weight-medium">{{
-          $t("country")
-        }}</label>
+        <label class="font-weight-medium">{{ $t("country") }}</label>
         <v-select
           :disabled="user.sndProvider?.complete_data"
           @update:model-value="countryChanged"
@@ -318,14 +455,13 @@ onMounted(() => {
           item-title="name"
           :placeholder="$t('country')"
           menu-icon="mdi-chevron-down"
-          
         >
         </v-select>
       </v-col>
-      <!-- CITIES -->
 
+      <!-- CITIES -->
       <v-col cols="12" sm="6">
-        <label >{{ $t("city") }}</label>
+        <label>{{ $t("city") }}</label>
         <v-select
           :disabled="!selectedCountry?.cities.length"
           v-model="formData.city_id"
@@ -339,17 +475,16 @@ onMounted(() => {
           :no-data-text="$t('select_country')"
         ></v-select>
       </v-col>
-          <!-- Phone Number -->
-          <v-col cols="12" sm="6">
-        <label  class="font-weight-medium">{{
-          $t("phone_number")
-        }}</label>
+
+      <!-- Phone Number -->
+      <v-col cols="12" sm="6">
+        <label class="font-weight-medium">{{ $t("phone_number") }}</label>
         <BaseFormsPhoneField
           :required="false"
           :disabled="!!user.sndProvider?.phone_number"
           :country-no-change="true"
           :country="selectedCountry"
-          v-model="formData.phone_number"      
+          v-model="formData.phone_number"
           variant="solo-filled"
           :placeholder="$t('phone_number')"
           class="mt-1"
@@ -358,11 +493,47 @@ onMounted(() => {
       </v-col>
 
       <template v-if="!user.sndProvider?.complete_data">
+        <!-- Provider_service -->
+        <v-col cols="12" md="6">
+          <label class="font-weight-medium"
+            >{{ $t("provider_service") }}</label
+          >
+          <v-select
+            autocomplete="off"
+            v-model="provider_service_id"
+            @update:model-value="changeService"
+            :items="serviceList"
+            item-value="id"
+            item-title="name"
+            variant="solo-filled"
+            :placeholder="$t('provider_service')"
+            class="mt-1"
+            :rules="[(v: any) => !!v || $t('provider_service_required')]"
+          ></v-select>
+        </v-col>
+        <!-- PROVIDER_SUB_SERVICE -->
+        <v-col cols="12" md="6">
+          <label class="font-weight-medium"
+            >{{ $t("provider_sub_service") }}
+           </label
+          >
+          <v-select
+            autocomplete="off"
+            v-model="formData.service_id"
+            :items="subServiceList"
+            item-value="id"
+            item-title="name"
+            variant="solo-filled"
+            :placeholder="$t('provider_sub_service')"
+            class="mt-1"
+            :rules="[(v: any) => !!v || $t('provider_sub_service_required')]"
+            :no-data-text="$t('provider_service_msg')"
+          ></v-select>
+        </v-col>
+
         <!-- PASSWORD -->
         <v-col cols="12" sm="6">
-          <label class="font-weight-medium">{{
-            $t("password")
-          }}</label>
+          <label class="font-weight-medium">{{ $t("password") }}</label>
           <v-text-field
             v-model="formData.password"
             :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
@@ -370,7 +541,6 @@ onMounted(() => {
             variant="solo-filled"
             :type="showPassword ? 'text' : 'password'"
             class="mt-1"
-
             :placeholder="$t('password')"
             :rules="[
               userEditFormValidation.required,
@@ -380,16 +550,13 @@ onMounted(() => {
         </v-col>
         <!-- CONFIRM_PASSWORD -->
         <v-col cols="12" sm="6">
-          <label  class="font-weight-medium">{{
-            $t("confirm_password")
-          }}</label>
+          <label class="font-weight-medium">{{ $t("confirm_password") }}</label>
           <v-text-field
             v-model="confirmedPassword"
             :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
             @click:append-inner="showConfirmPassword = !showConfirmPassword"
             :type="showConfirmPassword ? 'text' : 'password'"
             class="mt-1"
-         
             variant="solo-filled"
             :placeholder="$t('confirm_password')"
             :rules="[
@@ -398,7 +565,26 @@ onMounted(() => {
             ]"
           ></v-text-field>
         </v-col>
+        <!-- Documents -->
+        <template v-if="documentList.length">
+          <v-col cols="12" md="6" v-for="(doc, index) in documentList">
+            <AuthUploadPhotoCard
+              v-if="doc.type === 'image'"
+              @send-file="(file) => addUploadedFile(file, index)"
+              :label="doc.name"
+              :required="doc.is_required"
+            >
+            </AuthUploadPhotoCard>
+            <AuthUploadFileCard
+              v-if="doc.type === 'file'"
+              @send-file="(file) => addUploadedFile(file, index)"
+              :label="doc.name"
+              :required="doc.is_required"
+            />
+          </v-col>
+        </template>
       </template>
+
       <!-- BUTTON -->
       <v-col
         v-if="user.sndProvider?.complete_data"

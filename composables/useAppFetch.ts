@@ -65,7 +65,7 @@ export const useAppFetch = <T>() => {
             eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
             eventGetOrders: (status: string, type: OrderType, page: number) => apiCall.get(`/service-orders?status=${status}&type=${type}&page=${page}`),
             eventGetOrder: (id: string) => apiCall.get(`/service-orders/${id}`),
-            eventAddRating: (id: string, formdata: FormData) => apiCall.post(`/service-orders/${id}/rate`, formdata),
+            eventAddRating: (id: string, formdata: FormData) => apiCall.post(`/service-orders/${id}/user/rate`, formdata),
             eventGetUserOrderBids: (id: string) => apiCall.get(`/service-order-bids?service_order_id=${id}`),
             eventOrderBidsAccept: (id: string) => apiCall.post(`/service-order-bids/${id}/accept`),
             eventOrderBidsReject: (id: string) => apiCall.post(`/service-order-bids/${id}/reject`),
@@ -117,6 +117,7 @@ export const useAppFetch = <T>() => {
             eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
             eventGetOrders: (status: string, type: OrderType) => apiCall.get(`/providers/service-orders?status=${status}&type=${type}`),
             eventGetOrder:(id:string , status:string)=>apiCall.get(`/providers/service-orders/${id}?status=${status}&type=all`),
+            eventAddRating: (id: string, formdata: FormData) => apiCall.post(`/service-orders/${id}/rate`, formdata),
 
 
 

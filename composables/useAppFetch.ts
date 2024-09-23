@@ -11,6 +11,8 @@ export const useAppFetch = <T>() => {
     const config = useRuntimeConfig();
     const BASE_URL = config.public.apiBaseURL;
 
+    interface test {status: string, type?: string, page?: number}
+
 
     const headers: HeadersInit = {
         Accept: "application/json",
@@ -115,7 +117,7 @@ export const useAppFetch = <T>() => {
             eventGetOrderStatistics: () => apiCall.get(`/auth/providers/stats`),
             eventGetOrderOptions: (service_id: string) => apiCall.get(`/service-options?service_id=${service_id}`),
             eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
-            eventGetOrders: (status: string, type: OrderType) => apiCall.get(`/providers/service-orders?status=${status}&type=${type}`),
+            eventGetOrders: ({status, type = 'all', page = 1} : {status: string, type?: string, page?: number}) => apiCall.get(`/providers/service-orders?status=${status}&type=${type}&page=${page}`),
             eventGetOrder:(id:string , status:string)=>apiCall.get(`/providers/service-orders/${id}?status=${status}&type=all`),
             eventAddRating: (id: string, formdata: FormData) => apiCall.post(`/service-orders/${id}/rate`, formdata),
 

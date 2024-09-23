@@ -1,13 +1,23 @@
 <template>
     <v-sheet class="provider-order-details py-16">
         <v-container>
+            <div class="routes font-weight-bold mb-10 mt-16 d-flex align-center ga-1">
+                <NuxtLink class="text-brand-color-text-default pointer" @click="localePath($router.back())">
+                    {{ orderTitle }}
+                </NuxtLink>
+                <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
+                <v-icon v-else>mdi-chevron-right</v-icon>
+                <NuxtLink class="text-primary">
+                    {{ orderDetails?.service.name }}
+                </NuxtLink>
+            </div>
             <v-card variant="outlined" class="details-card px-10 py-16">
                 <div class="w-100 d-flex flex-column align-center justify-center mb-10">
                     <h3 class="text-primary text-center head-line">تفاصيل الطلب</h3>
                     <v-img width="180" height="40" src="~/assets/img/accessories/acc-5.png"></v-img>
                 </div>
                 <div class="d-flex ga-7 align-center mb-16">
-                    <v-avatar size="50" image="~/assets/img/avatar.png"></v-avatar>
+                    <v-avatar size="55" image="~/assets/img/avatar.png"></v-avatar>
                     <div class="d-flex flex-column">
                         <span class="user-name font-weight-bold">{{ orderDetails?.user.name }}</span>
                         <v-rating readonly :length="5" :size="25" :model-value="orderDetails?.user.avg_rate"
@@ -24,81 +34,100 @@
                             </component>
                         </v-col>
                     </template>
-                    <v-col class="mx-auto" cols="12" md="6">
 
+                    <template v-if="route.params.status == 'fresh'">
+                        <v-col class="fresh_order mx-auto" cols="12" md="6">
+                            <v-btn block v-if="!orderDetails?.service.is_target_price" color="primary">قبول</v-btn>
+                            <!-- <v-btn color="primary" block v-if="orderDetails?.service.is_target_price">تقديم
+                                سعر
+                            </v-btn> -->
+                            <base-gradient-btn v-if="orderDetails?.service.is_target_price" @click="dialog = true"
+                                :loading="ratingLoading" :disabled="ratingLoading" height="40px" block width="100%">
+                                تقديم سعر
+                            </base-gradient-btn>
+                            <v-dialog v-model="dialog" width="auto">
+                                <v-card class="d-flex align-center flex-column pa-10" rounded="lg">
+                                    <h5 class="text-h5">{{ $t('evaluationn') }}</h5>
+                                    <v-rating hover v-model="rating" active-color="primary" color="grey-lighten-1"
+                                        class="mt-6 mb-6" size="30" empty-icon="mdi-star"></v-rating>
+                                    <div class="d-flex flex-column" v-if="orderDetails">
+                                        <v-text-field :placeholder="$t('add_comment')" v-model="textInput" class="mt-2"
+                                            variant="solo-filled" type="text" density="compact">
+                                        </v-text-field>
+                                        <base-gradient-btn @click="addRating(orderDetails.id.toString())"
+                                            min-width="325px" height="40" :loading="ratingLoading"
+                                            :disabled="ratingLoading">
+                                            {{ $t('confirm') }}
+                                        </base-gradient-btn>
+                                    </div>
+                                </v-card>
+                            </v-dialog>
+                        </v-col>
+                        <v-col>
+                            <v-btn color="grey-lighten-1" block>مشاركه</v-btn>
+                        </v-col>
+                    </template>
 
+                    <template v-if="route.params.status == 'direct'">
+                        <v-col class="direct_order mx-auto" cols="12" md="6">
+                            <v-btn block> قبول</v-btn>
+                        </v-col>
+                        <v-col cols="12" md="6">
+                            <v-btn block>رفض</v-btn>
+                        </v-col>
 
-<!-- 
-                        <template v-if="$route.params.status === 'direct'">
-                            <v-btn color="success">accept</v-btn>
-                            <v-btn color="error">reject</v-btn>
-                        </template>
-                        <template v-if="$route.params.status === 'fresh'">
-                            <v-btn> if target price has a price accept</v-btn>
-                            <v-btn>  else add offer </v-btn>
-                            <v-btn>share</v-btn>
-                        </template>
-                        <template v-if="$route.params.status === 'sent'">
-                            <v-btn> offer open dialog to edit price </v-btn>
-                            <v-btn>delete</v-btn>
-                        </template>
-                        <template v-if="$route.params.status === 'scheduled'">
-                            <v-btn> start </v-btn>
-                        </template>
-                        <template v-if="$route.params.status === 'active'">
-                            <v-btn>order complated</v-btn>
-                        </template>
-                        <template v-if="$route.params.status === 'complated'">
-                            <v-btn> rate btn </v-btn>
-                        </template> -->
+                    </template>
 
-
-
-
-                        <v-btn block
-                            v-if="orderDetails?.service.is_target_price"
-                            color="primary">قبول</v-btn>
-                        <v-btn block
-                            v-if="orderDetails?.status == 'pending'  && orderDetails.service.is_target_price">تقديم
-                            سعر
+                    <template v-if="route.params.status == 'scheduled'">
+                        <v-btn color="primary" block class="mx-auto">
+                            ابدأ الطلب
                         </v-btn>
 
-
-                    </v-col>
-                    <v-col class="mx-auto">
-                        <v-btn block v-if="orderDetails?.status == 'pending'">مشاركة</v-btn>
-                    </v-col>
+                    </template>
 
 
-                    <v-col class=" mx-auto" cols="12" md="6">
-                        <v-btn v-if="orderDetails?.status == 'sent'" block>الغاء الطلب</v-btn>
-                    </v-col>
-                    <v-col class=" mx-auto" cols="12" md="6">
-                        <v-btn v-if="orderDetails?.status == 'in_progress'" block>بدأ الطلب</v-btn>
-                    </v-col>
-                    <!-- <v-col class=" mx-auto" cols="12" md="6">
-                        <v-dialog max-width="500" v-if="orderDetails?.status == 'in_progress_live'">
-                            <template v-slot:activator="{ props: activatorProps }">
-                                <v-btn color="primary" block>تقييم الطلب</v-btn>
-                            </template>
-
-                            <template v-slot:default="{ isActive }">
-                                <v-card title="Dialog">
-                                    <v-card-text>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                        incididunt ut labore et dolore magna aliqua.
-                                    </v-card-text>
-
-                                    <v-card-actions>
-                                        <v-spacer></v-spacer>
-
-                                        <v-btn text="Close Dialog" @click="isActive.value = false"></v-btn>
-                                    </v-card-actions>
-                                </v-card>
-                            </template>
+                    <template v-if="route.params.status == 'completed'">
+                        <base-gradient-btn @click="dialog = true" :loading="ratingLoading" :disabled="ratingLoading"
+                            height="40px" block width="100%">
+                            {{ $t('evaluation') }}
+                        </base-gradient-btn>
+                        <v-dialog v-model="dialog" width="auto">
+                            <v-card class="d-flex align-center flex-column pa-10" rounded="lg">
+                                <h5 class="text-h5">{{ $t('evaluationn') }}</h5>
+                                <v-rating hover v-model="rating" active-color="primary" color="grey-lighten-1"
+                                    class="mt-6 mb-6" size="30" empty-icon="mdi-star"></v-rating>
+                                <div class="d-flex flex-column" v-if="orderDetails">
+                                    <v-text-field :placeholder="$t('add_comment')" v-model="textInput" class="mt-2"
+                                        variant="solo-filled" type="text" density="compact">
+                                    </v-text-field>
+                                    <base-gradient-btn @click="addRating(orderDetails.id.toString())" min-width="325px"
+                                        height="40" :loading="ratingLoading" :disabled="ratingLoading">
+                                        {{ $t('confirm') }}
+                                    </base-gradient-btn>
+                                </div>
+                            </v-card>
                         </v-dialog>
-                    </v-col> -->
+                    </template>
 
+                    <template v-if="route.params.status == 'active'">
+                        <v-btn color="primary" block>
+                            انهاء الطلب
+
+                        </v-btn>
+
+                    </template>
+
+
+
+                    <template v-if="route.params.status == 'sent'">
+                        <v-col cols="12" md="6" class="mx-auto">
+                            <v-btn block>تعديل السعر</v-btn>
+                        </v-col>
+                        <v-col cols="12" md="6" class="mx-auto">
+                            <v-btn append-inner-icon="mdi-trash" block>حذف</v-btn>
+                        </v-col>
+
+                    </template>
 
 
 
@@ -112,19 +141,76 @@
 </template>
 
 <script setup lang="ts">
+import { ProviderRoutes } from '~/core/manager/RoutesManager';
 import type { ProviderOrder, ProviderOrderResponse, Option } from '~/interfaces/provider/orders/order.interface';
+import type { ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { OrderOption } from '~/interfaces/user/orders/orderOptions.interface';
 const route = useRoute()
 const orderDetails = ref<ProviderOrder | null>(null)
 const optionValuesList = ref<any[]>([])
 const unRepeatedOptions = ref<Option[]>([])
+const dialog = ref(false);
+const rating = ref(1);
+const ratingLoading = ref(false)
+const textInput = ref(null);
+
+const orderTitle = computed(() => {
+    if (route.params.status == 'direct') {
+        return 'الطلبات المباشرة'
+    }
+    if (route.params.status == 'fresh') {
+        return 'الطلبات الجديدة'
+    }
+    if (route.params.status == 'sent') {
+        return 'الطلبات المرسلة'
+    }
+    if (route.params.status == 'scheduled') {
+        return 'الطلبات المجدوله'
+    }
+    if (route.params.status == 'completed') {
+        return 'الطلبات المكتملة'
+    }
+    if (route.params.status == 'active') {
+        return 'الطلبات النشطه'
+    }
+    if (route.params.status == 'cancelled') {
+        return 'الطلبات الملغاه'
+    }
+
+})
+
 // const obj=ref({
 //     1:{'route':route.params.status,'name':'الطلبات الجديده'},
 //     2:{},
 // })
+
 definePageMeta({middleware:['auth','snd-provider']})
+
+
+const addRating = (id: string) => {
+    ratingLoading.value = true;
+
+    const fd = new FormData();
+    fd.append("rate", rating.value.toString());
+
+
+    useAppFetch<ResponseWithValue<string>>()
+        .provider.eventAddRating(id.toString(), fd)
+        .then((response) => {
+            notifyAlert("success", response.meta.message);
+        })
+        .catch((error) => {
+            SET_ERROR(error);
+        })
+        .finally(() => {
+            ratingLoading.value = false;
+            dialog.value = false;
+        });
+};
+
+
 const fetchOrderDetails = () => {
-    useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString() , route.params.status.toString()).then((response) => {
+    useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString()).then((response) => {
         orderDetails.value = response.data
         const ar: number[] = []
         const repeatedId: number[] = []

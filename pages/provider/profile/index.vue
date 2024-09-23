@@ -88,7 +88,7 @@ onMounted(() => {
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
             <AuthProviderAddService v-if="selectedType=='services'"/>
 
-            <!-- <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" /> -->
+            <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" />
 
 
         </v-container>

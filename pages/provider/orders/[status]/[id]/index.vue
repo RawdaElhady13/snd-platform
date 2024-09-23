@@ -24,11 +24,8 @@
                             </component>
                         </v-col>
                     </template>
-                    <v-col class="mx-auto" cols="12" md="6">
 
-
-
-<!-- 
+                    <!-- 
                         <template v-if="$route.params.status === 'direct'">
                             <v-btn color="success">accept</v-btn>
                             <v-btn color="error">reject</v-btn>
@@ -55,19 +52,19 @@
 
 
 
-                        <v-btn block
-                            v-if="orderDetails?.service.is_target_price"
-                            color="primary">قبول</v-btn>
-                        <v-btn block
-                            v-if="orderDetails?.status == 'pending'  && orderDetails.service.is_target_price">تقديم
-                            سعر
-                        </v-btn>
+                    <template v-if="orderDetails?.status == 'pending'">
+                        <v-col class="fresh_order mx-auto" cols="12" md="6">
+                            <v-btn block v-if="!orderDetails?.service.is_target_price" color="primary">قبول</v-btn>
+                            <v-btn block v-if="orderDetails.service.is_target_price">تقديم
+                                سعر
+                            </v-btn>
+                        </v-col>
+                        <v-col>
+                            <v-btn block>مشاركه</v-btn>
+                        </v-col>
+                    </template>
 
 
-                    </v-col>
-                    <v-col class="mx-auto">
-                        <v-btn block v-if="orderDetails?.status == 'pending'">مشاركة</v-btn>
-                    </v-col>
 
 
                     <v-col class=" mx-auto" cols="12" md="6">

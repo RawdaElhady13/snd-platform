@@ -104,22 +104,23 @@ export const useNotificationsStore = defineStore("notifications", () => {
 
   /*##########[ COMPUTED ]##########*/
   const orderNotifications = computed(() => {
-    return notifications.value.filter((item) => item.type.includes("ORDER"));
+    return notifications.value.filter((item) => item.type && item.type.includes("ORDER"));
   });
   const publicNotifications = computed(() => {
     return notifications.value.filter((item) => {
-      if (!item.type.includes("ORDER") && !item.type.includes("BUBBLE")) return item
+      if (item.type && !item.type.includes("ORDER") && !item.type.includes("BUBBLE")) return item
 
     })
   });
   const bubbleNotification = computed(() => {
-    return notifications.value.filter((item) => item.type.includes('BUBBLE'))
+    console.log(notifications.value)
+    return notifications.value.filter((item) => item.type && item.type.includes('BUBBLE'))
   })
   const notReadNotification = computed(() => {
     return notifications.value.filter((item) => !item.is_read);
   });
   const notReadNotificationLength = computed(
-    () => notReadNotification.value.filter(item=>item.type!='BUBBLE').length
+    () => notReadNotification.value.filter(item=>item.type && item.type!='BUBBLE').length
   );
   const publicNotificationLength = computed(
     () => publicNotifications.value.filter((item) => !item.is_read).length
@@ -133,7 +134,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
     loading.value = true;
     await useAppFetch<ResponseData<Notification>>()[userType.value].eventGetNotifications(page.value)
       .then((response) => {
-        notifications.value = response.data;
+        notifications.value = [...response.data];
         meta.value = response.meta;
 
         if (meta.value.current_page < meta.value.last_page) {

@@ -463,7 +463,7 @@ onMounted(() => {
       <v-col cols="12" sm="6">
         <label>{{ $t("city") }}</label>
         <v-select
-          :disabled="!selectedCountry?.cities.length"
+          :disabled="selectedCountry?.cities.length"
           v-model="formData.city_id"
           :items="selectedCountry?.cities"
           :placeholder="$t('city')"

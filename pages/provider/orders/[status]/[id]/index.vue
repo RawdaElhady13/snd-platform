@@ -210,7 +210,7 @@ const addRating = (id: string) => {
 
 
 const fetchOrderDetails = () => {
-    useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString()).then((response) => {
+    useAppFetch<ProviderOrderResponse>().provider.eventGetOrder(route.params.id.toString(), route.params.status.toString()).then((response) => {
         orderDetails.value = response.data
         const ar: number[] = []
         const repeatedId: number[] = []

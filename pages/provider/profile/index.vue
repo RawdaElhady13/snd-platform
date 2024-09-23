@@ -53,7 +53,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <v-sheet color="" class="py-16">
+    <v-sheet  class="py-16">
 
         <v-container>
             <div class="d-flex ga-5 ga-sm-7 ga-md-10 pt-16 text-brand-color-text-default overflow-auto pb-3 tabs-wrap">

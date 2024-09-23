@@ -1,5 +1,5 @@
 <template>
-    <v-sheet class="pt-5 pb-16" color="trasparent">
+    <v-sheet class="pt-5 pb-16" >
         <v-container>
             <v-row>
                 <v-col cols="12" md="4" sm="6">

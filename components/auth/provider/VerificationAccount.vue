@@ -4,20 +4,22 @@
       <v-col cols="12" sm="6" v-for="(doc, index) in documentsData">
         <AuthUploadPhotoCard
           v-if="doc.document.type === 'image'"
-         
+
           :image="doc.value"
           @send-file="(file :File) => addUploadedFile(file, index)"
           :label="doc.document.name"
         />
         <AuthUploadFileCard
           v-if="doc.document.type === 'file'"
-      
+
           @send-file="(file :File) => addUploadedFile(file, index)"
           :label="doc.document.name"
         />
       </v-col>
 
+
       <v-col cols="12" sm="6" class="mx-auto mt-5">
+
                 <v-btn :loading="loading" :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" rounded="lg"
                     @click="sendUserVerification" block color="primary" class=" text-white" height="50">
                     <span v-if="fullUser?.verification_cards?.status == 'pending'">{{ $t('review') }}</span>
@@ -26,7 +28,9 @@
                     <span v-else>{{ $t('send') }}</span>
                 </v-btn>
 
+
             </v-col>
+
     </v-row>
   </div>
 </template>

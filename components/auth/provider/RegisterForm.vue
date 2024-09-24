@@ -298,7 +298,7 @@ onMounted(() => {
 
 <template>
   <v-form ref="formRef" autocomplete="false" @submit.prevent="onSubmit">
-    <input autocomplete="on"  type="email" class="dummy-input">
+    <input autocomplete="on"  type="email" class="dummy-input" id="email">
     <input autocomplete="on" type="password" class="dummy-input">
     <p v-if="authStore.authError && !authStore.authError.success" class="text-body-2 font-weight-bold text-error mb-2">
       {{ authStore.authError.error.message }}
@@ -357,7 +357,7 @@ onMounted(() => {
               <v-col cols="12" md="6">
                 <label for="email" class="font-weight-medium">{{ $t("email") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field   v-model="formData.email" variant="solo-filled" type="email"
+                <v-text-field id="email"  v-model="formData.email" variant="solo-filled" type="email"
                   :rules="[(v: any) => !!v || $t('email_required'), validationRules.email]" :placeholder="$t('email')"
                   class="mt-1"></v-text-field>
               </v-col>

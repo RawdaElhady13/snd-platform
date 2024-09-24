@@ -53,8 +53,19 @@ export interface SNDProvider {
     iban_number: any
     account_type: any
     country_code: string
-    documents: any[]
+    documents: Document[]
 }
+export interface Document {
+    document: {
+        id: number
+        name: string
+        placeholder: string
+        type: string
+        order: number
+        is_required: boolean
+      }
+    native_value: string
+  }
 export interface SNDUserVerficationCards {
     card_id_front: string
     card_id_back: string

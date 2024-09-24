@@ -127,7 +127,7 @@ onMounted(() => {
 <template>
     <v-form ref="formRef" @submit.prevent="onSubmit">
         <!-- <h6 class="text-h6 font-weight-bold mt-2 mb-3">{{ $t('finish_sign_up') }}</h6> -->
-        <input autocomplete="on"  type="email" class="dummy-input">
+        <input autocomplete="on"  type="email" class="dummy-input" id="email">
         <input autocomplete="on" type="password" class="dummy-input">
         <p v-if="authStore.authError && !authStore.authError.success"
             class="text-body-2 font-weight-bold text-error mb-2"> {{ authStore.authError.error.message }} </p>

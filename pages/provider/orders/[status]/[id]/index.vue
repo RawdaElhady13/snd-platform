@@ -50,68 +50,37 @@
             <v-row>
 
               <template v-if="route.params.status == 'fresh'">
-                <v-col class="fresh_order mx-auto mt-14" cols="12" md="4">
+                <v-col class="fresh_order mx-auto " cols="12" md="4">
                   <v-btn height="45" block rounded="lg" class="text-surface"
                     v-if="!orderDetails?.service.is_target_price" color="primary">قبول</v-btn>
-                  <base-gradient-btn height="45" v-if="orderDetails?.service.is_target_price" @click="dialog = true"
-                    :loading="ratingLoading" :disabled="ratingLoading" block width="100%">
-                    تقديم سعر
-                  </base-gradient-btn>
-                  <v-dialog v-model="dialog" width="auto">
-                    <v-card rounded="lg" :title="$t('target_price')">
-                      <v-card-text>
-                        <v-text-field type="number" v-model="targetPrice" :rules="[(v) => !!v || 'Required!']"
-                          variant="solo-filled" :placeholder="$t('enter_your_target_price')">
-                          <template v-slot:prepend-inner>
-                            <v-menu>
-                              <template v-slot:activator="{ props, isActive }">
-                                <v-btn size="small" color="transpernt" variant="plain" :ripple="false" v-bind="props">
-                                  {{ selectedCurrency?.slug }}
-                                  <template v-slot:append>
-                                    <v-icon v-if="isActive">mdi-chevron-up</v-icon>
-                                    <v-icon v-else>mdi-chevron-down</v-icon>
-                                  </template>
-                                </v-btn>
-                              </template>
-                              <v-list>
-                                <v-list-item v-for="(item, i) in currencies" :key="i"
-                                  @click="selectedCurrencyHandling(item)">
-                                  <v-list-item-title>
-                                    {{ item.slug }}
-                                  </v-list-item-title>
-                                </v-list-item>
-                              </v-list>
-                            </v-menu>
-                          </template>
-                        </v-text-field>
-                        <v-btn text="Send" height="45" block @click="submitHandler()" variant="elevated" rounded="lg"
-                          class="text-white mt-3" color="primary" :loading="loading"></v-btn>
-                      </v-card-text>
-                    </v-card>
-                  </v-dialog>
+                <BaseCurrencyDialog :targetPrice="targetPrice" :currencies="currencies" :selectedCurrency=""></BaseCurrencyDialog>
                 </v-col>
-                <v-col cols="12" md="4" class="mx-auto mt-14">
+                <v-col cols="12" md="4" class="mx-auto ">
                   <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">مشاركه</v-btn>
                 </v-col>
               </template>
 
               <template v-if="route.params.status == 'direct'">
-                <v-col class="direct_order mx-auto mt-14" cols="12" md="5">
-                  <v-btn height="45" rounded="lg" class="text-surface" block color="primary"> قبول</v-btn>
+                <v-col class="direct_order mx-auto " cols="12" md="5">
+                  <v-btn @click="acceptOrder('in_progress')" height="45" rounded="lg" class="text-surface" block
+                    color="primary">
+                    قبول</v-btn>
                 </v-col>
-                <v-col cols="12" md="5" class="mx-auto mt-14">
-                  <v-btn height="45" rounded="lg" color="grey-darken-1" block>رفض</v-btn>
+                <v-col cols="12" md="5" class="mx-auto">
+                  <v-btn @click="acceptOrder('rejected')" height="45" rounded="lg" color="grey-darken-1"
+                    block>رفض</v-btn>
                 </v-col>
               </template>
 
               <template v-if="route.params.status == 'scheduled'">
                 <v-col cols="12" md="6" class="mx-auto">
-                  <v-btn height="45" rounded="lg" color="primary" class="text-surface mt-14" block> ابدأ الطلب </v-btn>
+                  <v-btn @click="acceptOrder('in_progress_live')" height="45" rounded="lg" color="primary"
+                    class="text-surface " block> ابدأ الطلب </v-btn>
                 </v-col>
               </template>
 
               <template v-if="route.params.status == 'completed'">
-                <v-col cols="12" md="6" class="mx-auto mt-14">
+                <v-col cols="12" md="6" class="mx-auto ">
                   <v-btn color="primary" class="text-surface" rounded="lg" height="45" @click="dialog = true"
                     :loading="ratingLoading" :disabled="ratingLoading" block width="100%">
                     {{ $t("evaluation") }}
@@ -134,17 +103,17 @@
                   </v-card>
                 </v-dialog>
               </template>
-              <v-divider thickness="3" color="primary"></v-divider>
 
 
               <template v-if="route.params.status == 'active'">
-                <v-col cols="12" md="6" class="mx-auto mt-14">
-                  <v-btn color="primary" class="text-surface" rounded="lg" height="45" block> انهاء الطلب </v-btn>
+                <v-col cols="12" md="6" class="mx-auto ">
+                  <v-btn @click="acceptOrder('completed')" color="primary" class="text-surface" rounded="lg" height="45"
+                    block> انهاء الطلب </v-btn>
                 </v-col>
               </template>
 
               <template v-if="route.params.status == 'sent'">
-                <v-col cols="12" md="4" class="mx-auto mt-14 ">
+                <v-col cols="12" md="4" class="mx-auto  ">
                   <base-gradient-btn height="45" @click="dialog = true" :loading="ratingLoading"
                     :disabled="ratingLoading" block width="100%">
                     تعديل السعر
@@ -176,12 +145,12 @@
                             </v-menu>
                           </template>
                         </v-text-field>
-                        <v-btn text="Send" height="45" block @click="submitHandler()" variant="elevated" rounded="lg"
+                        <v-btn text="Send" height="45" block @click="submitOrderPrice" variant="elevated" rounded="lg"
                           class="text-white mt-3" color="primary" :loading="loading"></v-btn>
                       </v-card-text>
                     </v-card>
                   </v-dialog> </v-col>
-                <v-col cols="12" md="4" class="mx-auto mt-14">
+                <v-col cols="12" md="4" class="mx-auto ">
                   <v-btn color="grey-darken-1" class="text-surface" rounded="lg" height="45"
                     append-inner-icon="mdi-trash" block>حذف</v-btn>
                 </v-col>
@@ -206,6 +175,7 @@ import type {
   ResponseWithValue,
 } from "~/interfaces/response/response.interface";
 import type { currency } from "~/interfaces/shared/shared.interface";
+import type { Type } from "~/interfaces/user/orders/directOrderBids";
 import type { OrderOption } from "~/interfaces/user/orders/orderOptions.interface";
 const route = useRoute();
 const localePath = useLocalePath()
@@ -217,6 +187,7 @@ const rating = ref(1);
 const ratingLoading = ref(false);
 const textInput = ref(null);
 const loading = ref(false);
+type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live'
 
 const orderTitle = computed(() => {
   if (route.params.status == "direct") {
@@ -268,17 +239,37 @@ const selectedCurrencyHandling = (currency: currency) => {
   selectedCurrency.value = currency;
   currencyId.value = currency.id;
 };
+const acceptOrder = (status: ActionStatusType) => {
+  const fd = new FormData()
+  if (status == 'completed') {
+
+    // fd.append('')
+
+    // send item_images[]
+
+    // send invoice_images[] 
+
+  }
+  useAppFetch<ResponseData<ProviderOrder>>().
+    provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
+    then((response) => {
+
+    }).catch((error) => {
+      SET_ERROR(error)
+    })
+}
+const submitOrderPrice = () => {
+  if (!targetPrice.value || !currencyId.value) return
+  useAppFetch<ResponseData<ProviderOrder>>()
+    .provider.eventOrderMakeBid(targetPrice.value, 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then(() => {
+
+    }).catch((error) => {
+      SET_ERROR(error)
+    })
+}
 onMounted(() => {
   fetchCurrencies();
 });
-
-// const obj=ref({
-//     1:{'route':route.params.status,'name':'الطلبات الجديده'},
-//     2:{},
-// })
-
-definePageMeta({ middleware: ["auth", "snd-provider"] });
-
 const addRating = (id: string) => {
   ratingLoading.value = true;
 
@@ -298,6 +289,8 @@ const addRating = (id: string) => {
       dialog.value = false;
     });
 };
+definePageMeta({ middleware: ["auth", "snd-provider"] });
+
 
 const fetchOrderDetails = () => {
   useAppFetch<ProviderOrderResponse>()

@@ -120,8 +120,8 @@ export const useAppFetch = <T>() => {
             eventGetOrders: ({ status, type = 'all', page = 1 }: { status: string, type?: string, page?: number }) => apiCall.get(`/providers/service-orders?status=${status}&type=${type}&page=${page}`),
             eventGetOrder: (id: string, status: string) => apiCall.get(`/providers/service-orders/${id}?status=${status}&type=all`),
             eventAddRating: (id: string, formdata: FormData) => apiCall.post(`/service-orders/${id}/rate`, formdata),
-            eventOrderAcceptReject: (formData: FormData) => apiCall.post(`/providers/service-orders/1130?status=completed`, formData),
-            eventOrderMakeBid: (price: number, note: string, serviceOrderId: number) => apiCall.post(`/providers/service-order-bids?price=${price}&note=${note}&service_order_id=${serviceOrderId}`),
+            eventOrderAcceptReject: (status:string,id:string,formData: FormData) => apiCall.post(`/providers/service-orders/${id}?status=${status}`, formData),
+            eventOrderMakeBid: (price: number, note: string, serviceOrderId: string,currencyId:string) => apiCall.post(`/providers/service-order-bids?price=${price}&note=${note}&service_order_id=${serviceOrderId}&currency_id=${currencyId}`),
 
 
 

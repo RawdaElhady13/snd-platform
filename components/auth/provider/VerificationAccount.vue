@@ -11,14 +11,14 @@
         />
         <AuthUploadFileCard
           v-if="doc.document.type === 'file'"
-
+            :fileLink="doc.value"
           @send-file="(file :File) => addUploadedFile(file, index)"
           :label="doc.document.name"
         />
       </v-col>
 
 
-      <v-col cols="12" sm="6" class="mx-auto mt-5">
+      <!-- <v-col cols="12" sm="6" class="mx-auto mt-5">
 
                 <v-btn :loading="loading" :disabled="fullUser?.verification_cards?.status == 'pending' ||fullUser?.verification_cards?.status == 'verified'" rounded="lg"
                     @click="sendUserVerification" block color="primary" class=" text-white" height="50">
@@ -29,8 +29,7 @@
                 </v-btn>
 
 
-            </v-col>
-
+            </v-col> -->
     </v-row>
   </div>
 </template>
@@ -77,11 +76,12 @@ const fetchDocuments = () => {
         
     });
 
-documentsData.value.forEach((item,index)=>{
-if(item.document.id == user.value.sndProvider?.documents[index].document.id){
-    documentsData.value[index].value = user.value.sndProvider.documents[index].native_value
-}
-})
+    documentsData.value.forEach((item,index)=>{
+        if(item.document.id == user.value.sndProvider?.documents[index].document.id){
+            // @ts-ignore
+            documentsData.value[index].value = user.value.sndProvider.documents[index].native_value
+        }
+    })
     // user.value.sndProvider?.documents.forEach((item ,index) => {
     //     console.log(item.native_value)
     //   if (item.native_value) {

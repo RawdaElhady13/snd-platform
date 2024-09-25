@@ -44,16 +44,47 @@
               </component>
             </v-col>
           </template>
+
+          <v-col cols="12" class="mt-5 mb-7">
+            <v-divider thickness="1" color="primary"></v-divider>
+          </v-col>
+
+
+
         </v-row>
+        <v-form v-if="route.params.status == 'active'" ref="completeForm" @submit.prevent="submit('completed')">
+          <v-row>
+            <v-col cols="12" md="6">
+              <BaseSelectImage :required="true" is-multiple="true" v-model="contractImages" label="صورة العقد" />
+            </v-col>
+            <v-col cols="12" md="6">
+              <BaseSelectImage :required="true" :is-multiple="true" v-model="inssuranceImages" label="صورة التأمين" />
+            </v-col>
+            <v-col cols="12" md="6" class="mx-auto mt-5">
+              <v-btn type="submit" color="primary" class="text-surface" rounded="lg" height="45" block> انهاء
+                الطلب </v-btn>
+            </v-col>
+          </v-row>
+        </v-form>
+
         <v-row>
-          <v-col cols="12" md="8" class="mx-auto">
+          <v-col cols="12" md="8" class="mx-auto mt-10">
             <v-row>
 
               <template v-if="route.params.status == 'fresh'">
                 <v-col class="fresh_order mx-auto " cols="12" md="4">
                   <v-btn height="45" block rounded="lg" class="text-surface"
                     v-if="!orderDetails?.service.is_target_price" color="primary">قبول</v-btn>
-                <BaseCurrencyDialog :targetPrice="targetPrice" :currencies="currencies" :selectedCurrency=""></BaseCurrencyDialog>
+
+                  <BaseCurrencyDialog v-model="offerPriceDialog" :loading="loading" :targetPrice="targetPrice"
+                    @change-price="handleChangePrice" @submitOrderPrice="handleSubmit"
+                    @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
+                    :selected-currency="selectedCurrency">
+                    <template v-slot="activatorProps">
+                      <v-btn v-if="orderDetails?.service.is_target_price" v-bind="activatorProps" height="45"
+                        rounded="lg" class="text-surface" color="primary" block>تقديم سعر</v-btn>
+                    </template>
+                  </BaseCurrencyDialog>
                 </v-col>
                 <v-col cols="12" md="4" class="mx-auto ">
                   <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">مشاركه</v-btn>
@@ -104,54 +135,20 @@
                 </v-dialog>
               </template>
 
-
-              <template v-if="route.params.status == 'active'">
-                <v-col cols="12" md="6" class="mx-auto ">
-                  <v-btn @click="acceptOrder('completed')" color="primary" class="text-surface" rounded="lg" height="45"
-                    block> انهاء الطلب </v-btn>
-                </v-col>
-              </template>
-
               <template v-if="route.params.status == 'sent'">
-                <v-col cols="12" md="4" class="mx-auto  ">
-                  <base-gradient-btn height="45" @click="dialog = true" :loading="ratingLoading"
-                    :disabled="ratingLoading" block width="100%">
-                    تعديل السعر
-                  </base-gradient-btn>
-                  <v-dialog v-model="dialog" width="auto">
-                    <v-card rounded="lg" :title="$t('target_price')">
-                      <v-card-text>
-                        <v-text-field type="number" v-model="targetPrice" :rules="[(v) => !!v || 'Required!']"
-                          variant="solo-filled" :placeholder="$t('enter_your_target_price')">
-                          <template v-slot:prepend-inner>
-                            <v-menu>
-                              <template v-slot:activator="{ props, isActive }">
-                                <v-btn size="small" color="transpernt" variant="plain" :ripple="false" v-bind="props">
-                                  {{ selectedCurrency?.slug }}
-                                  <template v-slot:append>
-                                    <v-icon v-if="isActive">mdi-chevron-up</v-icon>
-                                    <v-icon v-else>mdi-chevron-down</v-icon>
-                                  </template>
-                                </v-btn>
-                              </template>
-                              <v-list>
-                                <v-list-item v-for="(item, i) in currencies" :key="i"
-                                  @click="selectedCurrencyHandling(item)">
-                                  <v-list-item-title>
-                                    {{ item.slug }}
-                                  </v-list-item-title>
-                                </v-list-item>
-                              </v-list>
-                            </v-menu>
-                          </template>
-                        </v-text-field>
-                        <v-btn text="Send" height="45" block @click="submitOrderPrice" variant="elevated" rounded="lg"
-                          class="text-white mt-3" color="primary" :loading="loading"></v-btn>
-                      </v-card-text>
-                    </v-card>
-                  </v-dialog> </v-col>
+                <v-col cols="12" md="4" class="mx-auto">
+                  <BaseCurrencyDialog v-model="updatePriceDialog" :loading="loading" :targetPrice="targetPrice"
+                    @change-price="handleChangePrice" @submitOrderPrice="handleSubmit"
+                    @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
+                    :selected-currency="selectedCurrency">
+                    <template v-slot="activatorProps">
+                      <v-btn v-if="orderDetails?.service.is_target_price" v-bind="activatorProps" height="45"
+                        rounded="lg" class="text-surface" color="primary" block>تعديل سعر</v-btn>
+                    </template>
+                  </BaseCurrencyDialog>
+                </v-col>
                 <v-col cols="12" md="4" class="mx-auto ">
-                  <v-btn color="grey-darken-1" class="text-surface" rounded="lg" height="45"
+                  <v-btn @click="deleteHandler" color="grey-darken-1" class="text-surface" rounded="lg" height="45"
                     append-inner-icon="mdi-trash" block>حذف</v-btn>
                 </v-col>
               </template>
@@ -176,6 +173,7 @@ import type {
 } from "~/interfaces/response/response.interface";
 import type { currency } from "~/interfaces/shared/shared.interface";
 import type { Type } from "~/interfaces/user/orders/directOrderBids";
+import type { Provider } from "~/interfaces/user/orders/order.interface";
 import type { OrderOption } from "~/interfaces/user/orders/orderOptions.interface";
 const route = useRoute();
 const localePath = useLocalePath()
@@ -187,6 +185,12 @@ const rating = ref(1);
 const ratingLoading = ref(false);
 const textInput = ref(null);
 const loading = ref(false);
+const offerPriceDialog = ref(false)
+const updatePriceDialog = ref(false)
+const images = ref([])
+const completeForm = ref(null)
+const contractImages = ref()
+const inssuranceImages = ref()
 type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live'
 
 const orderTitle = computed(() => {
@@ -218,10 +222,7 @@ const selectedCurrency = ref<currency | null>(null);
 const makeOrderStore = useMakeOrderStore();
 const { currencyId, targetPrice } = storeToRefs(makeOrderStore);
 
-const submitHandler = () => { };
 const fetchCurrencies = () => {
-
-
   useAppFetch<ResponseData<currency>>()
     .shared.eventGetCurrencies()
     .then((response) => {
@@ -235,6 +236,28 @@ const fetchCurrencies = () => {
       }
     });
 };
+const submit = async (status: string) => {
+  //@ts-ignore
+  const { valid } = await completeForm.value.validate()
+  if (!valid) return
+  const fd = new FormData()
+  for (const [i, item] of contractImages.value.entries()) {
+
+    fd.append(`item_images[${i}]`, item)
+  }
+  for (const [i, item] of inssuranceImages.value.entries()) {
+
+    fd.append(`invoice_images[${i}]`, item)
+  }
+
+  useAppFetch<ResponseData<ProviderOrder>>().
+    provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
+    then((response) => {
+
+    }).catch((error) => {
+      SET_ERROR(error)
+    })
+}
 const selectedCurrencyHandling = (currency: currency) => {
   selectedCurrency.value = currency;
   currencyId.value = currency.id;
@@ -250,6 +273,11 @@ const acceptOrder = (status: ActionStatusType) => {
     // send invoice_images[] 
 
   }
+  if (status == 'in_progress_live') {
+    replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'active').replace('__id__', route.params.id.toString()))
+
+  }
+
   useAppFetch<ResponseData<ProviderOrder>>().
     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
     then((response) => {
@@ -258,14 +286,30 @@ const acceptOrder = (status: ActionStatusType) => {
       SET_ERROR(error)
     })
 }
-const submitOrderPrice = () => {
+const handleSubmit = () => {
   if (!targetPrice.value || !currencyId.value) return
   useAppFetch<ResponseData<ProviderOrder>>()
     .provider.eventOrderMakeBid(targetPrice.value, 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then(() => {
-
     }).catch((error) => {
       SET_ERROR(error)
+    }).finally(() => {
+      offerPriceDialog.value = false
+      updatePriceDialog.value = false
+
     })
+}
+const handleSelectedCurrency = (value: any) => {
+  selectedCurrency.value = value
+
+}
+
+const deleteHandler = () => {
+  useAppFetch<ResponseWithValue<ProviderOrder>>().provider.eventDeleteOrder(route.params.id.toString()).then((response) => {
+
+  }).catch((error) => {
+    SET_ERROR(error)
+
+  })
 }
 onMounted(() => {
   fetchCurrencies();
@@ -289,6 +333,9 @@ const addRating = (id: string) => {
       dialog.value = false;
     });
 };
+const handleChangePrice = (value: any) => {
+  targetPrice.value = value
+}
 definePageMeta({ middleware: ["auth", "snd-provider"] });
 
 

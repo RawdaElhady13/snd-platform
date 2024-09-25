@@ -90,7 +90,7 @@ const editReceiveOrders = () => {
 };
 
 const receiveOrdersHandling = () => {
-    editReceiveOrders();
+  editReceiveOrders();
 };
 
 const navlinks = computed(() => {
@@ -121,30 +121,16 @@ const completeDataHandler = () => {
 <template>
   <!-- <v-app-bar scroll-behavior="elevate" class="app-navbar px-3"> -->
   <v-app-bar scroll-behavior="fully-hide elevate" class="app-navbar px-3">
-    <v-sheet
-      width="150px"
-      height="100%"
-      class="d-flex align-center ps-0 ps-md-10"
-      color="transparent"
-    >
+    <v-sheet width="150px" height="100%" class="d-flex align-center ps-0 ps-md-10" color="transparent">
       <NuxtLink :to="localePath(SharedRoutes.home)">
-        <img
-          src="@/assets/img/logo-light.png"
-          height="30"
-          alt=""
-          v-if="$vuetify.theme.name === 'dark'"
-        />
+        <img src="@/assets/img/logo-light.png" height="30" alt="" v-if="$vuetify.theme.name === 'dark'" />
         <img src="@/assets/img/logo-dark.png" height="30" alt="" v-else />
       </NuxtLink>
     </v-sheet>
 
     <div class="nav-wrap d-none d-md-flex ms-5 ms-xl-16">
-      <NuxtLink
-        v-for="(item, index) in navlinks"
-        :key="index"
-        class="link-item px-2 font-size-medium"
-        :to="localePath(item.link)"
-      >
+      <NuxtLink v-for="(item, index) in navlinks" :key="index" class="link-item px-2 font-size-medium"
+        :to="localePath(item.link)">
         {{ item.name }}
       </NuxtLink>
     </div>
@@ -159,36 +145,18 @@ const completeDataHandler = () => {
 
     <template v-slot:append>
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
-        <v-btn
-          @click="completeDataHandler"
-          v-if="user.shortUser && !user.shortUser.complete_data"
-          prepend-icon="mdi-shield-check"
-          size="small"
-          rounded="pill"
-          variant="tonal"
-          color="error"
-          class="font-size-small font-weight-bold me-3"
-          >{{ $t("complete_data") }}</v-btn
-        >
+        <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.complete_data"
+          prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
+          class="font-size-small font-weight-bold me-3">{{ $t("complete_data") }}</v-btn>
         <!-- <ClientOnly> -->
 
         <v-menu v-if="isLoggedIn">
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
             <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="user.shortUser.avatar_path" class="pointer"></v-img> -->
-            <v-avatar
-              variant="outlined"
-              color="primary"
-              v-bind="props"
-              class="pointer"
-            >
-              <v-img
-                width="100%"
-                height="100%"
-                cover
-                :lazy-src="brand.avatar"
-                :src="user.shortUser?.avatar_path"
-              ></v-img>
+            <v-avatar variant="outlined" color="primary" v-bind="props" class="pointer">
+              <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                :src="user.shortUser?.avatar_path"></v-img>
             </v-avatar>
           </template>
 
@@ -196,13 +164,8 @@ const completeDataHandler = () => {
             <v-list-item @click="goTo(profilePath)">
               <template v-slot:prepend>
                 <v-avatar>
-                  <v-img
-                    width="100%"
-                    height="100%"
-                    cover
-                    :lazy-src="brand.avatar"
-                    :src="user.shortUser?.avatar_path"
-                  ></v-img>
+                  <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
+                    :src="user.shortUser?.avatar_path"></v-img>
                 </v-avatar>
               </template>
               <v-list-item-title class="font-weight-bold mb-1">{{
@@ -215,21 +178,10 @@ const completeDataHandler = () => {
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
             <v-list-item v-if="userType === 'provider'">
               <template v-slot:prepend>
-                <v-icon
-                  color="primary"
-                  size="42"
-                  class="pr-4"
-                  v-if="receiveOrders"
-                  @click="receiveOrdersHandling"
-                  >mdi-toggle-switch</v-icon
-                >
-                <v-icon
-                  size="42"
-                  class="pr-4"
-                  v-if="!receiveOrders"
-                  @click="receiveOrdersHandling"
-                  >mdi-toggle-switch-off</v-icon
-                >
+                <v-icon color="primary" size="42" class="pr-4" v-if="receiveOrders"
+                  @click="receiveOrdersHandling">mdi-toggle-switch</v-icon>
+                <v-icon size="42" class="pr-4" v-if="!receiveOrders"
+                  @click="receiveOrdersHandling">mdi-toggle-switch-off</v-icon>
               </template>
               <v-list-item-title class="font-weight-bold pointer">
                 استقبال الطلبات
@@ -238,38 +190,20 @@ const completeDataHandler = () => {
             <v-divider class="my-2 text-primary" thickness="2" v-if="userType === 'provider'"></v-divider>
             <v-list-item>
               <template v-slot:prepend>
-                <v-icon color="primary" size="38" class="pr-4"
-                  >mdi-swap-horizontal</v-icon
-                >
+                <v-icon color="primary" size="38" class="pr-4">mdi-swap-horizontal</v-icon>
               </template>
-              <v-list-item-title
-                class="font-weight-bold pointer"
-                @click="handleSignOut"
-                v-if="userType === 'provider'"
-              >
+              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOut" v-if="userType === 'provider'">
                 الدخول كمستخدم
               </v-list-item-title>
 
-              <v-list-item-title
-                class="font-weight-bold pointer"
-                @click="handleSignOut"
-                v-if="userType === 'user'"
-              >
+              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOut" v-if="userType === 'user'">
                 الدخول كمزود خدمه
               </v-list-item-title>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
-            <BaseConfirmActionDialog
-              @confirm="handleSignOut"
-              :loading="loading"
-              v-model="dialog"
-            >
+            <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
               <template v-slot="activatorProps">
-                <v-list-item
-                  class="pointer font-weight-bold"
-                  v-bind="activatorProps"
-                  base-color="error"
-                >
+                <v-list-item class="pointer font-weight-bold" v-bind="activatorProps" base-color="error">
                   <v-icon class="px-7" size="30">mdi mdi-logout</v-icon>
                   {{ $t("sign_out") }}
                 </v-list-item>
@@ -284,14 +218,8 @@ const completeDataHandler = () => {
             class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">
             سجل واشحن الان
           </BaseGradientBtn> -->
-            <BaseGradientBtn
-              color="primary"
-              variant="elevated"
-              height="35px"
-              rounded="lg"
-              class="font-size-small font-weigh-medium text-white"
-              @click="goTo(profilePath)"
-            >
+            <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
+              class="font-size-small font-weigh-medium text-white" @click="goTo(profilePath)">
               {{ $t("login_in") }}
             </BaseGradientBtn>
 
@@ -301,32 +229,19 @@ const completeDataHandler = () => {
       </v-btn> -->
           </div>
         </template>
-        <v-btn icon>
-          <v-img
-            @click="goTo(SharedRoutes.notificationBubble)"
-            width="35"
-            height="35"
-            src="~/assets/img/bubble-gift.png"
-          ></v-img>
-        </v-btn>
+
 
         <BaseColorModeToggle />
         <BaseLocaleDropdown />
 
+        <v-btn icon variant="outlined" color="primary" size="small">
+          <v-img @click="goTo(SharedRoutes.notificationBubble)" width="35" height="35"
+            src="~/assets/img/bubble-gift.png"></v-img>
+        </v-btn>
         <v-menu v-if="isLoggedIn">
           <template v-slot:activator="{ props }">
-            <v-btn
-              color="primary"
-              size="small"
-              variant="outlined"
-              v-bind="props"
-              icon=" mdi mdi-bell"
-            >
-              <v-badge
-                dir="ltr"
-                v-if="!!notReadNotificationLength"
-                color="success"
-              >
+            <v-btn color="primary" size="small" variant="outlined" v-bind="props" icon=" mdi mdi-bell">
+              <v-badge dir="ltr" v-if="!!notReadNotificationLength" color="success">
                 <template v-slot:badge>
                   <span class="font-size-xx-small font-weight-bold">{{
                     notReadNotificationLength
@@ -338,44 +253,28 @@ const completeDataHandler = () => {
             </v-btn>
           </template>
           <v-list>
-            <v-list-item
-              color="primary"
-              width="250"
-              :to="localePath(SharedRoutes.notifications)"
-            >
+            <v-list-item color="primary" width="250" :to="localePath(SharedRoutes.notifications)">
               <v-list-item-title class="cursor-pointer">
-                {{ $t("general_notifications") }}</v-list-item-title
-              >
+                {{ $t("general_notifications") }}</v-list-item-title>
               <template v-if="!!publicNotificationLength" v-slot:append>
-                <v-avatar
-                  size="20"
-                  color="success"
-                  class="font-size-x-small font-weight-bold"
-                >
+                <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
                   {{ publicNotificationLength }}
                 </v-avatar>
               </template>
             </v-list-item>
-            <v-list-item
-              color="primary"
-              width="250"
-              :to="localePath(SharedRoutes.notificationsOrder)"
-            >
+            <v-list-item color="primary" width="250" :to="localePath(SharedRoutes.notificationsOrder)">
               <v-list-item-title class="cursor-pointer">{{
                 $t("orders_notification")
               }}</v-list-item-title>
               <template v-if="!!orderNotificationLength" v-slot:append>
-                <v-avatar
-                  size="20"
-                  color="success"
-                  class="font-size-x-small font-weight-bold"
-                >
+                <v-avatar size="20" color="success" class="font-size-x-small font-weight-bold">
                   {{ orderNotificationLength }}
                 </v-avatar>
               </template>
             </v-list-item>
           </v-list>
         </v-menu>
+
 
         <!-- <v-btn @click="navDrawer = !navDrawer" color="primary" rounded="circlur" class="d-md-none"
           icon="mdi-menu"></v-btn> -->

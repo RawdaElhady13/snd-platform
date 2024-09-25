@@ -45,13 +45,11 @@
             </v-col>
           </template>
 
-          <v-col cols="12" class="mt-5 mb-7">
-            <v-divider thickness="1" color="primary"></v-divider>
-          </v-col>
-
-
-
         </v-row>
+
+        <v-col v-if="route.params.status=='active'" cols="12" class="mt-10 mb-10">
+            <v-divider  class="border-opacity-75" thickness="2" color="primary"></v-divider>
+          </v-col>
         <v-form v-if="route.params.status == 'active'" ref="completeForm" @submit.prevent="submit('completed')">
           <v-row>
             <v-col cols="12" md="6">
@@ -73,7 +71,7 @@
 
               <template v-if="route.params.status == 'fresh'">
                 <v-col class="fresh_order mx-auto " cols="12" md="4">
-                  <v-btn height="45" block rounded="lg" class="text-surface"
+                  <v-btn @click="acceptOrder('in_progress')" height="45" block rounded="lg" class="text-surface"
                     v-if="!orderDetails?.service.is_target_price" color="primary">قبول</v-btn>
 
                   <BaseCurrencyDialog v-model="offerPriceDialog" :loading="loading" :targetPrice="targetPrice"

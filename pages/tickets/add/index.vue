@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import  { SharedRoutes } from '~/core/manager/RoutesManager';
+import type { UserType } from '~/interfaces/auth/auth.interface';
 import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { Ticket } from '~/interfaces/tickets/tickets.interface';
 import type { Parent, UserServicesList } from '~/interfaces/user/services-list/servicesList.interface';
@@ -16,7 +17,7 @@ const formRef = ref(null);
 const formData = ref({
     type: null,
     service_id: null,
-    phone_number: user?.phone_number,
+    phone_number:user.shortUser?.phone_number,
     title: null,
     body: null,
 })
@@ -49,10 +50,12 @@ const validationRules = {
 
 }
 const sendComplaints = async () => {
+    // console.log('in')
     if (!formRef.value) return
     // @ts-ignore
     const { valid } = await formRef.value.validate()
     if (!valid) return
+    console.log('in')
     const fd = new FormData();
     
     for (const i in formData.value ) {
@@ -61,10 +64,8 @@ const sendComplaints = async () => {
     }
     
     loading.value=true
-    
     useAppFetch<ResponseWithValue<Ticket>>()[userType.value].eventAddComplaints(fd)
     .then((response)=>{
-        // console.log(response)
         notifyAlert('success', response.meta.message)
         replaceTo(SharedRoutes.tickets)
         formData.value.body=null
@@ -128,7 +129,7 @@ definePageMeta({middleware:'auth'})
                     </v-col>
                     <v-col cols="12" sm="6">
                         <label for="">{{ $t('phone_number') }}</label>
-                        <v-text-field v-model="formData.phone_number" :rules=[validationRules.required] class="mt-2"
+                        <v-text-field v-model="formData.phone_number"  class="mt-2"
                             type="number" variant="solo-filled" :placeholder="$t('phone_number')" disabled>
                         </v-text-field>
                     </v-col>

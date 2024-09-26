@@ -122,6 +122,7 @@ export const useAppFetch = <T>() => {
             eventAddRating: (id: string, formdata: FormData) => apiCall.post(`/service-orders/${id}/rate`, formdata),
             eventOrderAcceptReject: (status: string, id: string, formData: FormData) => apiCall.post(`/providers/service-orders/${id}?status=${status}`, formData),
             eventOrderMakeBid: (price: number, note: string, serviceOrderId: string, currencyId: string) => apiCall.post(`/providers/service-order-bids?price=${price}&note=${note}&service_order_id=${serviceOrderId}&currency_id=${currencyId}`),
+            eventOrderUpdateBid: (providerBidId:string,price: number, note: string, currencyId: string) => apiCall.post(`/providers/service-order-bids/edit?provider_bid_id=${providerBidId}&price=${price}&note=${note}&currency_id=${currencyId}`),
             eventDeleteOrder: (id: string) => apiCall.post(`/providers/service-order-bids/remove?provider_bid_id=${id}`),
 
 
@@ -153,6 +154,7 @@ export const useAppFetch = <T>() => {
             eventGetChildOfParent: (id: string) => apiCall.get(`/services/${id}`),
             eventAddService: (id: FormData) => apiCall.post(`/auth/providers/add-services`, id),
             eventDeleteService: (id: FormData) => apiCall.post(`/auth/providers/remove-services`, id),
+
             // eventShowChildServices:(id:string)=>apiCall.get(`/services/${id}`)
 
 

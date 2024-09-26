@@ -63,6 +63,7 @@ const fetchTicketItem = () => {
 }
 
 const send = async () => {
+   
     //@ts-ignore
     // await messageInput.value.validate()
 

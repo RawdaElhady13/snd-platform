@@ -7,7 +7,6 @@
         <template v-slot:default="{ isActive }">
             <v-card rounded="lg" :title="$t('target_price')">
                 <v-card-text>
-
                     <v-text-field type="number" @update:model-value="inputChanged" :rules="[(v) => !!v || 'Required!']"
                         variant="solo-filled" :placeholder="$t('enter_your_target_price')">
                         <template v-slot:prepend-inner>

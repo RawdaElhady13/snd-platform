@@ -166,7 +166,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBaseURL: "",
+      apiBaseURLPro: "",
+      apiBaseURLDev: "",
       googleMapsApiKey: "",
     },
   },

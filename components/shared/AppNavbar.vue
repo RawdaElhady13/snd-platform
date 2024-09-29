@@ -94,12 +94,21 @@ const receiveOrdersHandling = () => {
 };
 
 const navlinks = computed(() => {
-  return {
+  
+  if (userType.value != 'provider') return {
     1: { link: SharedRoutes.home, name: t("home") },
     2: { link: SharedRoutes.about, name: t("how_we_are") },
     3: { link: orderPath.value, name: t("track_your_order") },
     4: { link: SharedRoutes.services, name: t("our_services") },
-  };
+  }
+
+
+  return {
+    1: { link: SharedRoutes.home, name: t("home") },
+    2: { link: SharedRoutes.about, name: t("how_we_are") },
+    3: { link: orderPath.value, name: t("track_your_order") },
+    // 4: { link: SharedRoutes.services, name: t("our_services") },
+  }
 });
 
 const notifications = computed(() => {

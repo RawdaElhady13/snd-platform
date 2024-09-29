@@ -46,7 +46,7 @@ const visible2 = ref(false);
 
 const validationRules = {
   required: (v: any) => !!v || "required",
-  min: (v: any) => v.length >= 8 || "at least 8 character",
+  min: (v: any) => v.length >= 4 || "at least 4 character",
   match: (v: any) => v == formData.value.newPassword || "password not match",
 };
 const changePasswordFormRef = ref(null);

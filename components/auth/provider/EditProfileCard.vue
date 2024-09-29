@@ -235,8 +235,8 @@ const handleFileUpload = async (event: Event) => {
 };
 const deleteProfile = async () => {
   //@ts-ignore
-  await messageInput.value.validate();
-  if (!deleteMessage.value) return;
+  // await messageInput.value.validate();
+  // if (!deleteMessage.value) return;
 
   const fd = new FormData();
   if (deleteMessage.value) {
@@ -360,7 +360,6 @@ onMounted(() => {
         <template v-slot:delete-message>
           <v-text-field
             ref="messageInput"
-            :rules="[validationRules.required]"
             v-model="deleteMessage"
             variant="solo-filled"
             density="compact"
@@ -463,7 +462,7 @@ onMounted(() => {
       <v-col cols="12" sm="6">
         <label>{{ $t("city") }}</label>
         <v-select
-          :disabled="!!user.sndProvider?.cities.length"
+        
           v-model="formData.city_id"
           :items="selectedCountry?.cities"
           :placeholder="$t('city')"

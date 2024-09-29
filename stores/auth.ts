@@ -198,7 +198,7 @@ export const useAuthStore = defineStore("auth", () => {
       .finally(() => {
         // window.location.reload();
         DISTROY_AUTH();
-        replaceTo('/');
+        
       });
   };
   const update = async (formData: FormData) => {

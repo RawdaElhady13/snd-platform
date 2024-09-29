@@ -73,9 +73,9 @@
               <template v-if="route.params.status == 'fresh' && orderDetails">
                 <v-col class="fresh_order mx-auto " cols="12" md="4">
                   <v-btn @click="acceptOrder('in_progress')" height="45" block rounded="lg" class="text-surface"
-                    v-if="!orderDetails?.service.is_target_price" color="primary">قبول</v-btn>
+                    v-if="!orderDetails?.service.is_target_price" color="primary" :loading="submitLoading" :disabled="submitLoading">قبول</v-btn>
 
-                  <BaseCurrencyDialog v-model="offerPriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
+                  <BaseCurrencyDialog v-model="offerPriceDialog"  :disabled="submitLoading" :loading="submitLoading" :targetPrice="targetPrice"
                     @change-price="handleChangePrice" @submitOrderPrice="handleSubmit"
                     @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
                     :selected-currency="selectedCurrency">
@@ -87,7 +87,7 @@
                   </BaseCurrencyDialog>
                 </v-col>
                 <v-col cols="12" md="4" class="mx-auto ">
-                  <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">مشاركه</v-btn>
+                  <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface" :loading="submitLoading" :disabled="submitLoading">مشاركه</v-btn>
                 </v-col>
               </template>
 
@@ -106,7 +106,7 @@
               <template v-if="route.params.status == 'scheduled' && orderDetails">
                 <v-col cols="12" md="6" class="mx-auto">
                   <v-btn @click="acceptOrder('in_progress_live')" height="45" rounded="lg" color="primary"
-                    class="text-surface " block> ابدأ الطلب </v-btn>
+                    class="text-surface " block :loading="submitLoading" :disabled="submitLoading"> ابدأ الطلب </v-btn>
                 </v-col>
               </template>
 
@@ -266,6 +266,7 @@ const submit = async (status: string) => {
       SET_ERROR(error)
     }).finally(() => {
       submitLoading.value = false
+      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'completed'))
     })
 }
 // const selectedCurrencyHandling = (currency: currency) => {
@@ -296,6 +297,7 @@ const acceptOrder = (status: ActionStatusType) => {
       SET_ERROR(error)
     }).finally(() => {
       submitLoading.value = false
+      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'scheduled'))
     })
 }
 const handleSubmit = () => {

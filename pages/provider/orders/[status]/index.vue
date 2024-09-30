@@ -39,27 +39,28 @@ const page = ref(1);
 const lastPage = ref(0);
 const loading = ref(false)
 const localePath=useLocalePath()
+const {t} = useI18n();
 const orderTitle = computed(() => {
   if (route.params.status == "direct") {
-    return "الطلبات المباشرة";
+    return t('my_direct_order');
   }
   if (route.params.status == "fresh") {
-    return "الطلبات الجديدة";
+    return  t('new_orders');
   }
   if (route.params.status == "sent") {
-    return "الطلبات المرسلة";
+    return  t('received_orders');
   }
   if (route.params.status == "scheduled") {
-    return "الطلبات المجدوله";
+    return t('scheduled_orders');
   }
   if (route.params.status == "completed") {
-    return "الطلبات المكتملة";
+    return t('completed_orders');
   }
   if (route.params.status == "active") {
-    return "الطلبات النشطه";
+    return t('active_orders');
   }
   if (route.params.status == "cancelled") {
-    return "الطلبات الملغاه";
+    return t('canceled_orders');
   }
 });
 const fetchOrder = async () => {

@@ -2,7 +2,6 @@
 import { icons } from '~/core/manager/AssetsManager';
 import  { SharedRoutes, UserRoutes } from '~/core/manager/RoutesManager';
 import type { Country } from '~/interfaces/shared/shared.interface';
-import type { AuthResponse } from '~/interfaces/auth/auth.interface';
 import * as jose from 'jose'
 import type { UserInfo } from 'firebase/auth';
 
@@ -198,7 +197,7 @@ onMounted(() => {
             :placeholder="$t('password')" class="mt-1"></v-text-field>
 
 
-        <NuxtLink :to="localePath(UserRoutes.resetPassword)" class="text-primary">
+        <NuxtLink :to="localePath(SharedRoutes.resetPassword)" class="text-primary">
            {{ $t('forget_password') }}
         </NuxtLink>
 

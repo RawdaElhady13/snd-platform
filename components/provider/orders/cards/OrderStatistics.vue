@@ -7,14 +7,16 @@ import type {
 } from "~/interfaces/provider/orderStatistics/orderStatistics";
 import type { ResponseWithValue } from "~/interfaces/response/response.interface";
 
+const {t} = useI18n();
+
 const orderStatistics = ref({
-  1: { icon: icons.icon_13, title: "العروض المرسله", slug: "sent" },
-  2: { icon: icons.icon_14, title: "الطلبات الجديده", slug: "fresh" },
-  3: { icon: icons.icon_15, title: "طلباتي المباشره", slug: "direct" },
-  4: { icon: icons.icon_16, title: "الطلبات النشطه", slug: "active" },
-  5: { icon: icons.icon_17, title: "الطلبات المنفذه", slug: "completed" },
-  6: { icon: icons.icon_18, title: "الطلبات المجدوله", slug: "scheduled" },
-  7: { icon: icons.icon_19, title: "الطلبات الملغاه", slug: "cancelled" },
+  1: { icon: icons.icon_13, title: t('received_orders') , slug: "sent" },
+  2: { icon: icons.icon_14, title:  t('new_orders') , slug: "fresh" },
+  3: { icon: icons.icon_15, title: t('my_direct_order') , slug: "direct" },
+  4: { icon: icons.icon_16, title: t('active_orders') , slug: "active" },
+  5: { icon: icons.icon_17, title: t('completed_orders') , slug: "completed" },
+  6: { icon: icons.icon_18, title: t('scheduled_orders') , slug: "scheduled" },
+  7: { icon: icons.icon_19, title: t('canceled_orders') , slug: "cancelled" },
 });
 
 const statistcs = ref<ProviderOrderStatisticsResponse | null>(null);
@@ -61,7 +63,7 @@ onMounted(() => {
             <p class="text-primary font-weight-bold">
               {{ statistcs ? statistcs.data[item.slug] : 0 }}
             </p>
-            <p class="text-black font-weight-bold text-md-h6 h6">
+            <p class="text-brand-color-text-default font-weight-bold text-md-h6 h6">
               {{ item.title }}
             </p>
           </v-card>

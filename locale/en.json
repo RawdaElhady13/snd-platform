@@ -165,7 +165,25 @@
     "next":"Next",
     "prev":"Previous",
     "confirm_register":"Confirm account creation",
-
+    "userr":"User",
+    "providerr":"Provider",
+    "login_as_user":"login as user",
+    "login_as_provider":"login as provider",
+    "receive_orders":"Receive orders",
+    "my_direct_order":"Direct orders",
+    "new_orders":"New orders",
+    "received_orders":"Sent offers",
+    "scheduled_orders":"Scheduled orders",
+    "completed_orders":"Completed orders",
+    "active_orders":"Active orders",
+    "canceled_orders":"Canceled orders",
+    "start_order":"start order",
+    "acceptt":"Accept",
+    "reject":"Reject",
+    "share":"Share",
+    "edit_price":"Edit price",
+    "copy_of_the_contract":"Copy of the contract",
+    "insurance_copy":"Insurance copy",
 
     "shared": {
         "app_footer": {

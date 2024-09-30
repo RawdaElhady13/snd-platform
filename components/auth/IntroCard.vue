@@ -34,7 +34,7 @@ const changeUserTypeHandling = (type: string) => {
         class="text-white"
         @click="changeUserTypeHandling('provider') "
       
-        >Provider</v-btn
+        >{{ $t('providerr') }}</v-btn
       >
       <v-btn
         width="45%"
@@ -43,7 +43,7 @@ const changeUserTypeHandling = (type: string) => {
         rounded="lg"
         class="text-white"
         @click="changeUserTypeHandling('user')"
-        >User</v-btn
+        >{{ $t('userr') }}</v-btn
       >
     </div>
   </v-card>

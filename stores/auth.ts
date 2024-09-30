@@ -196,8 +196,9 @@ export const useAuthStore = defineStore("auth", () => {
         SET_ERROR(error);
       })
       .finally(() => {
+        // window.location.reload();
         DISTROY_AUTH();
-        window.location.reload();
+        
       });
   };
   const update = async (formData: FormData) => {

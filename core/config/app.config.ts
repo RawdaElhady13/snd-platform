@@ -1,7 +1,7 @@
 
 export const appInfo = {
-    title: 'Trio SND',
-    description: 'Trio SND',
+    title: 'SND',
+    description: 'SND',
     version: '1.0.0',
     contact: {
         phone: '+20123456789',

@@ -165,12 +165,12 @@ const onSubmit = async () => {
       fd.append(name, deviceToken);
       continue;
     }
-    if (name === "service_id") {
-      if (formData.value["service_id"]) {
-        fd.append("service_id[]", formData.value.service_id);
-      }
-      continue;
-    }
+    // if (name === "service_id") {
+    //   if (formData.value["service_id"]) {
+    //     fd.append("service_id[]", formData.value.service_id);
+    //   }
+    //   continue;
+    // }
     if (name === "city_id") {
       if (formData.value["city_id"]) {
         fd.append("city_id[]", formData.value.city_id);
@@ -188,6 +188,15 @@ const onSubmit = async () => {
     if (name === "company_name") {
       if (companyNameCheck.value && formData.value[name]) {
         fd.append(name, formData.value[name]);
+      }
+      continue;
+    }
+    if(name === 'service_id'){
+      if( formData.value.service_id){
+         //@ts-ignore
+        for (const [index,item] of formData.value.service_id.entries()){
+          fd.append(`service_id[${index}]`,item)
+        }
       }
       continue;
     }
@@ -404,7 +413,7 @@ onMounted(() => {
                   :items="subServiceList" item-value="id" item-title="name" variant="solo-filled"
                   :placeholder="$t('provider_sub_service')" class="mt-1"
                   :rules="[(v: any) => !!v || $t('provider_sub_service_required')]"
-                  :no-data-text="$t('provider_service_msg')"></v-select>
+                  :no-data-text="$t('provider_service_msg')"    multiple color="primary"  ></v-select>
               </v-col>
 
               <!-- COUNTRY -->

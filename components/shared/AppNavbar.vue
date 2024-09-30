@@ -57,15 +57,23 @@ const orderPath = computed(() => {
 });
 
 /*#########[METHODS]#########*/
-const handleSignOut = () => {
+const handleSignOutType = () => {
   if (userType.value === "user") {
     CHANGE_USER_TYPE("provider");
   } else {
     CHANGE_USER_TYPE("user");
   }
   loading.value = true;
-  logout();
+  logout().finally(()=>{
+    replaceTo('/auth/login');
+  })
 };
+ const handleSignOut = () =>{
+  loading.value = true;
+  logout().finally(()=>{
+    replaceTo('/');
+  })
+}
 
 const editReceiveOrders = () => {
   const fd = new FormData();
@@ -94,12 +102,21 @@ const receiveOrdersHandling = () => {
 };
 
 const navlinks = computed(() => {
-  return {
+  
+  if (userType.value != 'provider') return {
     1: { link: SharedRoutes.home, name: t("home") },
     2: { link: SharedRoutes.about, name: t("how_we_are") },
     3: { link: orderPath.value, name: t("track_your_order") },
     4: { link: SharedRoutes.services, name: t("our_services") },
-  };
+  }
+
+
+  return {
+    1: { link: SharedRoutes.home, name: t("home") },
+    2: { link: SharedRoutes.about, name: t("how_we_are") },
+    3: { link: orderPath.value, name: t("track_your_order") },
+    // 4: { link: SharedRoutes.services, name: t("our_services") },
+  }
 });
 
 const notifications = computed(() => {
@@ -192,11 +209,11 @@ const completeDataHandler = () => {
               <template v-slot:prepend>
                 <v-icon color="primary" size="38" class="pr-4">mdi-swap-horizontal</v-icon>
               </template>
-              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOut" v-if="userType === 'provider'">
+              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOutType" v-if="userType === 'provider'">
                 الدخول كمستخدم
               </v-list-item-title>
 
-              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOut" v-if="userType === 'user'">
+              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOutType" v-if="userType === 'user'">
                 الدخول كمزود خدمه
               </v-list-item-title>
             </v-list-item>

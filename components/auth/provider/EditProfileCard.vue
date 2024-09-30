@@ -250,17 +250,17 @@ const deleteProfile = async () => {
       notifyAlert("success", response.meta.message);
       loading.value = false;
       dialogActivation.value = false;
+      setTimeout(() => {  
+        logout();
+        replaceTo('/auth/login');
+      }, 300);
     })
     .catch((error) => {
       loading.value = false;
       dialogActivation.value = false;
       SET_ERROR(error);
-    })
-    .finally(() => {
-      setTimeout(() => {
-        logout();
-      }, 300);
     });
+   
 };
 
 const fetchServices = () => {

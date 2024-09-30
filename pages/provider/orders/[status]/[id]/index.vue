@@ -2,7 +2,7 @@
   <v-sheet class="provider-order-details py-16">
     <v-container>
       <div class="routes font-weight-bold mb-10 mt-16 d-flex align-center ga-1">
-        <NuxtLink class="text-brand-color-text-default " :to="localePath(ProviderRoutes.orders)">الطلبات</NuxtLink>
+        <NuxtLink class="text-brand-color-text-default " :to="localePath(ProviderRoutes.orders)">{{ $t('orders') }}</NuxtLink>
         <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
         <v-icon v-else>mdi-chevron-right</v-icon>
         <NuxtLink class="text-brand-color-text-default " :to="localePath(
@@ -23,7 +23,7 @@
 
       <v-card v-if="orderDetails" variant="outlined" class="details-card px-10 py-16">
         <div class="w-100 d-flex flex-column align-center justify-center mb-10">
-          <h3 class="text-primary text-center head-line">تفاصيل الطلب</h3>
+          <h3 class="text-primary text-center head-line">{{ $t('order_details') }}</h3>
           <v-img width="180" height="40" src="~/assets/img/accessories/acc-5.png"></v-img>
         </div>
         <v-row>
@@ -70,15 +70,14 @@
         <v-form v-if="route.params.status == 'active'" ref="completeForm" @submit.prevent="submit('completed')">
           <v-row>
             <v-col cols="12" md="6">
-              <BaseSelectImage :required="true" is-multiple="true" v-model="contractImages" label="صورة العقد" />
+              <BaseSelectImage :required="true" is-multiple="true" v-model="contractImages" :label="$t('copy_of_the_contract')" />
             </v-col>
             <v-col cols="12" md="6">
-              <BaseSelectImage :required="true" :is-multiple="true" v-model="inssuranceImages" label="صورة التأمين" />
+              <BaseSelectImage :required="true" :is-multiple="true" v-model="inssuranceImages" :label="$t('insurance_copy')" />
             </v-col>
             <v-col cols="12" md="6" class="mx-auto mt-5">
               <v-btn :loading="submitLoading" :disabled="submitLoading" type="submit" color="primary"
-                class="text-surface" rounded="lg" height="45" block> انهاء
-                الطلب </v-btn>
+                class="text-surface" rounded="lg" height="45" block>{{ $t('cancel_order') }}</v-btn>
             </v-col>
           </v-row>
         </v-form>
@@ -90,7 +89,7 @@
               <template v-if="route.params.status == 'fresh' && orderDetails">
                 <v-col v-if="!!orderDetails.target_price" class="fresh_order mx-auto " cols="12" md="4">
                   <v-btn @click="acceptOrder('in_progress')" height="45" block rounded="lg" class="text-surface"
-                    color="primary">قبول</v-btn>
+                    color="primary">{{ $t('acceptt') }}</v-btn>
                 </v-col>
                 <v-col v-if="orderDetails?.service.is_target_price && !orderDetails.target_price" class="fresh_order mx-auto " cols="12" md="4">
                   <BaseCurrencyDialog  v-model="offerPriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
@@ -100,12 +99,12 @@
                     <template v-slot="activatorProps">
                       <v-btn :disabled="submitLoading" :loading="submitLoading"
                         v-bind="activatorProps" height="45" rounded="lg"
-                        class="text-surface" color="primary" block>تقديم سعر</v-btn>
+                        class="text-surface" color="primary" block>{{ $t('target_price') }}</v-btn>
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
                 <v-col cols="12" md="4" class="mx-auto ">
-                  <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">مشاركه</v-btn>
+                  <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share') }}</v-btn>
                 </v-col>
               </template>
 
@@ -113,18 +112,18 @@
                 <v-col class="direct_order mx-auto " cols="12" md="5">
                   <v-btn :loading="submitLoading" :disabled="submitLoading" @click="acceptOrder('in_progress')"
                     height="45" rounded="lg" class="text-surface" block color="primary">
-                    قبول</v-btn>
+                    {{ $t('acceptt') }}</v-btn>
                 </v-col>
                 <v-col cols="12" md="5" class="mx-auto">
                   <v-btn :loading="submitLoading" :disabled="submitLoading" @click="acceptOrder('rejected')" height="45"
-                    rounded="lg" color="grey-darken-1" block>رفض</v-btn>
+                    rounded="lg" color="grey-darken-1" block>{{ $t('reject') }}</v-btn>
                 </v-col>
               </template>
 
               <template v-if="route.params.status == 'scheduled' && orderDetails">
                 <v-col cols="12" md="6" class="mx-auto">
                   <v-btn @click="acceptOrder('in_progress_live')" height="45" rounded="lg" color="primary"
-                    class="text-surface " block> ابدأ الطلب </v-btn>
+                    class="text-surface " block> {{$t('start_order')}}  </v-btn>
                 </v-col>
               </template>
 
@@ -162,13 +161,13 @@
                     <template v-slot="activatorProps">
                       <v-btn :loading="submitLoading" :disabled="submitLoading"
                         v-if="orderDetails?.service.is_target_price" v-bind="activatorProps" height="45" rounded="lg"
-                        class="text-surface" color="primary" block>تعديل سعر</v-btn>
+                        class="text-surface" color="primary" block>{{$t('edit_price')}}</v-btn>
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
                 <v-col cols="12" md="4" class="mx-auto ">
                   <v-btn @click="deleteHandler" :loading="deleteLoading" :disabled="deleteLoading" color="grey-darken-1"
-                    class="text-surface" rounded="lg" height="45" append-inner-icon="mdi-trash" block>حذف</v-btn>
+                    class="text-surface" rounded="lg" height="45" append-inner-icon="mdi-trash" block>{{ $t('delete') }}</v-btn>
                 </v-col>
               </template>
 
@@ -220,29 +219,33 @@ const submitLoading = ref(false)
 const deleteLoading = ref(false)
 type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live'
 
+const {t} = useI18n();
+
 const orderTitle = computed(() => {
   if (route.params.status == "direct") {
-    return "الطلبات المباشرة";
+    return t('my_direct_order');
   }
   if (route.params.status == "fresh") {
-    return "الطلبات الجديدة";
+    return  t('new_orders');
   }
   if (route.params.status == "sent") {
-    return "الطلبات المرسلة";
+    return  t('received_orders');
   }
   if (route.params.status == "scheduled") {
-    return "الطلبات المجدوله";
+    return t('scheduled_orders');
   }
   if (route.params.status == "completed") {
-    return "الطلبات المكتملة";
+    return t('completed_orders');
   }
   if (route.params.status == "active") {
-    return "الطلبات النشطه";
+    return t('active_orders');
   }
   if (route.params.status == "cancelled") {
-    return "الطلبات الملغاه";
+    return t('canceled_orders');
   }
 });
+
+
 
 const currencies = ref<currency[]>([]);
 const selectedCurrency = ref<currency | null>(null);

@@ -8,8 +8,9 @@ import type {
 } from "~/interfaces/user/services-list/servicesList.interface.ts";
 
 
-type UserType='user' | 'provider'
-const userType=ref<UserType>('provider')
+
+const authStore = useAuthStore();
+const {userType,user} = storeToRefs(authStore)
 const sharedStore = useSharedStore();
 const makeOrderStore = useMakeOrderStore();
 const { selectedChildService, selectedParentService } =
@@ -116,9 +117,9 @@ const selectChild = (childService: UserServicesList) => {
 onMounted(() => {
   fetchUserServices();
 });
-definePageMeta({
-middleware:'not-snd-provider'
-})
+// definePageMeta({
+// middleware:'not-snd-provider'
+// })
 </script>
 
 <template>
@@ -213,7 +214,7 @@ middleware:'not-snd-provider'
                 </p>
                 <div class="divider-dots mt-7 mb-5"></div>
 
-                <v-btn @click="selectChild(item)" block rounded="lg" height="45" color="primary"
+                <v-btn @click="selectChild(item)" block rounded="lg" v-if=" (user.shortUser && userType !='provider') || (!user.shortUser)" height="45" color="primary"
                   class="mt-5 text-white">{{ $t('request_service') }}</v-btn>
               </v-card>
             </v-col>

@@ -201,7 +201,7 @@ const completeDataHandler = () => {
                   @click="receiveOrdersHandling">mdi-toggle-switch-off</v-icon>
               </template>
               <v-list-item-title class="font-weight-bold pointer">
-                استقبال الطلبات
+                 {{ $t('receive_orders') }}
               </v-list-item-title>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2" v-if="userType === 'provider'"></v-divider>
@@ -210,11 +210,11 @@ const completeDataHandler = () => {
                 <v-icon color="primary" size="38" class="pr-4">mdi-swap-horizontal</v-icon>
               </template>
               <v-list-item-title class="font-weight-bold pointer" @click="handleSignOutType" v-if="userType === 'provider'">
-                الدخول كمستخدم
+                {{ $t('login_as_user') }} 
               </v-list-item-title>
 
               <v-list-item-title class="font-weight-bold pointer" @click="handleSignOutType" v-if="userType === 'user'">
-                الدخول كمزود خدمه
+                  {{ $t('login_as_provider') }}
               </v-list-item-title>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>

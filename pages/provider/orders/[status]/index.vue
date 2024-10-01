@@ -50,7 +50,7 @@ const orderTitle = computed(() => {
   if (route.params.status == "sent") {
     return  t('received_orders');
   }
-  if (route.params.status == "scheduled") {
+  if (route.params.status == "in_progress") {
     return t('scheduled_orders');
   }
   if (route.params.status == "completed") {

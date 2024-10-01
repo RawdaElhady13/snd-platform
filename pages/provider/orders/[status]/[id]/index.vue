@@ -29,7 +29,6 @@
         </div>
         <v-row>
           <v-col cols="12" sm="9">
-
             <div class="d-flex ga-7 align-center mb-6">
               <v-avatar size="55" image="~/assets/img/avatar.png"></v-avatar>
               <div class="d-flex flex-column">
@@ -43,11 +42,23 @@
           </v-col>
           <v-col cols="12" sm="3">
 
-            <div v-if="orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
+            <div v-if="orderDetails.target_price " class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
-              <span class="">
+              <span  class="">
                 {{
                   orderDetails.target_price
+                }}
+                {{ orderDetails.currency ? orderDetails.currency.name : '' }}
+              </span>
+            </div>
+            <div v-if="!orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
+              <span class="text-primary">{{ $t("price") }} : </span>
+              <span  class="">
+                {{
+                    !!orderDetails.provider_bid_price ? orderDetails.provider_bid_price : "0"
+                }}
+                {{ 
+                    !!orderDetails.provider_bid_currency ? orderDetails.provider_bid_currency : ""
                 }}
               </span>
             </div>
@@ -91,13 +102,14 @@
 
               <template v-if="route.params.status == 'fresh' && orderDetails">
                 <v-col
-                  v-if="(orderDetails.target_price && orderDetails.service.is_target_price) || (!orderDetails.service.is_target_price)"
-                  class="fresh_order mx-auto " cols="12" md="4">
-                  <v-btn :loading="submitLoading" @click="acceptOrder('in_progress')" height="45" block rounded="lg"
-                    class="text-surface" color="primary">{{ $t('acceptt') }}</v-btn>
+                  v-if="orderDetails.target_price"
+                  class="fresh_order mx-auto " cols="12" md="5">
+                  <v-btn :loading="submitLoading" @click="handleSubmit" height="45"
+                    block rounded="lg" class="text-surface" color="primary">{{ $t('acceptt') }}</v-btn>
                 </v-col>
-                <v-col v-if="orderDetails?.service.is_target_price && !orderDetails.target_price"
-                  class="fresh_order mx-auto " cols="12" md="4">
+
+                <v-col v-if="!orderDetails.target_price"
+                  class="fresh_order mx-auto " cols="12" md="5">
                   <BaseCurrencyDialog v-model="offerPriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
                     @change-price="handleChangePrice" @submitOrderPrice="handleSubmit"
                     @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
@@ -108,7 +120,8 @@
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
-                <v-col cols="12" md="4" class="mx-auto ">
+
+                <v-col cols="12" md="5" class="mx-auto ">
                   <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share')
                     }}</v-btn>
                 </v-col>
@@ -159,19 +172,18 @@
               </template>
 
               <template v-if="route.params.status == 'sent' && orderDetails">
-                <v-col cols="12" md="4" class="mx-auto">
-                  <BaseCurrencyDialog v-model="updatePriceDialog" :loading="loading" :targetPrice="targetPrice"
+                <v-col v-if="!orderDetails.target_price" cols="12" md="5" class="mx-auto">
+                  <BaseCurrencyDialog v-model="updatePriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
                     @change-price="handleChangePrice" @submitOrderPrice="updatePrice"
                     @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
                     :selected-currency="selectedCurrency">
                     <template v-slot="activatorProps">
-                      <v-btn :loading="submitLoading" :disabled="submitLoading"
-                        v-if="orderDetails?.service.is_target_price" v-bind="activatorProps" height="45" rounded="lg"
+                      <v-btn :loading="submitLoading" :disabled="submitLoading" v-bind="activatorProps" height="45" rounded="lg"
                         class="text-surface" color="primary" block>{{ $t('edit_price') }}</v-btn>
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
-                <v-col cols="12" md="4" class="mx-auto ">
+                <v-col cols="12" md="5" class="mx-auto ">
                   <v-btn @click="deleteHandler" :loading="deleteLoading" :disabled="deleteLoading" color="grey-darken-1"
                     class="text-surface" rounded="lg" height="45" append-inner-icon="mdi-trash" block>{{ $t('delete')
                     }}</v-btn>
@@ -224,7 +236,7 @@ const inssuranceImages = ref()
 const formLoading = ref(false)
 const submitLoading = ref(false)
 const deleteLoading = ref(false)
-type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live' | 'fresh'
+type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live' | 'sent'
 
 const { t } = useI18n();
 
@@ -257,7 +269,16 @@ const orderTitle = computed(() => {
 const currencies = ref<currency[]>([]);
 const selectedCurrency = ref<currency | null>(null);
 const makeOrderStore = useMakeOrderStore();
-const { currencyId, targetPrice } = storeToRefs(makeOrderStore);
+const targetPrice = ref<number | null>(null)
+const currencyId = ref<null | number>(null)
+
+
+// watch(orderDetails.value?.provider_bid_id, (newValue) => {
+//   if (orderDetails.value) 
+//   {
+//     orderDetails.value.provider_bid_price = newValue
+//   }
+// },{deep:true})
 
 const fetchCurrencies = () => {
   useAppFetch<ResponseData<currency>>()
@@ -312,6 +333,9 @@ const acceptOrder = (status: ActionStatusType) => {
     // send invoice_images[] 
 
   }
+  if (status == 'rejected') {
+    replaceTo(ProviderRoutes.orders);
+  }
   if (status == 'in_progress_live') {
     replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'active').replace('__id__', route.params.id.toString()))
 
@@ -333,12 +357,15 @@ const acceptOrder = (status: ActionStatusType) => {
       submitLoading.value = false
     })
 }
+
 const handleSubmit = () => {
   if (!targetPrice.value || !currencyId.value) return
   submitLoading.value = true
   useAppFetch<ResponseData<ProviderOrder>>()
-    .provider.eventOrderMakeBid(targetPrice.value, 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then(() => {
-      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'sent'))
+    .provider.eventOrderMakeBid(targetPrice.value.toString(), 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then((response) => {
+      notifyAlert('success', response.meta.message)
+      replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'sent').replace('__id__', route.params.id.toString()))
+      fetchOrderDetails()
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {
@@ -347,16 +374,18 @@ const handleSubmit = () => {
       submitLoading.value = false
 
     })
+    
 }
 const handleSelectedCurrency = (value: any) => {
-  selectedCurrency.value = value
+  selectedCurrency.value = value.id
+  currencyId.value = value.id;
 
 }
 const deleteHandler = () => {
   deleteLoading.value = true
   useAppFetch<ResponseWithValue<ProviderOrder>>().provider.eventDeleteOrder(orderDetails.value?.provider_bid_id).then((response) => {
     notifyAlert('success', response.meta.message)
-    replaceTo(ProviderRoutes.ordersType.replace('__status__', 'sent'))
+    replaceTo(ProviderRoutes.ordersType.replace('__status__', 'fresh'))
   }).catch((error) => {
     SET_ERROR(error)
 
@@ -369,6 +398,10 @@ const addRating = (id: string) => {
 
   const fd = new FormData();
   fd.append("rate", rating.value.toString());
+  if (textInput.value) {
+
+    fd.append("comment", textInput.value)
+  }
 
   useAppFetch<ResponseWithValue<string>>()
     .provider.eventAddRating(id.toString(), fd)
@@ -399,6 +432,12 @@ const fetchOrderDetails = () => {
       const ar: number[] = [];
       const repeatedId: number[] = [];
       const obj = {};
+
+      if (orderDetails.value && orderDetails.value.target_price && orderDetails.value.currency) {
+
+        targetPrice.value = orderDetails.value.target_price.toString();
+        currencyId.value = orderDetails.value.currency.id;
+      }
 
       for (const [index, item] of response.data.options.entries()) {
         // START SETTING THE OPTINS
@@ -466,8 +505,8 @@ const updatePrice = () => {
   if (!targetPrice.value || !currencyId.value) return
   submitLoading.value = true
   useAppFetch<ResponseWithValue<ProviderOrder>>()
-    .provider.eventOrderUpdateBid(orderDetails.value?.provider_bid_id, targetPrice.value, 'welcome', currencyId.value.toString()).then((response) => {
-
+    .provider.eventOrderUpdateBid(orderDetails.value?.provider_bid_id, targetPrice.value.toString(), 'welcome', currencyId.value.toString()).then((response) => {
+      notifyAlert('success', response.meta.message)
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {

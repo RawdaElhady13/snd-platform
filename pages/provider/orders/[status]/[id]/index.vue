@@ -87,8 +87,8 @@
             <v-row>
 
               <template v-if="route.params.status == 'fresh' && orderDetails">
-                <v-col v-if="!!orderDetails.target_price" class="fresh_order mx-auto " cols="12" md="4">
-                  <v-btn @click="acceptOrder('in_progress')" height="45" block rounded="lg" class="text-surface"
+                <v-col v-if="(orderDetails.target_price && orderDetails.service.is_target_price)  || (!orderDetails.service.is_target_price)" class="fresh_order mx-auto " cols="12" md="4">
+                  <v-btn :loading="submitLoading" @click="acceptOrder('in_progress')" height="45" block rounded="lg" class="text-surface"
                     color="primary">{{ $t('acceptt') }}</v-btn>
                 </v-col>
                 <v-col v-if="orderDetails?.service.is_target_price && !orderDetails.target_price" class="fresh_order mx-auto " cols="12" md="4">
@@ -217,7 +217,7 @@ const inssuranceImages = ref()
 const formLoading = ref(false)
 const submitLoading = ref(false)
 const deleteLoading = ref(false)
-type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live'
+type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live' | 'fresh'
 
 const {t} = useI18n();
 
@@ -309,6 +309,13 @@ const acceptOrder = (status: ActionStatusType) => {
     replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'active').replace('__id__', route.params.id.toString()))
 
   }
+  if (status == 'in_progress' && orderDetails.value?.target_price)
+  {
+    replaceTo(ProviderRoutes.ordersType.replace('__status__','sent'))
+  }
+  if(status == 'in_progress' && !orderDetails.value?.target_price){
+    replaceTo(ProviderRoutes.ordersType.replace('__status__','in_progress'))
+  }
   submitLoading.value = true
   useAppFetch<ResponseData<ProviderOrder>>().
     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
@@ -324,8 +331,8 @@ const handleSubmit = () => {
   if (!targetPrice.value || !currencyId.value) return
   submitLoading.value = true
   useAppFetch<ResponseData<ProviderOrder>>()
-    .provider.eventOrderMakeBid(targetPrice.value, 'welcome SND', orderDetails.value?.provider_bid_id, currencyId.value.toString()).then(() => {
-      replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'sent').replace('__id__', orderDetails.value?.provider_bid_id))
+    .provider.eventOrderMakeBid(targetPrice.value, 'welcome SND',route.params.id.toString(), currencyId.value.toString()).then(() => {
+      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'sent'))
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {

@@ -62,14 +62,14 @@ onBeforeUnmount(() => {
       {{ resetPasswordSuccessMessage }}
     </p>
 
-    <p class="text-body font-weight-bold mb-5">
+    <p class="text-body-2 mb-5">
       {{ $t("reset_desc") }}
     </p>
-    <label for="email" class="font-weight-medium">{{ $t("email") }}</label>
+    <label for="email" class="font-weight-medium" >{{ $t("email") }}</label>
     <v-text-field
       type="email"
       id="email"
-      class="mt-1"
+      class="mt-2"
       :placeholder="$t('email')"
       variant="solo-filled"
       v-model="email"
@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
     <v-btn
       :loading="loading"
       color="primary"
-      class="text-white text-md-h5 mt-5"
+      class="text-white mb-5 mt-5  font-weight-bold"
       rounded="lg"
       width="100%"
       size="x-large"

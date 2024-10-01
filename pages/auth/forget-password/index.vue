@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { SharedRoutes } from '~/core/manager/RoutesManager';
+
 definePageMeta({
   layout: "auth-blank",
 });
@@ -16,8 +18,8 @@ const resetPassword=ref(t('reset_password'))
   >
     <v-container >
       <v-row>
-        <v-col cols="12" md="6" class="mx-auto">
-          <AuthFormCard :title="resetPassword" max-width="480px" class="mx-auto">
+        <v-col cols="12" md="8" class="mx-auto">
+          <AuthFormCard :title="resetPassword" :backPath="SharedRoutes.login"  max-width="480px" class="mx-auto">
             <AuthResetPasswordForm />
           </AuthFormCard>
         </v-col>

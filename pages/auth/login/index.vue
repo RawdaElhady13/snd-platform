@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { SharedRoutes } from '~/core/manager/RoutesManager';
+
 
 
 const {t}= useI18n();
@@ -16,8 +18,8 @@ const cardName=ref(t('login_snd'))
         <v-container>
             <v-row>
                 <v-col cols="12" md="9" xl="6" class="mx-auto">
-                    <AuthFormCard :title="cardName">
-                        <AuthLoginForm />
+                    <AuthFormCard :title="cardName" :backPath="SharedRoutes.home">
+                        <AuthLoginForm    />
                     </AuthFormCard>
                 </v-col>
             </v-row>

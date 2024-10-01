@@ -4,12 +4,13 @@ const localePath = useLocalePath();
 const route = useRoute();
 const router = useRouter();
 
-defineProps(['title'])
+const props = defineProps(['title','backPath'])
 
 
 const backHandler = () => {
 
-    router.back()
+goTo(props.backPath)
+    // router.back()
     // if (route.path === localePath(RoutesManager.register)) {
     //     replaceTo(RoutesManager.login)
     // } else {

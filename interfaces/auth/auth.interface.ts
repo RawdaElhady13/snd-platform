@@ -11,6 +11,7 @@ export interface UserSchema {
     is_active: boolean
     complete_data: boolean
     avatar_path: string | null;
+    has_city: boolean;
 }
 
 export interface SNDUser {

@@ -158,6 +158,9 @@ const completeDataHandler = () => {
         <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
           class="font-size-small font-weight-bold me-3">{{ $t("complete_data") }}</v-btn>
+        <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.has_city"
+          prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
+          class="font-size-small font-weight-bold me-3">{{ $t("add_city") }}</v-btn>
         <!-- <ClientOnly> -->
 
         <v-menu v-if="isLoggedIn">
@@ -186,10 +189,10 @@ const completeDataHandler = () => {
               }}</v-list-item-subtitle>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
-            <v-list-item v-if="userType === 'provider'">
+            <v-list-item v-if="userType === 'provider'"  @click="receiveOrdersHandling">
               <template v-slot:prepend>
                 <v-icon color="primary" size="42" class="pr-4" v-if="receiveOrders"
-                  @click="receiveOrdersHandling">mdi-toggle-switch</v-icon>
+                @click="receiveOrdersHandling">mdi-toggle-switch</v-icon>
                 <v-icon size="42" class="pr-4" v-if="!receiveOrders"
                   @click="receiveOrdersHandling">mdi-toggle-switch-off</v-icon>
               </template>
@@ -198,15 +201,15 @@ const completeDataHandler = () => {
               </v-list-item-title>
             </v-list-item>
             <v-divider class="my-2 text-primary" thickness="2" v-if="userType === 'provider'"></v-divider>
-            <v-list-item>
+            <v-list-item  @click="handleSignOutType">
               <template v-slot:prepend>
                 <v-icon color="primary" size="38" class="pr-4">mdi-swap-horizontal</v-icon>
               </template>
-              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOutType" v-if="userType === 'provider'">
+              <v-list-item-title class="font-weight-bold pointer" v-if="userType === 'provider'">
                 {{ $t('login_as_user') }} 
               </v-list-item-title>
 
-              <v-list-item-title class="font-weight-bold pointer" @click="handleSignOutType" v-if="userType === 'user'">
+              <v-list-item-title class="font-weight-bold pointer"v-if="userType === 'user'">
                   {{ $t('login_as_provider') }}
               </v-list-item-title>
             </v-list-item>

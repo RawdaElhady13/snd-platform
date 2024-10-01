@@ -61,14 +61,6 @@ export const useAuthStore = defineStore("auth", () => {
     token.value = "";
   };
   const SET_AUTH = (response: AuthResponse<SNDUser | SNDProvider>) => {
-    if (userType.value === 'provider') {
-      
-      user.value.sndProvider = response.data as SNDProvider;
-    }
-    if (userType.value === 'user') {
-      
-      user.value.sndUser = response.data as SNDUser;
-    }
     user.value.shortUser = {
       avatar_path: response.data.avatar_path,
       complete_data: response.data.complete_data,
@@ -78,7 +70,18 @@ export const useAuthStore = defineStore("auth", () => {
       is_active: response.data.is_active,
       name: response.data.name,
       phone_number: response.data.phone_number,
+      has_city: false
     };
+    if (userType.value === 'provider') {
+      
+      user.value.sndProvider = response.data as SNDProvider;
+      user.value.shortUser.has_city = !!user.value.sndProvider.cities[0]
+    }
+    if (userType.value === 'user') {
+      
+      user.value.sndUser = response.data as SNDUser;
+      user.value.shortUser.has_city =  !!user.value.sndUser.city
+    }
     isLoggedIn.value = response.success;
     // SET COOKIES
     isLoggedInCookie.value = response.success;

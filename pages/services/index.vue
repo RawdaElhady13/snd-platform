@@ -212,7 +212,7 @@ onMounted(() => {
                 <p class="description truncate line-2 text-center font-weight-medium text-brand-color-text-default">
                   {{ item.description }}
                 </p>
-                <div class="divider-dots mt-7 mb-5"></div>
+                <div class="divider-dots mt-7 mb-5" v-if=" (user.shortUser && userType !='provider') || (!user.shortUser)"></div>
 
                 <v-btn @click="selectChild(item)" block rounded="lg" v-if=" (user.shortUser && userType !='provider') || (!user.shortUser)" height="45" color="primary"
                   class="mt-5 text-white">{{ $t('request_service') }}</v-btn>

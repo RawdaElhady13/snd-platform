@@ -2,7 +2,7 @@
   <v-sheet color="transparent" class="provider-orders py-16">
     <v-container>
       <div class="routes font-weight-bold mb-5  d-flex align-center ga-1">
-      <NuxtLink class="text-brand-color-text-default " :to="localePath(ProviderRoutes.orders)">الطلبات</NuxtLink>
+      <NuxtLink class="text-brand-color-text-default " :to="localePath(ProviderRoutes.orders)">{{ $t('orders') }}</NuxtLink>
         <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
         <v-icon v-else>mdi-chevron-right</v-icon>
       <p class="text-primary font-weight-bold py-16">

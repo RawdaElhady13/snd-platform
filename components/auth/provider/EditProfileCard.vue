@@ -191,9 +191,12 @@ const completeFormData = async () => {
       }
       continue;
     }
-    if (name === "service_id") {
-      if (formData.value["service_id"]) {
-        fd.append("service_id[]", formData.value.service_id);
+    if(name === 'service_id'){
+      if( formData.value.service_id){
+         //@ts-ignore
+        for (const [index,item] of formData.value.service_id.entries()){
+          fd.append(`service_id[${index}]`,item)
+        }
       }
       continue;
     }
@@ -527,6 +530,8 @@ onMounted(() => {
             class="mt-1"
             :rules="[(v: any) => !!v || $t('provider_sub_service_required')]"
             :no-data-text="$t('provider_service_msg')"
+            multiple 
+            color="primary"
           ></v-select>
         </v-col>
 

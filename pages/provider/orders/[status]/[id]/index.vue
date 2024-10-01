@@ -2,7 +2,8 @@
   <v-sheet class="provider-order-details py-16">
     <v-container>
       <div class="routes font-weight-bold mb-10 mt-16 d-flex align-center ga-1">
-        <NuxtLink class="text-brand-color-text-default " :to="localePath(ProviderRoutes.orders)">{{ $t('orders') }}</NuxtLink>
+        <NuxtLink class="text-brand-color-text-default " :to="localePath(ProviderRoutes.orders)">{{ $t('orders') }}
+        </NuxtLink>
         <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
         <v-icon v-else>mdi-chevron-right</v-icon>
         <NuxtLink class="text-brand-color-text-default " :to="localePath(
@@ -35,13 +36,13 @@
                 <span class="user-name font-weight-bold">{{
                   orderDetails?.user.name
                 }}</span>
-                <v-rating readonly :length="5" :size="25" :model-value="orderDetails?.user.avg_rate" active-color="primary"
-                  empty-icon="mdi-star" color="grey-lighten-1" />
+                <v-rating readonly :length="5" :size="25" :model-value="orderDetails?.user.avg_rate"
+                  active-color="primary" empty-icon="mdi-star" color="grey-lighten-1" />
               </div>
             </div>
           </v-col>
           <v-col cols="12" sm="3">
-            
+
             <div v-if="orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
               <span class="">
@@ -70,10 +71,12 @@
         <v-form v-if="route.params.status == 'active'" ref="completeForm" @submit.prevent="submit('completed')">
           <v-row>
             <v-col cols="12" md="6">
-              <BaseSelectImage :required="true" is-multiple="true" v-model="contractImages" :label="$t('copy_of_the_contract')" />
+              <BaseSelectImage :required="true" is-multiple="true" v-model="contractImages"
+                :label="$t('copy_of_the_contract')" />
             </v-col>
             <v-col cols="12" md="6">
-              <BaseSelectImage :required="true" :is-multiple="true" v-model="inssuranceImages" :label="$t('insurance_copy')" />
+              <BaseSelectImage :required="true" :is-multiple="true" v-model="inssuranceImages"
+                :label="$t('insurance_copy')" />
             </v-col>
             <v-col cols="12" md="6" class="mx-auto mt-5">
               <v-btn :loading="submitLoading" :disabled="submitLoading" type="submit" color="primary"
@@ -87,24 +90,27 @@
             <v-row>
 
               <template v-if="route.params.status == 'fresh' && orderDetails">
-                <v-col v-if="(orderDetails.target_price && orderDetails.service.is_target_price)  || (!orderDetails.service.is_target_price)" class="fresh_order mx-auto " cols="12" md="4">
-                  <v-btn :loading="submitLoading" @click="acceptOrder('in_progress')" height="45" block rounded="lg" class="text-surface"
-                    color="primary">{{ $t('acceptt') }}</v-btn>
+                <v-col
+                  v-if="(orderDetails.target_price && orderDetails.service.is_target_price) || (!orderDetails.service.is_target_price)"
+                  class="fresh_order mx-auto " cols="12" md="4">
+                  <v-btn :loading="submitLoading" @click="acceptOrder('in_progress')" height="45" block rounded="lg"
+                    class="text-surface" color="primary">{{ $t('acceptt') }}</v-btn>
                 </v-col>
-                <v-col v-if="orderDetails?.service.is_target_price && !orderDetails.target_price" class="fresh_order mx-auto " cols="12" md="4">
-                  <BaseCurrencyDialog  v-model="offerPriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
+                <v-col v-if="orderDetails?.service.is_target_price && !orderDetails.target_price"
+                  class="fresh_order mx-auto " cols="12" md="4">
+                  <BaseCurrencyDialog v-model="offerPriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
                     @change-price="handleChangePrice" @submitOrderPrice="handleSubmit"
                     @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
                     :selected-currency="selectedCurrency">
                     <template v-slot="activatorProps">
-                      <v-btn :disabled="submitLoading" :loading="submitLoading"
-                        v-bind="activatorProps" height="45" rounded="lg"
-                        class="text-surface" color="primary" block>{{ $t('target_price') }}</v-btn>
+                      <v-btn :disabled="submitLoading" :loading="submitLoading" v-bind="activatorProps" height="45"
+                        rounded="lg" class="text-surface" color="primary" block>{{ $t('target_price') }}</v-btn>
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
                 <v-col cols="12" md="4" class="mx-auto ">
-                  <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share') }}</v-btn>
+                  <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share')
+                    }}</v-btn>
                 </v-col>
               </template>
 
@@ -123,7 +129,7 @@
               <template v-if="route.params.status == 'scheduled' && orderDetails">
                 <v-col cols="12" md="6" class="mx-auto">
                   <v-btn @click="acceptOrder('in_progress_live')" height="45" rounded="lg" color="primary"
-                    class="text-surface " block> {{$t('start_order')}}  </v-btn>
+                    class="text-surface " block> {{ $t('start_order') }} </v-btn>
                 </v-col>
               </template>
 
@@ -161,13 +167,14 @@
                     <template v-slot="activatorProps">
                       <v-btn :loading="submitLoading" :disabled="submitLoading"
                         v-if="orderDetails?.service.is_target_price" v-bind="activatorProps" height="45" rounded="lg"
-                        class="text-surface" color="primary" block>{{$t('edit_price')}}</v-btn>
+                        class="text-surface" color="primary" block>{{ $t('edit_price') }}</v-btn>
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
                 <v-col cols="12" md="4" class="mx-auto ">
                   <v-btn @click="deleteHandler" :loading="deleteLoading" :disabled="deleteLoading" color="grey-darken-1"
-                    class="text-surface" rounded="lg" height="45" append-inner-icon="mdi-trash" block>{{ $t('delete') }}</v-btn>
+                    class="text-surface" rounded="lg" height="45" append-inner-icon="mdi-trash" block>{{ $t('delete')
+                    }}</v-btn>
                 </v-col>
               </template>
 
@@ -219,17 +226,17 @@ const submitLoading = ref(false)
 const deleteLoading = ref(false)
 type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live' | 'fresh'
 
-const {t} = useI18n();
+const { t } = useI18n();
 
 const orderTitle = computed(() => {
   if (route.params.status == "direct") {
     return t('my_direct_order');
   }
   if (route.params.status == "fresh") {
-    return  t('new_orders');
+    return t('new_orders');
   }
   if (route.params.status == "sent") {
-    return  t('received_orders');
+    return t('received_orders');
   }
   if (route.params.status == "scheduled") {
     return t('scheduled_orders');
@@ -309,18 +316,17 @@ const acceptOrder = (status: ActionStatusType) => {
     replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'active').replace('__id__', route.params.id.toString()))
 
   }
-  if (status == 'in_progress' && orderDetails.value?.target_price)
-  {
-    replaceTo(ProviderRoutes.ordersType.replace('__status__','sent'))
+  if (status == 'in_progress' && orderDetails.value?.target_price) {
+    replaceTo(ProviderRoutes.ordersType.replace('__status__', 'sent'))
   }
-  if(status == 'in_progress' && !orderDetails.value?.target_price){
-    replaceTo(ProviderRoutes.ordersType.replace('__status__','in_progress'))
+  if (status == 'in_progress' && !orderDetails.value?.target_price) {
+    replaceTo(ProviderRoutes.ordersType.replace('__status__', 'in_progress'))
   }
   submitLoading.value = true
   useAppFetch<ResponseData<ProviderOrder>>().
     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
     then((response) => {
-
+      notifyAlert('success', response.meta.message)
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {
@@ -331,7 +337,7 @@ const handleSubmit = () => {
   if (!targetPrice.value || !currencyId.value) return
   submitLoading.value = true
   useAppFetch<ResponseData<ProviderOrder>>()
-    .provider.eventOrderMakeBid(targetPrice.value, 'welcome SND',route.params.id.toString(), currencyId.value.toString()).then(() => {
+    .provider.eventOrderMakeBid(targetPrice.value, 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then(() => {
       replaceTo(ProviderRoutes.ordersType.replace('__status__', 'sent'))
     }).catch((error) => {
       SET_ERROR(error)

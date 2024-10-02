@@ -42,9 +42,9 @@
           </v-col>
           <v-col cols="12" sm="3">
 
-            <div v-if="orderDetails.target_price " class="font-weight-bold w-100 mb-5 d-flex  ga-1">
+            <div v-if="orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
-              <span  class="">
+              <span class="">
                 {{
                   orderDetails.target_price
                 }}
@@ -53,12 +53,12 @@
             </div>
             <div v-if="!orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
-              <span  class="">
+              <span class="">
                 {{
-                    !!orderDetails.provider_bid_price ? orderDetails.provider_bid_price : "0"
+                  !!orderDetails.provider_bid_price ? orderDetails.provider_bid_price : "0"
                 }}
-                {{ 
-                    !!orderDetails.provider_bid_currency ? orderDetails.provider_bid_currency : ""
+                {{
+                  !!orderDetails.provider_bid_currency ? orderDetails.provider_bid_currency.name : ""
                 }}
               </span>
             </div>
@@ -101,15 +101,12 @@
             <v-row>
 
               <template v-if="route.params.status == 'fresh' && orderDetails">
-                <v-col
-                  v-if="orderDetails.target_price"
-                  class="fresh_order mx-auto " cols="12" md="5">
-                  <v-btn :loading="submitLoading" @click="handleSubmit" height="45"
-                    block rounded="lg" class="text-surface" color="primary">{{ $t('acceptt') }}</v-btn>
+                <v-col v-if="orderDetails.target_price" class="fresh_order mx-auto " cols="12" md="5">
+                  <v-btn :loading="submitLoading" @click="handleSubmit" height="45" block rounded="lg"
+                    class="text-surface" color="primary">{{ $t('acceptt') }}</v-btn>
                 </v-col>
 
-                <v-col v-if="!orderDetails.target_price"
-                  class="fresh_order mx-auto " cols="12" md="5">
+                <v-col v-if="!orderDetails.target_price" class="fresh_order mx-auto " cols="12" md="5">
                   <BaseCurrencyDialog v-model="offerPriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
                     @change-price="handleChangePrice" @submitOrderPrice="handleSubmit"
                     @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
@@ -178,8 +175,8 @@
                     @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
                     :selected-currency="selectedCurrency">
                     <template v-slot="activatorProps">
-                      <v-btn :loading="submitLoading" :disabled="submitLoading" v-bind="activatorProps" height="45" rounded="lg"
-                        class="text-surface" color="primary" block>{{ $t('edit_price') }}</v-btn>
+                      <v-btn :loading="submitLoading" :disabled="submitLoading" v-bind="activatorProps" height="45"
+                        rounded="lg" class="text-surface" color="primary" block>{{ $t('edit_price') }}</v-btn>
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
@@ -364,8 +361,10 @@ const handleSubmit = () => {
   useAppFetch<ResponseData<ProviderOrder>>()
     .provider.eventOrderMakeBid(targetPrice.value.toString(), 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then((response) => {
       notifyAlert('success', response.meta.message)
+      if (!orderDetails.value?.target_price && orderDetails.value?.provider_bid_price) {
+        fetchOrderDetails()
+      }
       replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'sent').replace('__id__', route.params.id.toString()))
-      fetchOrderDetails()
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {
@@ -374,7 +373,7 @@ const handleSubmit = () => {
       submitLoading.value = false
 
     })
-    
+
 }
 const handleSelectedCurrency = (value: any) => {
   selectedCurrency.value = value.id
@@ -420,6 +419,7 @@ const handleChangePrice = (value: any) => {
   targetPrice.value = value
 }
 const fetchOrderDetails = () => {
+  orderDetails.value=null
   formLoading.value = true
   useAppFetch<ProviderOrderResponse>()
     .provider.eventGetOrder(
@@ -506,6 +506,7 @@ const updatePrice = () => {
   submitLoading.value = true
   useAppFetch<ResponseWithValue<ProviderOrder>>()
     .provider.eventOrderUpdateBid(orderDetails.value?.provider_bid_id, targetPrice.value.toString(), 'welcome', currencyId.value.toString()).then((response) => {
+      fetchOrderDetails()
       notifyAlert('success', response.meta.message)
     }).catch((error) => {
       SET_ERROR(error)

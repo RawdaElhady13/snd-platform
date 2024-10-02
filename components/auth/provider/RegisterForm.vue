@@ -18,6 +18,7 @@ const showConfirmPassword = ref(false);
 const companyNameCheck = ref(false);
 const termsCheck = ref(false);
 const tipsCheck = ref(false);
+const dialog = ref(false)
 const step_1_Ids = [
   "provider_name",
   "phone_number",
@@ -73,14 +74,14 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const { t } = useI18n();
 const filterSubServiceList = computed(() => {
 
-  let storedIds=storedSubServiceList.value.map((item)=>item.id)
+  let storedIds = storedSubServiceList.value.map((item) => item.id)
 
-  let arr:UserServicesList[] = []
+  let arr: UserServicesList[] = []
   subServiceList.value.forEach((item) => {
-    if(!storedIds.includes(item.id)){
+    if (!storedIds.includes(item.id)) {
       arr.push(item)
     }
-    
+
   })
 
 
@@ -94,6 +95,18 @@ const fetchContries = () => {
       countries.value = response.data;
     });
 };
+
+
+const submitBeforeOpenDialog = async () => {
+
+  if (!formRef.value) return;
+  //@ts-ignore
+  const { valid } = await formRef.value.validate();
+
+  if (!valid) return;
+
+  dialog.value = true;
+}
 
 const fetchServices = () => {
   useAppFetch<UserServicesListResponse>()
@@ -505,10 +518,15 @@ onMounted(() => {
               </v-col>
               <!-- SUBMIT BTN -->
               <v-col cols="12" md="7" class="mx-auto mt-5">
-                <v-btn :disabled="loading" :loading="loading" color="primary" type="submit" height="50" rounded="lg"
-                  class="text-white" block>
-                  {{ $t("confirm_register") }}
+                <v-btn @click="submitBeforeOpenDialog" :disabled="loading" :loading="loading" color="primary"
+                  height="50" rounded="lg" class="text-white" block>
+                  {{ $t('confirm_register') }}
                 </v-btn>
+                <BaseConfirmActionDialog @confirm="onSubmit" :loading="loading" v-model="dialog">
+                  <template v-slot:text>
+                    <p class="text-center font-weight-bold  text-primary">{{ formData.phone_number }}</p>
+                  </template>
+                </BaseConfirmActionDialog>
               </v-col>
             </v-row>
           </v-stepper-window-item>

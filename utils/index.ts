@@ -15,6 +15,7 @@ import DateTimeField from "~/components/base/forms/DateTimeField.vue";
 import type { Option } from "~/interfaces/user/orders/order.interface";
 import { useNotification } from "@kyvg/vue3-notification";
 import QuantityMultiCheckBox from "~/components/base/forms/QuantityMultiCheckBox.vue";
+import CollectedOrPaid from "~/components/base/forms/CollectedOrPaid.vue";
 
 export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => {
   // location
@@ -65,6 +66,7 @@ export const dynamicTextFieldComponent = (orderOption: OrderOption | Option) => 
   if (orderOption.type === "image") return SelectImage;
   if (orderOption.type === "multi_image") return SelectImage;
   if (orderOption.type === "file") return SelectFile;
+  if (orderOption.type === "collected_or_paid") return CollectedOrPaid;
 
   return NumberField;
 };

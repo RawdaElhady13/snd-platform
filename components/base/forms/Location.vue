@@ -34,6 +34,7 @@ const savedEnterLocationAddress = ref(null);
 const savedEnterCountry = ref(null);
 const isWithinCountry = ref(true);
 const isAddressFromInputSet = ref(false);
+const { locale } = useI18n();
 // Define the allowed region bounds
 const allowedBounds = ref({
   north: 50.0,
@@ -66,7 +67,7 @@ const initializeGoogleMap = async () => {
     apiKey: config.public.googleMapsApiKey,
     version: "weekly",
     libraries: ["drawing", "geometry", "places", "visualization"],
-    language: "ar",
+    language: locale,
     region: "EG",
   });
 

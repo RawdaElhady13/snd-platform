@@ -212,7 +212,7 @@ onMounted(() => {
       </div>
 
       <BaseConfirmActionDialog @confirm="deleteProfile" :loading="loading" v-model="dialogActivation">
-        <template v-slot:delete-message>
+        <template v-slot:text>
           <v-text-field ref="messageInput" :rules="[validationRules.required]" v-model="deleteMessage"
             variant="solo-filled" density="compact" class="mb-4" :placeholder="$t('tell_us_why')"></v-text-field>
         </template>

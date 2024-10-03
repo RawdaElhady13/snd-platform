@@ -43,7 +43,7 @@ const data = ref({
         <v-col md="12" lg="10" cols="12" class="mx-auto">
           <v-row>
             <v-col sm="6" cols="12" v-for="item in data">
-              <div class="card-box d-flex flex-column-reverse flex-md-row align-center ga-5 pa-5 mb-1 pb-5 rounded-lg">
+              <div class="card-box d-flex flex-column-reverse flex-md-row align-center ga-5 pa-5 mb-1 rounded-lg">
                 <div class="w-100 info text-center text-md-start">
                   <h3 class="font-weight-reguler mb-4 truncate">
                     {{ item.title }}
@@ -53,7 +53,7 @@ const data = ref({
                   </p>
                 </div>
                 <div class="info-card-img-wrap flex-grow-0 flex-shrink-0">
-                  <v-img :src="item.icon" width="65px" height="65px"></v-img>
+                  <v-img :src="item.icon" width="60px" height="60px"></v-img>
                 </div>
               </div>
             </v-col>
@@ -71,10 +71,10 @@ const data = ref({
 
 .card-box {
   background-color: rgb(var(--v-theme-secondary));
+  height: 100%;
 
   .info {
     .info-card-subtitle {
-      height: 75px;
       line-height: 1.5;
     }
   }

@@ -139,10 +139,10 @@ const loginWithGooglePopup = async () => {
         .then(async response => {
             // const credential = googleCredentialResult(response)
             // const token = credential?.accessToken;
-            const [user] = response.user.providerData;
+            // const [user] = response.user.providerData;
             
 
-            googleSocialSubmit(user)
+            // googleSocialSubmit(user)
 
         })
         .catch(error => {

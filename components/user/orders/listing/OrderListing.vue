@@ -11,10 +11,10 @@ const page = ref(1);
 const orders = ref<ResponseData<UserOrder> | null>(null);
 const sharedStore = useSharedStore();
 const loading = ref(true);
-const ratingLoading=ref(false)
-const dialog = ref(false);
+const ratingLoading = ref<boolean[]>([])
 const rating = ref(1);
 const textInput = ref(null);
+const rateDialog = ref<boolean[]>([])
 
 const fetchOrdersListing = () => {
   loading.value = true;
@@ -25,8 +25,17 @@ const fetchOrdersListing = () => {
       if (orders.value) {
         orders.value.data.push(...response.data);
         orders.value.meta = response.meta;
+        response.data.forEach(()=> {
+          rateDialog.value.push(false)
+        
+      });
         return;
       }
+      response.data.forEach(()=> {
+          rateDialog.value.push(false)
+        
+      });
+      
 
       // first time
       orders.value = response;
@@ -41,9 +50,9 @@ const fetchOrdersListing = () => {
 
 
 
-const addRating = (id: string) => {
-  ratingLoading.value = true;
-  
+const addRating = (id: string,index:number) => {
+  ratingLoading.value[index] = true;
+
   const fd = new FormData();
   fd.append("rate", rating.value.toString());
   if (textInput.value) {
@@ -53,16 +62,19 @@ const addRating = (id: string) => {
   useAppFetch<ResponseWithValue<string>>()
     .user.eventAddRating(id.toString(), fd)
     .then((response) => {
+      rateDialog.value[index]=false
       notifyAlert("success", response.meta.message);
     })
     .catch((error) => {
       SET_ERROR(error);
     })
     .finally(() => {
-      ratingLoading.value = false;
-      dialog.value = false;
+      ratingLoading.value[index] = false;
     });
 };
+const openDialog=(index: number)=>{
+  rateDialog.value[index]=true
+}
 
 
 
@@ -112,15 +124,16 @@ onMounted(() => {
 
     <v-row v-if="orders">
       <v-col cols="12" md="4" lg="3" sm="6" v-for="(order, index) in orders?.data" :key="index">
-        <BaseOrderVerticalCard @card-action="handleOpenCardDetails(order)" :status="status" :date="order.created_at" :name="order.service.name" :id="order.uid"
-          :bids_count="order.bids_count" :image="order.service.icon_path" :order="order">
+        <BaseOrderVerticalCard @card-action="handleOpenCardDetails(order)" :status="status" :date="order.created_at"
+          :name="order.service.name" :id="order.uid" :bids_count="order.bids_count" :image="order.service.icon_path"
+          :order="order">
           <template v-if="props.status === 'completed'">
             <div class="text-center mt-3 w-100">
-              <base-gradient-btn @click="dialog = true" :loading="ratingLoading" :disabled="ratingLoading" height="40px" block
-                width="100%">
+              <base-gradient-btn @click="openDialog(index)" :loading="ratingLoading[index]" :disabled="ratingLoading[index]" height="40px"
+                block width="100%">
                 {{ $t('evaluation') }}
               </base-gradient-btn>
-              <v-dialog v-model="dialog" width="auto">
+              <v-dialog v-model="rateDialog[index]" width="auto">
                 <v-card class="d-flex align-center flex-column pa-10" rounded="lg">
                   <h5 class="text-h5">{{ $t('evaluationn') }}</h5>
                   <v-rating hover v-model="rating" active-color="primary" color="grey-lighten-1" class="mt-6 mb-6"
@@ -129,8 +142,8 @@ onMounted(() => {
                     <v-text-field :placeholder="$t('add_comment')" v-model="textInput" class="mt-2"
                       variant="solo-filled" type="text" density="compact">
                     </v-text-field>
-                    <base-gradient-btn @click="addRating(order.id.toString())" min-width="325px" height="40"
-                      :loading="ratingLoading" :disabled="ratingLoading">
+                    <base-gradient-btn @click="addRating(order.id.toString(),index)" min-width="325px" height="40"
+                    :loading="ratingLoading[index]" :disabled="ratingLoading[index]">
                       {{ $t('confirm') }}
                     </base-gradient-btn>
                   </div>

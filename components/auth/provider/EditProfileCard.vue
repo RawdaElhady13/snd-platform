@@ -15,6 +15,7 @@ import type {
 const countries = ref<Country[]>([]);
 const selectedCountry = ref<Country | null>(null);
 const authStore = useAuthStore();
+const storedSubServiceList = ref<UserServicesList[]>([])
 
 const { user, authError } = storeToRefs(authStore);
 
@@ -63,13 +64,25 @@ const userType = ref<UserType>("provider");
 const provider_service_id = ref(null);
 const serviceList = ref<Parent[]>([]);
 const subServiceList = ref<UserServicesList[]>([]);
-  const documentList = ref<Document[]>([]);
+const documentList = ref<Document[]>([]);
 
-  interface DocumentInput {
+interface DocumentInput {
   document: Document;
   value: File | null;
 }
 const documentsData = ref<DocumentInput[]>([]);
+
+const filterSubServiceList = computed(() => {
+  let storedIds = storedSubServiceList.value.map((item) => item.id)
+  let arr: UserServicesList[] = []
+  subServiceList.value.forEach(item => {
+    if (!storedIds.includes(item.id)) {
+      arr.push(item)
+    }
+
+  });
+  return [...storedSubServiceList.value, ...arr]
+})
 
 const validationRules = ref({
   required: (v: any) => !!v || t("required"),
@@ -191,11 +204,11 @@ const completeFormData = async () => {
       }
       continue;
     }
-    if(name === 'service_id'){
-      if( formData.value.service_id){
-         //@ts-ignore
-        for (const [index,item] of formData.value.service_id.entries()){
-          fd.append(`service_id[${index}]`,item)
+    if (name === 'service_id') {
+      if (formData.value.service_id) {
+        //@ts-ignore
+        for (const [index, item] of formData.value.service_id.entries()) {
+          fd.append(`service_id[${index}]`, item)
         }
       }
       continue;
@@ -248,12 +261,12 @@ const deleteProfile = async () => {
 
   loading.value = true;
   useAppFetch<AuthResponse<SNDProvider>>()
-    [userType.value].eventDeleteProfile(fd)
+  [userType.value].eventDeleteProfile(fd)
     .then((response) => {
       notifyAlert("success", response.meta.message);
       loading.value = false;
       dialogActivation.value = false;
-      setTimeout(() => {  
+      setTimeout(() => {
         logout();
         replaceTo('/auth/login');
       }, 300);
@@ -263,7 +276,7 @@ const deleteProfile = async () => {
       dialogActivation.value = false;
       SET_ERROR(error);
     });
-   
+
 };
 
 const fetchServices = () => {
@@ -290,10 +303,23 @@ const fetchSubServices = () => {
       subServiceList.value = response.data;
     });
 };
-const changeService = (value: string | null) => {
-  formData.value.service_id = null;
-  fetchSubServices();
+const changeSubService = (values: UserServicesList | UserServicesList[] | null) => {
+  if (!values) return;
+  if (Array.isArray(values)) {
+    storedSubServiceList.value = [...values];
+    return;
+  }
+
+  storedSubServiceList.value = [values];
+
+  //    filterSubServiceList.value =storedSubServiceList.value.filter((item) => {
+  //      item != values;
+  // });
 };
+const changeService = () => {
+  fetchSubServices()
+}
+
 const fetchDocuments = () => {
   useAppFetch<ResponseData<Document>>()
     .provider.eventDocuments()
@@ -328,24 +354,15 @@ onMounted(() => {
   <v-form ref="userEditFormRef" @submit.prevent="editFormSubmit">
     <input autocomplete="on" type="email" class="dummy-input" />
     <input autocomplete="on" type="password" class="dummy-input" />
-    <div
-      class="d-flex flex-column flex-md-row align-md-center py-10 ga-6 justify-space-between align-start"
-    >
+    <div class="d-flex flex-column flex-md-row align-md-center py-10 ga-6 justify-space-between align-start">
       <div class="d-flex ga-6 align-center font-weight-medium text-h6">
         <div class="user-profile">
           <v-avatar class="d-flex align-end" size="80">
             <v-img :lazy-src="brand.avatar" :src="imageUrl"> </v-img>
-            <div
-              class="position-absolute d-flex justify-center align-center camera-icon"
-            >
+            <div class="position-absolute d-flex justify-center align-center camera-icon">
               <v-icon size="17" color="white" class="">mdi-camera</v-icon>
             </div>
-            <input
-              class="file"
-              accept="image/png, image/jpeg, image/jpg"
-              type="file"
-              @change="handleFileUpload"
-            />
+            <input class="file" accept="image/png, image/jpeg, image/jpg" type="file" @change="handleFileUpload" />
           </v-avatar>
         </div>
         <!-- <div class="d-flex align-center ga-3">
@@ -355,30 +372,14 @@ onMounted(() => {
         </div> -->
       </div>
 
-      <BaseConfirmActionDialog
-        @confirm="deleteProfile"
-        :loading="loading"
-        v-model="dialogActivation"
-      >
+      <BaseConfirmActionDialog @confirm="deleteProfile" :loading="loading" v-model="dialogActivation">
         <template v-slot:delete-message>
-          <v-text-field
-            ref="messageInput"
-            v-model="deleteMessage"
-            variant="solo-filled"
-            density="compact"
-            class="mb-4"
-            :placeholder="$t('tell_us_why')"
-          ></v-text-field>
+          <v-text-field ref="messageInput" v-model="deleteMessage" variant="solo-filled" density="compact" class="mb-4"
+            :placeholder="$t('tell_us_why')"></v-text-field>
         </template>
         <template v-slot="activatorProps">
-          <v-btn
-            v-bind="activatorProps"
-            size="large"
-            rounded="lg"
-            color="red"
-            append-icon="mdi-trash-can-outline"
-            >{{ $t("delete_account") }}</v-btn
-          >
+          <v-btn v-bind="activatorProps" size="large" rounded="lg" color="red" append-icon="mdi-trash-can-outline">{{
+            $t("delete_account") }}</v-btn>
         </template>
       </BaseConfirmActionDialog>
     </div>
@@ -386,240 +387,119 @@ onMounted(() => {
     <v-row>
       <!-- COMPANY_NAME_CHECK -->
       <v-col cols="12" v-if="!user.sndProvider?.complete_data">
-        <v-checkbox
-          density="compact"
-          :hide-details="true"
-          color="primary"
-          v-model="companyNameCheck"
-          :label="$t('company_name_check')"
-          class="font-weight-bold text-on-surface"
-        ></v-checkbox>
-        <v-divider
-          length="140"
-          color="primary"
-          thickness="1"
-          opacity="25"
-        ></v-divider>
+        <v-checkbox density="compact" :hide-details="true" color="primary" v-model="companyNameCheck"
+          :label="$t('company_name_check')" class="font-weight-bold text-on-surface"></v-checkbox>
+        <v-divider length="140" color="primary" thickness="1" opacity="25"></v-divider>
       </v-col>
       <!-- COMPANY_NAME -->
-      <v-col
-        cols="12"
-        sm="6"
-        v-if="user.sndProvider?.company_name || companyNameCheck"
-      >
+      <v-col cols="12" sm="6" v-if="user.sndProvider?.company_name || companyNameCheck">
         <label class="font-weight-medium">{{ $t("company_name") }}</label>
-        <v-text-field
-          :rules="[userEditFormValidation.required]"
-          v-model="formData.company_name"
-          type="text"
-          variant="solo-filled"
-          class="mt-1"
-        ></v-text-field>
+        <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.company_name" type="text"
+          variant="solo-filled" class="mt-1"></v-text-field>
       </v-col>
 
       <!-- Name -->
       <v-col cols="12" sm="6">
         <label class="font-weight-medium">{{ $t("name") }}</label>
-        <v-text-field
-          :rules="[userEditFormValidation.required]"
-          v-model="formData.name"
-          type="text"
-          variant="solo-filled"
-          class="mt-1"
-        ></v-text-field>
+        <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.name" type="text"
+          variant="solo-filled" class="mt-1"></v-text-field>
       </v-col>
-      <v-col cols="12" ></v-col>  
+      <v-col cols="12"></v-col>
       <!-- EMAIL -->
       <v-col cols="12" sm="6">
         <label class="font-weight-medium">{{ $t("email") }}</label>
-        <v-text-field
-          v-model="formData.email"
-          :disabled="!!user.sndProvider?.email"
-          class="mt-1"
-          type="email"
-          width="100%"
-          placeholder="triosnd@gmail.com"
-          variant="solo-filled"
-        ></v-text-field>
+        <v-text-field v-model="formData.email" :disabled="!!user.sndProvider?.email" class="mt-1" type="email"
+          width="100%" placeholder="triosnd@gmail.com" variant="solo-filled"></v-text-field>
       </v-col>
 
       <!-- COUNTRY -->
       <v-col cols="12" sm="6">
         <label class="font-weight-medium">{{ $t("country") }}</label>
-        <v-select
-          :disabled="user.sndProvider?.complete_data"
-          @update:model-value="countryChanged"
-          v-model="formData.country_code"
-          :items="countries"
-          item-value="country_code"
-          class="mt-1"
-          variant="solo-filled"
-          item-title="name"
-          :placeholder="$t('country')"
-          menu-icon="mdi-chevron-down"
-        >
+        <v-select :disabled="user.sndProvider?.complete_data" @update:model-value="countryChanged"
+          v-model="formData.country_code" :items="countries" item-value="country_code" class="mt-1"
+          variant="solo-filled" item-title="name" :placeholder="$t('country')" menu-icon="mdi-chevron-down">
         </v-select>
       </v-col>
 
       <!-- CITIES -->
       <v-col cols="12" sm="6">
         <label>{{ $t("city") }}</label>
-        <v-select
-        
-          v-model="formData.city_id"
-          :items="selectedCountry?.cities"
-          :placeholder="$t('city')"
-          class="mt-1"
-          variant="solo-filled"
-          item-title="name"
-          :rules="[userEditFormValidation.required]"
-          item-value="id"
-          :no-data-text="$t('select_country')"
-        ></v-select>
+        <v-select v-model="formData.city_id" :items="selectedCountry?.cities" :placeholder="$t('city')" class="mt-1"
+          variant="solo-filled" item-title="name" :rules="[userEditFormValidation.required]" item-value="id"
+          :no-data-text="$t('select_country')"></v-select>
       </v-col>
 
       <!-- Phone Number -->
       <v-col cols="12" sm="6">
         <label class="font-weight-medium">{{ $t("phone_number") }}</label>
-        <BaseFormsPhoneField
-          :required="false"
-          :disabled="!!user.sndProvider?.phone_number"
-          :country-no-change="true"
-          :country="selectedCountry"
-          v-model="formData.phone_number"
-          variant="solo-filled"
-          :placeholder="$t('phone_number')"
-          class="mt-1"
-        >
+        <BaseFormsPhoneField :required="false" :disabled="!!user.sndProvider?.phone_number" :country-no-change="true"
+          :country="selectedCountry" v-model="formData.phone_number" variant="solo-filled"
+          :placeholder="$t('phone_number')" class="mt-1">
         </BaseFormsPhoneField>
       </v-col>
 
       <template v-if="!user.sndProvider?.complete_data">
         <!-- Provider_service -->
         <v-col cols="12" md="6">
-          <label class="font-weight-medium"
-            >{{ $t("provider_service") }}</label
-          >
-          <v-select
-            autocomplete="off"
-            v-model="provider_service_id"
-            @update:model-value="changeService"
-            :items="serviceList"
-            item-value="id"
-            item-title="name"
-            variant="solo-filled"
-            :placeholder="$t('provider_service')"
-            class="mt-1"
-            :rules="[(v: any) => !!v || $t('provider_service_required')]"
-          ></v-select>
+          <label class="font-weight-medium">{{ $t("provider_service") }}</label>
+          <v-select id="service_id" autocomplete="off" v-model="provider_service_id" @update:model-value="changeService"
+            :items="serviceList" item-value="id" item-title="name" variant="solo-filled"
+            :placeholder="$t('provider_service')" class="mt-1"
+            :rules="[(v: any) => !!v || $t('provider_service_required')]"></v-select>
         </v-col>
         <!-- PROVIDER_SUB_SERVICE -->
         <v-col cols="12" md="6">
-          <label class="font-weight-medium"
-            >{{ $t("provider_sub_service") }}
-           </label
-          >
-          <v-select
-            autocomplete="off"
-            v-model="formData.service_id"
-            :items="subServiceList"
-            item-value="id"
-            item-title="name"
-            variant="solo-filled"
-            :placeholder="$t('provider_sub_service')"
-            class="mt-1"
-            :rules="[(v: any) => !!v || $t('provider_sub_service_required')]"
-            :no-data-text="$t('provider_service_msg')"
-            multiple 
-            color="primary"
-          ></v-select>
+          <label class="font-weight-medium">{{ $t("provider_sub_service") }}
+          </label>
+          <v-select id="provider_service_sub" autocomplete="off" v-model="formData.service_id"
+            :items="[...filterSubServiceList]" item-value="id" item-title="name" variant="solo-filled"
+            :placeholder="$t('provider_sub_service')" class="mt-1"
+            :rules="[(v: any) => !!v || $t('provider_sub_service_required')]" :no-data-text="$t('provider_service_msg')"
+            multiple color="primary" :return-object="true" @update:model-value="changeSubService"></v-select>
         </v-col>
 
         <!-- PASSWORD -->
         <v-col cols="12" sm="6">
           <label class="font-weight-medium">{{ $t("password") }}</label>
-          <v-text-field
-            v-model="formData.password"
-            :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
-            @click:append-inner="showPassword = !showPassword"
-            variant="solo-filled"
-            :type="showPassword ? 'text' : 'password'"
-            class="mt-1"
-            :placeholder="$t('password')"
-            :rules="[
+          <v-text-field v-model="formData.password" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
+            @click:append-inner="showPassword = !showPassword" variant="solo-filled"
+            :type="showPassword ? 'text' : 'password'" class="mt-1" :placeholder="$t('password')" :rules="[
               userEditFormValidation.required,
               userEditFormValidation.min,
-            ]"
-          ></v-text-field>
+            ]"></v-text-field>
         </v-col>
         <!-- CONFIRM_PASSWORD -->
         <v-col cols="12" sm="6">
           <label class="font-weight-medium">{{ $t("confirm_password") }}</label>
-          <v-text-field
-            v-model="confirmedPassword"
-            :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
+          <v-text-field v-model="confirmedPassword" :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
             @click:append-inner="showConfirmPassword = !showConfirmPassword"
-            :type="showConfirmPassword ? 'text' : 'password'"
-            class="mt-1"
-            variant="solo-filled"
-            :placeholder="$t('confirm_password')"
-            :rules="[
+            :type="showConfirmPassword ? 'text' : 'password'" class="mt-1" variant="solo-filled"
+            :placeholder="$t('confirm_password')" :rules="[
               userEditFormValidation.required,
               userEditFormValidation.match,
-            ]"
-          ></v-text-field>
+            ]"></v-text-field>
         </v-col>
         <!-- Documents -->
         <template v-if="documentList.length">
           <v-col cols="12" md="6" v-for="(doc, index) in documentList">
-            <AuthUploadPhotoCard
-              v-if="doc.type === 'image'"
-              @send-file="(file) => addUploadedFile(file, index)"
-              :label="doc.name"
-              :required="doc.is_required"
-            >
+            <AuthUploadPhotoCard v-if="doc.type === 'image'" @send-file="(file) => addUploadedFile(file, index)"
+              :label="doc.name" :required="doc.is_required">
             </AuthUploadPhotoCard>
-            <AuthUploadFileCard
-              v-if="doc.type === 'file'"
-              @send-file="(file) => addUploadedFile(file, index)"
-              :label="doc.name"
-              :required="doc.is_required"
-            />
+            <AuthUploadFileCard v-if="doc.type === 'file'" @send-file="(file) => addUploadedFile(file, index)"
+              :label="doc.name" :required="doc.is_required" />
           </v-col>
         </template>
       </template>
 
       <!-- BUTTON -->
-      <v-col
-        v-if="user.sndProvider?.complete_data"
-        cols="12"
-        sm="7"
-        class="mx-auto"
-      >
-        <v-btn
-          rounded="lg"
-          :disabled="updateBtnLoading"
-          color="primary"
-          type="submit"
-          block
-          class="text-white mt-5"
-          height="55"
-          :loading="updateBtnLoading"
-          >{{ $t("save") }}
+      <v-col v-if="user.sndProvider?.complete_data" cols="12" sm="7" class="mx-auto">
+        <v-btn rounded="lg" :disabled="updateBtnLoading" color="primary" type="submit" block class="text-white mt-5"
+          height="55" :loading="updateBtnLoading">{{ $t("save") }}
         </v-btn>
       </v-col>
       <v-col v-else cols="12" sm="7" class="mx-auto">
-        <v-btn
-          @click="completeFormData"
-          rounded="lg"
-          :disabled="updateBtnLoading"
-          color="primary"
-          type="button"
-          block
-          class="text-white mt-5"
-          height="55"
-          :loading="updateBtnLoading"
-          >{{ $t("complete_data") }}
+        <v-btn @click="completeFormData" rounded="lg" :disabled="updateBtnLoading" color="primary" type="button" block
+          class="text-white mt-5" height="55" :loading="updateBtnLoading">{{ $t("complete_data") }}
         </v-btn>
       </v-col>
     </v-row>

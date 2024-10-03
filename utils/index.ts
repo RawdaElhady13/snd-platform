@@ -166,3 +166,52 @@ export const byteToMb = (bytes: number) => {
   const mb = kb / 1024;
   return parseFloat(mb.toFixed(2));
 }
+
+
+export const shortNumber=(num:number)=> {
+  /*==| K CONVERTER (1,000 / 1,000,000) |==*/
+  if (num >= 1000 && num < 1000000) {
+      
+      if (num < 10000) {
+          return num.toString()[0] +"k"
+      }
+      if (num < 100000) {
+          return num.toString().slice(0, 2) + '.' + num.toString().slice(2, 4) + "k"
+      }
+      return num.toString().slice(0, 3) + '.' + num.toString().slice(3, 5) + "k"
+  }
+  /*==| M CONVERTER (1,000,000 / 1,000,000,000)|==*/
+  if (num >= 1000000 && num < 1000000000) {
+      
+      if (num < 10000000) {
+          return num.toString()[0] + '.' + num.toString().slice(1,3)+ "M"
+      }
+      if (num < 100000000) {
+          return num.toString().slice(0, 2) + '.' + num.toString().slice(2, 4) + "M"
+      }
+      return num.toString().slice(0, 3) + '.' + num.toString().slice(3, 5) + "M"
+  }
+  /*==| B CONVERTER (1,000,000,000 / 1,000,000,000,000)|==*/
+  if (num >= 1000000000 && num < 1000000000000) {
+      
+      if (num < 10000000000) {
+          return num.toString()[0] + '.' + num.toString().slice(1,3)+ "B"
+      }
+      if (num < 100000000000) {
+          return num.toString().slice(0, 2) + '.' + num.toString().slice(2, 4) + "B"
+      }
+      return num.toString().slice(0, 3) + '.' + num.toString().slice(3, 5) + "B"
+  }
+  /*==| B CONVERTER (1,000,000,000,000 / 1,000,000,000,000,000)|==*/
+  if (num >= 1000000000000 && num < 1000000000000000) {
+      
+      if (num < 10000000000000) {
+          return num.toString()[0] + '.' + num.toString().slice(1,3)+ "T"
+      }
+      if (num < 100000000000000) {
+          return num.toString().slice(0, 2) + '.' + num.toString().slice(2, 4) + "T"
+      }
+      return num.toString().slice(0, 3) + '.' + num.toString().slice(3, 5) + "T"
+  }
+  return num;
+}

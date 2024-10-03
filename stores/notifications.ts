@@ -108,7 +108,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
   });
   const publicNotifications = computed(() => {
     return notifications.value.filter((item) => {
-      if (item.type && !item.type.includes("ORDER") && !item.type.includes("BUBBLE")) return item
+      if (!item.type||(item.type && !item.type.includes("ORDER") && !item.type.includes("BUBBLE"))) return item
 
     })
   });
@@ -120,7 +120,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
     return notifications.value.filter((item) => !item.is_read);
   });
   const notReadNotificationLength = computed(
-    () => notReadNotification.value.filter(item=>item.type && item.type!='BUBBLE').length
+    () => notReadNotification.value.filter(item=>(item.type && item.type!='BUBBLE')|| !item.type).length
   );
   const publicNotificationLength = computed(
     () => publicNotifications.value.filter((item) => !item.is_read).length
@@ -131,7 +131,7 @@ export const useNotificationsStore = defineStore("notifications", () => {
 
   /*##########[ ACTIONS ]##########*/
   const fetchNotifications = async () => {
-    loading.value = true;
+    notifications.value= [];
     await useAppFetch<ResponseData<Notification>>()[userType.value].eventGetNotifications(page.value)
       .then((response) => {
         notifications.value = [...response.data];
@@ -147,7 +147,6 @@ export const useNotificationsStore = defineStore("notifications", () => {
         // sharedStore.SET_ERROR(error)
       })
       .finally(() => {
-        loading.value = false;
       });
   };
   const loadMoreHandler = () => {

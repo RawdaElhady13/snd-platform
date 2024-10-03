@@ -10,7 +10,7 @@ const serviceCard = ref({
     listItem: [
       t("feature_section.feature_1_desc_1"),
       t("feature_section.feature_1_desc_2"),
-      t("feature_section.feature_1_desc_3"),
+      // t("feature_section.feature_1_desc_3"),
     ],
   },
   2: {
@@ -19,7 +19,7 @@ const serviceCard = ref({
     listItem: [
       t("feature_section.feature_2_desc_1"),
       t("feature_section.feature_2_desc_2"),
-      t("feature_section.feature_2_desc_3"),
+      // t("feature_section.feature_2_desc_3"),
     ],
   },
   3: {
@@ -60,7 +60,8 @@ const serviceCard = ref({
             elevation="0"
             color="secondary"
             class="custom-shadow feature-card"
-            rounded="lg"
+            rounded="lg" 
+            height="100%"
           >
             <v-sheet class="card-img-wrap flex-shrink-0 flex-grow-0">
               <v-img

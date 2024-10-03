@@ -1,4 +1,4 @@
-import  { UserRoutes } from "~/core/manager/RoutesManager";
+import  { SharedRoutes } from "~/core/manager/RoutesManager";
 import type { ResponseError } from "~/interfaces/response/response.interface";
 
 
@@ -13,7 +13,7 @@ export const SET_ERROR = (error: any) => {
             if(responseError.value?.error.status_code == 401) {
                 // unauthorized redirect
 
-                goTo(UserRoutes.login)
+                goTo(SharedRoutes.login)
             }
 
 

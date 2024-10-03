@@ -31,7 +31,7 @@ const requiredRule = () => {
                     :placeholder="props.placeholder" :rules="requiredRule()" :items="items" :readonly="disabled">
                 </v-text-field>
             </template>
-    <v-radio-group v-model="selectedValue" inline>
+    <v-radio-group color="primary" v-model="selectedValue" inline>
         <v-radio label="Paid" value="paid"></v-radio>
         <v-radio label="Collected" value="collected"></v-radio>
     </v-radio-group>

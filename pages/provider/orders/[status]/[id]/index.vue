@@ -40,7 +40,7 @@
               </div>
             </div>
           </v-col>
-          <v-col cols="12" sm="3">
+          <v-col v-if="orderDetails.target_price || orderDetails.provider_bid_price" cols="12" sm="3">
 
             <div v-if="orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
@@ -51,11 +51,12 @@
                 {{ orderDetails.currency ? orderDetails.currency.name : '' }}
               </span>
             </div>
-            <div v-if="!orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
+            <div v-if="orderDetails.provider_bid_price"
+              class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
               <span class="">
                 {{
-                  !!orderDetails.provider_bid_price ? orderDetails.provider_bid_price : "0"
+                  orderDetails.provider_bid_price
                 }}
                 {{
                   !!orderDetails.provider_bid_currency ? orderDetails.provider_bid_currency.name : ""
@@ -119,8 +120,9 @@
                 </v-col>
 
                 <v-col cols="12" md="5" class="mx-auto ">
-                  <v-btn height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share')
+                  <v-btn href="https://wa.me/whatsappphonenumber/?text=urlencodedtext" height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share')
                     }}</v-btn>
+                    <a href="whatsapp://send?text='<<HERE GOES THE URL ENCODED TEXT YOU WANT TO SHARE>>'" data-action="share/whatsapp/share">Share via Whatsapp</a>
                 </v-col>
               </template>
 
@@ -419,7 +421,7 @@ const handleChangePrice = (value: any) => {
   targetPrice.value = value
 }
 const fetchOrderDetails = () => {
-  orderDetails.value=null
+  orderDetails.value = null
   formLoading.value = true
   useAppFetch<ProviderOrderResponse>()
     .provider.eventGetOrder(

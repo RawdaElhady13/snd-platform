@@ -12,7 +12,6 @@ const statistics = ref<StatisticsResponse | null>(null)
 const { t } = useI18n();
 
 
-
 const info = computed(() => {
   return {
     1: {
@@ -74,7 +73,7 @@ onMounted(() => {
             <v-col cols="12" sm="4">
               <v-sheet color="surface" elevation="5" class="pb-3 pt-5 px-3 " rounded="lg">
                 <p class="font-weight-bold text-h3 text-brand-text-color-default">
-                  {{ statistics ? statistics.data[item.slug] || 0 : 0 }}
+                  {{ statistics ? shortNumber(statistics.data[item.slug])  || 0 : 0 }}
                 </p>
                 <v-divider class="mt-3 mb-3" thickness="2" color="primary"></v-divider>
                 <p class="position-relative font-weight-medium pb-2 ">

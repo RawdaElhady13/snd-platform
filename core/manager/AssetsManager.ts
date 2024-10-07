@@ -22,6 +22,8 @@ import icon_17 from "@/assets/img/icons/icon-trio-info-11.png";
 import icon_18 from "@/assets/img/icons/icon-trio-info-12.png";
 import icon_19 from "@/assets/img/icons/icon-trio-info-13.png";
 import icon_download_white from "@/assets/img/icons/icon-download-white.png";
+import telegramIcon from "@/assets/img/icons/telegram-icon.png";
+import messangerIcon from "@/assets/img/icons/messanger-icon.png";
 export const icons = {
   icon_1,
   icon_2,
@@ -38,6 +40,8 @@ export const icons = {
   iconMarkerPrimary,
   iconTrioLogo,
   whatsappIcon,
+  telegramIcon,
+  messangerIcon,
   icon_13,
   icon_14,
   icon_15,

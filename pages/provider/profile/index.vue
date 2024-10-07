@@ -9,6 +9,7 @@ const profileLinks = {
     3: { name: t('change_password'), type: 'change-password' },
     4: { name: t('services'), type: 'services' },
     5: { name: t('account_verification'), type: 'account-verification' },
+    6: { name: t('trucks'), type: 'trucks' }
 }
 
 const LocalePath = useLocalePath();
@@ -43,7 +44,7 @@ const scrollToTab = () => {
 
 
 
-definePageMeta({ middleware: ['auth' ,'snd-provider'] })
+definePageMeta({ middleware: ['auth', 'snd-provider'] })
 onMounted(() => {
 
     selectedType.value = route.query.type ? route.query.type.toString() : 'data'
@@ -53,7 +54,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <v-sheet  class="py-16">
+    <v-sheet class="py-16">
 
         <v-container>
             <div class="d-flex ga-5 ga-sm-7 ga-md-10 pt-16 text-brand-color-text-default overflow-auto pb-3 tabs-wrap">
@@ -86,9 +87,10 @@ onMounted(() => {
             <AuthProviderProfileDetailsCard v-if="selectedType == 'data'" />
             <AuthProviderEditProfileCard v-if="selectedType == 'edit'" />
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
-            <AuthProviderAddService v-if="selectedType=='services'"/>
+            <AuthProviderAddService v-if="selectedType == 'services'" />
 
             <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" />
+            <AuthProviderAddTrucks v-if="selectedType=='trucks'" />
 
 
         </v-container>

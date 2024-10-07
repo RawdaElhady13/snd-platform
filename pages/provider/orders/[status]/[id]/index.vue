@@ -51,8 +51,7 @@
                 {{ orderDetails.currency ? orderDetails.currency.name : '' }}
               </span>
             </div>
-            <div v-if="orderDetails.provider_bid_price"
-              class="font-weight-bold w-100 mb-5 d-flex  ga-1">
+            <div v-if="orderDetails.provider_bid_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
               <span class="">
                 {{
@@ -120,9 +119,16 @@
                 </v-col>
 
                 <v-col cols="12" md="5" class="mx-auto ">
-                  <v-btn href="https://wa.me/whatsappphonenumber/?text=urlencodedtext" height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share')
+                  <!-- <v-btn href="https://wa.me/whatsappphonenumber/?text=urlencodedtext" height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share')
                     }}</v-btn>
-                    <a href="whatsapp://send?text='<<HERE GOES THE URL ENCODED TEXT YOU WANT TO SHARE>>'" data-action="share/whatsapp/share">Share via Whatsapp</a>
+                    <a href="whatsapp://send?text='<<HERE GOES THE URL ENCODED TEXT YOU WANT TO SHARE>>'" data-action="share/whatsapp/share">Share via Whatsapp</a> -->
+                  <BaseShareDialog v-model="shareDialog" :loading="submitLoading">
+                    <template v-slot="activatorProps">
+                      <v-btn :disabled="submitLoading" :loading="submitLoading" height="45" block rounded="lg"
+                        v-bind="activatorProps" color="grey-darken-1" class="text-surface">{{ $t('share')
+                        }}</v-btn>
+                    </template>
+                  </BaseShareDialog>
                 </v-col>
               </template>
 
@@ -227,6 +233,7 @@ const ratingLoading = ref(false);
 const textInput = ref(null);
 const loading = ref(false);
 const offerPriceDialog = ref(false)
+const shareDialog = ref(false);
 const updatePriceDialog = ref(false)
 const images = ref([])
 const completeForm = ref(null)

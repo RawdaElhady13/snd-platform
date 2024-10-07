@@ -44,7 +44,7 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@nuxtjs/i18n",
     "nuxt-swiper",
-    // "@vite-pwa/nuxt",
+    "@vite-pwa/nuxt",
     "nuxt-delay-hydration"
   ],
 
@@ -73,7 +73,7 @@ export default defineNuxtConfig({
 
   pwa: {
     // mode: "production",
-    strategies: 'generateSW',
+    strategies: 'injectManifest',
     registerType: 'autoUpdate',
     // includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
     includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
@@ -109,13 +109,12 @@ export default defineNuxtConfig({
     client: {
       installPrompt: true,
     },
-
-    // devOptions: {
-    //   enabled: false,
-    //   suppressWarnings: true,
-    //   navigateFallback: '/',
-    //   navigateFallbackAllowlist: [/^\/$/],
-    // },
+    devOptions: {
+      enabled: false,
+      suppressWarnings: true,
+      navigateFallback: '/',
+      navigateFallbackAllowlist: [/^\/$/],
+    },
   },
   pinia: {
     storesDirs: ["./stores/**"],

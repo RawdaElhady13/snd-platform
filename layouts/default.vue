@@ -111,7 +111,7 @@ const notificationActionHandler = (props) => {
 
                 
                 <BaseBubbleDialog/>
-                <!-- <BaseDownloadBtn /> -->
+                <BaseDownloadBtn />
 
             </v-main>
 

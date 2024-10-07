@@ -30,6 +30,8 @@
     "target_price_request": "طلب السعر المستهدف",
     "track": "تتبع",
     "shipment": "الشحنه",
+    "trucks":"الشاحنات",
+    "add_truck":" اضافة شاحنه جديدة",
     "share_via": "مشاركه من خلال",
     "enter_tracking_number": "ادخل رقم الشحنه",
     "no_requests": "لا توجد طلبات",

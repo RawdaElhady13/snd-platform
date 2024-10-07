@@ -3,7 +3,7 @@
 
 const props = defineProps(["label", "placeholder", "modelValue", 'required', 'isMultiple', 'items', 'disabled', 'orderOptionValue']);
 const emit = defineEmits(["update:modelValue"]);
-const selectedValue = ref('paid')
+const selectedValue = ref<number | null>(null)
 const textInput = computed({
     get() {
         return props.modelValue;
@@ -26,14 +26,15 @@ const requiredRule = () => {
 <template>
     <label class="text-h6 font-weight-medium">{{ props.label }} <v-icon color="error" size="10"
             v-if="required">mdi-asterisk</v-icon></label>
-            <template v-if="selectedValue == 'paid'">
-                <v-text-field v-model="textInput" class="mt-1" variant="solo-filled" type="number"
-                    :placeholder="props.placeholder" :rules="requiredRule()" :items="items" :readonly="disabled">
-                </v-text-field>
-            </template>
+    <template>
+        <v-text-field v-model="textInput" class="mt-1" variant="solo-filled" type="number"
+            :placeholder="props.placeholder" :rules="requiredRule()" :items="items" :readonly="disabled">
+        </v-text-field>
+    </template>
     <v-radio-group color="primary" v-model="selectedValue" inline>
-        <v-radio label="Paid" value="paid"></v-radio>
-        <v-radio label="Collected" value="collected"></v-radio>
+        <template v-for="item in props.items">
+            <v-radio label="name" value="id"></v-radio>
+        </template>
     </v-radio-group>
 </template>
 

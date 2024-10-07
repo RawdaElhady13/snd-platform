@@ -28,7 +28,7 @@
           <v-img width="180" height="40" src="~/assets/img/accessories/acc-5.png"></v-img>
         </div>
         <v-row>
-          <v-col cols="12" sm="9">
+          <v-col cols="12" sm="6">
             <div class="d-flex ga-7 align-center mb-6">
               <v-avatar size="55" image="~/assets/img/avatar.png"></v-avatar>
               <div class="d-flex flex-column">
@@ -40,7 +40,7 @@
               </div>
             </div>
           </v-col>
-          <v-col v-if="orderDetails.target_price || orderDetails.provider_bid_price" cols="12" sm="3">
+          <v-col cols="12" sm="3" v-if="orderDetails.target_price || orderDetails.provider_bid_price">
 
             <div v-if="orderDetails.target_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
@@ -51,7 +51,7 @@
                 {{ orderDetails.currency ? orderDetails.currency.name : '' }}
               </span>
             </div>
-            <div v-if="orderDetails.provider_bid_price" class="font-weight-bold w-100 mb-5 d-flex  ga-1">
+            <div v-else class="font-weight-bold w-100 mb-5 d-flex  ga-1">
               <span class="text-primary">{{ $t("price") }} : </span>
               <span class="">
                 {{
@@ -63,6 +63,24 @@
               </span>
             </div>
           </v-col>
+
+
+
+          <v-col cols="12" sm="3">
+
+            <div class="font-weight-bold w-100  mb-5 d-flex align-center ga-1">
+              <span class="text-primary">{{ $t("distance")  }} : </span>
+              <span class="">
+                {{ orderDetails.distance_from_to }}
+                km
+              </span>
+
+            </div>
+          </v-col>
+
+
+
+
         </v-row>
         <v-row>
           <template v-for="(item, index) in unRepeatedOptions" :key="index">
@@ -122,10 +140,10 @@
                   <!-- <v-btn href="https://wa.me/whatsappphonenumber/?text=urlencodedtext" height="45" block rounded="lg" color="grey-darken-1" class="text-surface">{{ $t('share')
                     }}</v-btn>
                     <a href="whatsapp://send?text='<<HERE GOES THE URL ENCODED TEXT YOU WANT TO SHARE>>'" data-action="share/whatsapp/share">Share via Whatsapp</a> -->
-                  <BaseShareDialog v-model="shareDialog" :loading="submitLoading">
+                  <BaseShareDialog v-model="shareDialog" :loading="loading">
                     <template v-slot="activatorProps">
-                      <v-btn :disabled="submitLoading" :loading="submitLoading" height="45" block rounded="lg"
-                        v-bind="activatorProps" color="grey-darken-1" class="text-surface">{{ $t('share')
+                      <v-btn height="45" block rounded="lg" v-bind="activatorProps" color="grey-darken-1"
+                        class="text-surface">{{ $t('share')
                         }}</v-btn>
                     </template>
                   </BaseShareDialog>
@@ -139,7 +157,7 @@
                     {{ $t('acceptt') }}</v-btn>
                 </v-col>
                 <v-col cols="12" md="5" class="mx-auto">
-                  <v-btn :loading="submitLoading" :disabled="submitLoading" @click="acceptOrder('rejected')" height="45"
+                  <v-btn :loading="loading" :disabled="loading" @click="acceptOrder('rejected')" height="45"
                     rounded="lg" color="grey-darken-1" block>{{ $t('reject') }}</v-btn>
                 </v-col>
               </template>
@@ -243,7 +261,6 @@ const formLoading = ref(false)
 const submitLoading = ref(false)
 const deleteLoading = ref(false)
 type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live' | 'sent'
-
 const { t } = useI18n();
 
 const orderTitle = computed(() => {
@@ -275,6 +292,8 @@ const orderTitle = computed(() => {
 const currencies = ref<currency[]>([]);
 const selectedCurrency = ref<currency | null>(null);
 const makeOrderStore = useMakeOrderStore();
+const { distanceBetweenFromTo } = storeToRefs(makeOrderStore)
+
 const targetPrice = ref<number | null>(null)
 const currencyId = ref<null | number>(null)
 
@@ -367,8 +386,9 @@ const acceptOrder = (status: ActionStatusType) => {
 const handleSubmit = () => {
   if (!targetPrice.value || !currencyId.value) return
   submitLoading.value = true
+  let price = targetPrice.value.toString().replace(',', '')
   useAppFetch<ResponseData<ProviderOrder>>()
-    .provider.eventOrderMakeBid(targetPrice.value.toString(), 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then((response) => {
+    .provider.eventOrderMakeBid(price, 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then((response) => {
       notifyAlert('success', response.meta.message)
       if (!orderDetails.value?.target_price && orderDetails.value?.provider_bid_price) {
         fetchOrderDetails()

@@ -63,11 +63,30 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
                                 orderFormData.value[ids.indexOf(item.id)].value = item.values.length ? item.values[0].id : null;
                                 continue;
                             }
+                            if (item.type === 'collected_or_paid') {
+
+                                if (item.values.length) {
+
+                                    const obj =  {
+                                        id: item.values[0].id,
+                                        quantity: item.values[0].quantity
+                                    }
+                                    orderFormData.value[ids.indexOf(item.id)].value = obj;
+                                } else {
+                                    
+                                    orderFormData.value[ids.indexOf(item.id)].value = null;
+                                }
+
+                                
+                                continue;
+                            }
+
                             if (item.type === 'multicheckbox') {
 
                                 orderFormData.value[ids.indexOf(item.id)].value = [...item.values.map(data => data.id)]
                                 continue;
                             }
+
                             if (item.type === 'multiselect') {
 
                                 orderFormData.value[ids.indexOf(item.id)].value = [...item.values]

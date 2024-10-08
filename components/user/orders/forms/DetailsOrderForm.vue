@@ -126,7 +126,9 @@ const getItemValues = (orderOption: OrderOption) => {
   if (
     orderOption.type === "select" ||
     orderOption.type === "multiselect" ||
-    orderOption.type === "multicheckbox"
+    orderOption.type === "multicheckbox" || 
+    orderOption.type==="collected_or_paid"
+    // orderOption.type=='collected_or_paid'
   ) {
     return orderOption.values;
   }

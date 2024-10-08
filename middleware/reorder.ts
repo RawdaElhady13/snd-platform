@@ -20,7 +20,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
     const fetchOrderDetails = async () => {
         await useAppFetch<ResponseWithValue<UserOrder>>()
-        .user.eventGetOrder(to.params.id.toString())
+            .user.eventGetOrder(to.params.id.toString())
             .then((response) => {
                 console.log(response.data.options);
                 latestSubmitOrder.value = response.data
@@ -61,6 +61,20 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
                             if (item.type === 'select') {
 
                                 orderFormData.value[ids.indexOf(item.id)].value = item.values.length ? item.values[0].id : null;
+                                continue;
+                            }
+                            if (item.type === 'collected_or_paid') {
+                                if (item.values.length) {
+
+                                    const obj = {
+                                        id: item.values[0].id,
+                                        quantity: item.values[0].quantity
+                                    }
+                                    orderFormData.value[ids.indexOf(item.id)].value = obj;
+                                } else {
+
+                                    orderFormData.value[ids.indexOf(item.id)].value = null;
+                                }
                                 continue;
                             }
                             if (item.type === 'multicheckbox') {

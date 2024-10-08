@@ -192,9 +192,19 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         continue;
       }
       if (data.type === 'select') {
-        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
+        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.id.toString());
         continue;
       }
+      if (data.type === 'collected_or_paid' ) {
+        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value.id);
+        if(data.value.quantity){
+        
+        fd.append(`service_options[${i}][option_values][0][quantity]`, data.value.quantity);
+        }
+        continue;
+      }
+      
+
       if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
@@ -298,6 +308,14 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
       if (data.type === 'select') {
         fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
+        continue;
+      }
+      if (data.type === 'collected_or_paid' ) {
+        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value.id);
+        if(data.value.quantity){
+        
+        fd.append(`service_options[${i}][option_values][0][quantity]`, data.value.quantity);
+        }
         continue;
       }
 
@@ -404,8 +422,16 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         });
         continue;
       }
-      if (data.type === 'select' || data.type ==='collected_or_paid') {
+      if (data.type === 'select' ) {
         fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
+        continue;
+      }
+      if (data.type === 'collected_or_paid' ) {
+        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value.id);
+        if(data.value.quantity){
+        
+        fd.append(`service_options[${i}][option_values][0][quantity]`, data.value.quantity);
+        }
         continue;
       }
 
@@ -427,7 +453,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
         continue;
       }
-      
+
 
       fd.append(`service_options[${i}][native_value]`, data.value);
     }

@@ -110,10 +110,13 @@ export const useAuthStore = defineStore("auth", () => {
       const storedToken = tokenCookie.value;
       const storedUser = userCookie.value;
       const storedIsLoggedIn = isLoggedInCookie.value;
-      if (!!storedToken && !!storedUser && !!storedIsLoggedIn) {
+      const storedUserType = userTypeCookie.value ? userTypeCookie.value : 'user';
+
+      if (!!storedToken && !!storedUser && !!storedIsLoggedIn && !!storedUserType ) {
         token.value = storedToken;
         user.value.shortUser = storedUser;
         isLoggedIn.value = storedIsLoggedIn ? true : false;
+        userType.value = storedUserType;
       } else {
         DISTROY_AUTH();
       }

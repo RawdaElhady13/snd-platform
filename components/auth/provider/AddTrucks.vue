@@ -10,7 +10,7 @@
                     <div v-bind="props" class="serviceDropDown">
 
                         <span>{{ selectedItem ? selectedItem.name : 'Select Sub Service' }}</span>
-                        <span  class="mdi mdi-chevron-down service-arrow" color="primary"></span>
+                        <span class="mdi mdi-chevron-down service-arrow" color="primary"></span> {{ selectedItem?.id }}
                     </div>
                 </template>
                 <v-list>
@@ -25,14 +25,14 @@
     </v-row>
     <v-row>
         <v-col cols="12" md="3" sm="6">
-            <v-card theme="light" elevation="0" @click="" min-height="140" height="100%" rounded="lg" color="primary"
+            <v-card @click="$router.push({path: '/trucks/add', query: {service_id: selectedItem?.id}})" theme="light" elevation="0" min-height="140" height="100%" rounded="lg" color="primary"
                 class="d-flex flex-column align-center justify-center">
                 <v-icon size="55" color="white"> mdi-truck-outline</v-icon>
                 <p class="text-white">{{ $t('add_truck') }}</p>
             </v-card>
         </v-col>
-        <v-col cols="12" md="3" sm="6" v-for="item in 10">
-            <v-card rounded="lg"  elevation="0" class="py-3 px-1">
+        <v-col cols="12" md="3" sm="6" v-for="item in trucks">
+            <v-card rounded="lg" elevation="0" class="py-3 px-1">
 
                 <div class="font-weight-medium text-brand-color-text-default text-start pa-2 ">
                     <!-- <div class=" d-flex align-center justify-space-between ">
@@ -49,11 +49,12 @@
                     <div class="d-flex flex-column align-center justify-center ga-2 ">
                         <v-img width="100%" height="75" src="~/assets/img/cardimg.png">
                         </v-img>
-                        <p class="font-weight-bold">name</p>
+                        <p class="font-weight-bold"></p>
                     </div>
                 </div>
-
+                
             </v-card>
+            {{  }}
 
 
         </v-col>
@@ -64,13 +65,20 @@
 <script setup lang="ts">
 import type { childServiceListResponse, ProviderChildService } from '~/interfaces/provider/services-list/servicesList.interface';
 import type { ResponseData } from '~/interfaces/response/response.interface';
+import type { Truck } from '~/interfaces/shared/shared.interface';
 const authStore = useAuthStore()
 const { user } = storeToRefs(authStore)
 const subService = ref<ProviderChildService[]>([])
 const selectedItem = ref<ProviderChildService | null>(null)
+const trucks=ref<Truck[]>([])
 const handleChangeSubService = (subService: ProviderChildService) => {
 
     selectedItem.value = subService
+    useAppFetch<ResponseData<Truck>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
+        response.data.forEach(item => {
+        
+        });
+    })
 }
 const fetchSubServices = () => {
     useAppFetch<childServiceListResponse>().provider.eventGetChildServices().then((response) => {
@@ -96,12 +104,13 @@ onMounted(() => {
     font-weight: bold;
     margin-bottom: 30px;
     /* border: 1px solid rgb(var(--v-theme-primary)); */
-    box-shadow:0 0 0 0.5px rgb(var(--v-theme-primary))  !important  ;
+    box-shadow: 0 0 0 0.5px rgb(var(--v-theme-primary)) !important;
     border-radius: 0.5em;
     cursor: pointer;
 }
-.service-arrow{
-    color:rgb(var(--v-theme-primary));
-    
+
+.service-arrow {
+    color: rgb(var(--v-theme-primary));
+
 }
 </style>

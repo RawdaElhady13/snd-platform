@@ -58,7 +58,7 @@ onMounted(() => {
         if (props.items.length) {
             selectedItem.value = props.items[0]
         }
-        // sendDataToParent()
+       
 
     }
 })

@@ -28,6 +28,7 @@ export default defineNuxtConfig({
           async: true,
         },
         { src: "https://accounts.google.com/gsi/client", async: true },
+        { src: "https://cdn.jsdelivr.net/npm/apexcharts", async: true },
         {
           src: "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js",
           async: true,

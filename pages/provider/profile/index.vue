@@ -92,7 +92,9 @@ onMounted(() => {
 
             <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" />
             <AuthProviderAddTrucks v-if="selectedType=='trucks'" />
-            <AuthProviderStatistics v-if="selectedType == 'statistics'"/>
+            <ClientOnly>
+                <AuthProviderStatistics v-if="selectedType == 'statistics'"/>
+            </ClientOnly>
 
 
         </v-container>

@@ -1,8 +1,8 @@
 <template>
     <div class="type-switcher">
         <span :class="userType" class="filled-bg elevation-5"></span>
-        <button @click="switchHandler('provider')" :class="{ active: userType === 'provider' }">Provider</button>
-        <button @click="switchHandler('user')" :class="{ active: userType === 'user' }">User</button>
+        <button @click="switchHandler('provider')" :class="{ active: userType === 'provider' }">{{ $t('providerr') }}</button>
+        <button @click="switchHandler('user')" :class="{ active: userType === 'user' }">{{ $t('userr') }}</button>
     </div>
 </template>
 

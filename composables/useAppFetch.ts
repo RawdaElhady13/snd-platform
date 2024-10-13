@@ -157,9 +157,18 @@ export const useAppFetch = <T>() => {
             eventDeleteService: (id: FormData) => apiCall.post(`/auth/providers/remove-services`, id),
 
            //PROVIDER TRUCKS
+
            
            eventGetTruckOfSubService:(id:string)=>apiCall.get(`/providers/services/list_options_details?service_id_provider=${id}`),
            eventAddTruck:(fd:FormData)=>apiCall.post(`/providers/services/add_options_details`,fd)
+           eventGetTruckOfSubService:(id:string)=>apiCall.get(`/providers/service-options?service_id_provider=${id}`),
+           eventAddTruck:(fd:FormData)=>apiCall.post(`/providers/services/add_options_details`,fd),
+
+
+           //PROVIDER STATISTICS
+
+           eventGetStatisticsServices:(data_from:string , data_to:string) => apiCall.get(`/provider/statistics?date_from=${data_from}&date_to=${data_to}`),
+
 
 
         },
@@ -167,11 +176,11 @@ export const useAppFetch = <T>() => {
             eventGetCountries: () => apiCall.get(`/countries`),
             eventGetCity: () => apiCall.get(`/cities`),
             eventGetCurrencies: () => apiCall.get(`/currencies`),
-            eventGetStatistics: () => apiCall.get(`/statistics`),
             eventGetLandingBanners: () => apiCall.get(`/banners`),
             eventGetServicesParents: () => apiCall.get(`/services`),
             eventGetServicesChildOfParent: (id: string) => apiCall.get(`/services?parent_id=${id}`),
             eventGetServiceShow: (id: string) => apiCall.get(`/services/${id}`),
+            eventGetStatistics:()=> apiCall.get('/statistics') 
         }
 
 

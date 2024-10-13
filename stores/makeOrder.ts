@@ -5,7 +5,10 @@ import type {
   ResponseData,
   ResponseWithValue,
 } from "~/interfaces/response/response.interface";
-import type { MakeOrderFormDataItem, UserOrder } from "~/interfaces/user/orders/order.interface";
+import type {
+  MakeOrderFormDataItem,
+  UserOrder,
+} from "~/interfaces/user/orders/order.interface";
 import type { Provider } from "~/interfaces/user/orders/orderBids.interface";
 import type { OrderOptionsResponse } from "~/interfaces/user/orders/orderOptions.interface";
 import type {
@@ -14,10 +17,8 @@ import type {
 } from "~/interfaces/user/services-list/servicesList.interface";
 
 export const useMakeOrderStore = defineStore("makeOrder", () => {
-
-
   interface SavedSelectImageOrFileComponentsData {
-    [key: number]: SavedSelectImageOrFileComponentsDataItem
+    [key: number]: SavedSelectImageOrFileComponentsDataItem;
   }
   interface SavedSelectImageOrFileComponentsDataItem {
     files: File[];
@@ -29,7 +30,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const sharedStore = useSharedStore();
   /*##########[ STATE ]##########*/
   const orderFormData = ref<MakeOrderFormDataItem[]>([]);
-  const orderType = ref('')
+  const orderType = ref("");
   const selectedParentService = ref<Parent | null>(null);
   const selectedChildService = ref<UserServicesList | null>(null);
   const orderOptions = ref<OrderOptionsResponse | null>(null);
@@ -47,19 +48,31 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
   const indexTo = ref(0);
   const isIndexFromSet = ref(false);
   const isIndexToSet = ref(false);
-  const savedSelectImageComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
-  const savedSelectFileComponentsData = ref<SavedSelectImageOrFileComponentsData>({})
+  const savedSelectImageComponentsData =
+    ref<SavedSelectImageOrFileComponentsData>({});
+  const savedSelectFileComponentsData =
+    ref<SavedSelectImageOrFileComponentsData>({});
   const authStore = useAuthStore();
-  const { userType } = storeToRefs(authStore)
+  const { userType } = storeToRefs(authStore);
 
   // const locationFrom=ref<number[]>([])
   /*##########[ COMPUTED ]##########*/
   const distanceBetweenFromTo = computed(() => {
-    if (!isIndexFromSet.value || !isIndexToSet.value) return '';
-    if (!!!orderFormData.value.length || !orderFormData.value[indexFrom.value].value || !orderFormData.value[indexTo.value].value) return '';
+    if (!isIndexFromSet.value || !isIndexToSet.value) return "";
+    if (
+      !!!orderFormData.value.length ||
+      !orderFormData.value[indexFrom.value].value ||
+      !orderFormData.value[indexTo.value].value
+    )
+      return "";
 
-    return distanceInKm(parseFloat(orderFormData.value[indexFrom.value].value.lat), parseFloat(orderFormData.value[indexFrom.value].value.lng), parseFloat(orderFormData.value[indexTo.value].value.lat), parseFloat(orderFormData.value[indexTo.value].value.lng));
-  })
+    return distanceInKm(
+      parseFloat(orderFormData.value[indexFrom.value].value.lat),
+      parseFloat(orderFormData.value[indexFrom.value].value.lng),
+      parseFloat(orderFormData.value[indexTo.value].value.lat),
+      parseFloat(orderFormData.value[indexTo.value].value.lng)
+    );
+  });
   /*##########[ ACTIONS ]##########*/
 
   const orderValidate = () => {
@@ -69,28 +82,26 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (!orderOptions.value) return false;
 
     orderOptions.value.data.forEach((item, index) => {
-
-
       if (!item.is_required) return;
 
-      if (!!!orderFormData.value[index].value && !invalidInputs.value.includes(item.id)) {
+      if (
+        !!!orderFormData.value[index].value &&
+        !invalidInputs.value.includes(item.id)
+      ) {
         invalidInputs.value.push(item.id);
       }
-      if (!!orderFormData.value[index].value && invalidInputs.value.includes(item.id)) {
+      if (
+        !!orderFormData.value[index].value &&
+        invalidInputs.value.includes(item.id)
+      ) {
         invalidInputs.value.splice(invalidInputs.value.indexOf(item.id), 1);
       }
-
-
     });
 
     if (!!invalidInputs.value.length) return false;
 
     return true;
   };
-
-
-
-
 
   const resetMakeOrderFormData = () => {
     orderFormData.value = [];
@@ -105,7 +116,9 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     if (!selectedChildService.value) return;
     optionsLoading.value = true;
     await useAppFetch<OrderOptionsResponse>()
-    [userType.value].eventGetOrderOptions(selectedChildService.value.id.toString())
+      [userType.value].eventGetOrderOptions(
+        selectedChildService.value.id.toString()
+      )
       .then((response) => {
         orderOptions.value = response;
         orderFormData.value = [];
@@ -114,14 +127,12 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         savedSelectImageComponentsData.value = {};
         savedSelectFileComponentsData.value = {};
         orderOptions.value?.data.forEach((item, index) => {
-
           orderFormData.value.push({
             id: item.id,
             value: null,
-            type: item.type
+            type: item.type,
           });
-          if (item.type === 'location') {
-
+          if (item.type === "location") {
             if (!isIndexFromSet.value) {
               isIndexFromSet.value = true;
               indexFrom.value = index;
@@ -133,21 +144,20 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
             }
           }
 
-          if (item.type === 'image' || item.type === 'multi_image') {
+          if (item.type === "image" || item.type === "multi_image") {
             savedSelectImageComponentsData.value[item.id] = {
               base64: [],
               images: [],
               files: [],
-            }
+            };
           }
-          if (item.type === 'file' || item.type === 'multi_file') {
+          if (item.type === "file" || item.type === "multi_file") {
             savedSelectFileComponentsData.value[item.id] = {
               base64: [],
               images: [],
               files: [],
-            }
+            };
           }
-
         });
       })
       .catch((error) => {
@@ -163,55 +173,70 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     submitLoading.value = true;
     const fd = new FormData();
 
-
     fd.append("service_id", selectedChildService.value.id.toString());
     if (distanceBetweenFromTo.value) {
       fd.append(`distance_from_to`, distanceBetweenFromTo.value);
     }
 
-
-
     for (const [i, data] of orderFormData.value.entries()) {
-
-      if (!data.value || (Array.isArray(data.value) && !data.value.length)) continue;
+      if (!data.value || (Array.isArray(data.value) && !data.value.length))
+        continue;
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-
-      if (Array.isArray(data.value) && (data.type === 'multicheckbox')) {
+      if (Array.isArray(data.value) && data.type === "multicheckbox") {
         data.value.forEach((item, index) => {
-          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
+          fd.append(
+            `service_options[${i}][option_values][${index}][option_value_id]`,
+            item
+          );
         });
         continue;
       }
-      if (Array.isArray(data.value) && (data.type === 'multiselect')) {
+      if (Array.isArray(data.value) && data.type === "multiselect") {
         data.value.forEach((item, index) => {
-          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item.id);
-          fd.append(`service_options[${i}][option_values][${index}][quantity]`, item.quantity);
+          fd.append(
+            `service_options[${i}][option_values][${index}][option_value_id]`,
+            item.id
+          );
+          fd.append(
+            `service_options[${i}][option_values][${index}][quantity]`,
+            item.quantity
+          );
         });
         continue;
       }
-      if (data.type === 'select') {
-        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.id.toString());
+      if (data.type === "select") {
+        fd.append(
+          `service_options[${i}][option_values][0][option_value_id]`,
+          data.id.toString()
+        );
         continue;
       }
-      if (data.type === 'collected_or_paid' ) {
-        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value.id);
-        if(data.value.quantity){
-        
-        fd.append(`service_options[${i}][option_values][0][quantity]`, data.value.quantity);
+      if (data.type === "collected_or_paid") {
+        fd.append(
+          `service_options[${i}][option_values][0][option_value_id]`,
+          data.value.id
+        );
+        if (data.value.quantity) {
+          fd.append(
+            `service_options[${i}][option_values][0][quantity]`,
+            data.value.quantity
+          );
         }
         continue;
       }
-      
 
-      if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
+      if (
+        Array.isArray(data.value) &&
+        (data.type === "multi_image" || data.type === "image")
+      ) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
         continue;
       }
-      if (Array.isArray(data.value) && (data.type === 'file')) {
+      if (Array.isArray(data.value) && data.type === "file") {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
@@ -220,13 +245,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (data.type === "location") {
-        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
+        fd.append(
+          `service_options[${i}][native_value]`,
+          JSON.stringify(data.value)
+        );
         continue;
       }
 
       fd.append(`service_options[${i}][native_value]`, data.value);
     }
-
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
@@ -235,15 +262,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         isOrderCompletedSuccessfully.value = true;
         latestSubmitOrder.value = response.data;
 
-
-        if (orderType.value === 'direct') {
-
+        if (orderType.value === "direct") {
           // resetMakeOrderFormData();
         }
-        if (orderType.value === 'bid') {
+        if (orderType.value === "bid") {
           // resetMakeOrderFormData();
         }
-        if (orderType.value === 'target-price') {
+        if (orderType.value === "target-price") {
           // resetMakeOrderFormData();
         }
       })
@@ -261,16 +286,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     submitLoading.value = true;
     const fd = new FormData();
 
-
-    if (orderType.value === 'direct') {
-
+    if (orderType.value === "direct") {
       if (!orderSelectedProvider.value) return;
       ///######################## orderselectedprovider ??? ##############################
       fd.append("provider_id", orderSelectedProvider.value.id.toString());
     }
 
-    if (orderType.value === 'target-price') {
-
+    if (orderType.value === "target-price") {
       if (!targetPrice.value) return;
       if (!!!currencyId.value) return;
 
@@ -284,48 +306,67 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       fd.append(`distance_from_to`, distanceBetweenFromTo.value);
     }
 
-
     for (const [i, data] of orderFormData.value.entries()) {
-
-      if (!data.value || (Array.isArray(data.value) && !data.value.length)) continue;
+      if (!data.value || (Array.isArray(data.value) && !data.value.length))
+        continue;
 
       // if (!data.value) return;
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-      if (Array.isArray(data.value) && (data.type === 'multicheckbox')) {
+      if (Array.isArray(data.value) && data.type === "multicheckbox") {
         data.value.forEach((item, index) => {
-          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
+          fd.append(
+            `service_options[${i}][option_values][${index}][option_value_id]`,
+            item
+          );
         });
         continue;
       }
-      if (Array.isArray(data.value) && (data.type === 'multiselect')) {
+      if (Array.isArray(data.value) && data.type === "multiselect") {
         data.value.forEach((item, index) => {
-          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item.id);
-          fd.append(`service_options[${i}][option_values][${index}][quantity]`, item.quantity);
+          fd.append(
+            `service_options[${i}][option_values][${index}][option_value_id]`,
+            item.id
+          );
+          fd.append(
+            `service_options[${i}][option_values][${index}][quantity]`,
+            item.quantity
+          );
         });
         continue;
       }
-      if (data.type === 'select') {
-        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
+      if (data.type === "select") {
+        fd.append(
+          `service_options[${i}][option_values][0][option_value_id]`,
+          data.value
+        );
         continue;
       }
-      if (data.type === 'collected_or_paid' ) {
-        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value.id);
-        if(data.value.quantity){
-        
-        fd.append(`service_options[${i}][option_values][0][quantity]`, data.value.quantity);
+      if (data.type === "collected_or_paid") {
+        fd.append(
+          `service_options[${i}][option_values][0][option_value_id]`,
+          data.value.id
+        );
+        if (data.value.quantity) {
+          fd.append(
+            `service_options[${i}][option_values][0][quantity]`,
+            data.value.quantity
+          );
         }
         continue;
       }
 
-      if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
+      if (
+        Array.isArray(data.value) &&
+        (data.type === "multi_image" || data.type === "image")
+      ) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
         continue;
       }
-      if (Array.isArray(data.value) && (data.type === 'file')) {
+      if (Array.isArray(data.value) && data.type === "file") {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
@@ -334,14 +375,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (data.type === "location") {
-        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
+        fd.append(
+          `service_options[${i}][native_value]`,
+          JSON.stringify(data.value)
+        );
         continue;
       }
 
-
       fd.append(`service_options[${i}][native_value]`, data.value);
     }
-
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
@@ -351,18 +393,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         // to cancel order
         latestSubmitOrder.value = response.data;
 
-
-        if (orderType.value === 'direct') {
-
+        if (orderType.value === "direct") {
           // resetMakeOrderFormData();
         }
-        if (orderType.value === 'bid') {
+        if (orderType.value === "bid") {
           // resetMakeOrderFormData();
         }
-        if (orderType.value === 'target-price') {
+        if (orderType.value === "target-price") {
           // resetMakeOrderFormData();
         }
-
       })
       .catch((error) => {
         isOrderCompletedSuccessfully.value = false;
@@ -379,16 +418,13 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     submitLoading.value = true;
     const fd = new FormData();
 
-
-    if (orderType.value === 'direct') {
-
+    if (orderType.value === "direct") {
       if (!orderSelectedProvider.value) return;
       ///######################## orderselectedprovider ??? ##############################
       fd.append("provider_id", orderSelectedProvider.value.id.toString());
     }
 
-    if (orderType.value === 'target-price') {
-
+    if (orderType.value === "target-price") {
       if (!targetPrice.value) return;
       if (!!!currencyId.value) return;
 
@@ -402,46 +438,65 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       fd.append(`distance_from_to`, distanceBetweenFromTo.value);
     }
 
-
     for (const [i, data] of orderFormData.value.entries()) {
-
-      if (!data.value || (Array.isArray(data.value) && !data.value.length)) continue;
+      if (!data.value || (Array.isArray(data.value) && !data.value.length))
+        continue;
 
       fd.append(`service_options[${i}][option_id]`, data.id.toString());
 
-      if (Array.isArray(data.value) && (data.type === 'multicheckbox')) {
+      if (Array.isArray(data.value) && data.type === "multicheckbox") {
         data.value.forEach((item, index) => {
-          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item);
+          fd.append(
+            `service_options[${i}][option_values][${index}][option_value_id]`,
+            item
+          );
         });
         continue;
       }
-      if (Array.isArray(data.value) && (data.type === 'multiselect')) {
+      if (Array.isArray(data.value) && data.type === "multiselect") {
         data.value.forEach((item, index) => {
-          fd.append(`service_options[${i}][option_values][${index}][option_value_id]`, item.id);
-          fd.append(`service_options[${i}][option_values][${index}][quantity]`, item.quantity);
+          fd.append(
+            `service_options[${i}][option_values][${index}][option_value_id]`,
+            item.id
+          );
+          fd.append(
+            `service_options[${i}][option_values][${index}][quantity]`,
+            item.quantity
+          );
         });
         continue;
       }
-      if (data.type === 'select' ) {
-        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value);
+      if (data.type === "select") {
+        fd.append(
+          `service_options[${i}][option_values][0][option_value_id]`,
+          data.value
+        );
         continue;
       }
-      if (data.type === 'collected_or_paid' ) {
-        fd.append(`service_options[${i}][option_values][0][option_value_id]`, data.value.id);
-        if(data.value.quantity){
-        
-        fd.append(`service_options[${i}][option_values][0][quantity]`, data.value.quantity);
+      if (data.type === "collected_or_paid") {
+        fd.append(
+          `service_options[${i}][option_values][0][option_value_id]`,
+          data.value.id
+        );
+        if (data.value.quantity) {
+          fd.append(
+            `service_options[${i}][option_values][0][quantity]`,
+            data.value.quantity
+          );
         }
         continue;
       }
 
-      if (Array.isArray(data.value) && (data.type === 'multi_image' || data.type === 'image')) {
+      if (
+        Array.isArray(data.value) &&
+        (data.type === "multi_image" || data.type === "image")
+      ) {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
         continue;
       }
-      if (Array.isArray(data.value) && (data.type === 'file')) {
+      if (Array.isArray(data.value) && data.type === "file") {
         data.value.forEach((item, index) => {
           fd.append(`service_options[${i}][native_value][${index}]`, item);
         });
@@ -450,14 +505,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
       }
 
       if (data.type === "location") {
-        fd.append(`service_options[${i}][native_value]`, JSON.stringify(data.value));
+        fd.append(
+          `service_options[${i}][native_value]`,
+          JSON.stringify(data.value)
+        );
         continue;
       }
 
-
       fd.append(`service_options[${i}][native_value]`, data.value);
     }
-
 
     isOrderCompletedSuccessfully.value = false;
     await useAppFetch<ResponseWithValue<UserOrder>>()
@@ -467,18 +523,15 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         // to cancel order
         latestSubmitOrder.value = response.data;
 
-
-        if (orderType.value === 'direct') {
-
+        if (orderType.value === "direct") {
           // resetMakeOrderFormData();
         }
-        if (orderType.value === 'bid') {
+        if (orderType.value === "bid") {
           // resetMakeOrderFormData();
         }
-        if (orderType.value === 'target-price') {
+        if (orderType.value === "target-price") {
           // resetMakeOrderFormData();
         }
-
       })
       .catch((error) => {
         isOrderCompletedSuccessfully.value = false;
@@ -488,8 +541,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
         submitLoading.value = false;
       });
   };
-
-
 
   return {
     orderFormData,
@@ -517,6 +568,6 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     saveOrder,
     orderValidate,
     resetMakeOrderFormData,
-    submitRelistOrder
+    submitRelistOrder,
   };
 });

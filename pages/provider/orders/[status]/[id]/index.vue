@@ -405,7 +405,7 @@ const handleSubmit = () => {
 
 }
 const handleSelectedCurrency = (value: any) => {
-  selectedCurrency.value = value.id
+  selectedCurrency.value = value
   currencyId.value = value.id;
 
 }

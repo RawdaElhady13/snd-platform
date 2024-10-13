@@ -1,10 +1,10 @@
 export interface TruckResponseList {
-    data: Truck[]
+    data: TruckOption[]
     success: boolean
     meta: Meta
   }
   
-  export interface Truck {
+  export interface TruckOption {
     id: number
     name: string
     type: string

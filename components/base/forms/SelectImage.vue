@@ -13,41 +13,13 @@ const props = defineProps([
 const validErrorMessage = ref('')
 
 const makeOrderStore = useMakeOrderStore();
-const { invalidInputs, savedSelectImageComponentsData } = storeToRefs(makeOrderStore);
+const { savedSelectImageComponentsData } = storeToRefs(makeOrderStore);
 
 const emit = defineEmits(["update:modelValue"]);
 const data = ref(null);
 const images = ref([]);
 const base64 = ref([]);
 const isDataSet = ref(false);
-
-const uploadPhoto = computed({
-  get() {
-    return props.modelValue;
-  },
-  async set(value) {
-    if (!Array.isArray(value)) {
-      emit("update:modelValue", [value]);
-      return;
-    }
-    emit("update:modelValue", [...value]);
-    return;
-
-    const ar = [];
-
-    if (!Array.isArray(value)) {
-      ar.push(await fileToBase64(value));
-      emit("update:modelValue", ar);
-      return;
-    }
-
-    value.forEach(async (item) => {
-      ar.push(await fileToBase64(item));
-    });
-
-    emit("update:modelValue", ar);
-  },
-});
 
 const {t} = useI18n();
 
@@ -153,11 +125,11 @@ const sendImagesToFormData = () => {
   emit("update:modelValue", [...base64.value]);
 };
 const saveToStore = (files) => {
-  if (files.value) {
+  if (files) {
     savedSelectImageComponentsData.value[props.orderOptionValue.id].files = [...files];
-    savedSelectImageComponentsData.value[props.orderOptionValue.id].images = [...images.value];
-    savedSelectImageComponentsData.value[props.orderOptionValue.id].base64 = [...base64.value];
   }
+  savedSelectImageComponentsData.value[props.orderOptionValue.id]['images'] = [...images.value];
+  savedSelectImageComponentsData.value[props.orderOptionValue.id]['base64'] = [...base64.value];
 
 };
 

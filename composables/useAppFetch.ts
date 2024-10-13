@@ -157,7 +157,8 @@ export const useAppFetch = <T>() => {
             eventDeleteService: (id: FormData) => apiCall.post(`/auth/providers/remove-services`, id),
 
            //PROVIDER TRUCKS
-           eventGetTruckOfSubService:(id:string)=>apiCall.get(`/providers/service-options?service_id_provider=${id}`),
+           
+           eventGetTruckOfSubService:(id:string)=>apiCall.get(`/providers/services/list_options_details?service_id_provider=${id}`),
            eventAddTruck:(fd:FormData)=>apiCall.post(`/providers/services/add_options_details`,fd)
 
 

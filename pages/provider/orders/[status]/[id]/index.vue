@@ -292,7 +292,6 @@ const orderTitle = computed(() => {
 const currencies = ref<currency[]>([]);
 const selectedCurrency = ref<currency | null>(null);
 const makeOrderStore = useMakeOrderStore();
-const { distanceBetweenFromTo } = storeToRefs(makeOrderStore)
 
 const targetPrice = ref<number | null>(null)
 const currencyId = ref<null | number>(null)

@@ -3,22 +3,32 @@
     <h2 class="text-primary mb-10">الاحصائيات</h2>
     <v-row>
       <v-col cols="12" md="6">
-        <v-card
-          rounded="xl"
-          elevation="0"
-          color="transparent"
-          class="py-10 chart-border"
-          height="100%"
-        >
-          <div class="date-continer mb-3">
+        <div class="py-10 chart-border rounded-xl" height="100%">
+          <div class="date-continer mb-3 px-5" v-if="has_data == true">
             <v-row>
-              <v-col cols="12" sm="6" class="d-flex ga-2 align-center">
-                <label>من</label>
-                <vue-date-picker v-model="dataFrom"> </vue-date-picker>
+              <v-col cols="12" sm="5">
+                <label class="text-primary">من</label>
+                <vue-date-picker
+                  class="mt-2"
+                  :max-date="date"
+                  v-model="dataFrom"
+                  @update:model-value="filterData"
+                  :enable-time-picker="false"
+                >
+                </vue-date-picker>
               </v-col>
-              <v-col cols="12" sm="6" class="d-flex ga-2 align-center">
-                <label>الي</label>
-                <vue-date-picker v-model="dataTo"> </vue-date-picker>
+              <v-col cols="12" sm="1"></v-col>
+              <v-col cols="12" sm="5">
+                <label class="text-primary">الي</label>
+                <vue-date-picker
+                  class="mt-2"
+                  :min-date="dataFrom"
+                  :max-date="date"
+                  v-model="dataTo"
+                  @update:model-value="filterData"
+                  :enable-time-picker="false"
+                >
+                </vue-date-picker>
               </v-col>
             </v-row>
           </div>
@@ -30,11 +40,15 @@
               total <br /><span>25 طلب</span>
             </div> -->
           </div>
-          <div class="d-flex align-center justify-center mt-5">
+
+          <div class="no" v-if="has_data == false">
+            لا توجد بيانات
+          </div>
+          <div class="d-flex align-center justify-center mt-5 px-5">
             <v-row>
               <v-col
                 cols="12"
-                md="6"
+                sm="6"
                 v-for="(item, index) in chartOptions.labels"
               >
                 <div
@@ -60,7 +74,7 @@
               </v-col>
             </v-row>
           </div>
-        </v-card>
+        </div>
       </v-col>
       <v-col cols="12" md="6">
         <v-card
@@ -70,31 +84,24 @@
           class="chart-border py-10 px-5"
         >
           <div class="orders-statistics-container">
-            <span
-              class="orders-box text-body-2 text-md-body-1"
-              :style="{ width: calculateWidthOfOrders(ordersValues[0]) + '%' }"
-              >طلبات جاريه <span>{{ ordersValues[0] }}</span></span
+            <div
+              v-for="(item, index) in statisticsServicesData?.service_orders"
+              class="orders-box"
             >
-            <span
-              class="orders-box text-body-2 text-md-body-1"
-              :style="{ width: calculateWidthOfOrders(ordersValues[1]) + '%' }"
-              >طلبات مكتمله <span>{{ ordersValues[1] }}</span></span
-            >
-            <span
-              class="orders-box text-body-2 text-md-body-1"
-              :style="{ width: calculateWidthOfOrders(ordersValues[2]) + '%' }"
-              >طلبات مجدوله <span>{{ ordersValues[2] }}</span></span
-            >
-            <span
-              class="orders-box text-body-2 text-md-body-1"
-              :style="{ width: calculateWidthOfOrders(ordersValues[3]) + '%' }"
-              >طلبات ملغاه <span>{{ ordersValues[3] }}</span></span
-            >
-            <span
-              class="orders-box text-body-2 text-md-body-1"
-              :style="{ width: calculateWidthOfOrders(ordersValues[4]) + '%' }"
-              >طلبات محفوظه <span>{{ ordersValues[4] }}</span></span
-            >
+              <span> {{ item.name }} </span>
+              <span
+                class="order-progress-bar text-caption text-no-wrap text-md-body-2 mt-1"
+                :style="{
+                  minWidth: '10%',
+                  width:
+                    calculateWidthOfOrders(item.count) > 100
+                      ? 100 + '%'
+                      : calculateWidthOfOrders(item.count) + '%',
+                }"
+              >
+                <span>{{ item.count }}</span>
+              </span>
+            </div>
           </div>
         </v-card>
       </v-col>
@@ -106,97 +113,133 @@
 import VueDatePicker from "@vuepic/vue-datepicker";
 import moment from "moment";
 import type {
+  ServiceOrder,
   StatisticsServices,
   StatisticsServicesResponse,
 } from "~/interfaces/provider/statistics/statistics.interface";
 
-const ordersValues = [90, 70, 60, 40, 80];
 const statisticsServicesData = ref<StatisticsServices | null>(null);
 const DATE_FORMAT = "YYYY/MM/DD";
 
-const dataFrom = ref<string>("2024-6-1");
-const dataTo = ref<string>("2024-9-2");
-const SeriesData = ref<number[]>([]);
-const LabelsData = ref<string[]>([]);
+const date = ref(new Date());
+
+
+const lastMonthDate =  computed (()=>{
+  const year = new Date().getFullYear();
+  const month = new Date().getMonth() + 1;
+
+  if (month == 1) {
+    return `${year - 1}/12/1`
+  }
+  return `${year}/${month - 1}/1`
+})
+
+const dataFrom = ref(lastMonthDate.value);
+const dataTo = ref<string>(date.value.toString());
+const seriesData = ref<number[]>([]);
+const labelsData = ref<string[]>([]);
+const service_orders_count = ref<number[]>([]);
+
+const chart = ref(null);
+
+const has_data = ref(true);
 
 const calculateWidthOfOrders = (orderValue: number) => {
-  return (orderValue * 100) / 100;
+  if (!statisticsServicesData.value) return 0;
+
+  const total = service_orders_count.value.reduce((prev, current) => {
+    return (prev += current);
+  });
+  return (orderValue * 100) / total;
 };
 
-const chartOptions = {
-  chart: {
-    type: "donut",
-    width: "330",
-  },
-  legend: {
-    position: "bottom",
-  },
-  series: SeriesData.value,
-  labels: LabelsData.value,
-  colors: [
-    "#008ffb",
-    "#00e396",
-    "#feb019",
-    "#ff4560",
-    "#775dd0",
-    "#04BFDA",
-    "#FB67CA",
-    "#9B88ED",
-    "#FFA84A",
-  ],
-  responsive: [
-    {
-      breakpoint: 480,
-      options: {
-        chart: {
-          width: 330,
+const chartOptions = computed(() => {
+  return {
+    chart: {
+      type: "donut",
+      width: "330",
+    },
+    legend: {
+      position: "bottom",
+    },
+    series: seriesData.value,
+    labels: labelsData.value,
+    colors: [
+      "#008ffb",
+      "#00e396",
+      "#feb019",
+      "#ff4560",
+      "#775dd0",
+      "#04BFDA",
+      "#FB67CA",
+      "#9B88ED",
+      "#FFA84A",
+    ],
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          chart: {
+            width: 330,
+          },
         },
       },
-    },
-  ],
-};
+    ],
+  };
+});
 const fetchStatisticsServices = async () => {
   const df = moment(dataFrom.value).format(DATE_FORMAT);
   const dt = moment(dataTo.value).format(DATE_FORMAT);
   await useAppFetch<StatisticsServicesResponse>()
     .provider.eventGetStatisticsServices(df, dt)
-    .then((Response) => {
-      statisticsServicesData.value = Response.data;
-      Response.data.services.forEach((item) => {
-        SeriesData.value.push(item.count);
-        LabelsData.value.push(item.name);
+    .then((response) => {
+
+      if(!response.data.services.list){
+        has_data.value= false;
+      }
+      statisticsServicesData.value = response.data;
+      // const s = response.data.services.list.map(item => item.count);
+      // const l = response.data.services.list.map(item => item.name);
+      // chartOptions.value.series = [...s]
+      // chartOptions.value.labels = [...l]
+      response.data.services.list.forEach((item) => {
+        seriesData.value.push(item.count);
+        labelsData.value.push(item.name);
       });
+      response.data.service_orders.forEach((item) => {
+        service_orders_count.value.push(item.count);
+      });
+
+      // chart.value = null
+
+      if (chart.value) {
+        chart.value.destroy();
+      }
+
+      chart.value = new ApexCharts(
+        document.querySelector("#chart"),
+        chartOptions.value
+      );
+      console.log(chart.value);
+
+      chart.value.render();
     })
     .catch((error) => {
       SET_ERROR(error);
     });
 };
-watch(
-  dataFrom,
-  (newValue) => {
-    SeriesData.value = [];
-    LabelsData.value = [];
-    fetchStatisticsServices();
-  },
-  { deep: true }
-);
-watch(
-  dataTo,
-  (newValue) => {
-    SeriesData.value = [];
-    LabelsData.value = [];
-    fetchStatisticsServices();
-  },
-  { deep: true }
-);
+
+const filterData = () => {
+  seriesData.value = [];
+  labelsData.value = [];
+  fetchStatisticsServices();
+};
 
 onMounted(() => {
   fetchStatisticsServices();
-  //@ts-ignore
-  const chart = new ApexCharts(document.querySelector("#chart"), chartOptions);
-
-  chart.render();
 });
+
+definePageMeta({ middleware: ["auth", "snd-provider"] });
 </script>
 
 <style lang="scss">
@@ -242,7 +285,7 @@ onMounted(() => {
   .series-item {
     .name {
       display: flex;
-      gap: 4px;
+      gap: 0.5rem;
       align-items: center;
       // font-size: 13px;
 
@@ -256,10 +299,11 @@ onMounted(() => {
     }
 
     .value {
-      padding: 0.05rem 1em;
+      width: 100%;
+      padding: 0.5rem 1em;
       display: inline-block;
       font-size: 0.9rem;
-      border-radius: 0.25rem;
+      border-radius: 0.5rem;
     }
   }
 
@@ -269,17 +313,23 @@ onMounted(() => {
     display: flex;
     justify-content: center;
     flex-direction: column;
+    gap: 10px;
     .orders-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-right: 15px;
-      padding-left: 15px;
+      position: relative;
       width: 100%;
-      height: 45px;
-      background: linear-gradient(to right, #ffb30010, #ffb300);
-      border-radius: 0.4em;
-      margin-bottom: 20px;
+      height: 60px;
+      .order-progress-bar {
+        height: 55%;
+        position: absolute;
+        background: linear-gradient(to right, #ffb30010, #ffb300);
+        border-radius: 0.4em;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        padding-right: 15px;
+        padding-left: 15px;
+      }
     }
   }
 }

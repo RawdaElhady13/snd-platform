@@ -4,22 +4,37 @@ export interface StatisticsServicesResponse {
   }
   
   export interface StatisticsServices {
-    orders: Orders
-    services: Service[]
+    service_orders: ServiceOrder[]
+    services: Services
   }
 
-  
-  export interface Orders {
-    "الطلبات المكتملة": number
-    "الطلبات  المجدوله": number
-    "الطلبات الملغاة": number
-    "الطلبات المعلقه ": number
-    "الطلبات المرفوضه": number
-    "الطلبات الجاريه الان": number
-  }
-  
-  export interface Service {
+  export interface ServiceOrder {
     name: string
     count: number
   }
+  
+  export interface Services {
+    list: List[]
+    total_services_count: number
+  }
+  
+  export interface List {
+    id: number
+    name: string
+    count: number
+  }
+  
+  
+
+
+
+
+
+
+
+
+
+
+  
+
   

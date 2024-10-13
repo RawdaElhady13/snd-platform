@@ -160,9 +160,8 @@ export const useAppFetch = <T>() => {
 
            
            eventGetTruckOfSubService:(id:string)=>apiCall.get(`/providers/services/list_options_details?service_id_provider=${id}`),
-           eventAddTruck:(fd:FormData)=>apiCall.post(`/providers/services/add_options_details`,fd)
-           eventGetTruckOfSubService:(id:string)=>apiCall.get(`/providers/service-options?service_id_provider=${id}`),
            eventAddTruck:(fd:FormData)=>apiCall.post(`/providers/services/add_options_details`,fd),
+      
 
 
            //PROVIDER STATISTICS

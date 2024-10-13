@@ -49,7 +49,7 @@
                     <div class="d-flex flex-column align-center justify-center ga-2 ">
                         <v-img width="100%" height="75" src="~/assets/img/cardimg.png">
                         </v-img>
-                        <p class="font-weight-bold">{{ item.brand }}</p>
+                        <p class="font-weight-bold"></p>
                     </div>
                 </div>
                 

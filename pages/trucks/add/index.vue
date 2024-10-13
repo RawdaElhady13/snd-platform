@@ -42,7 +42,7 @@ const router=useRouter()
 
 const fetchTruckService = () => {
     // @ts-ignore
-    useAppFetch<OrderOptionsResponse>().provider.eventGetTruckOfSubService(route.query.service_id).then((response) => {
+    useAppFetch<OrderOptionsResponse>().provider.eventGetDetailsOfTruck(route.query.service_id).then((response) => {
         truckOptions.value = response.data;
         truckOptions.value.forEach(item => {
             const optionObj: truckFormData = {

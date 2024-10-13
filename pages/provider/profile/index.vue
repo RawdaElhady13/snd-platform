@@ -9,7 +9,8 @@ const profileLinks = {
     3: { name: t('change_password'), type: 'change-password' },
     4: { name: t('services'), type: 'services' },
     5: { name: t('account_verification'), type: 'account-verification' },
-    6: { name: t('trucks'), type: 'trucks' }
+    6: { name: t('trucks'), type: 'trucks' },
+    7: { name: t('statistics') , type:'statistics' }
 }
 
 const LocalePath = useLocalePath();
@@ -91,6 +92,9 @@ onMounted(() => {
 
             <AuthProviderVerificationAccount v-if="selectedType == 'account-verification'" />
             <AuthProviderAddTrucks v-if="selectedType=='trucks'" />
+            <ClientOnly>
+                <AuthProviderStatistics v-if="selectedType == 'statistics'"/>
+            </ClientOnly>
 
 
         </v-container>

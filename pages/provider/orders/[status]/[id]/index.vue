@@ -131,7 +131,7 @@
                     :selected-currency="selectedCurrency">
                     <template v-slot="activatorProps">
                       <v-btn :disabled="submitLoading" :loading="submitLoading" v-bind="activatorProps" height="45"
-                        rounded="lg" class="text-surface" color="primary" block>{{ $t('target_price') }}</v-btn>
+                        rounded="lg" class="text-surface" color="primary" block>{{ $t('add_price') }}</v-btn>
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>

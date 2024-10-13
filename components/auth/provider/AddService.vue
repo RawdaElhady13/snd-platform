@@ -23,7 +23,7 @@
                                     </v-col>
                                     <v-col cols="12" md="6">
                                         <label for="name" class="font-weight-medium">{{ $t('sub_services') }}</label>
-                                        <v-select placeholder="Select Service" v-model="selectedChildServices" :items="childOfParent"
+                                        <v-select :placeholder="$t('select_service')" v-model="selectedChildServices" :items="childOfParent"
                                             item-title="name" item-value="id" variant="solo-filled" class="mt-3">
                                         </v-select>
                                     </v-col>

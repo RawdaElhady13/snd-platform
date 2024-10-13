@@ -58,6 +58,7 @@
     "deactivate": "غير نشط",
     "select_country": "اختار الدوله",
     "select_city": "اختار المدينه",
+    "select_service": "اختار الخدمه",
     "save_order": "حفظ الطلب",
     "distance": "المسافه",
     "direct_order": "طلب مباشر",
@@ -186,8 +187,11 @@
     "acceptt": "قبول",
     "reject": "رفض",
     "edit_price": "تعديل السعر",
+    "add_price":"اضافه سعر",
     "copy_of_the_contract": "صوره العقد",
     "insurance_copy": "صوره التأمين",
+    "statistics":"الاحصائيات",
+    "share":"مشاركه",
     "shared": {
         "app_footer": {
             "description": "ربط الشاحنين والناقلين بكل سلاسة. SND هي منصتك المثالية للخدمات اللوجستية المباشرة بدون عمولات. سواء كنت شاحنًا، ناقلًا، أو وكيل شحن، نحن نسهل عملياتك بكفاءة وشفافية.",

@@ -49,7 +49,7 @@
                     <div class="d-flex flex-column align-center justify-center ga-2 ">
                         <v-img width="100%" height="75" src="~/assets/img/cardimg.png">
                         </v-img>
-                        <p class="font-weight-bold"></p>
+                        <p class="font-weight-bold">{{ item.brand }}</p>
                     </div>
                 </div>
                 
@@ -75,9 +75,7 @@ const handleChangeSubService = (subService: ProviderChildService) => {
 
     selectedItem.value = subService
     useAppFetch<ResponseData<Truck>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
-        response.data.forEach(item => {
-        
-        });
+       trucks.value=response.data
     })
 }
 const fetchSubServices = () => {

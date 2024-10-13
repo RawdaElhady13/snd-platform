@@ -49,12 +49,13 @@
                     <div class="d-flex flex-column align-center justify-center ga-2 ">
                         <v-img width="100%" height="75" src="~/assets/img/cardimg.png">
                         </v-img>
-                        <p class="font-weight-bold">{{ item.brand }}</p>
+                        <p class="font-weight-bold">{{item.name}}</p>
+                        <!-- {{ item }} -->
                     </div>
                 </div>
                 
             </v-card>
-            {{  }}
+            
 
 
         </v-col>
@@ -64,17 +65,17 @@
 
 <script setup lang="ts">
 import type { childServiceListResponse, ProviderChildService } from '~/interfaces/provider/services-list/servicesList.interface';
+import type { TruckOption } from '~/interfaces/provider/Trucks/truck.interface';
 import type { ResponseData } from '~/interfaces/response/response.interface';
-import type { Truck } from '~/interfaces/shared/shared.interface';
 const authStore = useAuthStore()
 const { user } = storeToRefs(authStore)
 const subService = ref<ProviderChildService[]>([])
 const selectedItem = ref<ProviderChildService | null>(null)
-const trucks=ref<Truck[]>([])
+const trucks=ref<TruckOption[]>([])
 const handleChangeSubService = (subService: ProviderChildService) => {
 
     selectedItem.value = subService
-    useAppFetch<ResponseData<Truck>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
+    useAppFetch<ResponseData<TruckOption>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
        trucks.value=response.data
     })
 }

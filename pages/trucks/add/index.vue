@@ -29,20 +29,22 @@ import type { ResponseData, ResponseWithValue } from '~/interfaces/response/resp
 import type { Truck } from '~/interfaces/shared/shared.interface';
 import type { OrderOption, OrderOptionsResponse } from '~/interfaces/user/orders/orderOptions.interface';
 const route = useRoute()
-const localePath=useLocalePath()
+const localePath = useLocalePath()
 const loading = ref(false)
 const truckOptions = ref<OrderOption[]>([])
+const makeOrderStore  = useMakeOrderStore();
+const { savedSelectImageComponentsData } = storeToRefs(makeOrderStore)
 type truckFormData = {
     option: OrderOption
     value: null
 }
 const truckFormDataList = ref<truckFormData[]>([])
 const addTruckForm = ref(null)
-const router=useRouter()
+const router = useRouter()
 
 const fetchTruckService = () => {
     // @ts-ignore
-    useAppFetch<OrderOptionsResponse>().provider.eventGetTruckOfSubService(route.query.service_id).then((response) => {
+    useAppFetch<OrderOptionsResponse>().provider.eventGetDetailsOfTruck(route.query.service_id).then((response) => {
         truckOptions.value = response.data;
         truckOptions.value.forEach(item => {
             const optionObj: truckFormData = {
@@ -50,6 +52,14 @@ const fetchTruckService = () => {
                 value: null
             }
             truckFormDataList.value.push(optionObj)
+
+            if (item.type === 'image' || item.type === 'multi_image') {
+                savedSelectImageComponentsData.value[item.id] = {
+                    base64: [],
+                    images: [],
+                    files: [],
+                }
+            }
 
         });
     })
@@ -128,9 +138,9 @@ const submit = async () => {
     await useAppFetch<ResponseWithValue<Truck>>().provider.eventAddTruck(fd).then((response) => {
         notifyAlert('success', response.meta.message)
         router.push({
-        path: localePath(ProviderRoutes.profile),
-        query: { type:'trucks' },
-    });
+            path: localePath(ProviderRoutes.profile),
+            query: { type: 'trucks' },
+        });
     }).finally(() => {
         loading.value = false;
     });

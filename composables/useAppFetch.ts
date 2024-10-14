@@ -96,6 +96,11 @@ export const useAppFetch = <T>() => {
             eventGetNotifications: (page: number) => apiCall.get(`/notifications?page=${page}`),
             eventMarkOneNotificationAsRead: (id: string) => apiCall.post(`/notifications/mark-as-read/${id}`),
             eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`),
+
+
+                       //USER STATISTICS
+ 
+            eventGetStatisticsServices:(data_from:string , data_to:string) => apiCall.get(`/user/statistics?date_from=${data_from}&date_to=${data_to}`),
         },
         provider: {
             // PROVIDER AUTH
@@ -109,7 +114,7 @@ export const useAppFetch = <T>() => {
             eventChangePassword: (FormData: FormData) => apiCall.post(`/auth/providers/change-password`, FormData),
             eventCompleteData: (fd: FormData) => apiCall.post(`/auth/providers/complete_data`, fd),
             eventDeleteProfile: (fd: FormData) => apiCall.post(`/auth/providers/delete_account`, fd),
-            eventVerificationAccount: (formData: FormData) => apiCall.post(`/auth/add-card`, formData),
+            eventVerificationAccount: (formData: FormData) => apiCall.post(`/auth/providers/add-card`, formData),
             eventDocuments: () => apiCall.get('/auth/providers/documents'),
 
 

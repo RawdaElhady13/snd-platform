@@ -8,6 +8,7 @@ const profileLinks = {
     2: { name: t('edit'), type: 'edit' },
     3: { name: t('change_password'), type: 'change-password' },
     4: { name: t('account_verification'), type: 'account-verification' },
+    5: { name: t('statistics'), type: 'statistics' },
 }
 
 const LocalePath = useLocalePath();
@@ -92,6 +93,7 @@ onMounted(() => {
             <AuthUserEditProfileCard v-if="selectedType == 'edit'" />
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
             <AuthUserVerificationAccount v-if="selectedType == 'account-verification'" />
+            <AuthUserStatistics v-if="selectedType == 'statistics'"/>
 
         </v-container>
 

@@ -74,7 +74,7 @@ export default defineNuxtConfig({
 
   pwa: {
     // mode: "production",
-    strategies: undefined,
+    strategies: "injectManifest",
     registerType: 'autoUpdate',
     // includeAssets: ['favicon.ico', 'logo.png', 'logo.png'],
     includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],

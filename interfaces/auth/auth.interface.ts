@@ -55,6 +55,21 @@ export interface SNDProvider {
     account_type: any
     country_code: string
     documents: Document[]
+    verifications: SNDProviderVerification[];
+}
+export interface SNDProviderVerification {
+    verification: SNDProviderVerification2
+    native_value: string
+    note: string
+    status: string
+}
+export interface SNDProviderVerification2 {
+    id: number
+    name: string
+    placeholder: string
+    type: string
+    order: number
+    is_required: boolean
 }
 export interface Document {
     document: {
@@ -64,9 +79,9 @@ export interface Document {
         type: string
         order: number
         is_required: boolean
-      }
+    }
     native_value: string
-  }
+}
 export interface SNDUserVerficationCards {
     card_id_front: string
     card_id_back: string

@@ -114,7 +114,8 @@ export const useAppFetch = <T>() => {
             eventChangePassword: (FormData: FormData) => apiCall.post(`/auth/providers/change-password`, FormData),
             eventCompleteData: (fd: FormData) => apiCall.post(`/auth/providers/complete_data`, fd),
             eventDeleteProfile: (fd: FormData) => apiCall.post(`/auth/providers/delete_account`, fd),
-            eventVerificationAccount: (formData: FormData) => apiCall.post(`/auth/providers/add-card`, formData),
+            eventGetVerificationAccountDocuments: () => apiCall.get(`/auth/providers/verifications`),
+            eventVerificationAccount: (formData: FormData) => apiCall.post(`/auth/providers/verifications`, formData),
             eventDocuments: () => apiCall.get('/auth/providers/documents'),
 
 

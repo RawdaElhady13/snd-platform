@@ -12,6 +12,7 @@ export const useSharedStore = defineStore("shared", () => {
 
  
     /*##########[ DEFINES ]##########*/
+    const pageLoading = ref(false);
     /*##########[ STATE ]##########*/
     const responseError = ref<ResponseError>()
     /*##########[ COMPUTED ]##########*/
@@ -45,6 +46,7 @@ export const useSharedStore = defineStore("shared", () => {
 
     return {
         responseError,
+        pageLoading,
         SET_ERROR,
         RESET_ERROR
     };

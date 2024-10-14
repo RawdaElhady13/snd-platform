@@ -86,7 +86,7 @@ onMounted(() => {
                         </v-img>
                     </v-avatar>
                 </div>
-                <span>{{ user.shortUser?.name }}</span>
+                <span class="d-flex align-center ga-2">{{ user.shortUser?.name }} <v-icon color="info" size="25" v-if="user.shortUser?.complete_data">mdi-check-decagram</v-icon></span>
             </div>
 
             <AuthUserProfileDetailsCard v-if="selectedType == 'data'" />

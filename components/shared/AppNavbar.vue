@@ -18,6 +18,8 @@ const {
 } = storeToRefs(notificationsStore);
 
 /*##########[ DEFINES ]##########*/
+const sharedStore = useSharedStore();
+    const { pageLoading } = storeToRefs(sharedStore);
 const { logout, CHANGE_USER_TYPE, update } = useAuthStore();
 const authStore = useAuthStore();
 const { user, isLoggedIn, userType, authError } = storeToRefs(authStore);
@@ -153,7 +155,7 @@ const completeDataHandler = () => {
     <!-- <BaseNavMenu class="d-none d-md-flex align-center ga-7 me-16"></BaseNavMenu> -->
     <!--====== end nav menu ======-->
 
-    <template v-slot:append>
+    <template v-if="!pageLoading" v-slot:append>
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
         <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"

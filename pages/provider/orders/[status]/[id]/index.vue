@@ -151,26 +151,26 @@
               </template>
 
               <template v-if="route.params.status == 'direct' && orderDetails">
-                <v-col class="direct_order mx-auto " cols="12" md="5">
+                <v-col class="direct_order mx-auto " cols="12" sm="6" md="5">
                   <v-btn :loading="submitLoading" :disabled="submitLoading" @click="acceptOrder('in_progress')"
                     height="45" rounded="lg" class="text-surface" block color="primary">
                     {{ $t('acceptt') }}</v-btn>
                 </v-col>
-                <v-col cols="12" md="5" class="mx-auto">
+                <v-col cols="12" sm="6" md="5" class="mx-auto">
                   <v-btn :loading="loading" :disabled="loading" @click="acceptOrder('rejected')" height="45"
                     rounded="lg" color="grey-darken-1" block>{{ $t('reject') }}</v-btn>
                 </v-col>
               </template>
 
               <template v-if="route.params.status == 'scheduled' && orderDetails">
-                <v-col cols="12" md="6" class="mx-auto">
+                <v-col cols="12" sm="6" class="mx-auto">
                   <v-btn @click="acceptOrder('in_progress_live')" height="45" rounded="lg" color="primary"
                     class="text-surface " block> {{ $t('start_order') }} </v-btn>
                 </v-col>
               </template>
 
               <template v-if="route.params.status == 'completed' && orderDetails">
-                <v-col cols="12" md="6" class="mx-auto ">
+                <v-col cols="12" sm="6" class="mx-auto ">
                   <v-btn color="primary" class="text-surface" rounded="lg" height="45" @click="dialog = true"
                     :loading="ratingLoading" :disabled="ratingLoading" block width="100%">
                     {{ $t("evaluation") }}
@@ -195,7 +195,7 @@
               </template>
 
               <template v-if="route.params.status == 'sent' && orderDetails">
-                <v-col v-if="!orderDetails.target_price" cols="12" md="5" class="mx-auto">
+                <v-col v-if="!orderDetails.target_price" cols="12" sm="6" md="5" class="mx-auto">
                   <BaseCurrencyDialog v-model="updatePriceDialog" :loading="submitLoading" :targetPrice="targetPrice"
                     @change-price="handleChangePrice" @submitOrderPrice="updatePrice"
                     @selectedCurrencyHandling="handleSelectedCurrency" :currencies="currencies"
@@ -206,7 +206,7 @@
                     </template>
                   </BaseCurrencyDialog>
                 </v-col>
-                <v-col cols="12" md="5" class="mx-auto ">
+                <v-col cols="12" sm="6" md="5" class="mx-auto ">
                   <v-btn @click="deleteHandler" :loading="deleteLoading" :disabled="deleteLoading" color="grey-darken-1"
                     class="text-surface" rounded="lg" height="45" append-inner-icon="mdi-trash" block>{{ $t('delete')
                     }}</v-btn>
@@ -424,10 +424,10 @@ const addRating = (id: string) => {
   ratingLoading.value = true;
 
   const fd = new FormData();
-  fd.append("rate", rating.value.toString());
+  fd.append("rate_user", rating.value.toString());
   if (textInput.value) {
 
-    fd.append("comment", textInput.value)
+    fd.append("comment_user", textInput.value)
   }
 
   useAppFetch<ResponseWithValue<string>>()

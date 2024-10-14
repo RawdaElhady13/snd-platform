@@ -11,10 +11,10 @@ const truckByIdOptions = ref<OrderOption[]>([])
 const fetchTrucksOption = () => {
     useAppFetch<OrderOptionsResponse>().provider.eventGetDetailsOfTruck(route.params.id.toString()).then((response) => {
         truckByIdOptions.value = response.data
-        response.data.forEach(item => {
+        response.data.options.forEach(item => {
                 const obj = {
-                option:
-                value: 
+                option:item,
+                value: item.native_value
             }    
                 
             truckFormDataList.value.push(obj)
@@ -83,14 +83,14 @@ const getItemFiles = (orderOption: OrderOption, value: string[]) => {
 
                 <template v-for="(item, index) in truckByIdOptions">
                     <v-col cols="12" md="6">
-                        <!-- <component :is="dynamicTextFieldComponent(item)" :placeholder="item.placeholder"
+                        <component :is="dynamicTextFieldComponent(item)" :placeholder="item.placeholder"
                             :label="item.name" :orderOptionValue="item" :items="getItemValues(item)"
                             :display-images="getItemImages(item, truckFormDataList[index].value)"
                             :display-files="getItemFiles(item, truckFormDataList[index].value)"
                             :required="item.is_required" v-model="truckFormDataList[index].value"
                             :isMultiple="item.type === 'multi_image' ? true : undefined">
 
-                        </component> -->
+                        </component>
                     </v-col>
                 </template>
             </v-row>

@@ -98,7 +98,7 @@ export const useAppFetch = <T>() => {
             eventMarkAllNotificationAsRead: () => apiCall.post(`/notifications/mark-as-read`),
 
 
-                       //USER STATISTICS
+             //USER STATISTICS
  
             eventGetStatisticsServices:(data_from:string , data_to:string) => apiCall.get(`/user/statistics?date_from=${data_from}&date_to=${data_to}`),
         },

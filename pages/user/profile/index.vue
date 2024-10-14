@@ -93,7 +93,7 @@ onMounted(() => {
             <AuthUserEditProfileCard v-if="selectedType == 'edit'" />
             <AuthProfileChangePassword v-if="selectedType == 'change-password'" />
             <AuthUserVerificationAccount v-if="selectedType == 'account-verification'" />
-            <AuthUserStatistics v-if="selectedType == 'statistics'"/>
+            <AuthStatistics v-if="selectedType == 'statistics'"/>
 
         </v-container>
 

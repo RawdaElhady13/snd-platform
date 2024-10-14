@@ -32,15 +32,16 @@
               </v-row>
             </div>
             <div v-if="has_data">
-              <div
+               <div
                 id="chart"
-                class="chart-container d-flex align-center justify-center"
-                v-if="has_data" 
-              >
-              <!-- <div class="total-service text-subtitle-1 text-center">
-                 total <br /><span>{{ statisticsServicesData?.services.total_services_count }} طلب</span>
-              </div> -->
-            </div>
+                 class="chart-container d-flex align-center justify-center"
+                >
+              </div>
+              <span class="total-service text-subtitle-1 text-center">
+                 total
+                  <br />
+                  <span>{{ statisticsServicesData?.services.total_services_count }} طلب</span>
+              </span>
               <div class="d-flex align-center justify-center mt-5 px-5">
                 <v-row>
                   <v-col
@@ -112,7 +113,7 @@
     </v-container>
   </template>
   
-  <script setup lang="ts">
+<script setup lang="ts">
   import VueDatePicker from "@vuepic/vue-datepicker";
   import moment from "moment";
   import type {
@@ -121,6 +122,10 @@
     StatisticsServicesResponse,
   } from "~/interfaces/provider/statistics/statistics.interface";
   
+
+  const authStore = useAuthStore();
+  const {userType} =storeToRefs(authStore) 
+
   const statisticsServicesData = ref<StatisticsServices | null>(null);
   const DATE_FORMAT = "YYYY/MM/DD";
   
@@ -192,8 +197,7 @@
     has_data.value= true;
     const df = moment(dataFrom.value).format(DATE_FORMAT);
     const dt = moment(dataTo.value).format(DATE_FORMAT);
-    await useAppFetch<StatisticsServicesResponse>()
-      .provider.eventGetStatisticsServices(df, dt)
+    await useAppFetch<StatisticsServicesResponse>()[userType.value].eventGetStatisticsServices(df, dt)
       .then((response) => {
         statisticsServicesData.value = response.data;
         if(!response.data.services.list.length){
@@ -235,7 +239,7 @@
     fetchStatisticsServices();
   });
   
-  definePageMeta({ middleware: ["auth", "snd-user"] });
+  definePageMeta({ middleware: ["auth"] });
   </script>
   
   <style lang="scss">
@@ -247,40 +251,40 @@
       justify-content: center;
       padding: 15px;
     }
-    .chart-conatiner {
+    #chart , .chart-conatiner {
       position: relative;
       width: 100%;
       height: 100%;
   
-      .total-service {
-        position: absolute;
-        top: 38%;
-        left: 66%;
-        transform: translate(-50%, -50%);
-    
-        @include media-breakpoint-up(xs) {
-          top: 26%;
-          left: 50%;
-        }
-    
-        @include media-breakpoint-up(sm) {
-          top: 27%;
-          left: 50%;
-        }
-        @include media-breakpoint-up(md) {
-          top: 27%;
-          left: 50%;
-        }
-    
-        @include media-breakpoint-up(lg) {
-          top: 37%;
-            left: 69%;
-        }
-        @include media-breakpoint-up(xl) {
-          top: 38%;
-          left: 66%;
-        }
-      }
+    }
+    .total-service {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+  
+      // @include media-breakpoint-up(xs) {
+      //   top: 26%;
+      //   left: 50%;
+      // }
+  
+      // @include media-breakpoint-up(sm) {
+      //   top: 27%;
+      //   left: 50%;
+      // }
+      // @include media-breakpoint-up(md) {
+      //   top: 27%;
+      //   left: 50%;
+      // }
+  
+      // @include media-breakpoint-up(lg) {
+      //   top: 37%;
+      //     left: 69%;
+      // }
+      // @include media-breakpoint-up(xl) {
+      //   top: 38%;
+      //   left: 66%;
+      // }
     }
     .series-item {
       .name {

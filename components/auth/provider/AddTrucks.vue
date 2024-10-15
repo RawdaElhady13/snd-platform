@@ -10,7 +10,7 @@
                     <div v-bind="props" class="serviceDropDown">
 
                         <span>{{ selectedItem ? selectedItem.name : 'Select Sub Service' }}</span>
-                        <span class="mdi mdi-chevron-down service-arrow" color="primary"></span> {{ selectedItem?.id }}
+                        <span class="mdi mdi-chevron-down service-arrow" color="primary"></span>
                     </div>
                 </template>
                 <v-list>
@@ -31,8 +31,8 @@
                 <p class="text-white">{{ $t('add_truck') }}</p>
             </v-card>
         </v-col>
-        <v-col cols="12" md="3" sm="6" v-for="item in trucks">
-            <v-card rounded="lg" elevation="0" class="py-3 px-1">
+        <v-col cols="12" md="3" sm="6" v-for="(item,index) in trucks" :key="index">
+            <v-card @click="goTo(ProviderRoutes.truckDetails.replace('__id__',item.service.id.toString()))" rounded="lg" elevation="0" class="py-3 px-1">
 
                 <div class="font-weight-medium text-brand-color-text-default text-start pa-2 ">
                     <!-- <div class=" d-flex align-center justify-space-between ">
@@ -49,7 +49,7 @@
                     <div class="d-flex flex-column align-center justify-center ga-2 ">
                         <v-img width="100%" height="75" src="~/assets/img/cardimg.png">
                         </v-img>
-                        <p class="font-weight-bold">{{item.name}}</p>
+                        <p class="font-weight-bold">{{item.options[0].native_value}}</p>
                         <!-- {{ item }} -->
                     </div>
                 </div>
@@ -64,19 +64,22 @@
 </template>
 
 <script setup lang="ts">
+import { ProviderRoutes } from '~/core/manager/RoutesManager';
 import type { childServiceListResponse, ProviderChildService } from '~/interfaces/provider/services-list/servicesList.interface';
+import type { TruckDetails } from '~/interfaces/provider/Trucks/details.interface';
 import type { TruckOption } from '~/interfaces/provider/Trucks/truck.interface';
 import type { ResponseData } from '~/interfaces/response/response.interface';
 const authStore = useAuthStore()
 const { user } = storeToRefs(authStore)
 const subService = ref<ProviderChildService[]>([])
 const selectedItem = ref<ProviderChildService | null>(null)
-const trucks=ref<TruckOption[]>([])
+const trucks=ref<TruckDetails[]>([])
 const handleChangeSubService = (subService: ProviderChildService) => {
 
     selectedItem.value = subService
-    useAppFetch<ResponseData<TruckOption>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
+    useAppFetch<ResponseData<TruckDetails>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
        trucks.value=response.data
+       
     })
 }
 const fetchSubServices = () => {

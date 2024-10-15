@@ -12,12 +12,12 @@
                             </component>
                         </v-col>
                     </template>
-                    <v-col></v-col>
-                    <v-col cols="12" md="6" class="mx-auto">
-                        <v-btn type="submit" :loading="loading" class="text-surface" color="primary" height="45"
-                            rounded="lg" block>ارسال</v-btn>
-                    </v-col>
+                    
                 </v-row>
+                <v-col cols="12" md="6" class="mx-auto">
+                    <v-btn type="submit" :loading="loading" class="text-surface" color="primary" height="45"
+                        rounded="lg" block>ارسال</v-btn>
+                </v-col>
             </v-form>
         </v-container>
     </v-sheet>
@@ -44,7 +44,7 @@ const router = useRouter()
 
 const fetchTruckService = () => {
     // @ts-ignore
-    useAppFetch<OrderOptionsResponse>().provider.eventGetTruckOfSubService(route.query.service_id).then((response) => {
+    useAppFetch<OrderOptionsResponse>().provider.eventGetTruckOptions(route.query.service_id).then((response) => {
         truckOptions.value = response.data;
         truckOptions.value.forEach(item => {
             const optionObj: truckFormData = {

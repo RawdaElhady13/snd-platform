@@ -1,7 +1,15 @@
 <template>
   <v-container>
     <h2 class="text-primary mb-10">الاحصائيات</h2>
-    <v-row>
+    <div v-if="loading" class="d-flex justify-center align-center my-16">
+      <v-progress-circular
+        :size="50"
+        color="primary"
+        indeterminate
+      ></v-progress-circular>
+    </div>
+
+    <v-row v-if="!loading">
       <v-col cols="12" md="6">
         <div class="py-10 chart-border rounded-xl" height="100%">
           <div class="date-continer mb-3 px-5">
@@ -48,6 +56,7 @@
                 class="chart-container d-flex align-center justify-center"
               ></div>
             </div>
+
             <div class="d-flex align-center justify-center mt-5 px-5">
               <v-row>
                 <v-col
@@ -61,15 +70,15 @@
                     <span class="name"
                       ><span
                         class="name-circle"
-                        :style="{ borderColor: chartOptions.colors[index] }"
+                        :style="{ borderColor: colors[index] }"
                       ></span
                       >{{ item }}
                     </span>
                     <span
                       class="value d-flex align-center justify-center mt-3"
                       :style="{
-                        backgroundColor: chartOptions.colors[index] + '18',
-                        color: chartOptions.colors[index],
+                        backgroundColor: colors[index] + '18',
+                        color: colors[index],
                       }"
                     >
                       {{ chartOptions.series[index] }}
@@ -79,6 +88,7 @@
               </v-row>
             </div>
           </div>
+
           <div
             v-if="!has_data"
             class="d-flex align-center justify-center text-primary text-h5 py-16"
@@ -100,16 +110,16 @@
               class="orders-box mb-2"
             >
               <span class="name"> {{ item.name }} </span>
-              <div
-                class="order-progress-bar mt-1 mb-1"
-                
-              >
-              <span class="distance" :style="{
-                  width:
-                    calculateWidthOfOrders(item.count) > 100
-                      ? 100 + '%'
-                      : calculateWidthOfOrders(item.count) + '%',
-                }"></span>
+              <div class="order-progress-bar mt-1 mb-1">
+                <span
+                  class="distance"
+                  :style="{
+                    width:
+                      calculateWidthOfOrders(item.count) > 100
+                        ? 100 + '%'
+                        : calculateWidthOfOrders(item.count) + '%',
+                  }"
+                ></span>
                 <span class="count">{{ item.count }}</span>
               </div>
             </div>
@@ -137,6 +147,7 @@ const DATE_FORMAT = "YYYY/MM/DD";
 
 const date = ref(new Date());
 const has_data = ref(true);
+const loading = ref(true);
 
 const lastMonthDate = computed(() => {
   const year = new Date().getFullYear();
@@ -155,7 +166,18 @@ const labelsData = ref<string[]>([]);
 const service_orders_count = ref<number[]>([]);
 
 const chart = ref(null);
-
+const initial_colors = ref<string[]>([
+  "#008ffb",
+  "#00e396",
+  "#feb019",
+  "#ff4560",
+  "#775dd0",
+  "#04BFDA",
+  "#FB67CA",
+  "#9B88ED",
+  "#FFA84A",
+]);
+const colors = ref<string[]>([]);
 const calculateWidthOfOrders = (orderValue: number) => {
   if (!statisticsServicesData.value) return 0;
 
@@ -176,17 +198,7 @@ const chartOptions = computed(() => {
     },
     series: seriesData.value,
     labels: labelsData.value,
-    colors: [
-      "#008ffb",
-      "#00e396",
-      "#feb019",
-      "#ff4560",
-      "#775dd0",
-      "#04BFDA",
-      "#FB67CA",
-      "#9B88ED",
-      "#FFA84A",
-    ],
+    colors: colors.value,
     responsive: [
       {
         breakpoint: 480,
@@ -210,41 +222,48 @@ const fetchStatisticsServices = async () => {
       if (!response.data.services.list.length) {
         has_data.value = false;
       }
-      response.data.services.list.forEach((item) => {
+      response.data.services.list.forEach((item, index) => {
         seriesData.value.push(item.count);
         labelsData.value.push(item.name);
+        if (index + 1 <= initial_colors.value.length) {
+          colors.value.push(initial_colors.value[index]);
+        } else {
+          colors.value.push(getRandomColor());
+        }
       });
       response.data.service_orders.forEach((item) => {
         service_orders_count.value.push(item.count);
       });
-
-      if (chart.value) {
-        // @ts-ignore
-        chart.value.destroy();
-      }
-
-      // @ts-ignore
-      chart.value = new ApexCharts(
-        document.querySelector("#chart"),
-        chartOptions.value
-      );
-
-      // @ts-ignore
-      chart.value.render();
     })
     .catch((error) => {
       SET_ERROR(error);
+    })
+    .finally(() => {
+      loading.value = false;
     });
 };
 
-const filterData = () => {
+const filterData = async () => {
   seriesData.value = [];
   labelsData.value = [];
-  fetchStatisticsServices();
+  await fetchStatisticsServices();
+  if (chart.value) {
+    // @ts-ignore
+    chart.value.destroy();
+  }
+  // @ts-ignore
+  chart.value = new ApexCharts(
+    document.querySelector("#chart"),
+    chartOptions.value
+  );
+
+  // @ts-ignore
+  chart.value.render();
 };
 
-onMounted(() => {
-  fetchStatisticsServices();
+onMounted( () => {
+  loading.value=true;
+  filterData()
 });
 
 definePageMeta({ middleware: ["auth"] });
@@ -337,14 +356,13 @@ definePageMeta({ middleware: ["auth"] });
 }
 .v-locale--is-rtl {
   .chart-border {
-    
     .orders-statistics-container {
       .orders-box {
         .order-progress-bar {
           .distance {
             left: unset;
             right: 0;
-          background: linear-gradient(to left, #ffb300, #ffb30010);
+            background: linear-gradient(to left, #ffb300, #ffb30010);
           }
         }
       }

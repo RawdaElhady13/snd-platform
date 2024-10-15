@@ -74,7 +74,7 @@ onMounted(() => {
     </template>
     <v-radio-group :disabled="props.disabled" @update:model-value="onRadioChanged" v-model="selectedItem"
         color="primary" inline>
-        <template v-for="item in items">
+        <template v-for="item in props.items">
             <v-radio :label="item.name" :value="item"></v-radio>
         </template>
     </v-radio-group>

@@ -25,14 +25,16 @@
     </v-row>
     <v-row>
         <v-col cols="12" md="3" sm="6">
-            <v-card @click="$router.push({path: '/trucks/add', query: {service_id: selectedItem?.id}})" theme="light" elevation="0" min-height="140" height="100%" rounded="lg" color="primary"
+            <v-card @click="$router.push({ path: '/trucks/add', query: { service_id: selectedItem?.id } })"
+                theme="light" elevation="0" min-height="140" height="100%" rounded="lg" color="primary"
                 class="d-flex flex-column align-center justify-center">
                 <v-icon size="55" color="white"> mdi-truck-outline</v-icon>
                 <p class="text-white">{{ $t('add_truck') }}</p>
             </v-card>
         </v-col>
-        <v-col cols="12" md="3" sm="6" v-for="(item,index) in trucks" :key="index">
-            <v-card @click="goTo(ProviderRoutes.truckDetails.replace('__id__',item.service.id.toString()))" rounded="lg" elevation="0" class="py-3 px-1">
+        <v-col cols="12" md="3" sm="6" v-for="(item, index) in trucks" :key="index">
+            <v-card @click="$router.push({ path: `/trucks/${item.id}`, query: { service_id: selectedItem?.id } })"
+                rounded="lg" elevation="0" class="py-3 px-1">
 
                 <div class="font-weight-medium text-brand-color-text-default text-start pa-2 ">
                     <!-- <div class=" d-flex align-center justify-space-between ">
@@ -49,14 +51,20 @@
                     <div class="d-flex flex-column align-center justify-center ga-2 ">
                         <v-img width="100%" height="75" src="~/assets/img/cardimg.png">
                         </v-img>
-                        <p class="font-weight-bold">{{item.options[0].native_value}}</p>
+                        <p class="font-weight-bold">{{ item.options[0].native_value }}</p>
                         <!-- {{ item }} -->
                     </div>
                 </div>
-                
-            </v-card>
-            
 
+            </v-card>
+
+
+
+        </v-col>
+        <v-col v-if="loading" cols="12" md="3" sm="6" v-for="item in 5">
+            <v-card elevation="0">
+                <v-skeleton-loader type="image"></v-skeleton-loader>
+            </v-card>
 
         </v-col>
 
@@ -73,25 +81,59 @@ const authStore = useAuthStore()
 const { user } = storeToRefs(authStore)
 const subService = ref<ProviderChildService[]>([])
 const selectedItem = ref<ProviderChildService | null>(null)
-const trucks=ref<TruckDetails[]>([])
+const trucks = ref<TruckDetails[]>([])
+const loading = ref(false)
+const router = useRouter()
+const route = useRoute()
+
+
+// watch(route,(newValue)=>{
+// if(newValue){
+//     fetchTrucks()
+// }
+// },{deep:true})
 const handleChangeSubService = (subService: ProviderChildService) => {
 
     selectedItem.value = subService
-    useAppFetch<ResponseData<TruckDetails>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
-       trucks.value=response.data
-       
-    })
-}
-const fetchSubServices = () => {
-    useAppFetch<childServiceListResponse>().provider.eventGetChildServices().then((response) => {
-        subService.value = response.data
-        if (subService.value.length) {
-            selectedItem.value = subService.value[0]
+
+    router.push({
+        path: '/provider/profile',
+        query: {
+            ...route.query,
+            service_id: subService.id,
+
         }
 
     })
+    fetchTrucks()
+}
+const fetchTrucks=()=>{
+
+    if (!selectedItem.value) return;
+
+    useAppFetch<ResponseData<TruckDetails>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
+        trucks.value = response.data
+
+    })
+}
+const fetchSubServices = () => {
+    loading.value = true
+    useAppFetch<childServiceListResponse>().provider.eventGetChildServices().then((response) => {
+        subService.value = response.data
+        if (subService.value.length && !route.query.service_id) {
+            selectedItem.value = subService.value[0]
+            fetchTrucks()
+            return;
+        }
+        selectedItem.value = subService.value.find(item=>item.id.toString()==route.query.service_id) || null
+        fetchTrucks()
+
+    }).finally(() => {
+        loading.value = false
+    })
 }
 onMounted(() => {
+    
     fetchSubServices()
 })
 </script>

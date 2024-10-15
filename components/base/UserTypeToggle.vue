@@ -20,6 +20,7 @@ const router = useRouter();
 
 const switchHandler = (type: UserType) => {
     CHANGE_USER_TYPE(type)
+    showAskForNotificationPermissionAfterCheck();
 
     // if (type === 'user') {
 

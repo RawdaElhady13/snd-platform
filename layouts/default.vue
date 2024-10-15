@@ -1,10 +1,11 @@
 <script setup>
-import  { SharedRoutes, UserRoutes } from '~/core/manager/RoutesManager';
+import { SharedRoutes, UserRoutes } from '~/core/manager/RoutesManager';
 
 
 
 /*##########[ DEFINES ]##########*/
 const navDrawer = ref(false);
+
 
 // If you want to use it in setup, import from the nuxtApp.
 // const { $pwa } = useNuxtApp()
@@ -21,6 +22,7 @@ const notificationTypes = {
     warn: 'warning',
     error: 'error'
 }
+
 const notificationActionHandler = (props) => {
 
     const data = JSON.parse(props.item.data)
@@ -38,6 +40,11 @@ const notificationActionHandler = (props) => {
 
 
 }
+
+
+
+
+
 </script>
 
 
@@ -77,6 +84,8 @@ const notificationActionHandler = (props) => {
                 <!-- You can use $pwa directly in templates! -->
                 <ClientOnly>
 
+                    <BaseAskForNotificationPermissionDialog />
+
                     <!-- <div v-if="$pwa?.offlineReady || $pwa?.needRefresh" class="pwa-toast" role="alert">
                         <div class="message">
                             <span v-if="$pwa.offlineReady">
@@ -109,8 +118,8 @@ const notificationActionHandler = (props) => {
                     </div> -->
                 </ClientOnly>
 
-                
-                <BaseBubbleDialog/>
+
+                <BaseBubbleDialog />
                 <BaseDownloadBtn />
 
             </v-main>

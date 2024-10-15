@@ -29,6 +29,10 @@
 
                 <slot />
 
+                <ClientOnly>
+                    <BaseAskForNotificationPermissionDialog />
+                </ClientOnly>
+
                 <!-- You can use $pwa directly in templates! -->
                 <!-- <div v-show="$pwa.needRefresh">
                     <span>

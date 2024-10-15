@@ -114,12 +114,12 @@ export const getDeviceToken = async () => {
             
         } else if (Notification.permission !== "denied") {
             // Otherwise, ask the user for permission
-            await Notification.requestPermission()
+            Notification.requestPermission()
             .then(async function (permission) {
                 if (permission === "granted") {
                     // If the user accepts, create a notification
                     // new Notification("Thank you for enabling notifications!");
-                    await getTokenListener();
+                    // await getTokenListener();
                     
     
                 } else {

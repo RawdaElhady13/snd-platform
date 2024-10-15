@@ -13,6 +13,7 @@ export const useSharedStore = defineStore("shared", () => {
  
     /*##########[ DEFINES ]##########*/
     const pageLoading = ref(false);
+    const askForNotificationDialog = ref(false);
     /*##########[ STATE ]##########*/
     const responseError = ref<ResponseError>()
     /*##########[ COMPUTED ]##########*/
@@ -47,6 +48,7 @@ export const useSharedStore = defineStore("shared", () => {
     return {
         responseError,
         pageLoading,
+        askForNotificationDialog,
         SET_ERROR,
         RESET_ERROR
     };

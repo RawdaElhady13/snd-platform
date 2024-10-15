@@ -22,7 +22,7 @@ onMounted(() => {
                 </template>
 
                 <template v-slot:default="{ isActive }">
-                    <v-card rounded="xl" :image="bg.bg_13" color="primary" class="pa-5 text-white">
+                    <v-card theme="dark" rounded="xl" :image="bg.bg_13" color="primary" class="pa-5 text-white">
 
                         <div class="d-flex ga-5 h-100">
                             <div class="img-wrap">

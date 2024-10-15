@@ -165,8 +165,9 @@ export const useAppFetch = <T>() => {
            //PROVIDER TRUCKS
            eventGetTruckOfSubService:(id:string)=>apiCall.get(`/providers/services/list_options_details?service_id_provider=${id}&provider_id`),
            eventGetTruckOptions:(id:string)=>apiCall.get(`/providers/service-options?service_id_provider=${id}`),
-           eventGetDetailsOfTruck:(id:string)=>apiCall.get(`/providers/services/list_options_details?service_id_provider=${id}`),
+           eventGetDetailsOfTruck:(truckId:string,serviceId:string)=>apiCall.get(`/providers/services/list_options_details?service_id_provider=${serviceId}&provider_option=${truckId}`),
            eventAddTruck:(fd:FormData)=>apiCall.post(`/providers/services/add_options_details`,fd),
+           eventUpdateTruck:(fd:FormData,id:string)=>apiCall.post(`/providers/services/edit_options_details/${id}`,fd),
       
 
 

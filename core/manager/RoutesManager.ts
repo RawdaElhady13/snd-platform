@@ -28,6 +28,7 @@ const provider_orderTypeDetails = '/provider/orders/__status__/__id__';
 const provider_profile='/provider/profile'
 const provider_addService='/provider/addService';
 const provider_addTruck='/trucks/add';
+const provider_truckDetails='/trucks/__id__'
 
 export const ProviderRoutes = {
     orders: provider_orders,
@@ -35,7 +36,8 @@ export const ProviderRoutes = {
     orderTypeDetails: provider_orderTypeDetails,
     profile: provider_profile,
     addService:provider_addService,
-    addTruck:provider_addTruck
+    addTruck:provider_addTruck,
+    truckDetails:provider_truckDetails
     
 }
 

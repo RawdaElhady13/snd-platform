@@ -58,7 +58,7 @@
                                         <v-icon v-if="!!item.messages.length" size="22"
                                             color="grey">mdi-message-text</v-icon>
                                     </div> -->
-                            <div class="d-flex ga-6 align-center">
+                            <div  class="d-flex ga-6 align-center">
                                 <v-sheet width="100">
                                     <v-img height="100" :src="item.icon_path"></v-img>
                                 </v-sheet>
@@ -136,6 +136,7 @@ const addService = () => {
     fd.append('service_id[]', selectedChildServices.value.toString())
     useAppFetch<ResponseData<Parent>>().provider.eventAddService(fd).then((response) => {
         dialog.value = false
+        fetchChildServices()
         notifyAlert('success', response.meta.message)
     })
         .catch((error) => {

@@ -1,5 +1,9 @@
 <template>
   <div>
+    
+    <div v-if="loading" class="d-flex justify-center align-center my-16">
+      <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
+    </div>
     <v-row>
       <v-col cols="12" sm="6" v-for="(doc, index) in documentsList">
 
@@ -15,7 +19,7 @@
     <v-row>
       <v-col cols="12" sm="6" class="mx-auto mt-5">
 
-        <v-btn :loading="loading" :disabled="verificationStatus == 'pending' || verificationStatus == 'verified'"
+        <v-btn v-if="!loading"  :loading="submitLoading" :disabled="verificationStatus == 'pending' || verificationStatus == 'verified'"
           rounded="lg" @click="sendUserVerification" block color="primary" class=" text-white" height="50">
           <span v-if="verificationStatus == 'pending'">{{ $t('review') }}</span>
           <span v-else-if="verificationStatus == 'verified'">{{ $t('accept') }}</span>
@@ -40,7 +44,8 @@ import type { Document } from "~/interfaces/provider/documents.interface";
 
 const frontImg = ref<string | null>(null);
 const backImg = ref<File | null>(null);
-const loading = ref(false);
+const submitLoading = ref(false);
+const loading = ref(true);
 const documentsList = ref<Document[]>([]);
 interface DocumentInput {
   document: Document;
@@ -68,6 +73,7 @@ const verificationStatus = computed(() => {
 })
 
 const fetchDocuments = () => {
+  loading.value= true;
   useAppFetch<ResponseData<Document>>()
     .provider.eventGetVerificationAccountDocuments()
     .then((response) => {
@@ -100,7 +106,9 @@ const fetchDocuments = () => {
 
       //   }
       // });
-    });
+    }).finally(()=>{
+      loading.value=false
+    })
 };
 
 const addUploadedFile = (file: File, index: number) => {
@@ -110,7 +118,7 @@ const addUploadedFile = (file: File, index: number) => {
 const sendUserVerification = () => {
 
   // if (!frontImg.value || !backImg.value) return
-  loading.value = true
+  submitLoading.value = true
   const fd = new FormData();
 
 
@@ -136,7 +144,7 @@ const sendUserVerification = () => {
     notifyAlert('success', response.meta.message)
 
     profile().then(() => {
-      loading.value = false
+      submitLoading.value = false
     })
 
   })

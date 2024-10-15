@@ -24,3 +24,11 @@ export const SET_ERROR = (error: any) => {
 
     }
 };
+
+export const getRandomColor = () => {
+    // Generate a random number between 0 and 0xFFFFFF (16777215)
+    const randomColor = Math.floor(Math.random() * 16777215);
+    // Convert the number to a hexadecimal string and pad with zeros if necessary
+    const hexColor = '#' + randomColor.toString(16).padStart(6, '0');
+    return hexColor;
+}

@@ -143,9 +143,7 @@ const sendUserVerification = () => {
 
     notifyAlert('success', response.meta.message)
 
-    profile().then(() => {
-      submitLoading.value = false
-    })
+    profile()
 
   })
     .catch((error) => {
@@ -153,6 +151,7 @@ const sendUserVerification = () => {
     })
     .finally(() => {
       loading.value = false;
+      submitLoading.value = false
     })
 
 }

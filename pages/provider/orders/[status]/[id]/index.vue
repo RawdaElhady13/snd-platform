@@ -97,7 +97,7 @@
         <v-col v-if="route.params.status == 'active'" cols="12" class="mt-10 mb-10">
           <v-divider class="border-opacity-75" thickness="2" color="primary"></v-divider>
         </v-col>
-        <v-form v-if="route.params.status == 'active'" ref="completeForm" @submit.prevent="submit('completed')">
+        <v-form v-if="route.params.status == 'active'" ref="completeForm" @submit.prevent="cancelOrderHandling">
           <v-row>
             <v-col cols="12" md="6">
               <BaseSelectImage :required="true" is-multiple="true" v-model="contractImages"
@@ -108,7 +108,7 @@
                 :label="$t('insurance_copy')" />
             </v-col>
             <v-col cols="12" md="6" class="mx-auto mt-5">
-              <v-btn :loading="submitLoading" :disabled="submitLoading" type="submit" color="primary"
+              <v-btn :loading="cancelLoading" :disabled="cancelLoading" type="submit" color="primary"
                 class="text-surface" rounded="lg" height="45" block>{{ $t('cancel_order') }}</v-btn>
             </v-col>
           </v-row>
@@ -260,6 +260,7 @@ const inssuranceImages = ref()
 const formLoading = ref(false)
 const submitLoading = ref(false)
 const deleteLoading = ref(false)
+const cancelLoading = ref(false)
 type ActionStatusType = 'rejected' | 'in_progress' | 'completed' | 'in_progress_live' | 'sent'
 const { t } = useI18n();
 
@@ -296,7 +297,6 @@ const makeOrderStore = useMakeOrderStore();
 const targetPrice = ref<number | null>(null)
 const currencyId = ref<null | number>(null)
 
-
 // watch(orderDetails.value?.provider_bid_id, (newValue) => {
 //   if (orderDetails.value) 
 //   {
@@ -318,30 +318,30 @@ const fetchCurrencies = () => {
       }
     });
 };
-const submit = async (status: string) => {
-  //@ts-ignore
-  const { valid } = await completeForm.value.validate()
-  if (!valid) return
-  const fd = new FormData()
-  for (const [i, item] of contractImages.value.entries()) {
+// const submit = async (status: string) => {
+//   //@ts-ignore
+//   const { valid } = await completeForm.value.validate()
+//   if (!valid) return
+//   const fd = new FormData()
+//   for (const [i, item] of contractImages.value.entries()) {
 
-    fd.append(`item_images[${i}]`, item)
-  }
-  for (const [i, item] of inssuranceImages.value.entries()) {
+//     fd.append(`item_images[${i}]`, item)
+//   }
+//   for (const [i, item] of inssuranceImages.value.entries()) {
 
-    fd.append(`invoice_images[${i}]`, item)
-  }
-  submitLoading.value = true
-  useAppFetch<ResponseData<ProviderOrder>>().
-    provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
-    then((response) => {
+//     fd.append(`invoice_images[${i}]`, item)
+//   }
+//   submitLoading.value = true
+//   useAppFetch<ResponseData<ProviderOrder>>().
+//     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
+//     then((response) => {
 
-    }).catch((error) => {
-      SET_ERROR(error)
-    }).finally(() => {
-      submitLoading.value = false
-    })
-}
+//     }).catch((error) => {
+//       SET_ERROR(error)
+//     }).finally(() => {
+//       submitLoading.value = false
+//     })
+// }
 // const selectedCurrencyHandling = (currency: currency) => {
 //   selectedCurrency.value = currency;
 //   currencyId.value = currency.id;
@@ -374,7 +374,7 @@ const acceptOrder = (status: ActionStatusType) => {
   useAppFetch<ResponseData<ProviderOrder>>().
     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
     then((response) => {
-      notifyAlert('success', response.meta.message)
+      notifyAlert('success', response.meta.message ?response.meta.message :t('order_done_msg'))
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {
@@ -388,7 +388,8 @@ const handleSubmit = () => {
   let price = targetPrice.value.toString().replace(',', '')
   useAppFetch<ResponseData<ProviderOrder>>()
     .provider.eventOrderMakeBid(price, 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then((response) => {
-      notifyAlert('success', response.meta.message)
+      
+      notifyAlert('success', response.meta.message ? response.meta.message: t('add_price_msg'))
       if (!orderDetails.value?.target_price && orderDetails.value?.provider_bid_price) {
         fetchOrderDetails()
       }
@@ -412,7 +413,7 @@ const deleteHandler = () => {
   deleteLoading.value = true
   useAppFetch<ResponseWithValue<ProviderOrder>>().provider.eventDeleteOrder(orderDetails.value?.provider_bid_id).then((response) => {
     notifyAlert('success', response.meta.message)
-    replaceTo(ProviderRoutes.ordersType.replace('__status__', 'fresh'))
+    replaceTo(ProviderRoutes.ordersType.replace('__status__', 'sent'))
   }).catch((error) => {
     SET_ERROR(error)
 
@@ -544,6 +545,25 @@ const updatePrice = () => {
       submitLoading.value = false
 
     })
+}
+
+const cancelOrderHandling = async()=>{
+  if(!orderDetails.value?.id) return;
+   //@ts-ignore
+  const { valid } = await completeForm.value.validate()
+  if (!valid) return;
+  cancelLoading.value = true
+  useAppFetch<ResponseWithValue<ProviderOrder>>().provider.eventCancelOrder(orderDetails.value?.id.toString())
+    .then((response)=>{
+      notifyAlert('success',response.meta.message ? response.meta.message :'cancel_order_msg')
+      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'cancelled')) })
+      
+      .catch((error) => {
+    SET_ERROR(error)
+
+  }).finally(() => {
+    cancelLoading.value = false
+  })
 }
 
 onMounted(() => {

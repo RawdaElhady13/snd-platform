@@ -524,7 +524,7 @@ onMounted(() => {
                 </v-btn>
                 <BaseConfirmActionDialog @confirm="onSubmit" :loading="loading" v-model="dialog">
                   <template v-slot:text>
-                    <p class="text-center font-weight-bold  text-primary">{{ formData.phone_number }}</p>
+                    <p class="text-center font-weight-bold text-primary mb-10">{{ $t('phone_number') }} : {{ formData.phone_number }}</p>
                   </template>
                 </BaseConfirmActionDialog>
               </v-col>

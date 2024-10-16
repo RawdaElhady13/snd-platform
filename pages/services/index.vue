@@ -56,11 +56,11 @@ const fetchUserServices = () => {
         }
       });
 
-      if (selectedParentService.value) {
-        console.log('here')
-        fetchUserSubService();
-        return;
-      }
+      // if (selectedParentService.value) {
+      //   console.log('here')
+      //   fetchUserSubService();
+      //   return;
+      // }
 
       if (!!response.data.length) {
         selectedParentService.value = response.data[0].parent;

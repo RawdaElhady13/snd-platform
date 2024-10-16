@@ -10,10 +10,10 @@
             <input :disabled="props.disabled" class="file pointer" type="file" :required="required"accept="application/pdf" name="" id="" @change="handleFileUpload" >
         </v-card>
         <p v-if="required && !file" class="text-error text-body-2 font-weight-light"> required</p>
-        <div v-if="fileLink" class="mt-5 d-flex">
-          <NuxtLink  :href="fileLink" target="_blank" class="download-link text-primary" > 
+        <div v-if="fileUrl" class="mt-5 d-flex">
+          <NuxtLink  :to="fileUrl" target="_blank" class="download-link text-primary" > 
             <v-icon  color="primary" size="20" class="me-1" >mdi-download</v-icon>
-             تحمبل الملف 
+             {{ $t('download_file') }}  
           </NuxtLink>
         </div>
     </div>

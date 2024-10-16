@@ -16,7 +16,7 @@
                 </v-row>
                 <v-col cols="12" md="6" class="mx-auto">
                     <v-btn type="submit" :loading="loading" class="text-surface" color="primary" height="45"
-                        rounded="lg" block>ارسال</v-btn>
+                        rounded="lg" block>{{ $t('send') }}</v-btn>
                 </v-col>
             </v-form>
         </v-container>

@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <h2 class="text-primary mb-10">الاحصائيات</h2>
+    <h2 class="text-primary mb-10">{{ $t('statistics') }}</h2>
     <div v-if="loading" class="d-flex justify-center align-center my-16">
       <v-progress-circular
         :size="50"
@@ -42,13 +42,13 @@
           <div v-if="has_data">
             <div class="chart-wrap">
               <span class="total-service text-subtitle-1 text-center">
-                total
+                {{ $t('total') }}
                 <br />
                 <span
                   >{{
                     statisticsServicesData?.services.total_services_count
                   }}
-                  طلب</span
+                  {{ $t('order') }}</span
                 >
               </span>
               <div
@@ -93,7 +93,7 @@
             v-if="!has_data"
             class="d-flex align-center justify-center text-primary text-h5 py-16"
           >
-            لا توجد بيانات
+             {{ $t('no_data') }}
           </div>
         </div>
       </v-col>

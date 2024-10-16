@@ -193,10 +193,8 @@ const completeDataHandler = () => {
             <v-divider class="my-2 text-primary" thickness="2"></v-divider>
             <v-list-item v-if="userType === 'provider'"  @click="receiveOrdersHandling">
               <template v-slot:prepend>
-                <v-icon color="primary" size="42" class="pr-4" v-if="receiveOrders"
-                @click="receiveOrdersHandling">mdi-toggle-switch</v-icon>
-                <v-icon size="42" class="pr-4" v-if="!receiveOrders"
-                  @click="receiveOrdersHandling">mdi-toggle-switch-off</v-icon>
+                <v-icon color="primary" size="42" class="pr-4" v-if="receiveOrders">mdi-toggle-switch</v-icon>
+                <v-icon size="42" class="pr-4" v-if="!receiveOrders">mdi-toggle-switch-off</v-icon>
               </template>
               <v-list-item-title class="font-weight-bold pointer">
                  {{ $t('receive_orders') }}

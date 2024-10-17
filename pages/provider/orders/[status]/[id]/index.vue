@@ -109,7 +109,7 @@
             </v-col>
             <v-col cols="12" md="6" class="mx-auto mt-5">
               <v-btn :loading="cancelLoading" :disabled="cancelLoading" type="submit" color="primary"
-                class="text-surface" rounded="lg" height="45" block>{{ $t('cancel_order') }}</v-btn>
+                class="text-surface" rounded="lg" height="45" block>{{ $t('order_cancel') }}</v-btn>
             </v-col>
           </v-row>
         </v-form>

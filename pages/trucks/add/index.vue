@@ -1,24 +1,46 @@
 <template>
     <v-sheet color="transparent" width="100%" class="py-16">
         <v-container>
-            <v-form ref="addTruckForm" @submit.prevent="submit">
-                <v-row>
-                    <template v-for="(item, index) in truckOptions" :key="index">
-                        <v-col cols="12" md="6">
-                            <component :is="dynamicTextFieldComponent(item)" :items="getItemValues(item)"
-                                :required="item.is_required" v-model="truckFormDataList[index].value"
-                                :isMultiple="item.type === 'multi_image' ? true : undefined"
-                                :placeholder="item.placeholder" :orderOptionValue="item" :label="item.name">
-                            </component>
-                        </v-col>
-                    </template>
-                    
-                </v-row>
-                <v-col cols="12" md="6" class="mx-auto">
-                    <v-btn type="submit" :loading="loading" class="text-surface" color="primary" height="45"
-                        rounded="lg" block>{{ $t('send') }}</v-btn>
-                </v-col>
-            </v-form>
+            <div v-if="!loading" class="font-weight-bold mb-10 mt-16 d-flex align-center ga-1">
+                <p>{{ $t('Sub service') }}</p>
+                <v-icon color="primary" v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
+                <v-icon color="primary" v-else>mdi-chevron-right</v-icon>
+                <NuxtLink class="text-brand-color-text-default ">{{ truckService?.name }}</NuxtLink>
+            </div>
+            <v-card v-if="!loading" class="details-card px-10 py-16" variant="outlined" rounded="lg">
+                <v-form ref="addTruckForm" @submit.prevent="submit">
+                    <v-row>
+                        <template v-for="(item, index) in truckOptions" :key="index">
+                            <v-col cols="12" md="6">
+                                <component :is="dynamicTextFieldComponent(item)" :items="getItemValues(item)"
+                                    :required="item.is_required" v-model="truckFormDataList[index].value"
+                                    :isMultiple="item.type === 'multi_image' ? true : undefined"
+                                    :placeholder="item.placeholder" :orderOptionValue="item" :label="item.name">
+                                </component>
+                            </v-col>
+                        </template>
+
+                    </v-row>
+                    <v-col v-if="!loading && truckOptions.length" cols="12" md="6" class="mx-auto">
+                        <v-btn type="submit" :loading="submitLoading" class="text-surface" color="primary" height="45"
+                            rounded="lg" block>{{
+                                $t('send') }}</v-btn>
+                    </v-col>
+                </v-form>
+            </v-card>
+            <div v-if="loading" class="d-flex align-center justify-center my-16">
+                <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
+            </div>
+            <div v-if="!loading && (!truckOptions || !truckOptions.length)"
+                class="d-flex align-center justify-center flex-column">
+                <v-sheet color="transparent" width="100%" max-width="600"
+                    :height="$vuetify.display.smAndDown ? '400' : '600'">
+                    <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
+                </v-sheet>
+                <BaseGradientBtn :ripple="false">{{ $t('unavailable_service') }}
+                </BaseGradientBtn>
+            </div>
+
         </v-container>
     </v-sheet>
 </template>
@@ -28,11 +50,16 @@ import { ProviderRoutes } from '~/core/manager/RoutesManager';
 import type { ResponseData, ResponseWithValue } from '~/interfaces/response/response.interface';
 import type { Truck } from '~/interfaces/shared/shared.interface';
 import type { OrderOption, OrderOptionsResponse } from '~/interfaces/user/orders/orderOptions.interface';
+import { heros } from '~/core/manager/AssetsManager';
+import type { childServiceListResponse, ProviderChildService } from '~/interfaces/provider/services-list/servicesList.interface';
 const route = useRoute()
+const subService = ref<ProviderChildService[]>([])
+const truckService = ref<ProviderChildService | null>(null)
 const localePath = useLocalePath()
+const submitLoading = ref(false)
 const loading = ref(false)
 const truckOptions = ref<OrderOption[]>([])
-const makeOrderStore  = useMakeOrderStore();
+const makeOrderStore = useMakeOrderStore();
 const { savedSelectImageComponentsData } = storeToRefs(makeOrderStore)
 type truckFormData = {
     option: OrderOption
@@ -42,7 +69,27 @@ const truckFormDataList = ref<truckFormData[]>([])
 const addTruckForm = ref(null)
 const router = useRouter()
 
+
+
+
+const fetchSubServices = () => {
+    loading.value = true
+    useAppFetch<childServiceListResponse>().provider.eventGetChildServices().then((response) => {
+        subService.value = response.data
+        truckService.value = subService.value.find(item => item.id.toString() == route.query.service_id) || null
+    })
+
+}
+onMounted(() => {
+
+    fetchSubServices()
+})
+
+
+
+
 const fetchTruckService = () => {
+    loading.value = true
     // @ts-ignore
     useAppFetch<OrderOptionsResponse>().provider.eventGetTruckOptions(route.query.service_id).then((response) => {
         truckOptions.value = response.data;
@@ -62,6 +109,8 @@ const fetchTruckService = () => {
             }
 
         });
+    }).finally(() => {
+        loading.value = false
     })
 }
 
@@ -82,7 +131,7 @@ const submit = async () => {
     //@ts-ignore
     const { valid } = await addTruckForm.value.validate();
     if (!valid) return
-    loading.value = true;
+    submitLoading.value = true;
     const fd = new FormData();
     //@ts-ignore
     fd.append("service_id", route.query.service_id);
@@ -142,7 +191,7 @@ const submit = async () => {
             query: { type: 'trucks' },
         });
     }).finally(() => {
-        loading.value = false;
+        submitLoading.value = false;
     });
 
 };
@@ -151,4 +200,10 @@ onMounted(() => {
 })
 </script>
 
-<style scoped></style>
+<style scoped>
+
+.details-card {
+    border: 1px solid rgb(var(--v-theme-primary));
+    border-radius: 1em;
+}
+</style>

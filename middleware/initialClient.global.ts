@@ -15,7 +15,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     const notificationStore = useNotificationsStore();
     const localePath = useLocalePath();
 
-    if (to.path == localePath(SharedRoutes.login) || to.path == localePath(SharedRoutes.register) || to.path == localePath(UserRoutes.orderDirectRequestProviders)) {
+    if (to.path == localePath(SharedRoutes.login) || to.path == localePath(SharedRoutes.register) || to.path == localePath(UserRoutes.createOrder) || to.path == localePath(UserRoutes.orderDirectRequestProviders)) {
 
         showAskForNotificationPermissionAfterCheck();
     }

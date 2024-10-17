@@ -9,7 +9,8 @@
                     </v-btn> -->
                     <div v-bind="props" class="serviceDropDown">
 
-                        <span>{{ selectedItem ? selectedItem.name : 'Select Sub Service' }}</span>
+                        <span v-if="selectedItem">{{ selectedItem?.name }}</span>
+                        <span class="text-grey font-weight-thin" v-else>Select sub service</span>
                         <span class="mdi mdi-chevron-down service-arrow" color="primary"></span>
                     </div>
                 </template>

@@ -8,8 +8,9 @@ export default defineNuxtPlugin((nuxtApp) => {
     const { isVuetifyReady } = storeToRefs(layoutStore);
     const colorModeCookie = useCookie('colorModeCookie');
 
-    nuxtApp.hook('page:loading:start', () => {
+    nuxtApp.hook('app:beforeMount', () => {
         pageLoading.value = true;
+
     })
     nuxtApp.hook('page:loading:end', () => {
         pageLoading.value = false;

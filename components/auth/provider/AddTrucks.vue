@@ -86,6 +86,7 @@ const trucks = ref<TruckDetails[]>([])
 const loading = ref(false)
 const router = useRouter()
 const route = useRoute()
+const localePath = useLocalePath()
 
 
 // watch(route,(newValue)=>{
@@ -98,7 +99,7 @@ const handleChangeSubService = (subService: ProviderChildService) => {
     selectedItem.value = subService
 
     router.push({
-        path: '/provider/profile',
+        path: localePath(ProviderRoutes.profile),
         query: {
             ...route.query,
             service_id: subService.id,
@@ -108,7 +109,7 @@ const handleChangeSubService = (subService: ProviderChildService) => {
     })
     fetchTrucks()
 }
-const fetchTrucks=()=>{
+const fetchTrucks = () => {
 
     if (!selectedItem.value) return;
 
@@ -126,7 +127,7 @@ const fetchSubServices = () => {
             fetchTrucks()
             return;
         }
-        selectedItem.value = subService.value.find(item=>item.id.toString()==route.query.service_id) || null
+        selectedItem.value = subService.value.find(item => item.id.toString() == route.query.service_id) || null
         fetchTrucks()
 
     }).finally(() => {
@@ -134,7 +135,7 @@ const fetchSubServices = () => {
     })
 }
 onMounted(() => {
-    
+
     fetchSubServices()
 })
 </script>

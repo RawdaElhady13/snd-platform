@@ -370,6 +370,7 @@ const acceptOrder = (status: ActionStatusType) => {
   if (status == 'in_progress' && !orderDetails.value?.target_price) {
     replaceTo(ProviderRoutes.ordersType.replace('__status__', 'in_progress'))
   }
+  loading.value=true
   submitLoading.value = true
   useAppFetch<ResponseData<ProviderOrder>>().
     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
@@ -379,6 +380,7 @@ const acceptOrder = (status: ActionStatusType) => {
       SET_ERROR(error)
     }).finally(() => {
       submitLoading.value = false
+      loading.value=false
     })
 }
 

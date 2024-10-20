@@ -7,7 +7,7 @@
                 <v-icon color="primary" v-else>mdi-chevron-right</v-icon>
                 <NuxtLink class="text-brand-color-text-default ">{{ truckService?.name }}</NuxtLink>
             </div>
-            <v-card v-if="!loading" class="details-card px-10 py-16" variant="outlined" rounded="lg">
+            <v-card v-if="!loading && truckOptions.length" class="details-card px-10 py-16" variant="outlined" rounded="lg">
                 <v-form ref="addTruckForm" @submit.prevent="submit">
                     <v-row>
                         <template v-for="(item, index) in truckOptions" :key="index">

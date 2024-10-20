@@ -94,6 +94,8 @@ const onSubmit = async () => {
             if (authStore.isLoggedIn) {
                 replaceTo(SharedRoutes.home)
             }
+            
+        }).finally(()=>{
             loading.value = false;
             dialog.value = false;
         })

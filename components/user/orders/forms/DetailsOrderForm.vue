@@ -126,8 +126,8 @@ const getItemValues = (orderOption: OrderOption) => {
   if (
     orderOption.type === "select" ||
     orderOption.type === "multiselect" ||
-    orderOption.type === "multicheckbox" || 
-    orderOption.type==="collected_or_paid"
+    orderOption.type === "multicheckbox" ||
+    orderOption.type === "collected_or_paid"
     // orderOption.type=='collected_or_paid'
   ) {
     return orderOption.values;
@@ -177,20 +177,14 @@ onMounted(() => {
 
 <template>
   <div>
-    <div
-      v-if="
-        selectedParentService &&
-        selectedChildService &&
-        orderOptions &&
-        !!orderOptions.data.length
-      "
-      class="d-flex align-start align-sm-end justify-space-between flex-column flex-sm-row ga-5"
-    >
+    <div v-if="
+      selectedParentService &&
+      selectedChildService &&
+      orderOptions &&
+      !!orderOptions.data.length
+    " class="d-flex align-start align-sm-end justify-space-between flex-column flex-sm-row ga-5">
       <div class="routes font-weight-bold mt-5 d-flex align-center ga-1">
-        <NuxtLink
-          class="text-brand-color-text-default"
-          :to="localePath(SharedRoutes.services)"
-        >
+        <NuxtLink class="text-brand-color-text-default" :to="localePath(SharedRoutes.services)">
           {{ selectedParentService.name }}
         </NuxtLink>
         <v-icon v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
@@ -201,22 +195,17 @@ onMounted(() => {
       </div>
     </div>
     <div v-if="!!distanceBetweenFromTo" class="w-100">
-      <div
-        class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1"
-      >
+      <div class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
         <span class="text-primary">{{ $t("distance") }} </span>
         <span class="">
           {{ distanceBetweenFromTo }}
           km
         </span>
       </div>
-      <div
-        v-if="
-          latestSubmitOrder &&
-          (latestSubmitOrder.accepted_price || latestSubmitOrder.target_price)
-        "
-        class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1"
-      >
+      <div v-if="
+        latestSubmitOrder &&
+        (latestSubmitOrder.accepted_price || latestSubmitOrder.target_price)
+      " class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
         <span class="text-primary">{{ $t("price") }}</span>
         <span class="">
           {{
@@ -230,59 +219,38 @@ onMounted(() => {
       <v-row>
         <template v-for="(orderOption, index) in orderOptions?.data">
           <v-col v-if="orderFormData[index].value" cols="12" sm="6">
-            <component
-              :disabled="true"
-              :is="dynamicTextFieldComponent(orderOption)"
-              :label="orderOption.name"
-              :placeholder="orderOption.placeholder"
-              :items="getItemValues(orderOption)"
-              :display-images="
-                getItemImages(orderOption, orderFormData[index].value)
-              "
-              :display-files="
-                getItemFiles(orderOption, orderFormData[index].value)
-              "
-              :required="orderOption.is_required"
-              v-model="orderFormData[index].value"
-              :isMultiple="
-                orderOption.type === 'multi_image' ? true : undefined
-              "
-              :orderOptionValue="orderOption"
-            ></component>
+            <component :disabled="true" :is="dynamicTextFieldComponent(orderOption)" :label="orderOption.name"
+              :placeholder="orderOption.placeholder" :items="getItemValues(orderOption)" :display-images="getItemImages(orderOption, orderFormData[index].value)
+                " :display-files="getItemFiles(orderOption, orderFormData[index].value)
+                " :required="orderOption.is_required" v-model="orderFormData[index].value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
+                " :orderOptionValue="orderOption"></component>
           </v-col>
         </template>
       </v-row>
 
-      <template
-        v-if="orderOptions && orderOptions.data.length && selectedChildService"
-      >
+      <template v-if="orderOptions && orderOptions.data.length && selectedChildService">
         <div class="d-flex align-center justify-center flex-column mt-10">
-          <base-gradient-btn
-            @click="reorder"
-            class="mb-5"
-            width="400"
-            v-if="
-              latestSubmitOrder?.status == 'saved' ||
-              latestSubmitOrder?.status == 'canceled'
-            "
-          >
+          <base-gradient-btn @click="reorder" class="mb-5" width="400" v-if="
+            latestSubmitOrder?.status == 'saved' ||
+            latestSubmitOrder?.status == 'canceled'
+          ">
             {{ $t("reorder") }}
           </base-gradient-btn>
-          <base-gradient-btn
-            v-if="
-              latestSubmitOrder?.status == 'in_progress' ||
-              latestSubmitOrder?.status == 'in_progress_live'
-            "
-            @click="removeOrder"
-            class="mb-5"
-            width="400"
-          >
+          <v-btn :disabled="loading" min-width="150px" height="48px" class="gradient-btn text-white font-weight-bold" rounded="lg"
+           v-if="
+            latestSubmitOrder?.status == 'in_progress' ||
+            latestSubmitOrder?.status == 'in_progress_live'
+          " @click="removeOrder"  width="400">
             {{ $t("cancel_order") }}
-          </base-gradient-btn>
+          </v-btn>
         </div>
       </template>
     </v-form>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.gradient-btn {
+  background: linear-gradient(to bottom right, rgb(var(--v-theme-primary)) 100%, rgb(var(--v-theme-primary-darken)));
+}
+</style>

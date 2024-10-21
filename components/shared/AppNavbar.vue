@@ -31,6 +31,8 @@ const dialog = ref(false);
 const loading = ref(false);
 const test = ref(0);
 const receiveOrders = ref(true);
+const showNavActions=ref(false)
+
 
 const localePath = useLocalePath();
 const router = useRouter();
@@ -129,6 +131,9 @@ const completeDataHandler = () => {
     query: { type: "edit" },
   });
 };
+onMounted(()=>{
+  showNavActions.value=true
+})
 </script>
 <template>
   <!-- <v-app-bar scroll-behavior="elevate" class="app-navbar px-3"> -->
@@ -155,7 +160,7 @@ const completeDataHandler = () => {
     <!-- <BaseNavMenu class="d-none d-md-flex align-center ga-7 me-16"></BaseNavMenu> -->
     <!--====== end nav menu ======-->
 
-    <template v-if="!pageLoading" v-slot:append>
+    <template v-if="!pageLoading &&showNavActions" v-slot:append>
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
         <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"

@@ -170,6 +170,7 @@ const selectedCurrencyHandling = (currency: currency) => {
   selectedCurrency.value = currency;
   currencyId.value = currency.id;
 };
+const optionsWithNoValue=orderFormData.value.filter(item=>item.value=null)
 onMounted(() => {
   fetchCurrencies();
 });
@@ -222,29 +223,37 @@ onMounted(() => {
             <component :disabled="true" :is="dynamicTextFieldComponent(orderOption)" :label="orderOption.name"
               :placeholder="orderOption.placeholder" :items="getItemValues(orderOption)" :display-images="getItemImages(orderOption, orderFormData[index].value)
                 " :display-files="getItemFiles(orderOption, orderFormData[index].value)
-                " :required="orderOption.is_required" v-model="orderFormData[index].value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
-                " :orderOptionValue="orderOption"></component>
+                  " :required="orderOption.is_required" v-model="orderFormData[index].value" :isMultiple="orderOption.type === 'multi_image' ? true : undefined
+                    " :orderOptionValue="orderOption"></component>
           </v-col>
         </template>
       </v-row>
 
-      <template v-if="orderOptions && orderOptions.data.length && selectedChildService">
+      <template v-if="orderOptions && orderOptions.data.length && selectedChildService && optionsWithNoValue.length ">
         <div class="d-flex align-center justify-center flex-column mt-10">
           <base-gradient-btn @click="reorder" class="mb-5" width="400" v-if="
-            latestSubmitOrder?.status == 'saved' ||
-            latestSubmitOrder?.status == 'canceled'
+            (latestSubmitOrder?.status == 'saved' ||
+              latestSubmitOrder?.status == 'canceled')
           ">
             {{ $t("reorder") }}
           </base-gradient-btn>
-          <v-btn :disabled="loading" min-width="150px" height="48px" class="gradient-btn text-white font-weight-bold" rounded="lg"
-           v-if="
-            latestSubmitOrder?.status == 'in_progress' ||
-            latestSubmitOrder?.status == 'in_progress_live'
-          " @click="removeOrder"  width="400">
+          <v-btn :disabled="loading" min-width="150px" height="48px" class="gradient-btn text-white font-weight-bold"
+            rounded="lg" v-if="
+              (latestSubmitOrder?.status == 'in_progress' ||
+                latestSubmitOrder?.status == 'in_progress_live')
+            " @click="removeOrder" width="400">
             {{ $t("cancel_order") }}
           </v-btn>
         </div>
       </template>
+      <div v-if="!loading && (!orderOptions || !orderOptions.data.length)"
+        class="d-flex align-center justify-center flex-column">
+        <v-sheet color="transparent" width="100%" max-width="600" :height="$vuetify.display.smAndDown ? '400' : '600'">
+          <v-img :src="heros.hero_11" width="100%" height="100%" contain> </v-img>
+        </v-sheet>
+        <BaseGradientBtn :ripple="false">{{ $t('unavailable_service') }}
+        </BaseGradientBtn>
+      </div>
     </v-form>
   </div>
 </template>

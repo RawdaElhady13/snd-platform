@@ -225,7 +225,7 @@ const completeDataHandler = () => {
           </v-list>
         </v-menu>
 
-        <template v-else>
+        <template v-if="!isLoggedIn || !user.shortUser">
           <div class="ga-2 d-flex">
             <!-- <BaseGradientBtn color="primary" variant="elevated" height="35px" rounded="lg"
             class="font-size-small font-weigh-medium text-white" @click="goTo(RoutesManager.introLogin)">

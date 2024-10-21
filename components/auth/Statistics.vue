@@ -2,124 +2,76 @@
   <v-container>
     <h2 class="text-primary mb-10">{{ $t('statistics') }}</h2>
     <div v-if="loading" class="d-flex justify-center align-center my-16">
-      <v-progress-circular
-        :size="50"
-        color="primary"
-        indeterminate
-      ></v-progress-circular>
+      <v-progress-circular :size="50" color="primary" indeterminate></v-progress-circular>
     </div>
 
-    <v-row v-if="!loading">
+    <v-row>
       <v-col cols="12" md="6">
         <div class="py-10 chart-border rounded-xl" height="100%">
           <div class="date-continer mb-3 px-5">
             <v-row>
               <v-col cols="12" sm="6">
                 <label class="text-primary">{{ $t("from") }}</label>
-                <vue-date-picker
-                  class="mt-2"
-                  :max-date="date"
-                  v-model="dataFrom"
-                  @update:model-value="filterData"
-                  :enable-time-picker="false"
-                >
+                <vue-date-picker class="mt-2" :max-date="date" v-model="dataFrom" @update:model-value="filterData"
+                  :enable-time-picker="false">
                 </vue-date-picker>
               </v-col>
               <v-col cols="12" sm="6">
                 <label class="text-primary">{{ $t("to") }}</label>
-                <vue-date-picker
-                  class="mt-2"
-                  :min-date="dataFrom"
-                  :max-date="date"
-                  v-model="dataTo"
-                  @update:model-value="filterData"
-                  :enable-time-picker="false"
-                >
+                <vue-date-picker class="mt-2" :min-date="dataFrom" :max-date="date" v-model="dataTo"
+                  @update:model-value="filterData" :enable-time-picker="false">
                 </vue-date-picker>
               </v-col>
             </v-row>
           </div>
-          <div v-if="has_data">
-            <div class="chart-wrap">
-              <span class="total-service text-subtitle-1 text-center">
-                {{ $t('total') }}
-                <br />
-                <span
-                  >{{
-                    statisticsServicesData?.services.total_services_count
-                  }}
-                  {{ $t('order') }}</span
-                >
-              </span>
-              <div
-                id="chart"
-                class="chart-container d-flex align-center justify-center"
-              ></div>
-            </div>
-
-            <div class="d-flex align-center justify-center mt-5 px-5">
-              <v-row>
-                <v-col
-                  cols="12"
-                  sm="6"
-                  v-for="(item, index) in chartOptions.labels"
-                >
-                  <div
-                    class="h-100 series-item d-flex justify-space-between flex-column"
-                  >
-                    <span class="name"
-                      ><span
-                        class="name-circle"
-                        :style="{ borderColor: colors[index] }"
-                      ></span
-                      >{{ item }}
-                    </span>
-                    <span
-                      class="value d-flex align-center justify-center mt-3"
-                      :style="{
-                        backgroundColor: colors[index] + '18',
-                        color: colors[index],
-                      }"
-                    >
-                      {{ chartOptions.series[index] }}
-                    </span>
-                  </div>
-                </v-col>
-              </v-row>
-            </div>
+          <!-- <div> -->
+          <div v-if="has_data" class="chart-wrap">
+            <span class="total-service text-subtitle-1 text-center">
+              {{ $t('total') }}
+              <br />
+              <span>{{
+                statisticsServicesData?.services.total_services_count
+              }}
+                {{ $t('order') }}</span>
+            </span>
+            <div id="chart" class="chart-container d-flex align-center justify-center"></div>
           </div>
 
-          <div
-            v-if="!has_data"
-            class="d-flex align-center justify-center text-primary text-h5 py-16"
-          >
-             {{ $t('no_data') }}
+          <div class="d-flex align-center justify-center mt-5 px-5">
+            <v-row>
+              <v-col cols="12" sm="6" v-for="(item, index) in chartOptions.labels">
+                <div class="h-100 series-item d-flex justify-space-between flex-column">
+                  <span class="name"><span class="name-circle" :style="{ borderColor: colors[index] }"></span>{{ item }}
+                  </span>
+                  <span class="value d-flex align-center justify-center mt-3" :style="{
+                    backgroundColor: colors[index] + '18',
+                    color: colors[index],
+                  }">
+                    {{ chartOptions.series[index] }}
+                  </span>
+                </div>
+              </v-col>
+            </v-row>
+          </div>
+          <!-- </div> -->
+
+          <div v-if="!has_data" class="d-flex align-center justify-center text-primary text-h5 py-16">
+            {{ $t('no_data') }}
           </div>
         </div>
       </v-col>
       <v-col cols="12" md="6">
-        <v-card
-          rounded="xl"
-          elevation="0"
-          color="transparent"
-          class="chart-border py-10 px-5"
-        >
+        <v-card rounded="xl" elevation="0" color="transparent" class="chart-border py-10 px-5">
           <div class="orders-statistics-container">
-            <div
-              v-for="(item, index) in statisticsServicesData?.service_orders"
-              class="orders-box mb-2"
-            >
+            <div v-for="(item, index) in statisticsServicesData?.service_orders" class="orders-box mb-2">
               <span class="name"> {{ item.name }} </span>
               <div class="order-progress-bar mt-1 mb-1">
-                <span
-                  class="distance"
-                  :style="{
-                    width:
-                      calculateWidthOfOrders(item.count) > 100
-                        ? 100 + '%'
-                        : calculateWidthOfOrders(item.count) + '%',
-                  }"
-                ></span>
+                <span class="distance" :style="{
+                  width:
+                    calculateWidthOfOrders(item.count) > 100
+                      ? 100 + '%'
+                      : calculateWidthOfOrders(item.count) + '%',
+                }"></span>
                 <span class="count">{{ item.count }}</span>
               </div>
             </div>
@@ -141,7 +93,7 @@ import type {
 
 const authStore = useAuthStore();
 const { userType } = storeToRefs(authStore);
-
+let timeout = null;
 const statisticsServicesData = ref<StatisticsServices | null>(null);
 const DATE_FORMAT = "YYYY/MM/DD";
 
@@ -216,7 +168,7 @@ const fetchStatisticsServices = async () => {
   const df = moment(dataFrom.value).format(DATE_FORMAT);
   const dt = moment(dataTo.value).format(DATE_FORMAT);
   await useAppFetch<StatisticsServicesResponse>()
-    [userType.value].eventGetStatisticsServices(df, dt)
+  [userType.value].eventGetStatisticsServices(df, dt)
     .then((response) => {
       statisticsServicesData.value = response.data;
       if (!response.data.services.list.length) {
@@ -250,21 +202,37 @@ const filterData = async () => {
   if (chart.value) {
     // @ts-ignore
     chart.value.destroy();
+    chart.value = null
   }
-  // @ts-ignore
-  chart.value = new ApexCharts(
-    document.querySelector("#chart"),
-    chartOptions.value
-  );
 
-  // @ts-ignore
-  chart.value.render();
+  if (has_data.value) {
+
+    timeout = setTimeout(() => {
+  
+      // @ts-ignore
+      clearTimeout(timeout)
+      // @ts-ignore
+      chart.value = new ApexCharts(
+        document.querySelector("#chart"),
+        chartOptions.value
+      );
+  
+      // @ts-ignore
+      chart.value.render();
+    }, 100);
+  }
+
+
 };
 
-onMounted( () => {
-  loading.value=true;
+onMounted(() => {
+  loading.value = true;
   filterData()
 });
+onBeforeUnmount(() => {
+  // @ts-ignore
+  clearTimeout(timeout)
+})
 
 definePageMeta({ middleware: ["auth"] });
 </script>
@@ -272,12 +240,14 @@ definePageMeta({ middleware: ["auth"] });
 <style lang="scss">
 .chart-border {
   border: 1px solid rgb(var(--v-theme-primary));
+
   .date-continer {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 15px;
   }
+
   .chart-wrap {
     width: 330px;
     height: 330px;
@@ -294,6 +264,7 @@ definePageMeta({ middleware: ["auth"] });
       transform: translate(-50%, -50%);
     }
   }
+
   .series-item {
     .name {
       display: flex;
@@ -354,6 +325,7 @@ definePageMeta({ middleware: ["auth"] });
     }
   }
 }
+
 .v-locale--is-rtl {
   .chart-border {
     .orders-statistics-container {
@@ -369,6 +341,7 @@ definePageMeta({ middleware: ["auth"] });
     }
   }
 }
+
 .apexcharts-legend {
   display: none !important;
 }

@@ -375,7 +375,7 @@ const acceptOrder = (status: ActionStatusType) => {
   useAppFetch<ResponseData<ProviderOrder>>().
     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
     then((response) => {
-      notifyAlert('success', response.meta.message ?response.meta.message :t('order_done_msg'))
+      notifyAlert('success', response.meta.message ? response.meta.message :t('order_done_msg'))
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {

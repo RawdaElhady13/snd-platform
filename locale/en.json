@@ -40,6 +40,8 @@
     "evaluationn": "Rating",
     "confirm": "Confirm",
     "Sub service":"Sub service",
+    "truck_message":"Truck updated successfully",
+    "add_truck_message":"Truck Added successfully",
     "cancel": "Cancel",
     "order_cancel":"Finish order",
     "add_comment": "Add Comment",

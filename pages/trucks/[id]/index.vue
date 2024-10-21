@@ -17,6 +17,7 @@ const truckDetailsOptions = ref<TruckDetails | null>(null);
 const truckOptions = ref<OrderOption[]>([]);
 const truckFormDataList = ref<TruckFormData[]>([]);
 const makeOrderStore = useMakeOrderStore()
+const { t } = useI18n();
 const { savedSelectImageComponentsData } = storeToRefs(makeOrderStore)
 type TruckFormData = {
   option: OrderOption;
@@ -183,7 +184,7 @@ const submit = async () => {
   }
 
   useAppFetch<TruckDetails>().provider.eventUpdateTruck(fd, route.params.id.toString()).then((response) => {
-    notifyAlert('success', response.meta.message)
+    notifyAlert('success', t('truck_message'))
   }).finally(() => {
     loading.value = false
   })
@@ -195,12 +196,15 @@ const submit = async () => {
   <v-sheet class="py-16" width="100%" color="transparent">
     <v-container>
       <div v-if="!loading" class="font-weight-bold mb-10 mt-16 d-flex align-center ga-1">
-        <NuxtLink class="text-brand-color-text-default " :to="ProviderRoutes.addTruck">{{
-          truckDetailsOptions?.service.name }}</NuxtLink>
+        <NuxtLink class="text-brand-color-text-default "
+          :to="{ path: (ProviderRoutes.profile), query: { type: 'trucks', service_id: route.query.service_id } }">{{
+            truckDetailsOptions?.service.name }}</NuxtLink>
         <v-icon color="primary" v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
         <v-icon color="primary" v-else>mdi-chevron-right</v-icon>
-        <NuxtLink class="text-brand-color-text-default " :to="ProviderRoutes.truckDetails">{{
-          truckDetailsOptions?.options[0].native_value }}</NuxtLink>
+        <!-- <NuxtLink class="text-brand-color-text-default " :to="ProviderRoutes.truckDetails.replace('__id__',route.query.service_id)">{{
+          truckDetailsOptions?.options[0].native_value }}</NuxtLink> -->
+        <p class="text-brand-color-text-default ">{{ 
+          truckDetailsOptions?.options[0].native_value }}</p>
       </div>
       <v-card v-if="!loading" class="details-card px-10 py-16" variant="outlined" rounded="lg">
         <v-form ref="updateForm" @submit.prevent="submit">

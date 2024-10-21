@@ -68,7 +68,7 @@ type truckFormData = {
 const truckFormDataList = ref<truckFormData[]>([])
 const addTruckForm = ref(null)
 const router = useRouter()
-
+const {t}=useI18n()
 
 
 
@@ -185,10 +185,11 @@ const submit = async () => {
     }
 
     await useAppFetch<ResponseWithValue<Truck>>().provider.eventAddTruck(fd).then((response) => {
-        notifyAlert('success', response.meta.message)
+        notifyAlert('success', t('add_truck_message'))
         router.push({
             path: localePath(ProviderRoutes.profile),
-            query: { type: 'trucks' },
+            query: { type: 'trucks' ,service_id:route.query.service_id},
+
         });
     }).finally(() => {
         submitLoading.value = false;

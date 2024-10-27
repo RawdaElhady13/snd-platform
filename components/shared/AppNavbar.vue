@@ -19,7 +19,7 @@ const {
 
 /*##########[ DEFINES ]##########*/
 const sharedStore = useSharedStore();
-    const { pageLoading } = storeToRefs(sharedStore);
+const { pageLoading } = storeToRefs(sharedStore);
 const { logout, CHANGE_USER_TYPE, update } = useAuthStore();
 const authStore = useAuthStore();
 const { user, isLoggedIn, userType, authError } = storeToRefs(authStore);
@@ -29,9 +29,10 @@ const emit = defineEmits(["update:modelValue"]);
 
 const dialog = ref(false);
 const loading = ref(false);
+const receiveOrdersSwitchLoading = ref(false);
 const test = ref(0);
 const receiveOrders = ref(true);
-const showNavActions=ref(false)
+const showNavActions = ref(false)
 
 
 const localePath = useLocalePath();
@@ -68,37 +69,37 @@ const handleSignOutType = () => {
     CHANGE_USER_TYPE("user");
   }
   loading.value = true;
-  logout().finally(()=>{
+  logout().finally(() => {
     replaceTo('/auth/login');
   })
 };
- const handleSignOut = () =>{
+const handleSignOut = () => {
   loading.value = true;
-  logout().finally(()=>{
+  logout().finally(() => {
     replaceTo('/');
   })
 }
 
 const editReceiveOrders = () => {
+
   const fd = new FormData();
 
-  if (receiveOrders.value === true) {
-    fd.append("recieve_orders", "1");
-  }
 
-  if (receiveOrders.value === false) {
-    fd.append("recieve_orders", "0");
-  }
+  fd.append("recieve_orders", receiveOrders.value ? "0" : "1");
   if (user.value.shortUser?.phone_number)
     fd.append("phone_number", user.value.shortUser?.phone_number);
 
+  receiveOrdersSwitchLoading.value = true;
   update(fd).then(() => {
     if (authError.value && !authError.value.success) {
       notifyAlert("error", authError.value.error.message);
       return;
     }
     receiveOrders.value = !receiveOrders.value;
-  });
+  })
+    .finally(() => {
+      receiveOrdersSwitchLoading.value = false;
+    })
 };
 
 const receiveOrdersHandling = () => {
@@ -106,8 +107,8 @@ const receiveOrdersHandling = () => {
 };
 
 const navlinks = computed(() => {
-  
-return {
+
+  return {
     1: { link: SharedRoutes.home, name: t("home") },
     2: { link: SharedRoutes.about, name: t("how_we_are") },
     3: { link: orderPath.value, name: t("track_your_order") },
@@ -131,8 +132,8 @@ const completeDataHandler = () => {
     query: { type: "edit" },
   });
 };
-onMounted(()=>{
-  showNavActions.value=true
+onMounted(() => {
+  showNavActions.value = true
 })
 </script>
 <template>
@@ -160,7 +161,7 @@ onMounted(()=>{
     <!-- <BaseNavMenu class="d-none d-md-flex align-center ga-7 me-16"></BaseNavMenu> -->
     <!--====== end nav menu ======-->
 
-    <template v-if="!pageLoading &&showNavActions" v-slot:append>
+    <template v-if="!pageLoading && showNavActions" v-slot:append>
       <div class="d-flex align-center ga-1 ms-2 pe-0 pe-md-10">
         <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
@@ -181,7 +182,7 @@ onMounted(()=>{
           </template>
 
           <v-list class="rounded-xl border-menue">
-            <v-list-item @click="goTo(profilePath)">
+            <v-list-item class="pb-3" @click="goTo(profilePath)">
               <template v-slot:prepend>
                 <v-avatar>
                   <v-img width="100%" height="100%" cover :lazy-src="brand.avatar"
@@ -195,34 +196,44 @@ onMounted(()=>{
                 user.shortUser?.email
               }}</v-list-item-subtitle>
             </v-list-item>
-            <v-divider class="my-2 text-primary" thickness="2"></v-divider>
-            <v-list-item v-if="userType === 'provider'"  @click="receiveOrdersHandling">
-              <template v-slot:prepend>
-                <v-icon color="primary" size="42" class="pr-4" v-if="receiveOrders">mdi-toggle-switch</v-icon>
-                <v-icon size="42" class="pr-4" v-if="!receiveOrders">mdi-toggle-switch-off</v-icon>
-              </template>
-              <v-list-item-title class="font-weight-bold pointer">
-                 {{ $t('receive_orders') }}
-              </v-list-item-title>
-            </v-list-item>
-            <v-divider class="my-2 text-primary" thickness="2" v-if="userType === 'provider'"></v-divider>
-            <v-list-item  @click="handleSignOutType">
-              <template v-slot:prepend>
-                <v-icon color="primary" size="38" class="pr-4">mdi-swap-horizontal</v-icon>
-              </template>
-              <v-list-item-title class="font-weight-bold pointer" v-if="userType === 'provider'">
-                {{ $t('login_as_user') }} 
-              </v-list-item-title>
+            <v-divider class="text-primary" thickness="2"></v-divider>
 
-              <v-list-item-title class="font-weight-bold pointer"v-if="userType === 'user'">
-                  {{ $t('login_as_provider') }}
+
+            <v-list-item v-if="userType === 'provider'" @click="">
+              <template v-slot:prepend>
+                <v-sheet width="40px" class="me-5">
+                  <v-switch density="compact" :hide-details="true" color="primary" @click.prevent="receiveOrdersHandling"
+                    :disabled="receiveOrdersSwitchLoading" :loading="receiveOrdersSwitchLoading"
+                    v-model="receiveOrders"></v-switch>
+                </v-sheet>
+              </template>
+              <v-list-item-title class="font-weight-bold font-size-small pointer">
+                {{ $t('receive_orders') }}
               </v-list-item-title>
             </v-list-item>
-            <v-divider class="my-2 text-primary" thickness="2"></v-divider>
+
+
+            <v-divider class="text-primary" thickness="2" v-if="userType === 'provider'"></v-divider>
+            <v-list-item @click="handleSignOutType">
+              <template v-slot:prepend>
+                <v-sheet width="40px" class="me-5">
+                  <v-icon color="primary" size="38">mdi-swap-horizontal</v-icon>
+                </v-sheet>
+              </template>
+              <v-list-item-title class="font-weight-bold font-size-small pointer">
+                {{ userType === 'provider' ? $t('login_as_user') : $t('login_as_provider') }}
+              </v-list-item-title>
+            </v-list-item>
+
+            <v-divider class="text-primary" thickness="2"></v-divider>
             <BaseConfirmActionDialog @confirm="handleSignOut" :loading="loading" v-model="dialog">
               <template v-slot="activatorProps">
-                <v-list-item class="pointer font-weight-bold" v-bind="activatorProps" base-color="error">
-                  <v-icon class="px-7" size="30">mdi mdi-logout</v-icon>
+                <v-list-item class="pointer font-weight-bold font-size-small" v-bind="activatorProps" base-color="error">
+                  <template v-slot:prepend>
+                    <v-sheet width="40px" class="me-5">
+                      <v-icon size="30">mdi mdi-logout</v-icon>
+                    </v-sheet>
+                  </template>
                   {{ $t("sign_out") }}
                 </v-list-item>
               </template>

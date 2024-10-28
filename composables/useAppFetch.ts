@@ -123,11 +123,11 @@ export const useAppFetch = <T>() => {
             //PROVIDER ORDER
             eventGetOrderStatistics: () => apiCall.get(`/auth/providers/stats`),
             eventGetOrderOptions: (service_id: string) => apiCall.get(`/service-options?service_id=${service_id}`),
-            eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}/cancel`),
+            eventCancelOrder: (id: string) => apiCall.post(`/service-orders/${id}?`),
             eventGetOrders: ({ status, type = 'all', page = 1 }: { status: string, type?: string, page?: number }) => apiCall.get(`/providers/service-orders?status=${status}&type=${type}&page=${page}`),
             eventGetOrder: (id: string, status: string) => apiCall.get(`/providers/service-orders/${id}?status=${status}&type=all`),
             eventAddRating: (id: string, formdata: FormData) => apiCall.post(`/providers/service-orders/${id}/user/rate`, formdata),
-            eventOrderAcceptReject: (status: string, id: string, formData: FormData) => apiCall.post(`/providers/service-orders/${id}?status=${status}`, formData),
+            eventOrderAcceptReject: (status: string, id: string, formData: FormData | undefined = undefined) => apiCall.post(`/providers/service-orders/${id}?status=${status}`, formData),
             eventOrderMakeBid: (price: string, note: string, serviceOrderId: string, currencyId: string) => apiCall.post(`/providers/service-order-bids?price=${price}&note=${note}&service_order_id=${serviceOrderId}&currency_id=${currencyId}`),
             eventOrderUpdateBid: (providerBidId:string,price: string, note: string, currencyId: string) => apiCall.post(`/providers/service-order-bids/edit?provider_bid_id=${providerBidId}&price=${price}&note=${note}&currency_id=${currencyId}`),
             eventDeleteOrder: (id: string) => apiCall.post(`/providers/service-order-bids/remove?provider_bid_id=${id}`),

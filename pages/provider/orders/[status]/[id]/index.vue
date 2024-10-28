@@ -255,8 +255,8 @@ const shareDialog = ref(false);
 const updatePriceDialog = ref(false)
 const images = ref([])
 const completeForm = ref(null)
-const contractImages = ref()
-const inssuranceImages = ref()
+const contractImages = ref([])
+const inssuranceImages = ref([])
 const formLoading = ref(false)
 const submitLoading = ref(false)
 const deleteLoading = ref(false)
@@ -554,11 +554,31 @@ const cancelOrderHandling = async()=>{
    //@ts-ignore
   const { valid } = await completeForm.value.validate()
   if (!valid) return;
+  const fd = new FormData();
+
+  if (Array.isArray(inssuranceImages.value)) {
+    inssuranceImages.value.forEach((item, index) => {
+      fd.append(`invoice_images[${index}]`, item)
+    })
+  } else {
+    
+    fd.append(`invoice_images[0]`, inssuranceImages.value)
+  }
+
+  if (Array.isArray(contractImages.value)) {
+    contractImages.value.forEach((item, index) => {
+      fd.append(`item_images[${index}]`, item)
+    })
+  } else {
+    
+    fd.append(`item_images[0]`, contractImages.value)
+  }
+  
   cancelLoading.value = true
-  useAppFetch<ResponseWithValue<ProviderOrder>>().provider.eventCancelOrder(orderDetails.value?.id.toString())
+  useAppFetch<ResponseWithValue<ProviderOrder>>().provider.eventOrderAcceptReject('completed', orderDetails.value?.id.toString(), fd)
     .then((response)=>{
       notifyAlert('success',response.meta.message ? response.meta.message :'cancel_order_msg')
-      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'cancelled')) })
+      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'completed')) })
       
       .catch((error) => {
     SET_ERROR(error)

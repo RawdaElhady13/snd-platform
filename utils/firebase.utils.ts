@@ -37,8 +37,8 @@ googleProvider.setCustomParameters({
     prompt: "select_account"
 });
 
-// appleProvider.addScope('email');
-// appleProvider.addScope('name');
+appleProvider.addScope('email');
+appleProvider.addScope('name');
 
 export const auth = getAuth();
 export const googleLoginPopup = () => signInWithPopup(auth, googleProvider)

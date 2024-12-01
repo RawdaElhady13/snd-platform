@@ -263,7 +263,7 @@ onMounted(() => {
         <BaseColorModeToggle />
         <BaseLocaleDropdown />
 
-        <v-btn icon variant="outlined" color="primary" size="small">
+        <v-btn v-if="isLoggedIn || user.shortUser" icon variant="outlined" color="primary" size="small">
           <v-img @click="goTo(SharedRoutes.notificationBubble)" width="35" height="35"
             src="~/assets/img/bubble-gift.png"></v-img>
         </v-btn>

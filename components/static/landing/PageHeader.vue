@@ -35,8 +35,8 @@ const fetchUserBannerFromCookie = () => {
   fetchUserBanner()
 
 }
-fetchUserBannerFromCookie()
 onMounted(() => {
+  fetchUserBannerFromCookie()
   // fetchUserBanner()
 });
 </script>

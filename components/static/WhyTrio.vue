@@ -1,34 +1,45 @@
 <script setup lang="ts">
-import { icons } from "~/core/manager/AssetsManager";
-const {t} = useI18n();
+import {  icons } from "~/core/manager/AssetsManager";
+const { t } = useI18n();
 
 const data = ref({
   0: {
     title: t('why_snd_section.reason_1_title'),
-    subtitle:t('why_snd_section.reason_1_desc'),
+    subtitle: t('why_snd_section.reason_1_desc'),
     icon: icons.icon_1,
   },
   1: {
     title: t('why_snd_section.reason_2_title'),
-    subtitle:t('why_snd_section.reason_2_desc'),
+    subtitle: t('why_snd_section.reason_2_desc'),
     icon: icons.icon_2,
   },
   2: {
     title: t('why_snd_section.reason_3_title'),
-    subtitle:t('why_snd_section.reason_3_desc'),
+    subtitle: t('why_snd_section.reason_3_desc'),
     icon: icons.icon_3,
   },
   3: {
-    title:t('why_snd_section.reason_4_title'),
-    subtitle:t('why_snd_section.reason_4_desc'),
+    title: t('why_snd_section.reason_4_title'),
+    subtitle: t('why_snd_section.reason_4_desc'),
     icon: icons.icon_4,
   },
   4: {
-    title:t('why_snd_section.reason_5_title'),
-    subtitle:t('why_snd_section.reason_5_desc'),
+    title: t('why_snd_section.reason_5_title'),
+    subtitle: t('why_snd_section.reason_5_desc'),
     icon: icons.icon_5,
   }
 });
+
+// const step = ref(0)
+// const dialog=ref(false)
+
+// onMounted(()=>{
+//   dialog.value=true
+// })
+const isOpened=ref(true)
+const closeDialog=()=>{
+isOpened.value=false
+}
 </script>
 <template>
   <v-sheet class="why-trio py-16" color="transparent">
@@ -60,6 +71,46 @@ const data = ref({
           </v-row>
         </v-col>
       </v-row>
+
+
+
+
+      <!-- <v-dialog v-model="dialog">
+        <div class="d-flex justify-end">
+          <v-btn  density="compact" variant="tonal" icon="">
+            <v-icon>mdi mdi-close</v-icon>
+          </v-btn>
+        </div>
+        <h2 class="text-grey-darken-3 mb-3">Allow SND to send you notifications?</h2>
+        <p class="text-grey font-size-large">some main features require to allow notifications permission</p>
+
+
+        <v-stepper v-model="step" flat color="primary" :next-text="step < 3 ? 'Next' : 'Ok'" prev-text="previous"
+          class='notification-stepper px-5 py-6' :items="['', '', '']">
+          <template v-slot:item.1>
+            <v-sheet class="my-10 d-flex align-center justify-center">
+              <v-img width="400" height="300" :src="heros.hero_17"></v-img>
+            </v-sheet>
+          </template>
+          <template v-slot:item.2>
+            <v-sheet class="my-10 d-flex align-center justify-center">
+              <v-img width="400" height="300" :src="heros.hero_18"></v-img>
+            </v-sheet>
+          </template>
+
+          <template v-slot:item.3>
+            <v-sheet class="my-10 d-flex align-center justify-center">
+              <v-img width="400" height="300" :src="heros.hero_19"></v-img>
+            </v-sheet>
+          </template>
+
+        </v-stepper>
+      </v-dialog>
+ -->
+
+<BaseOpenNotificationGuideDialog :dialog="isOpened" @close-notification-dialog="closeDialog"/>
+
+
     </v-container>
   </v-sheet>
 </template>

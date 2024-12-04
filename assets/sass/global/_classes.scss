@@ -259,7 +259,6 @@ a.router-link-exact-active {
 
 }
 
-
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
@@ -268,4 +267,11 @@ a.router-link-exact-active {
 .fade-enter-active,
 .fade-leave-active {
     transition: all 200ms ease-in-out;
+}
+.change{
+
+ .v-btn--disabled{
+        opacity: 1  !important;
+        
+    }
 }

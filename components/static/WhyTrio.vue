@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {  icons } from "~/core/manager/AssetsManager";
+import { icons } from "~/core/manager/AssetsManager";
 const { t } = useI18n();
 
 const data = ref({
@@ -30,16 +30,30 @@ const data = ref({
   }
 });
 
-// const step = ref(0)
-// const dialog=ref(false)
+// const isOpened = ref(false)
+// const closeDialog = () => {
+//   isOpened.value = false
 
-// onMounted(()=>{
-//   dialog.value=true
+// }
+// const getNotificationPermission = () => {
+//   if (Notification.permission == 'denied') {
+//     isOpened.value = true
+//   }
+// }
+
+
+
+
+
+
+// onMounted(() => {
+//   getNotificationPermission()
 // })
-const isOpened=ref(true)
-const closeDialog=()=>{
-isOpened.value=false
-}
+
+
+
+// const sharedStore=useSharedStore()
+// const {askForNotificationDialog}=storeToRefs(sharedStore);
 </script>
 <template>
   <v-sheet class="why-trio py-16" color="transparent">
@@ -92,23 +106,25 @@ isOpened.value=false
               <v-img width="400" height="300" :src="heros.hero_17"></v-img>
             </v-sheet>
           </template>
-          <template v-slot:item.2>
+<template v-slot:item.2>
             <v-sheet class="my-10 d-flex align-center justify-center">
               <v-img width="400" height="300" :src="heros.hero_18"></v-img>
             </v-sheet>
           </template>
 
-          <template v-slot:item.3>
+<template v-slot:item.3>
             <v-sheet class="my-10 d-flex align-center justify-center">
               <v-img width="400" height="300" :src="heros.hero_19"></v-img>
             </v-sheet>
           </template>
 
-        </v-stepper>
-      </v-dialog>
- -->
+</v-stepper>
+</v-dialog>
+-->
 
-<BaseOpenNotificationGuideDialog :dialog="isOpened" @close-notification-dialog="closeDialog"/>
+
+
+      
 
 
     </v-container>

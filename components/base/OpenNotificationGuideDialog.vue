@@ -1,6 +1,5 @@
 <template>
-    <v-dialog v-model="props.dialog">
-
+    <v-dialog v-model="isOpened" max-width="700">
 
         <v-card class="px-13 pt-6 pb-16" rounded="lg">
             <!-- <v-radio-group inline row color="primary" v-model="selectedBrowser">
@@ -9,16 +8,16 @@
             </v-radio-group> -->
 
             <div class="d-flex justify-end">
-                <v-btn @click="handleCloseDialog" density="compact" variant="tonal" icon="">
+                <v-btn @click="closeDialog" density="compact" variant="tonal" icon="">
                     <v-icon>mdi mdi-close</v-icon>
                 </v-btn>
             </div>
             <h2 class="text-grey-darken-3 mb-3">Allow SND to send you notifications?</h2>
             <p class="text-grey font-size-large">some main features require to allow notifications permission</p>
 
-            <v-stepper v-if="isChrome" v-model="step" flat color="primary" :next-text="step < 3 ? 'Next' : 'Ok'"
-                :class="{ 'change': step == 3 }" prev-text="previous" class='notification-stepper px-5 py-6'
-                :items="['', '', '']">
+            <v-stepper v-if="browserType === 'Chrome'" v-model="step" flat color="primary"
+                :next-text="step < 3 ? 'Next' : 'Ok'" :class="{ 'change': step == 3 }" prev-text="previous"
+                class='notification-stepper px-5 py-6' :items="['', '', '']">
 
                 <template v-slot:item.1>
 
@@ -48,21 +47,18 @@
                             <span class="text-primary"> {{ $t("next") }}</span>
                             <v-icon class="pt-1 px-5" color="primary" size="20">mdi mdi-arrow-right</v-icon>
                         </v-btn>
-                        <v-btn v-else @click="handleCloseDialog">
+                        <v-btn v-else @click="closeDialog">
                             <span class="text-primary">{{ $t("ok") }}</span> </v-btn>
                     </div>
                 </template>
             </v-stepper>
 
-
-
-            <div v-if="!isChrome">
+            <div v-if="browserType === 'Edge'">
                 <v-sheet class="my-10 d-flex align-center justify-center">
                     <v-img width="400" height="300" :src="heros.hero_17"></v-img>
                 </v-sheet>
                 <div class="d-flex justify-end">
-                    <v-btn elevation="0" variant="plain" density="compact">
-
+                    <v-btn @click="closeDialog" elevation="0" variant="plain" density="compact">
                         <span class="text-primary  font-size-large  ">Ok</span>
                     </v-btn>
                 </div>
@@ -75,28 +71,49 @@
 
 <script setup lang="ts">
 import { heros, icons } from "~/core/manager/AssetsManager";
+// import { getBrowserType } from "~/utils";
 const step = ref(0)
-const props = defineProps(['dialog'])
-const emits = defineEmits(['close-notification-dialog']);
-const selectedBrowser = ref('Microsoft Edge')
+// const props = defineProps(['dialog'])
+// const emits = defineEmits(['close-notification-dialog']);
 
 
-const handleCloseDialog = () => {
-    emits('close-notification-dialog')
+const browserType = ref<string | undefined>('Unknown')
+const isOpened = ref(false)
+
+const closeDialog = () => {
+    isOpened.value = false
+
 }
 
-const isChrome = ref(false)
+// const handleCloseDialog = () => {
+//     emits('close-notification-dialog')
+// }
 
-
-onMounted(()=>{
-    if (window.navigator.userAgent.includes('Chrome')) {
-        isChrome.value = true
+const getBrowserType = () => {
+    const userAgent = navigator.userAgent;
+    if (userAgent.includes("Edg")) {
+        return "Edge";
+    } else {
+        return 'Chrome'
     }
-     if (window.navigator.userAgent.includes('Edge')) {
-        isChrome.value = false
+}
+const getNotificationPermission = () => {
+    if (Notification.permission == 'denied') {
+        isOpened.value = true
+    }
+}
+onMounted(() => {
+    if (process.client) {
+        console.log(navigator.userAgent)
+        browserType.value = getBrowserType()
+        console.log('browser type', browserType.value)
+
+        getNotificationPermission()
     }
 
 })
+
+
 
 </script>
 

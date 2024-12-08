@@ -64,6 +64,7 @@ onBeforeUnmount(() => {
                 </v-sheet>
                 <BaseGradientBtn :ripple="false"> {{ $t('no_providers') }}  </BaseGradientBtn>
             </div>
+            <BaseOpenNotificationGuideDialog/>
         </v-container>
     </v-sheet>
 

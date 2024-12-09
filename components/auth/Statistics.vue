@@ -12,13 +12,13 @@
             <v-row>
               <v-col cols="12" sm="6">
                 <label class="text-primary">{{ $t("from") }}</label>
-                <vue-date-picker class="mt-2" :max-date="date" v-model="dataFrom" @update:model-value="filterData"
+                <vue-date-picker :dark="$vuetify.theme.name=='dark' ? true : false"  class="mt-2" :max-date="date" v-model="dataFrom" @update:model-value="filterData"
                   :enable-time-picker="false">
                 </vue-date-picker>
               </v-col>
               <v-col cols="12" sm="6">
                 <label class="text-primary">{{ $t("to") }}</label>
-                <vue-date-picker class="mt-2" :min-date="dataFrom" :max-date="date" v-model="dataTo"
+                <vue-date-picker :dark="$vuetify.theme.name=='dark' ? true : false" class="mt-2" :min-date="dataFrom" :max-date="date" v-model="dataTo"
                   @update:model-value="filterData" :enable-time-picker="false">
                 </vue-date-picker>
               </v-col>

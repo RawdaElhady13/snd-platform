@@ -45,6 +45,7 @@ const loading = ref(false);
 const dialogActivation = ref(false);
 type UserType = 'user' | 'provider';
 const userType = ref<UserType>("provider");
+const showPaasword = ref(false)
 
 const validationRules = ref({
   required: (v: any) => !!v || t('required'),
@@ -64,14 +65,15 @@ const fetchCountries = async () => {
 };
 const setData = () => {
   if (user.value.sndUser) {
-    formData.value.email = user.value.sndUser.email;
     formData.value.name = user.value.sndUser.name;
     formData.value.phone_number = user.value.sndUser.phone_number;
+    formData.value.email = user.value.sndUser.email;
     formData.value.country_code = user.value.sndUser.country_code;
 
     if (user.value.sndUser.city) {
       formData.value.city_id = user.value.sndUser.city.id;
     }
+
   }
   countryChanged(formData.value.country_code);
 };
@@ -183,7 +185,7 @@ const deleteProfile = async () => {
       }, 300);
     })
 };
-definePageMeta({middleware:['auth' ,'snd-user']});
+definePageMeta({ middleware: ['auth', 'snd-user'] });
 onMounted(() => {
   fetchCountries().then(() => {
     setData();
@@ -217,24 +219,18 @@ onMounted(() => {
             variant="solo-filled" density="compact" class="mb-4" :placeholder="$t('tell_us_why')"></v-text-field>
         </template>
         <template v-slot="activatorProps">
-          <v-btn v-bind="activatorProps" size="large" rounded="lg" color="red"
-            append-icon="mdi-trash-can-outline">{{ $t('delete_account') }}</v-btn>
+          <v-btn v-bind="activatorProps" size="large" rounded="lg" color="red" append-icon="mdi-trash-can-outline">{{
+            $t('delete_account') }}</v-btn>
         </template>
       </BaseConfirmActionDialog>
     </div>
 
     <v-row>
       <!-- Name -->
-
       <v-col cols="12" sm="12">
         <label for="name" class="font-weight-medium">{{ $t('name') }}</label>
         <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.name" type="text" id="name"
           variant="solo-filled" class="mt-1"></v-text-field>
-      </v-col>
-      <v-col cols="12" sm="6">
-        <label for="email" class="font-weight-medium">{{ $t('email') }}</label>
-        <v-text-field v-model="formData.email" :disabled="!!user.sndUser?.email" class="mt-1" type="email" width="100%"
-          placeholder="triosnd@gmail.com" variant="solo-filled" id="email"></v-text-field>
       </v-col>
       <!-- Phone Number -->
       <v-col cols="12" sm="6">
@@ -244,33 +240,47 @@ onMounted(() => {
           :placeholder="$t('phone_number')" class="mt-1">
         </BaseFormsPhoneField>
       </v-col>
-      <!-- COUNTRY -->
+      <!-- EMAIL -->
+      <v-col cols="12" sm="6">
+        <label for="email" class="font-weight-medium">{{ $t('email') }}</label>
+        <v-text-field v-model="formData.email" :disabled="!!user.sndUser?.email" class="mt-1" type="email" width="100%"
+          placeholder="triosnd@gmail.com" variant="solo-filled" id="email"></v-text-field>
+      </v-col>
 
+
+      <!-- COUNTRY -->
       <v-col cols="12" sm="6">
         <label for="country" class="font-weight-medium">{{ $t('country') }}</label>
-        <v-select :disabled="user.sndUser?.complete_data" @update:model-value="countryChanged" v-model="formData.country_code"
-          :items="countries" item-value="country_code" class="mt-1" variant="solo-filled" item-title="name"
-          :placeholder="$t('country')" menu-icon="mdi-chevron-down" id="country">
+        <v-select :disabled="user.sndUser?.complete_data" @update:model-value="countryChanged"
+          v-model="formData.country_code" :items="countries" item-value="country_code" class="mt-1"
+          variant="solo-filled" item-title="name" :placeholder="$t('country')" menu-icon="mdi-chevron-down"
+          id="country">
         </v-select>
       </v-col>
+      
       <!-- CITIES -->
-
       <v-col cols="12" sm="6">
         <label for="city">{{ $t('city') }}</label>
-        <v-select :disabled="!!user.sndUser?.city" v-model="formData.city_id" :items="selectedCountry?.cities"
-          :placeholder="$t('city')" class="mt-1" variant="solo-filled" item-title="name"
-          :rules="[userEditFormValidation.required]" item-value="id"></v-select>
+        <v-select autocomplete="off" :disabled="!!user.sndUser?.city" v-model="formData.city_id"
+        :items="selectedCountry?.cities" :placeholder="$t('city')" class="mt-1" variant="solo-filled"
+        item-title="name" :rules="[userEditFormValidation.required]" item-value="id"></v-select>
+        <v-select autocomplete="on" :disabled="!!user.sndUser?.city" v-model="formData.city_id"
+          :items="selectedCountry?.cities" :placeholder="$t('city')" class="dummy-input mt-1" variant="solo-filled"
+          item-title="name" :rules="[userEditFormValidation.required]" item-value="id"></v-select>
       </v-col>
       <template v-if="!user.sndUser?.complete_data">
+        <!-- PASSWORD -->
         <v-col cols="12" sm="6">
           <label for="password" class="font-weight-medium">{{ $t('password') }}</label>
-          <v-text-field v-model="formData.password" class="mt-1" type="password" id="password" variant="solo-filled"
-            :placeholder="$t('password')" :rules="[
+          <v-text-field @click:append-inner="showPaasword = !showPaasword"
+            :append-inner-icon="showPaasword ? 'mdi-eye' : 'mdi-eye-off'" v-model="formData.password" class="mt-1"
+            :type="showPaasword ? 'text' : 'password'" id="password" variant="solo-filled" :placeholder="$t('password')"
+            :rules="[
               userEditFormValidation.required,
               userEditFormValidation.min,
             ]"></v-text-field>
         </v-col>
-
+        <!--CONFIRM PASSWORD -->
         <v-col cols="12" sm="6">
           <label for="password" class="font-weight-medium">{{ $t('confirm_password') }}</label>
           <v-text-field v-model="confirmedPassword" class="mt-1" type="password" id="password" variant="solo-filled"

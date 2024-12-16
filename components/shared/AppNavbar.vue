@@ -171,7 +171,7 @@ onMounted(() => {
           class="font-size-small font-weight-bold me-3">{{ $t("add_city") }}</v-btn>
         <!-- <ClientOnly> -->
 
-        <v-menu v-if="isLoggedIn || user.shortUser">
+        <v-menu :close-on-content-click="false" v-if="isLoggedIn || user.shortUser">
           <template v-slot:activator="{ props }">
             <!-- <v-btn icon="mdi-dots-vertical" v-bind="props"></v-btn> -->
             <!-- <v-img v-bind="props" width="40" height="40" rounded="xl" :src="user.shortUser.avatar_path" class="pointer"></v-img> -->

@@ -160,7 +160,7 @@ const loginWithApplePopup = async () => {
             const [user] = response.user.providerData;
             
 
-            // googleSocialSubmit(user)
+            appleSocialSubmit(user)
 
             console.log(token)
             console.log(user)

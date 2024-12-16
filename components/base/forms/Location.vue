@@ -119,10 +119,11 @@ const initializeGoogleMap = async () => {
 
       console.log('in')
 
-      if (!isWithinCountry.value) {
-        await map.value.setCenter(center.value);
-        return;
-      }
+      // if (!isWithinCountry.value) {
+      //   await map.value.setCenter(center.value);
+      //   return;
+      // }
+
 
       // map.value.setCenter(marker.getPosition());
       // console.log(map.value.get)
@@ -189,22 +190,22 @@ const initializeGoogleMap = async () => {
       await map.value.fitBounds(bounds);
       // marker.setPosition(map.value.getCenter())
       await geocodeCountryFromMarkerLocation(map.value.getCenter());
-      if (!isWithinCountry.value) {
-        map.value.setCenter(center.value);
-        await getAddressFromLatLng(map.value.getCenter());
-        fullAddress.value.lat = center.value.lat.toString();
-        fullAddress.value.lng = center.value.lng.toString();
-        setLocation();
+      // if (!isWithinCountry.value) {
+      //   map.value.setCenter(center.value);
+      //   await getAddressFromLatLng(map.value.getCenter());
+      //   fullAddress.value.lat = center.value.lat.toString();
+      //   fullAddress.value.lng = center.value.lng.toString();
+      //   setLocation();
 
-        return;
-      } else {
+      //   return;
+      // } else {
         // console.log('set address from input')
         fullAddress.value.lat = map.value.getCenter().lat().toString();
         fullAddress.value.lng = map.value.getCenter().lng().toString();
         fullAddress.value.title = places[0].name + ", " + places[0].formatted_address;
         setLocation();
         // isAddressFromInputSet.value = true;
-      }
+      // }
     });
 
     await geocodeCountryFromMyLocation();
@@ -560,9 +561,10 @@ const requiredRule = () => {
 #pac-input {
   height: 40px !important;
   background-color: #fff;
+  color: #000;
   font-family: Roboto;
   font-size: 15px;
-  font-weight: 300;
+  font-weight: 400;
   padding: 0 1.5rem;
   text-overflow: ellipsis;
   width: 80%;

@@ -109,14 +109,16 @@ const googleSocialSubmit = async (payload: UserInfo) => {
 }
 const appleSocialSubmit = async (payload: UserInfo) => {
 
+    loading.value = true;
+    const deviceToken = await getDeviceToken()
     const fd = new FormData();
 
     fd.append('name', payload.displayName?.toString() || '')
     fd.append('email', payload.email?.toString()|| '')
     fd.append('avatar_path', payload.photoURL?.toString() || '')
     fd.append('social_id', payload.uid.toString() || '')
-    fd.append('device_token', formData.value.device_token.toString())
-    fd.append('social_type', 'google')
+    fd.append('device_token', deviceToken.toString())
+    fd.append('social_type', 'apple')
 
 
     loading.value = true;
@@ -124,7 +126,7 @@ const appleSocialSubmit = async (payload: UserInfo) => {
         .then(() => {
 
             if (authStore.isLoggedIn) {
-                router.push(localePath(SharedRoutes.home))
+                replaceTo(SharedRoutes.home)
             }
         })
         .finally(() => {
@@ -162,8 +164,6 @@ const loginWithApplePopup = async () => {
 
             appleSocialSubmit(user)
 
-            console.log(token)
-            console.log(user)
         })
         .catch(error => {
             console.log('Apple login popup error ', error.code);

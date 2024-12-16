@@ -72,7 +72,7 @@ onMounted(() => {
     hide-spin-buttons
   >
     <template v-slot:prepend-inner>
-      <v-menu>
+      <v-menu max-height="250">
         <template v-slot:activator="{ props, isActive }">
           <v-btn
             :disabled="countryNoChange"

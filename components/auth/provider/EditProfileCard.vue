@@ -133,7 +133,6 @@ const editFormSubmit = async () => {
   // @ts-ignore
   const { valid } = await userEditFormRef.value?.validate();
   if (!valid) return;
-  isCompleteBtnClicked.value = true
 
   const fd = new FormData();
   for (const name in formData.value) {
@@ -168,6 +167,7 @@ const editFormSubmit = async () => {
   });
 };
 const completeFormData = async () => {
+  isCompleteBtnClicked.value = true
   if (!userEditFormRef.value) return;
   // @ts-ignore
   const { valid } = await userEditFormRef.value?.validate();
@@ -484,10 +484,10 @@ onMounted(() => {
         <template v-if="documentList.length">
           <v-col cols="12" md="6" v-for="(doc, index) in documentList">
             <AuthUploadPhotoCard v-if="doc.type === 'image'" @send-file="(file) => addUploadedFile(file, index)"
-              :label="doc.name" :required="doc.is_required">
+              :label="doc.name" :required="doc.is_required" :is-submit="isCompleteBtnClicked">
             </AuthUploadPhotoCard>
             <AuthUploadFileCard v-if="doc.type === 'file'" @send-file="(file) => addUploadedFile(file, index)"
-              :label="doc.name" :required="doc.is_required && isCompleteBtnClicked" />
+              :label="doc.name" :required="doc.is_required" :is-submit="isCompleteBtnClicked" />
           </v-col>
         </template>
       </template>

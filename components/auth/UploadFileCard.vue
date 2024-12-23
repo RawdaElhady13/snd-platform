@@ -9,7 +9,7 @@
             <!-- <img v-if="imageUrl" class="identity-image" width="100" height="100" :src=imageUrl alt=""> -->
             <input :disabled="props.disabled" class="file pointer" type="file" :required="required"accept="application/pdf" name="" id="" @change="handleFileUpload" >
         </v-card>
-        <p v-if="required && !file" class="text-error text-body-2 font-weight-light"> required</p>
+        <p v-if="required && !file && isSubmit" class="text-error text-body-2 font-weight-light"> required</p>
         <div v-if="fileUrl" class="mt-5 d-flex">
           <NuxtLink  :to="fileUrl" target="_blank" class="download-link text-primary" > 
             <v-icon  color="primary" size="20" class="me-1" >mdi-download</v-icon>
@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 
-const props  = defineProps(['label','fileLink','disabled','required'])
+const props  = defineProps(['label','fileLink','disabled','required','isSubmit'])
 const emit = defineEmits(['sendFile'])
 const fileUrl=ref('')  
 const showIcon=ref(true);

@@ -17,7 +17,7 @@ const info = computed(() => {
     1: {
       icon: icons.icon_10,
       recycleNum: 14,
-      text: t('user'),
+      text: t('orders'),
       slug: 'orders_count'
     },
     2: {
@@ -29,7 +29,7 @@ const info = computed(() => {
     3: {
       icon: icons.icon_12,
       recycleNum: "768k",
-      text: t('orders'),
+      text: t('user'),
       slug: 'users_count'
     },
   }
@@ -73,7 +73,7 @@ onMounted(() => {
             <v-col cols="12" sm="4">
               <v-sheet color="surface" elevation="5" class="pb-3 pt-5 px-3 " rounded="lg">
                 <p class="font-weight-bold text-h3 text-brand-text-color-default">
-                  {{ statistics ? shortNumber(statistics.data[item.slug])  || 0 : 0 }}
+                  {{ statistics ? shortNumber(statistics.data[item.slug]) || 0 : 0 }}
                 </p>
                 <v-divider class="mt-3 mb-3" thickness="2" color="primary"></v-divider>
                 <p class="position-relative font-weight-medium pb-2 ">

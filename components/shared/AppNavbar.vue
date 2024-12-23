@@ -166,9 +166,9 @@ onMounted(() => {
         <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.complete_data"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
           class="font-size-small font-weight-bold me-3">{{ $t("complete_data") }}</v-btn>
-        <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.has_city"
+        <!-- <v-btn @click="completeDataHandler" v-if="user.shortUser && !user.shortUser.has_city"
           prepend-icon="mdi-shield-check" size="small" rounded="pill" variant="tonal" color="error"
-          class="font-size-small font-weight-bold me-3">{{ $t("add_city") }}</v-btn>
+          class="font-size-small font-weight-bold me-3">{{ $t("add_city") }}</v-btn> -->
         <!-- <ClientOnly> -->
 
         <v-menu :close-on-content-click="false" v-if="isLoggedIn || user.shortUser">

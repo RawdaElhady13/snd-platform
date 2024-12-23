@@ -46,6 +46,7 @@ const dialogActivation = ref(false);
 type UserType = 'user' | 'provider';
 const userType = ref<UserType>("provider");
 const showPaasword = ref(false)
+const showConfirmedPassword = ref(false)
 
 const validationRules = ref({
   required: (v: any) => !!v || t('required'),
@@ -257,13 +258,13 @@ onMounted(() => {
           id="country">
         </v-select>
       </v-col>
-      
+
       <!-- CITIES -->
       <v-col cols="12" sm="6">
         <label for="city">{{ $t('city') }}</label>
         <v-select autocomplete="off" :disabled="!!user.sndUser?.city" v-model="formData.city_id"
-        :items="selectedCountry?.cities" :placeholder="$t('city')" class="mt-1" variant="solo-filled"
-        item-title="name" :rules="[userEditFormValidation.required]" item-value="id"></v-select>
+          :items="selectedCountry?.cities" :placeholder="$t('city')" class="mt-1" variant="solo-filled"
+          item-title="name" :rules="[userEditFormValidation.required]" item-value="id"></v-select>
         <v-select autocomplete="on" :disabled="!!user.sndUser?.city" v-model="formData.city_id"
           :items="selectedCountry?.cities" :placeholder="$t('city')" class="dummy-input mt-1" variant="solo-filled"
           item-title="name" :rules="[userEditFormValidation.required]" item-value="id"></v-select>
@@ -283,7 +284,9 @@ onMounted(() => {
         <!--CONFIRM PASSWORD -->
         <v-col cols="12" sm="6">
           <label for="password" class="font-weight-medium">{{ $t('confirm_password') }}</label>
-          <v-text-field v-model="confirmedPassword" class="mt-1" type="password" id="password" variant="solo-filled"
+          <v-text-field @click:append-inner="showConfirmedPassword = !showConfirmedPassword"
+            :append-inner-icon="showConfirmedPassword ? 'mdi-eye' : 'mdi-eye-off'" v-model="confirmedPassword"
+            class="mt-1" :type="showConfirmedPassword ? 'text' : 'password'" id="password" variant="solo-filled"
             :placeholder="$t('confirm_password')" :rules="[
               userEditFormValidation.required,
               userEditFormValidation.match,

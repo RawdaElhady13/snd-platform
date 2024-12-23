@@ -7,7 +7,7 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     if (process.server) return;
 
     const authStore = useAuthStore();
-
+    const localPath = useLocalePath()
 
     type UserType = 'user' | 'provider';
     const { userType } = storeToRefs(authStore);
@@ -16,11 +16,11 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
     if (userTypeCookie.value) {
         userType.value = userTypeCookie.value;
     }
-    
+
     await authStore.profile();
 
     if (authStore.authError && !authStore.authError.success) {
-        return navigateTo(SharedRoutes.login);
+        return navigateTo(localPath(SharedRoutes.login));
         // replaceTo(SharedRoutes.login)
 
     }

@@ -65,7 +65,7 @@ const provider_service_id = ref(null);
 const serviceList = ref<Parent[]>([]);
 const subServiceList = ref<UserServicesList[]>([]);
 const documentList = ref<Document[]>([]);
-
+const isCompleteBtnClicked = ref(false)
 interface DocumentInput {
   document: Document;
   value: File | null;
@@ -133,6 +133,7 @@ const editFormSubmit = async () => {
   // @ts-ignore
   const { valid } = await userEditFormRef.value?.validate();
   if (!valid) return;
+  isCompleteBtnClicked.value = true
 
   const fd = new FormData();
   for (const name in formData.value) {
@@ -400,21 +401,21 @@ onMounted(() => {
 
       <!-- Name -->
       <v-col cols="12" sm="6">
-        <label class="font-weight-medium">{{ $t("name") }}</label>
+        <label class="font-weight-medium">{{ $t("name") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-text-field :rules="[userEditFormValidation.required]" v-model="formData.name" type="text"
           variant="solo-filled" class="mt-1"></v-text-field>
       </v-col>
       <v-col cols="12"></v-col>
       <!-- EMAIL -->
       <v-col cols="12" sm="6">
-        <label class="font-weight-medium">{{ $t("email") }}</label>
+        <label class="font-weight-medium">{{ $t("email") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-text-field v-model="formData.email" :disabled="!!user.sndProvider?.email" class="mt-1" type="email"
           width="100%" placeholder="triosnd@gmail.com" variant="solo-filled"></v-text-field>
       </v-col>
 
       <!-- COUNTRY -->
       <v-col cols="12" sm="6">
-        <label class="font-weight-medium">{{ $t("country") }}</label>
+        <label class="font-weight-medium">{{ $t("country") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-select :disabled="user.sndProvider?.complete_data" @update:model-value="countryChanged"
           v-model="formData.country_code" :items="countries" item-value="country_code" class="mt-1"
           variant="solo-filled" item-title="name" :placeholder="$t('country')" menu-icon="mdi-chevron-down">
@@ -423,7 +424,7 @@ onMounted(() => {
 
       <!-- CITIES -->
       <v-col cols="12" sm="6">
-        <label>{{ $t("city") }}</label>
+        <label>{{ $t("city") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <v-select v-model="formData.city_id" :items="selectedCountry?.cities" :placeholder="$t('city')" class="mt-1"
           variant="solo-filled" item-title="name" :rules="[userEditFormValidation.required]" item-value="id"
           :no-data-text="$t('select_country')"></v-select>
@@ -431,7 +432,7 @@ onMounted(() => {
 
       <!-- Phone Number -->
       <v-col cols="12" sm="6">
-        <label class="font-weight-medium">{{ $t("phone_number") }}</label>
+        <label class="font-weight-medium">{{ $t("phone_number") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
         <BaseFormsPhoneField :required="false" :disabled="!!user.sndProvider?.phone_number" :country-no-change="true"
           :country="selectedCountry" v-model="formData.phone_number" variant="solo-filled"
           :placeholder="$t('phone_number')" class="mt-1">
@@ -441,7 +442,7 @@ onMounted(() => {
       <template v-if="!user.sndProvider?.complete_data">
         <!-- Provider_service -->
         <v-col cols="12" md="6">
-          <label class="font-weight-medium">{{ $t("provider_service") }}</label>
+          <label class="font-weight-medium">{{ $t("provider_service") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
           <v-select id="service_id" autocomplete="off" v-model="provider_service_id" @update:model-value="changeService"
             :items="serviceList" item-value="id" item-title="name" variant="solo-filled"
             :placeholder="$t('provider_service')" class="mt-1"
@@ -449,7 +450,7 @@ onMounted(() => {
         </v-col>
         <!-- PROVIDER_SUB_SERVICE -->
         <v-col cols="12" md="6">
-          <label class="font-weight-medium">{{ $t("provider_sub_service") }}
+          <label class="font-weight-medium">{{ $t("provider_sub_service") }} <v-icon color="error" size="10">mdi-asterisk</v-icon>
           </label>
           <v-select id="provider_service_sub" autocomplete="off" v-model="formData.service_id"
             :items="[...filterSubServiceList]" item-value="id" item-title="name" variant="solo-filled"
@@ -460,7 +461,7 @@ onMounted(() => {
 
         <!-- PASSWORD -->
         <v-col cols="12" sm="6">
-          <label class="font-weight-medium">{{ $t("password") }}</label>
+          <label class="font-weight-medium">{{ $t("password") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
           <v-text-field v-model="formData.password" :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
             @click:append-inner="showPassword = !showPassword" variant="solo-filled"
             :type="showPassword ? 'text' : 'password'" class="mt-1" :placeholder="$t('password')" :rules="[
@@ -470,7 +471,7 @@ onMounted(() => {
         </v-col>
         <!-- CONFIRM_PASSWORD -->
         <v-col cols="12" sm="6">
-          <label class="font-weight-medium">{{ $t("confirm_password") }}</label>
+          <label class="font-weight-medium">{{ $t("confirm_password") }} <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
           <v-text-field v-model="confirmedPassword" :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'"
             @click:append-inner="showConfirmPassword = !showConfirmPassword"
             :type="showConfirmPassword ? 'text' : 'password'" class="mt-1" variant="solo-filled"
@@ -486,7 +487,7 @@ onMounted(() => {
               :label="doc.name" :required="doc.is_required">
             </AuthUploadPhotoCard>
             <AuthUploadFileCard v-if="doc.type === 'file'" @send-file="(file) => addUploadedFile(file, index)"
-              :label="doc.name" :required="doc.is_required" />
+              :label="doc.name" :required="doc.is_required && isCompleteBtnClicked" />
           </v-col>
         </template>
       </template>

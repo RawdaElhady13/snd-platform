@@ -5,7 +5,7 @@ import type {
 } from "~/interfaces/user/orders/orderOptions.interface";
 import type { UserServicesList } from "~/interfaces/user/services-list/servicesList.interface";
 import { heros } from "~/core/manager/AssetsManager";
-import  { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
+import { SharedRoutes, UserRoutes } from "~/core/manager/RoutesManager";
 import { useNotification } from "@kyvg/vue3-notification";
 import type { currency } from "~/interfaces/shared/shared.interface";
 import type { ResponseData } from "~/interfaces/response/response.interface";
@@ -28,7 +28,7 @@ const {
   indexFrom,
   indexTo,
   distanceBetweenFromTo
-  
+
 } = storeToRefs(makeOrderStore);
 
 const loading = ref(false);
@@ -40,12 +40,12 @@ const route = useRoute();
 const currencies = ref<currency[]>([]);
 const selectedCurrency = ref<currency | null>(null);
 
-const showDistance=ref(false)
+const showDistance = ref(false)
 
 
 
 
-const {t} = useI18n();
+const { t } = useI18n();
 
 const submit = async () => {
   //   if (!resetForm.value) return;
@@ -57,8 +57,8 @@ const submit = async () => {
   submitMakeOrder().finally(() => {
     if (isOrderCompletedSuccessfully.value) {
 
-      notifyAlert('success',t('success_created_notification'))
-    
+      notifyAlert('success', t('success_created_notification'))
+
       replaceTo(UserRoutes.orders);
     }
   });
@@ -72,18 +72,18 @@ const submitSave = async () => {
   console.log(valid);
 
   saveOrder()
-  .finally(() => {
-    if (isOrderCompletedSuccessfully.value) {
+    .finally(() => {
+      if (isOrderCompletedSuccessfully.value) {
 
-      notifyAlert('success', t('success_saved_notification'))
+        notifyAlert('success', t('success_saved_notification'))
 
 
-      router.replace({
-        path: localePath(UserRoutes.orders),
-        query: {type: "saved"}
-      })
-    }
-  });
+        router.replace({
+          path: localePath(UserRoutes.orders),
+          query: { type: "saved" }
+        })
+      }
+    });
   return;
 };
 
@@ -173,13 +173,13 @@ onMounted(() => {
       <v-btn color="primary" size="small" prepend-icon="mdi-clipboard-check-outline"
         class="font-size-small font-weight-bold text-white" @click="submitHandler('save')" :disabled="submitLoading"
         :loading="submitLoading && loadingType === 'save'">
-         {{ $t('save_order') }}
+        {{ $t('save_order') }}
       </v-btn>
     </div>
     <div v-if="!!distanceBetweenFromTo" class="w-100">
       <div class="routes font-weight-bold w-100 mt-3 mb-5 d-flex flex-column align-end justify-end ga-1">
-        <span class="text-primary" >{{ $t('distance') }} </span>
-        <span  class="">
+        <span class="text-primary">{{ $t('distance') }} </span>
+        <span class="">
           {{ distanceBetweenFromTo }}
           km
         </span>
@@ -206,7 +206,7 @@ onMounted(() => {
               selectedChildService.type === 'all' ||
               selectedChildService.type === 'direct'
             ">
-             {{ $t('direct_order') }}
+            {{ $t('direct_order') }}
           </base-gradient-btn>
 
           <base-gradient-btn @click="submitHandler('bid')" type="submit" :disabled="submitLoading"
@@ -214,7 +214,7 @@ onMounted(() => {
               selectedChildService.type === 'all' ||
               selectedChildService.type === 'bid'
             ">
-             {{ $t('pending_order') }}
+            {{ $t('pending_order') }}
           </base-gradient-btn>
 
           <v-dialog v-if="selectedChildService.is_target_price" max-width="500">
@@ -222,7 +222,7 @@ onMounted(() => {
               <v-btn v-bind="activatorProps" :disabled="submitLoading"
                 :loading="submitLoading && loadingType === 'targetPrice'" width="400" color="primary" variant="outlined"
                 height="48" class="font-weight-bold" rounded="lg">
-                 {{ $t('target_price') }}
+                {{ $t('target_price') }}
                 <template v-slot:prepend>
                   <v-icon color="primary">mdi-plus-circle</v-icon>
                 </template>
@@ -238,7 +238,7 @@ onMounted(() => {
                       <v-menu>
                         <template v-slot:activator="{ props, isActive }">
                           <v-btn size="small" color="transpernt" variant="plain" :ripple="false" v-bind="props">
-                            {{ selectedCurrency?.slug }}
+                            {{ selectedCurrency?.name }}
                             <template v-slot:append>
                               <v-icon v-if="isActive">mdi-chevron-up</v-icon>
                               <v-icon v-else>mdi-chevron-down</v-icon>
@@ -248,14 +248,15 @@ onMounted(() => {
                         <v-list>
                           <v-list-item v-for="(item, i) in currencies" :key="i" @click="selectedCurrencyHandling(item)">
                             <v-list-item-title>
-                              {{ item.slug }}
+                              {{ item.name }}
                             </v-list-item-title>
                           </v-list-item>
                         </v-list>
                       </v-menu>
                     </template>
                   </v-text-field>
-                  <v-btn text="Send" height="45" block @click="submitHandler('targetPrice')" :disabled="!!!targetPrice" variant="elevated" rounded="lg" class="text-white mt-3" color="primary"
+                  <v-btn text="Send" height="45" block @click="submitHandler('targetPrice')" :disabled="!!!targetPrice"
+                    variant="elevated" rounded="lg" class="text-white mt-3" color="primary"
                     :loading="submitLoading && loadingType === 'targetPrice'"></v-btn>
                 </v-card-text>
               </v-card>

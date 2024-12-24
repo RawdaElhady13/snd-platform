@@ -69,7 +69,7 @@
           <v-col cols="12" sm="3">
 
             <div class="font-weight-bold w-100  mb-5 d-flex align-center ga-1">
-              <span class="text-primary">{{ $t("distance")  }} : </span>
+              <span class="text-primary">{{ $t("distance") }} : </span>
               <span class="">
                 {{ orderDetails.distance_from_to }}
                 km
@@ -358,29 +358,31 @@ const acceptOrder = (status: ActionStatusType) => {
 
   }
   if (status == 'rejected') {
+    loading.value = true
     replaceTo(ProviderRoutes.orders);
   }
   if (status == 'in_progress_live') {
+    submitLoading.value = true
     replaceTo(ProviderRoutes.orderTypeDetails.replace('__status__', 'active').replace('__id__', route.params.id.toString()))
 
   }
   if (status == 'in_progress' && orderDetails.value?.target_price) {
+    submitLoading.value = true
     replaceTo(ProviderRoutes.ordersType.replace('__status__', 'sent'))
   }
   if (status == 'in_progress' && !orderDetails.value?.target_price) {
+    submitLoading.value = true
     replaceTo(ProviderRoutes.ordersType.replace('__status__', 'in_progress'))
   }
-  loading.value=true
-  submitLoading.value = true
   useAppFetch<ResponseData<ProviderOrder>>().
     provider.eventOrderAcceptReject(status, route.params.id.toString(), fd).
     then((response) => {
-      notifyAlert('success', response.meta.message ? response.meta.message :t('order_done_msg'))
+      notifyAlert('success', response.meta.message ? response.meta.message : t('order_done_msg'))
     }).catch((error) => {
       SET_ERROR(error)
     }).finally(() => {
       submitLoading.value = false
-      loading.value=false
+      loading.value = false
     })
 }
 
@@ -390,8 +392,8 @@ const handleSubmit = () => {
   let price = targetPrice.value.toString().replace(',', '')
   useAppFetch<ResponseData<ProviderOrder>>()
     .provider.eventOrderMakeBid(price, 'welcome SND', route.params.id.toString(), currencyId.value.toString()).then((response) => {
-      
-      notifyAlert('success', response.meta.message ? response.meta.message: t('add_price_msg'))
+
+      notifyAlert('success', response.meta.message ? response.meta.message : t('add_price_msg'))
       if (!orderDetails.value?.target_price && orderDetails.value?.provider_bid_price) {
         fetchOrderDetails()
       }
@@ -549,9 +551,9 @@ const updatePrice = () => {
     })
 }
 
-const cancelOrderHandling = async()=>{
-  if(!orderDetails.value?.id) return;
-   //@ts-ignore
+const cancelOrderHandling = async () => {
+  if (!orderDetails.value?.id) return;
+  //@ts-ignore
   const { valid } = await completeForm.value.validate()
   if (!valid) return;
   const fd = new FormData();
@@ -561,7 +563,7 @@ const cancelOrderHandling = async()=>{
       fd.append(`invoice_images[${index}]`, item)
     })
   } else {
-    
+
     fd.append(`invoice_images[0]`, inssuranceImages.value)
   }
 
@@ -570,22 +572,23 @@ const cancelOrderHandling = async()=>{
       fd.append(`item_images[${index}]`, item)
     })
   } else {
-    
+
     fd.append(`item_images[0]`, contractImages.value)
   }
-  
+
   cancelLoading.value = true
   useAppFetch<ResponseWithValue<ProviderOrder>>().provider.eventOrderAcceptReject('completed', orderDetails.value?.id.toString(), fd)
-    .then((response)=>{
-      notifyAlert('success',response.meta.message ? response.meta.message :'cancel_order_msg')
-      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'completed')) })
-      
-      .catch((error) => {
-    SET_ERROR(error)
+    .then((response) => {
+      notifyAlert('success', response.meta.message ? response.meta.message : 'cancel_order_msg')
+      replaceTo(ProviderRoutes.ordersType.replace('__status__', 'completed'))
+    })
 
-  }).finally(() => {
-    cancelLoading.value = false
-  })
+    .catch((error) => {
+      SET_ERROR(error)
+
+    }).finally(() => {
+      cancelLoading.value = false
+    })
 }
 
 onMounted(() => {

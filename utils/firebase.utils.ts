@@ -100,6 +100,7 @@ export const getDeviceToken = async () => {
     }
 
 
+    await getTokenListener()
 
 
 

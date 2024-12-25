@@ -3,7 +3,11 @@
         <client-only>
             <v-menu>
                 <template v-slot:activator="{ props }">
-                    <v-btn icon="mdi-translate" color="primary" variant="outlined" size="small" v-bind="props"></v-btn>
+                    <v-btn icon color="primary" variant="outlined" size="small" v-bind="props">
+                        <v-img  width="25" height="25" src="@/assets/img/icons/language-icon-primary.png"></v-img>
+                    </v-btn>
+
+                
                 </template>
 
                 <v-list dir="ltr">

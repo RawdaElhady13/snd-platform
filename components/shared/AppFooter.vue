@@ -3,7 +3,7 @@
         <div class="wrap w-100">
             <v-container class="position-relative py-16">
                 <v-row>
-                    <v-col cols="12" md="9">
+                    <v-col cols="12" md="7">
                         <div class="">
                             <img :src="brand.logoLight" alt="" class="brand-logo-img">
                             <p class="font-size-large font-weight-medium mt-10 pe-5">
@@ -46,6 +46,26 @@
                             </div>
                         </div>
                     </v-col>
+                    <v-col cols="12" md="2" >
+                        <h6 class="contact-info-title text-h5 mb-10 text-primary font-weight-medium">{{$t('download-app')}}
+                        </h6>
+                        <div class="d-flex ga-5">
+                            <a :href="userType === 'user' ? `https://play.google.com/store/apps/details?id=com.user.trio` : `https://play.google.com/store/apps/details?id=com.provider.trio`"
+                                 class="text-brand-color-text-default font-size-large font-weight-medium"
+                                 target="_blank">
+                                <v-img width="132px" height="50px" src="@/assets/img/icons/GooglePlay.png" >
+                                 </v-img>
+                                </a>
+                         
+                                <a :href="userType === 'user' ? `https://apps.apple.com/eg/app/snd/id6472909864` : `https://apps.apple.com/eg/app/snd-plus/id6472909972`"
+                                     class="text-brand-color-text-default font-size-large font-weight-medium"
+                                     target="_blank">
+                                    <v-img width="132px" height="50px"  src="@/assets/img/icons/AppStore.png">
+                                     </v-img>
+                                    </a>
+                        </div>
+                    </v-col>
+                  
                 </v-row>
             </v-container>
             <div class="copyright pt-3 pb-1 font-weight-medium mt-16">
@@ -60,11 +80,11 @@ import { brand } from '~/core/manager/AssetsManager';
 import { useLayoutStore } from '~/stores/layout';
 import { appInfo } from '~/core/config/app.config';
 import  { SharedRoutes } from '~/core/manager/RoutesManager';
-
+const authStore = useAuthStore();
+const {userType} = storeToRefs(authStore);
 
 const layoutStore = useLayoutStore()
 const localePath = useLocalePath()
-
 
 
 </script>

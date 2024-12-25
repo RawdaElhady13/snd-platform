@@ -204,7 +204,8 @@
     "add_price_msg":"The price has been added successfully",
     "order_done_msg":"Your request has been executed successfully",
     "cancel_order_msg":"Your request has been canceled successfully",
-    "shared": {
+    "download-app":"Download",
+        "shared": {
         "app_footer": {
             "description": "Seamlessly connecting shippers with carriers. SND is your go-to platform for direct, commission-free logistics. Whether you're a shipper, carrier, or shipping agent, we streamline your operations with efficiency and transparency.",
             "copy_right": "©️ 2024 SND Platform. All Rights Reserved."

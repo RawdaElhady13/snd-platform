@@ -391,6 +391,28 @@ onMounted(() => {
                   :placeholder="$t('provider_name')" class="mt-1"></v-text-field>
               </v-col>
               <v-col cols="12"></v-col>
+
+
+              <!-- COUNTRY -->
+              <v-col cols="12" md="6">
+                <label for="country_code" class="font-weight-medium">{{ $t("provider_country") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <v-select id="country_code" autocomplete="off" v-model="formData.country_code"
+                  @update:model-value="countryChanged" :items="countries" item-value="country_code" item-title="name"
+                  variant="solo-filled" :rules="[(v: any) => !!v || $t('required_country')]"
+                  :placeholder="$t('provider_country')" class="mt-1"></v-select>
+              </v-col>
+              <!-- CITY -->
+              <v-col cols="12" md="6">
+                <label for="city_id" class="font-weight-medium">{{ $t("provider_city") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <v-select id="city_id" autocomplete="off" v-model="formData.city_id"
+                  :no-data-text="$t('select_country')" :items="selectedCountry?.cities" item-value="id"
+                  item-title="name" variant="solo-filled" :rules="[(v: any) => !!v || $t('select_city')]"
+                  :placeholder="$t('provider_city')" class="mt-1"></v-select>
+              </v-col>
+
+
               <!-- PHONE NUMBER -->
               <v-col cols="12" md="6">
                 <label for="phone_number" class="font-weight-medium">{{ $t("phone_number")
@@ -408,28 +430,7 @@ onMounted(() => {
                   class="mt-1"></v-text-field>
               </v-col>
 
-              <!-- PASSWORD -->
-              <v-col cols="12" md="6">
-                <label for="password" class="font-weight-medium">{{ $t("password") }}
-                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="password" v-model="formData.password" autocomplate="on"
-                  :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
-                  @click:append-inner="showPassword = !showPassword" variant="solo-filled"
-                  :type="showPassword ? 'text' : 'password'"
-                  :rules="[(v: any) => !!v || $t('password_required'), validationRules.min]"
-                  :placeholder="$t('password')" class="mt-1"></v-text-field>
-              </v-col>
-              <!-- CONFIRM PASSWORD -->
-              <v-col cols="12" md="6">
-                <label for="confirm_password" class="font-weight-medium">{{ $t("confirm_password") }}
-                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-text-field id="confirm_password" v-model="confirmPassword" :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'
-                  " @click:append-inner="
-                    showConfirmPassword = !showConfirmPassword
-                    " variant="solo-filled" autocomplate="on" :type="showConfirmPassword ? 'text' : 'password'"
-                  :rules="[(v: any) => !!v || $t('required_confirm_password'), v => v == formData.password || $t('password_match')]"
-                  :placeholder="$t('confirm_password')" class="mt-1"></v-text-field>
-              </v-col>
+
             </v-row>
           </v-stepper-window-item>
           <v-stepper-window-item>
@@ -454,26 +455,31 @@ onMounted(() => {
                   :no-data-text="$t('provider_service_msg')" multiple color="primary" :return-object="true"
                   @update:model-value="changeSubService"></v-select>
               </v-col>
-
-              <!-- COUNTRY -->
+              <!-- PASSWORD -->
               <v-col cols="12" md="6">
-                <label for="country_code" class="font-weight-medium">{{ $t("provider_country") }}
+                <label for="password" class="font-weight-medium">{{ $t("password") }}
                   <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select id="country_code" autocomplete="off" v-model="formData.country_code"
-                  @update:model-value="countryChanged" :items="countries" item-value="country_code" item-title="name"
-                  variant="solo-filled" :rules="[(v: any) => !!v || $t('required_country')]"
-                  :placeholder="$t('provider_country')" class="mt-1"></v-select>
+                <v-text-field id="password" v-model="formData.password" autocomplate="on"
+                  :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
+                  @click:append-inner="showPassword = !showPassword" variant="solo-filled"
+                  :type="showPassword ? 'text' : 'password'"
+                  :rules="[(v: any) => !!v || $t('password_required'), validationRules.min]"
+                  :placeholder="$t('password')" class="mt-1"></v-text-field>
+              </v-col>
+              <!-- CONFIRM PASSWORD -->
+              <v-col cols="12" md="6">
+                <label for="confirm_password" class="font-weight-medium">{{ $t("confirm_password") }}
+                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
+                <v-text-field id="confirm_password" v-model="confirmPassword" :append-inner-icon="showConfirmPassword ? 'mdi-eye' : 'mdi-eye-off'
+                  " @click:append-inner="
+                    showConfirmPassword = !showConfirmPassword
+                    " variant="solo-filled" autocomplate="on" :type="showConfirmPassword ? 'text' : 'password'"
+                  :rules="[(v: any) => !!v || $t('required_confirm_password'), v => v == formData.password || $t('password_match')]"
+                  :placeholder="$t('confirm_password')" class="mt-1"></v-text-field>
               </v-col>
 
-              <!-- CITY -->
-              <v-col cols="12" md="6">
-                <label for="city_id" class="font-weight-medium">{{ $t("provider_city") }}
-                  <v-icon color="error" size="10">mdi-asterisk</v-icon></label>
-                <v-select id="city_id" autocomplete="off" v-model="formData.city_id"
-                  :no-data-text="$t('select_country')" :items="selectedCountry?.cities" item-value="id"
-                  item-title="name" variant="solo-filled" :rules="[(v: any) => !!v || $t('select_city')]"
-                  :placeholder="$t('provider_city')" class="mt-1"></v-select>
-              </v-col>
+
+
 
               <template v-if="!documentList.length">
                 <v-col cols="12">

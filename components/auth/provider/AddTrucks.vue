@@ -36,15 +36,14 @@
         <v-col cols="12" md="3" sm="6" v-for="(item, index) in trucks" :key="index">
             <v-card rounded="lg" elevation="0" class="py-3 px-1 cursor-pointer">
                 <div class="font-weight-medium text-brand-color-text-default text-start pa-2 ">
-                    <div class=" d-flex align-center justify-space-between ">
-                        <!-- <p class=""></p> -->
-                        <BaseConfirmActionDialog :dialog="dialog[index]">
+                    <!-- <div class=" d-flex align-center justify-space-between ">
+                        <BaseConfirmActionDialog :dialog="dialog[index]"  @confirm="() => deleteTruck(index)">
                             <template v-slot="activatorProps">
                                 <v-icon v-bind="activatorProps" class="cursor-pointer" color="primary" size="25">
                                     mdi-trash-can-outline</v-icon>
                             </template>
                         </BaseConfirmActionDialog>
-                    </div>
+                    </div> -->
 
 
                     <div @click="$router.push({ path: localePath(`/trucks/${item.id}`), query: { service_id: selectedItem?.id } })"
@@ -137,6 +136,11 @@ const fetchSubServices = () => {
     }).finally(() => {
         loading.value = false
     })
+}
+const deleteTruck = async (index: number) => {
+
+    console.log('confirm', trucks.value[index])
+    // await useAppFetch().provider.delete
 }
 onMounted(() => {
 

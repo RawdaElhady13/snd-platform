@@ -2,7 +2,7 @@
     <v-sheet color="transparent" width="100%" class="py-16">
         <v-container>
             <div v-if="!loading" class="font-weight-bold mb-10 mt-16 d-flex align-center ga-1">
-                <p>{{ $t('Sub service') }}</p>
+                <p>{{ $t('sub_service') }}</p>
                 <v-icon color="primary" v-if="$vuetify.locale.isRtl">mdi-chevron-left</v-icon>
                 <v-icon color="primary" v-else>mdi-chevron-right</v-icon>
                 <NuxtLink class="text-brand-color-text-default ">{{ truckService?.name }}</NuxtLink>

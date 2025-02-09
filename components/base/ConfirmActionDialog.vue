@@ -1,17 +1,17 @@
 <script setup lang="ts">
-// const dialog=ref(false);
-// const emit=defineEmits(['confirm'])
-// const confirm=()=>{
-//   dialog.value=false
-//   emit('confirm')
+const dialog=ref(false);
+const emit=defineEmits(['confirm'])
+const confirm=()=>{
+  dialog.value=false
+  emit('confirm')
   
-// }
+}
 const props=defineProps(['loading','dialog'])
 </script>
 
 
 <template>
-  <v-dialog v-model="props.dialog"  max-width="350" >
+  <v-dialog v-model="dialog"  max-width="350" >
     <template v-slot:activator="{ props: activatorProps }">
       <slot v-bind="activatorProps"></slot>
     </template>

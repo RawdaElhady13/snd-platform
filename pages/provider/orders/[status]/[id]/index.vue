@@ -164,8 +164,9 @@
 
               <template v-if="route.params.status == 'scheduled' && orderDetails">
                 <v-col cols="12" sm="6" class="mx-auto">
-                  <v-btn @click="acceptOrder('in_progress_live')" height="45" rounded="lg" color="primary"
-                    class="text-surface " block> {{ $t('start_order') }} </v-btn>
+                  <v-btn :loading="submitLoading" :disabled="submitLoading" @click="acceptOrder('in_progress_live')"
+                    height="45" rounded="lg" color="primary" class="text-surface " block> {{ $t('start_order') }}
+                  </v-btn>
                 </v-col>
               </template>
 

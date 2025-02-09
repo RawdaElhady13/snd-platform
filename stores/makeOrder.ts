@@ -307,8 +307,7 @@ export const useMakeOrderStore = defineStore("makeOrder", () => {
     }
 
     for (const [i, data] of orderFormData.value.entries()) {
-      if (!data.value || (Array.isArray(data.value) && !data.value.length))
-        continue;
+      if (!data.value || (Array.isArray(data.value) && !data.value.length)) continue;
 
       // if (!data.value) return;
 

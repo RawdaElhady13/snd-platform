@@ -229,7 +229,7 @@ onMounted(() => {
               selectedChildService.type === 'all' ||
               selectedChildService.type === 'bid'
             ">
-             {{ $t('pending_order') }}
+             {{ $t('bidding_order') }}
           </base-gradient-btn>
 
           <v-dialog v-if="selectedChildService.is_target_price" max-width="500">

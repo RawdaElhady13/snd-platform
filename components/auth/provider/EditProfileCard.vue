@@ -209,7 +209,7 @@ const completeFormData = async () => {
       if (formData.value.service_id) {
         //@ts-ignore
         for (const [index, item] of formData.value.service_id.entries()) {
-          fd.append(`service_id[${index}]`, item)
+          fd.append(`service_id[${index}]`, item.id)
         }
       }
       continue;

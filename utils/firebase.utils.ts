@@ -79,8 +79,8 @@ export const getDeviceToken = async () => {
     let token = (Math.random() * 10000000).toString();
 
     const getTokenListener = async () => {
-        await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BLtTluPnrPi6FPqPY4pKy7-mORMo-8PKrjVY4ip9XkL89nrzxrRHe8uPZ_jlW2sAEi86G6MEZUHxlrB2VFdHFmU' })
-        // await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BKBwyLnxGmVHeHRbrFzxCCjIAMJs2p6sRw-4BUtwWdJdGDSZ8kFKr3POG6Vb0-7UdD2AWFBbu_kE05gCh2zcGnY'})
+        // await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BLtTluPnrPi6FPqPY4pKy7-mORMo-8PKrjVY4ip9XkL89nrzxrRHe8uPZ_jlW2sAEi86G6MEZUHxlrB2VFdHFmU' })
+        await getToken(initializeFirebaseMessaging().firebaseMessaging, { vapidKey: 'BKBwyLnxGmVHeHRbrFzxCCjIAMJs2p6sRw-4BUtwWdJdGDSZ8kFKr3POG6Vb0-7UdD2AWFBbu_kE05gCh2zcGnY'})
         .then(currentToken => {
 
             if (currentToken) {

@@ -26,7 +26,7 @@
     </v-row>
     <v-row>
         <v-col cols="12" md="3" sm="6">
-            <v-card @click="$router.push({ path: '/trucks/add', query: { service_id: selectedItem?.id } })"
+            <v-card @click="$router.push({ path: localePath('/trucks/add'), query: { service_id: selectedItem?.id } })"
                 theme="light" elevation="0" min-height="140" height="100%" rounded="lg" color="primary"
                 class="d-flex flex-column align-center justify-center">
                 <v-icon size="55" color="white"> mdi-truck-outline</v-icon>
@@ -34,22 +34,21 @@
             </v-card>
         </v-col>
         <v-col cols="12" md="3" sm="6" v-for="(item, index) in trucks" :key="index">
-            <v-card @click="$router.push({ path: `/trucks/${item.id}`, query: { service_id: selectedItem?.id } })"
-                rounded="lg" elevation="0" class="py-3 px-1">
-
+            <v-card rounded="lg" elevation="0" class="py-3 px-1 cursor-pointer">
                 <div class="font-weight-medium text-brand-color-text-default text-start pa-2 ">
-                    <!-- <div class=" d-flex align-center justify-space-between ">
-                        <p class=""></p>
-                        <BaseConfirmActionDialog @confirm="">
+                    <div class=" d-flex align-center justify-space-between ">
+                        <!-- <p class=""></p> -->
+                        <BaseConfirmActionDialog :dialog="dialog[index]">
                             <template v-slot="activatorProps">
                                 <v-icon v-bind="activatorProps" class="cursor-pointer" color="primary" size="25">
                                     mdi-trash-can-outline</v-icon>
                             </template>
                         </BaseConfirmActionDialog>
-                    </div> -->
+                    </div>
 
 
-                    <div class="d-flex flex-column align-center justify-center ga-2 ">
+                    <div @click="$router.push({ path: localePath(`/trucks/${item.id}`), query: { service_id: selectedItem?.id } })"
+                        class="d-flex flex-column align-center justify-center ga-2 ">
                         <v-img width="100%" height="75" src="~/assets/img/cardimg.png">
                         </v-img>
                         <p class="font-weight-bold">{{ item.options[0].native_value }}</p>
@@ -86,6 +85,7 @@ const trucks = ref<TruckDetails[]>([])
 const loading = ref(false)
 const router = useRouter()
 const route = useRoute()
+const dialog = ref<boolean[]>([])
 const localePath = useLocalePath()
 
 
@@ -115,6 +115,10 @@ const fetchTrucks = () => {
 
     useAppFetch<ResponseData<TruckDetails>>().provider.eventGetTruckOfSubService(selectedItem.value.id.toString()).then((response) => {
         trucks.value = response.data
+
+        trucks.value.forEach(element => {
+            dialog.value.push(false)
+        });
 
     })
 }

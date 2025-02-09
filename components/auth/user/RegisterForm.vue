@@ -69,6 +69,7 @@ const onSubmit = async () => {
     if (!valid) return;
 
     loading.value = true;
+    dialog.value = false;
 
     const deviceToken = await getDeviceToken();
 
@@ -87,6 +88,7 @@ const onSubmit = async () => {
 
     }
 
+  
 
     register(fd)
         .then(() => {
@@ -97,7 +99,6 @@ const onSubmit = async () => {
             
         }).finally(()=>{
             loading.value = false;
-            dialog.value = false;
         })
 
 }

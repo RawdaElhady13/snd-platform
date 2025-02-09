@@ -50,6 +50,8 @@ const initializeGoogleMap = async () => {
             scaleControl: true,
             fullscreenControl: false,
             gestureHandling: "greedy",
+
+            
             // styles: mapStyle
             // mapTypeControlOptions: {
             //   // style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,

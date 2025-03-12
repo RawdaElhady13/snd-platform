@@ -453,6 +453,7 @@ const handleChangePrice = (value: any) => {
   targetPrice.value = value
 }
 const fetchOrderDetails = () => {
+  unRepeatedOptions.value=[]
   orderDetails.value = null
   formLoading.value = true
   useAppFetch<ProviderOrderResponse>()

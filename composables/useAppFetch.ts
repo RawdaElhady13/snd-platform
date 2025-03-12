@@ -9,8 +9,8 @@ export const useAppFetch = <T>() => {
     token = tokenCookie.value || "";
 
     const config = useRuntimeConfig();
-    // const BASE_URL = process.env.NODE_ENV === 'production' ?  config.public.apiBaseURLPro : config.public.apiBaseURLDev;
-    const BASE_URL = config.public.apiBaseURLDev;
+    const BASE_URL = process.env.NODE_ENV === 'production' ?  config.public.apiBaseURLPro : config.public.apiBaseURLDev;
+    // const BASE_URL = config.public.apiBaseURLDev;
 
     interface test { status: string, type?: string, page?: number }
 

@@ -4,7 +4,17 @@ const description = "Seamlessly connecting shippers with carriers. SND is your g
 
 export default defineNuxtConfig({
   devtools: { enabled: false },
-
+  // generate: {
+  //   routes:  [
+  //     '/provider/orders/fresh',
+  //     '/provider/orders/sent',
+  //     '/provider/orders/direct',
+  //     '/provider/orders/active',
+  //     '/provider/orders/completed',
+  //     '/provider/orders/scheduled',
+  //     '/provider/orders/cancelled',
+  //   ]
+  // },
   app: {
     head: {
       title: "SND",
@@ -120,14 +130,12 @@ export default defineNuxtConfig({
   pinia: {
     storesDirs: ["./stores/**"],
   },
-
   vuetify: {
     moduleOptions: {
       /* module specific options */
     },
     vuetifyOptions: "./vuetify.config.ts",
   },
-
   i18n: {
     locales: [
       {

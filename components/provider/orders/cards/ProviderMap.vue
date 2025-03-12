@@ -67,7 +67,7 @@ onMounted(() => {
 
 
 <template>
-  <v-card class="direct-request-header-map-card mt-14" width="100%" height="600px" elevation="0" rounded="lg">
+  <v-card class="direct-request-header-map-card " width="100%"    elevation="0" rounded="0">
     <div id="direct-request-header-map"></div>
     <div class="overlay">
       <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
@@ -80,6 +80,8 @@ onMounted(() => {
 <style lang="scss" scoped>
 .direct-request-header-map-card {
   position: relative;
+  aspect-ratio: 2/1;
+  max-height: 500px;
 
   #direct-request-header-map {
     width: 100%;

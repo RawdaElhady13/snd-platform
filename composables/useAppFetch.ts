@@ -186,7 +186,8 @@ export const useAppFetch = <T>() => {
             eventGetServicesParents: () => apiCall.get(`/services`),
             eventGetServicesChildOfParent: (id: string) => apiCall.get(`/services?parent_id=${id}`),
             eventGetServiceShow: (id: string) => apiCall.get(`/services/${id}`),
-            eventGetStatistics:()=> apiCall.get('/statistics') 
+            eventGetStatistics:()=> apiCall.get('/statistics') ,
+            eventGetWhatsapPhone:()=>apiCall.get('/auth/get-whatsup')
         }
 
 

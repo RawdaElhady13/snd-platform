@@ -2,6 +2,7 @@
 import * as gmaps from "@googlemaps/js-api-loader";
 import { icons } from "~/core/manager/AssetsManager";
 const { Loader } = gmaps;
+const {locale}=useLocale()
 
 const config = useRuntimeConfig();
 
@@ -15,7 +16,7 @@ const initializeGoogleMap = async () => {
     apiKey: config.public.googleMapsApiKey,
     version: "weekly",
     libraries: ["drawing", "geometry", "places", "visualization"],
-    language: "ar",
+    language: locale,
     region: "EG",
   });
 

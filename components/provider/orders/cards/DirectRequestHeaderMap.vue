@@ -2,11 +2,12 @@
 import { icons } from "~/core/manager/AssetsManager";
 import * as gmaps from "@googlemaps/js-api-loader";
 const { Loader } = gmaps;
-import mapStyle from '~/assets/gmap-style/gmapStyle.json';
+import mapStyle from "~/assets/gmap-style/gmapStyle.json";
+const { locale } = useI18n();
 
-defineProps(['providers'])
+defineProps(["providers"]);
 
-const display = useDisplay()
+const display = useDisplay();
 
 const config = useRuntimeConfig();
 
@@ -15,24 +16,28 @@ const map = ref(null);
 
 const markersData = [
     { position: { lat: 40.7128, lng: -74.006 }, icon: icons.iconMarkerPrimary }, // New York
-    { position: { lat: 34.0522, lng: -118.2437 }, icon: icons.iconMarkerPrimary }, // Los Angeles
-    { position: { lat: 41.8781, lng: -87.6298 }, icon: icons.iconMarkerPrimary }, // Chicago
+    {
+        position: { lat: 34.0522, lng: -118.2437 },
+        icon: icons.iconMarkerPrimary,
+    }, // Los Angeles
+    {
+        position: { lat: 41.8781, lng: -87.6298 },
+        icon: icons.iconMarkerPrimary,
+    }, // Chicago
 ];
 const markers = ref([]);
 
-
 const initializeGoogleMap = async () => {
-    console.log(mapStyle)
+    console.log(mapStyle);
     const loader = new Loader({
         apiKey: config.public.googleMapsApiKey,
         version: "weekly",
         libraries: ["drawing", "geometry", "places", "visualization"],
-        language: "ar",
+        language: locale,
         region: "EG",
     });
 
     // Initialize the geocoder
-
 
     loader.load().then(async () => {
         console.log("Map Loaded");
@@ -51,7 +56,6 @@ const initializeGoogleMap = async () => {
             fullscreenControl: false,
             gestureHandling: "greedy",
 
-            
             // styles: mapStyle
             // mapTypeControlOptions: {
             //   // style: google.maps.MapTypeControlStyle.DROPDOWN_MENU,
@@ -64,6 +68,7 @@ const initializeGoogleMap = async () => {
 
         /*==| INITIAL MAP |==*/
         map.value = new google.maps.Map(mapEl, mapOptions);
+       
 
         // const marker = new google.maps.Marker({
         //   position: new google.maps.LatLng(center.value),
@@ -73,7 +78,6 @@ const initializeGoogleMap = async () => {
         //   draggable: true,
         //   clickable: true,
         // });
-
 
         // markersData.forEach(data => {
         //     new google.maps.Marker({
@@ -122,7 +126,6 @@ const initializeGoogleMap = async () => {
         //   // console.log(fullAddress.value);
         // });
         // Update the marker position on map events
-
     });
 };
 const getLocation = () => {
@@ -141,16 +144,19 @@ const getLocation = () => {
     }
 };
 
-
 onMounted(() => {
     getLocation();
-    
 });
-
 </script>
 
 <template>
-    <v-card class="direct-request-header-map-card" width="100%" height="350px" elevation="0" rounded="lg">
+    <v-card
+        class="direct-request-header-map-card"
+        width="100%"
+        height="350px"
+        elevation="0"
+        rounded="lg"
+    >
         <div id="direct-request-header-map"></div>
         <div class="content-wrap-overlay">
             <img :src="icons.iconMarkerPrimary" alt="" class="marker-img" />
@@ -190,5 +196,4 @@ onMounted(() => {
         height: 100%;
     }
 }
-
 </style>

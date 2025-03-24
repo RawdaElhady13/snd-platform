@@ -70,9 +70,13 @@ const setData = () => {
     formData.value.phone_number = user.value.sndUser.phone_number;
     formData.value.email = user.value.sndUser.email;
     formData.value.country_code = user.value.sndUser.country_code;
-
+    
     if (user.value.sndUser.city) {
       formData.value.city_id = user.value.sndUser.city.id;
+    }
+    if(!user.value.sndUser.complete_data){
+      formData.value.country_code = null;
+
     }
 
   }

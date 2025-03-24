@@ -1,6 +1,8 @@
 <script setup>
 import { bg, icons } from "~/core/manager/AssetsManager";
 import { appInfo } from "~/core/config/app.config";
+const { whatsapPhone } = storeToRefs(useSharedStore());
+
 </script>
 <template>
   <v-card
@@ -29,7 +31,7 @@ import { appInfo } from "~/core/config/app.config";
     <!-- <p class="text-h5 text-lg-h4 mb-5 mb-md-10">من اجل تواصلك معنا</p> -->
 
     <BaseGradientBtn
-      :href="`https://wa.me/${appInfo.contact.phone}`"
+      :href="`https://wa.me/+${whatsapPhone}`"
       target="_blank"
       height="55"
       class="my-16 px-7"

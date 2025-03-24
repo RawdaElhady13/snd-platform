@@ -66,5 +66,13 @@ export interface Statistics {
     providers_count: number
     orders_count: number
 }
+export interface whatsappData {
+    "whats-up": string
+    facebook: string |null
+    instegram: string |null
+    youtube: string |null
+    tiktok: string |null
+    twitter: string |null
+  }
 
 

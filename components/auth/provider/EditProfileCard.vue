@@ -112,6 +112,9 @@ const setData = () => {
     if (user.value.sndProvider.cities && user.value.sndProvider.cities.length) {
       formData.value.city_id = user.value.sndProvider.cities[0].id;
     }
+    if(!user.value.sndProvider.complete_data){
+      formData.value.country_code = null;
+    }
   }
   countryChanged(formData.value.country_code);
 };

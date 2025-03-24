@@ -4,6 +4,7 @@ import * as gmaps from "@googlemaps/js-api-loader";
 const { Loader } = gmaps;
 import mapStyle from '~/assets/gmap-style/gmapStyle.json';
 const display = useDisplay()
+const { locale } = useI18n();
 
 const config = useRuntimeConfig();
 const props = defineProps([
@@ -26,7 +27,7 @@ const initializeGoogleMap = async () => {
         apiKey: config.public.googleMapsApiKey,
         version: "weekly",
         libraries: ["drawing", "geometry", "places", "visualization"],
-        language: "ar",
+        language: locale,
         region: "EG",
     });
 
@@ -124,13 +125,15 @@ const initializeGoogleMap = async () => {
             const providerMarker = new google.maps.Marker({
                 position: new google.maps.LatLng({ lat: parseFloat(data.lat), lng: parseFloat(data.lng) }),
                 map: map.value,
-                icon: icons.iconMarkerPrimary
+                icon: icons.iconMarkerPrimary,
+                zoom:1
             });
             providerMarker.addListener('click', () => {
                 selectedProvider.value = data
                 console.log(selectedProvider.value)
 
             })
+            console.log(providerMarker)
 
         });
         // marker.addListener("dragend", async () => {
@@ -220,7 +223,9 @@ const requiredRule = () => {
                     <!-- MAP -->
                     <v-card rounded="xl" class="location-card-map position-relative">
                         <!-- <input id="pac-input" type="text" class="controls rounded-xl" placeholder="Search for address" /> -->
-                        <div id="providers-listing-map"></div>
+                        <div  id="providers-listing-map">
+                            
+                        </div>
                         <Transition name="fade">
                             <div v-if="selectedProvider" @click.self="selectedProvider = null"
                                 class="content-wrap-overlay  px-10">

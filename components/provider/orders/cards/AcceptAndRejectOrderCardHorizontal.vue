@@ -63,7 +63,7 @@ const declineOffer = () => {
                 </v-sheet>
             </div>
             <div class="d-flex flex-column align-center ga-2">
-                <p class="text-primary font-weight-bold text-md-h5 h6 text-center ">{{ availableProvider.price }}</p>
+                <p class="text-primary font-weight-bold text-md-h5 h6 text-center ">{{ availableProvider.price }} </p>
                 <!-- <span  class="mdi mdi-star text-primary "></span> -->
                 <!-- <v-rating size="25" active-color="primary" readonly empty-icon="mdi-star" color="blue-grey-lighten-5"
                     v-model="availableProvider.provider.avg_rate"></v-rating> -->

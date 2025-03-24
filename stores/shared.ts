@@ -2,7 +2,8 @@
 import { useNotification } from "@kyvg/vue3-notification";
 import { defineStore } from "pinia";
 import  { UserRoutes } from "~/core/manager/RoutesManager";
-import type { ResponseError } from "~/interfaces/response/response.interface";
+import type { ResponseError, ResponseWithValue } from "~/interfaces/response/response.interface";
+import type { whatsappData } from "~/interfaces/shared/shared.interface";
 
 
 
@@ -14,6 +15,7 @@ export const useSharedStore = defineStore("shared", () => {
     /*##########[ DEFINES ]##########*/
     const pageLoading = ref(false);
     const askForNotificationDialog = ref(false);
+    const whatsapPhone=ref('')
     /*##########[ STATE ]##########*/
     const responseError = ref<ResponseError>()
     /*##########[ COMPUTED ]##########*/
@@ -43,6 +45,12 @@ export const useSharedStore = defineStore("shared", () => {
     const RESET_ERROR = () => {
         responseError.value = undefined;
     }
+    const fetchWhatsapPhone=async()=>{
+        useAppFetch<ResponseWithValue<whatsappData>>().shared.eventGetWhatsapPhone().then((response)=>{
+           whatsapPhone.value=response.data['whats-up']
+        })
+
+    }
     /*##########[ ACTIONS ]##########*/
 
     return {
@@ -50,6 +58,8 @@ export const useSharedStore = defineStore("shared", () => {
         pageLoading,
         askForNotificationDialog,
         SET_ERROR,
-        RESET_ERROR
+        RESET_ERROR,
+        whatsapPhone,
+        fetchWhatsapPhone
     };
 });

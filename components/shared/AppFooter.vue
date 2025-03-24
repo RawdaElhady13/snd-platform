@@ -5,31 +5,46 @@
                 <v-row>
                     <v-col cols="12" md="7">
                         <div class="">
-                            <img :src="brand.logoLight" alt="" class="brand-logo-img">
-                            <p class="font-size-large font-weight-medium mt-10 pe-5">
-                                {{ $t('shared.app_footer.description') }}
+                            <img
+                                :src="brand.logoLight"
+                                alt=""
+                                class="brand-logo-img"
+                            />
+                            <p
+                                class="font-size-large font-weight-medium mt-10 pe-5"
+                            >
+                                {{ $t("shared.app_footer.description") }}
                             </p>
                         </div>
                     </v-col>
                     <v-col cols="12" md="3">
                         <div class="space my-16 my-md-0"></div>
-                        <div class="d-flex flex-column ">
-                            <h6 class="contact-info-title text-h5 mb-10 text-primary font-weight-medium">{{$t('contact_us')}}
+                        <div class="d-flex flex-column">
+                            <h6
+                                class="contact-info-title text-h5 mb-10 text-primary font-weight-medium"
+                            >
+                                {{ $t("contact_us") }}
                             </h6>
                             <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="success">mdi-whatsapp</v-icon>
-                                <a :href="`https://wa.me/+201012274325`"
+
+                                <a
+                                    :href="`https://wa.me/+${whatsapPhone}`"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"  v-if="$vuetify.locale.isRtl"> 4325 227 101 20+ </a>
-                                <a :href="`https://wa.me/+201012274325`"
-                                    class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"  v-if="!$vuetify.locale.isRtl"> +20 101 227 4325 </a>
+                                    target="_blank"
+                                    dir="ltr"
+                                    >+{{ whatsapPhone }}</a
+                                >
                             </div>
                             <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="primary">mdi-email</v-icon>
-                                <a :href="`mailto:support@TrioSND.com`"
+                                <a
+                                    :href="`mailto:support@TrioSND.com`"
                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                    target="_blank"> support@TrioSND.com</a>
+                                    target="_blank"
+                                >
+                                    support@TrioSND.com</a
+                                >
                             </div>
                             <!-- <div class="d-flex align-center ga-3 mb-3">
                                 <v-icon color="primary">mdi-map-marker-outline</v-icon>
@@ -38,55 +53,79 @@
                                     appInfo.contact.address }} </a>
                             </div> -->
                             <div class="d-flex align-center ga-3 mb-3">
-
-                                <v-icon color="primary">mdi-message-text-outline</v-icon>
-                                <NuxtLink :to="localePath(SharedRoutes.tickets)"
-                                    class="text-brand-color-text-default font-size-large font-weight-medium ">{{ $t('support') }}
+                                <v-icon color="primary"
+                                    >mdi-message-text-outline</v-icon
+                                >
+                                <NuxtLink
+                                    :to="localePath(SharedRoutes.tickets)"
+                                    class="text-brand-color-text-default font-size-large font-weight-medium"
+                                    >{{ $t("support") }}
                                 </NuxtLink>
                             </div>
                         </div>
                     </v-col>
-                    <v-col cols="12" md="2" >
-                        <h6 class="contact-info-title text-h5 mb-10 text-primary font-weight-medium">{{$t('download-app')}}
+                    <v-col cols="12" md="2">
+                        <h6
+                            class="contact-info-title text-h5 mb-10 text-primary font-weight-medium"
+                        >
+                            {{ $t("download-app") }}
                         </h6>
                         <div class="d-flex ga-5">
-                            <a :href="userType === 'user' ? `https://play.google.com/store/apps/details?id=com.user.trio` : `https://play.google.com/store/apps/details?id=com.provider.trio`"
-                                 class="text-brand-color-text-default font-size-large font-weight-medium"
-                                 target="_blank">
-                                <v-img width="132px" height="50px" src="@/assets/img/icons/GooglePlay.png" >
-                                 </v-img>
-                                </a>
-                         
-                                <a :href="userType === 'user' ? `https://apps.apple.com/eg/app/snd/id6472909864` : `https://apps.apple.com/eg/app/snd-plus/id6472909972`"
-                                     class="text-brand-color-text-default font-size-large font-weight-medium"
-                                     target="_blank">
-                                    <v-img width="132px" height="50px"  src="@/assets/img/icons/AppStore.png">
-                                     </v-img>
-                                    </a>
+                            <a
+                                :href="
+                                    userType === 'user'
+                                        ? `https://play.google.com/store/apps/details?id=com.user.trio`
+                                        : `https://play.google.com/store/apps/details?id=com.provider.trio`
+                                "
+                                class="text-brand-color-text-default font-size-large font-weight-medium"
+                                target="_blank"
+                            >
+                                <v-img
+                                    width="132px"
+                                    height="50px"
+                                    src="@/assets/img/icons/GooglePlay.png"
+                                >
+                                </v-img>
+                            </a>
+
+                            <a
+                                :href="
+                                    userType === 'user'
+                                        ? `https://apps.apple.com/eg/app/snd/id6472909864`
+                                        : `https://apps.apple.com/eg/app/snd-plus/id6472909972`
+                                "
+                                class="text-brand-color-text-default font-size-large font-weight-medium"
+                                target="_blank"
+                            >
+                                <v-img
+                                    width="132px"
+                                    height="50px"
+                                    src="@/assets/img/icons/AppStore.png"
+                                >
+                                </v-img>
+                            </a>
                         </div>
                     </v-col>
-                  
                 </v-row>
             </v-container>
             <div class="copyright pt-3 pb-1 font-weight-medium mt-16">
-                {{ $t('shared.app_footer.copy_right') }}, {{ new Date().getFullYear() }}
+                {{ $t("shared.app_footer.copy_right") }},
+                {{ new Date().getFullYear() }}
             </div>
         </div>
     </v-footer>
 </template>
 
 <script setup>
-import { brand } from '~/core/manager/AssetsManager';
-import { useLayoutStore } from '~/stores/layout';
-import { appInfo } from '~/core/config/app.config';
-import  { SharedRoutes } from '~/core/manager/RoutesManager';
+import { brand } from "~/core/manager/AssetsManager";
+import { useLayoutStore } from "~/stores/layout";
+import { appInfo } from "~/core/config/app.config";
+import { SharedRoutes } from "~/core/manager/RoutesManager";
 const authStore = useAuthStore();
-const {userType} = storeToRefs(authStore);
-
-const layoutStore = useLayoutStore()
-const localePath = useLocalePath()
-
-
+const { userType } = storeToRefs(authStore);
+const { whatsapPhone } = storeToRefs(useSharedStore());
+const layoutStore = useLayoutStore();
+const localePath = useLocalePath();
 </script>
 
 <style lang="scss" scoped>
@@ -96,10 +135,11 @@ const localePath = useLocalePath()
     border-top: 1px solid rgb(var(--v-theme-primary));
 
     &::before {
-        content: '';
+        content: "";
         width: 100%;
         height: 100%;
-        background: url('@/assets/img/accessories/acc-1.png') no-repeat bottom left;
+        background: url("@/assets/img/accessories/acc-1.png") no-repeat bottom
+            left;
         background-size: cover;
         position: absolute;
         left: 0;

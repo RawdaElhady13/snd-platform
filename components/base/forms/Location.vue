@@ -554,6 +554,16 @@ const requiredRule = () => {
                         class="marker-img"
                     />
                     <v-btn
+                        @click="resetLocation"
+                        variant="text"
+                        density="compact"
+                        color="primary"
+                        class="reset-btn bg-surface"
+                        icon="mdi mdi-map-marker"
+                        elevation="0"
+                    >
+                    </v-btn>
+                    <v-btn
                         @click="isActive.value = false"
                         color="primary"
                         width="75%"
